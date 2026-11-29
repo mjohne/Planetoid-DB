@@ -20,7 +20,6 @@ using Krypton.Toolkit;
 using Planetoid_DB.Resources;
 
 using System.ComponentModel;
-using System.Windows.Forms;
 
 namespace Planetoid_DB;
 
@@ -41,7 +40,7 @@ partial class AppInfoForm
 		{
 			components.Dispose();
 		}
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code
@@ -52,83 +51,83 @@ partial class AppInfoForm
 	{
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(AppInfoForm));
-		contextMenuStripCopyToClipboard = new ContextMenuStrip(components);
-		toolStripMenuItemCopyToClipboard = new ToolStripMenuItem();
+		contextMenuCopyToClipboard = new ContextMenuStrip(components);
+		menuItemCopyToClipboard = new ToolStripMenuItem();
 		kryptonNavigatorInfo = new KryptonNavigator();
 		kryptonPageAbout = new KryptonPage();
-		kryptonPictureBoxGithub = new KryptonPictureBox();
-		kryptonPictureBoxGithubCopilot = new KryptonPictureBox();
-		kryptonPictureBoxLogo = new KryptonPictureBox();
-		kryptonPictureBoxVisualStudio = new KryptonPictureBox();
-		kryptonPictureBoxDotNet = new KryptonPictureBox();
-		kryptonPictureBoxCSharp = new KryptonPictureBox();
-		kryptonLabelTitle = new KryptonLabel();
-		kryptonLabelVersion = new KryptonLabel();
-		kryptonLabelCompany = new KryptonLabel();
-		kryptonLabelAuthor = new KryptonLabel();
-		kryptonLabelDescription = new KryptonLabel();
-		kryptonLabelCopyright = new KryptonLabel();
-		kryptonLinkLabelWebsite = new KryptonLinkLabel();
-		kryptonLinkLabelEmail = new KryptonLinkLabel();
+		pictureBoxGithub = new KryptonPictureBox();
+		pictureBoxGithubCopilot = new KryptonPictureBox();
+		pictureBoxLogo = new KryptonPictureBox();
+		pictureBoxVisualStudio = new KryptonPictureBox();
+		pictureBoxDotNet = new KryptonPictureBox();
+		pictureBoxCSharp = new KryptonPictureBox();
+		labelTitle = new KryptonLabel();
+		labelVersion = new KryptonLabel();
+		labelCompany = new KryptonLabel();
+		labelAuthor = new KryptonLabel();
+		labelDescription = new KryptonLabel();
+		labelCopyright = new KryptonLabel();
+		linkLabelWebsite = new KryptonLinkLabel();
+		linkLabelEmail = new KryptonLinkLabel();
 		kryptonPageComponents = new KryptonPage();
 		kryptonNavigatorComponents = new KryptonNavigator();
-		kryptonPageIconsetFatcow = new KryptonPage();
-		kryptonTextBoxLicenseFatcow = new KryptonTextBox();
-		kryptonLabelHeadingFatcowIcons = new KryptonLabel();
-		kryptonLabelLicenseFatcow = new KryptonLabel();
-		kryptonLinkLabelWebsiteFatcow = new KryptonLinkLabel();
-		kryptonLabelAuthorsFatcow = new KryptonLabel();
+		kryptonPageIconSetFatcow = new KryptonPage();
+		textBoxLicenseFatcow = new KryptonTextBox();
+		labelHeadingFatcowIcons = new KryptonLabel();
+		labelLicenseFatcow = new KryptonLabel();
+		linkLabelWebsiteFatcow = new KryptonLinkLabel();
+		labelAuthorsFatcow = new KryptonLabel();
 		kryptonPageComponentKryptonSuite = new KryptonPage();
-		kryptonTextBoxLicenseKryptonSuite = new KryptonTextBox();
-		kryptonLabelHeadingKryptonSuite = new KryptonLabel();
-		kryptonLabelLicenseKryptonSuite = new KryptonLabel();
-		kryptonLabelVersionKryptonSuite = new KryptonLabel();
-		kryptonLinkLabelWebsiteKryptonSuite = new KryptonLinkLabel();
-		kryptonLabelAuthorsKryptonSuite = new KryptonLabel();
+		textBoxLicenseKryptonSuite = new KryptonTextBox();
+		labelHeadingKryptonSuite = new KryptonLabel();
+		labelLicenseKryptonSuite = new KryptonLabel();
+		labelVersionKryptonSuite = new KryptonLabel();
+		linkLabelWebsiteKryptonSuite = new KryptonLinkLabel();
+		labelAuthorsKryptonSuite = new KryptonLabel();
 		kryptonPageComponentNLog = new KryptonPage();
-		kryptonTextBoxLicenseNlog = new KryptonTextBox();
-		kryptonLabelHeadingNlog = new KryptonLabel();
-		kryptonLabelLicenseNlog = new KryptonLabel();
-		kryptonLabelVersionNlog = new KryptonLabel();
-		kryptonLinkLabelWebsiteNlog = new KryptonLinkLabel();
-		kryptonLabelAuthorsNlog = new KryptonLabel();
+		textBoxLicenseNlog = new KryptonTextBox();
+		labelHeadingNlog = new KryptonLabel();
+		labelLicenseNlog = new KryptonLabel();
+		labelVersionNlog = new KryptonLabel();
+		linkLabelWebsiteNlog = new KryptonLinkLabel();
+		labelAuthorsNlog = new KryptonLabel();
 		kryptonPageComponentScottPlot = new KryptonPage();
-		kryptonTextBoxLicenseScottPlot = new KryptonTextBox();
-		kryptonLabelHeadingScottPlot = new KryptonLabel();
-		kryptonLabelLicenseScottPlot = new KryptonLabel();
-		kryptonLabelVersionScottPlot = new KryptonLabel();
-		kryptonLinkLabelWebsiteScottPlot = new KryptonLinkLabel();
-		kryptonLabelAuthorsScottPlot = new KryptonLabel();
+		textBoxLicenseScottPlot = new KryptonTextBox();
+		labelHeadingScottPlot = new KryptonLabel();
+		labelLicenseScottPlot = new KryptonLabel();
+		labelVersionScottPlot = new KryptonLabel();
+		linkLabelWebsiteScottPlot = new KryptonLinkLabel();
+		labelAuthorsScottPlot = new KryptonLabel();
 		kryptonPageComponentOpenTK = new KryptonPage();
-		kryptonTextBoxLicenseOpenTK = new KryptonTextBox();
-		kryptonLabelHeadingOpenTK = new KryptonLabel();
-		kryptonLabelLicenseOpenTK = new KryptonLabel();
-		kryptonLabelVersionOpenTK = new KryptonLabel();
-		kryptonLinkLabelWebsiteOpenTK = new KryptonLinkLabel();
-		kryptonLabelAuthorsOpenTK = new KryptonLabel();
+		textBoxLicenseOpenTK = new KryptonTextBox();
+		labelHeadingOpenTK = new KryptonLabel();
+		labelLicenseOpenTK = new KryptonLabel();
+		labelVersionOpenTK = new KryptonLabel();
+		linkLabelWebsiteOpenTK = new KryptonLinkLabel();
+		labelAuthorsOpenTK = new KryptonLabel();
 		imageListTabAbout = new ImageList(components);
 		pictureBoxBanner = new KryptonPictureBox();
-		kryptonPanelMain = new KryptonPanel();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		panelMain = new KryptonPanel();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonManager = new KryptonManager(components);
-		contextMenuStripCopyToClipboard.SuspendLayout();
+		contextMenuCopyToClipboard.SuspendLayout();
 		((ISupportInitialize)kryptonNavigatorInfo).BeginInit();
 		((ISupportInitialize)kryptonPageAbout).BeginInit();
 		kryptonPageAbout.SuspendLayout();
-		((ISupportInitialize)kryptonPictureBoxGithub).BeginInit();
-		((ISupportInitialize)kryptonPictureBoxGithubCopilot).BeginInit();
-		((ISupportInitialize)kryptonPictureBoxLogo).BeginInit();
-		((ISupportInitialize)kryptonPictureBoxVisualStudio).BeginInit();
-		((ISupportInitialize)kryptonPictureBoxDotNet).BeginInit();
-		((ISupportInitialize)kryptonPictureBoxCSharp).BeginInit();
+		((ISupportInitialize)pictureBoxGithub).BeginInit();
+		((ISupportInitialize)pictureBoxGithubCopilot).BeginInit();
+		((ISupportInitialize)pictureBoxLogo).BeginInit();
+		((ISupportInitialize)pictureBoxVisualStudio).BeginInit();
+		((ISupportInitialize)pictureBoxDotNet).BeginInit();
+		((ISupportInitialize)pictureBoxCSharp).BeginInit();
 		((ISupportInitialize)kryptonPageComponents).BeginInit();
 		kryptonPageComponents.SuspendLayout();
 		((ISupportInitialize)kryptonNavigatorComponents).BeginInit();
-		((ISupportInitialize)kryptonPageIconsetFatcow).BeginInit();
-		kryptonPageIconsetFatcow.SuspendLayout();
+		((ISupportInitialize)kryptonPageIconSetFatcow).BeginInit();
+		kryptonPageIconSetFatcow.SuspendLayout();
 		((ISupportInitialize)kryptonPageComponentKryptonSuite).BeginInit();
 		kryptonPageComponentKryptonSuite.SuspendLayout();
 		((ISupportInitialize)kryptonPageComponentNLog).BeginInit();
@@ -138,42 +137,42 @@ partial class AppInfoForm
 		((ISupportInitialize)kryptonPageComponentOpenTK).BeginInit();
 		kryptonPageComponentOpenTK.SuspendLayout();
 		((ISupportInitialize)pictureBoxBanner).BeginInit();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
-		// contextMenuStripCopyToClipboard
+		// contextMenuCopyToClipboard
 		// 
-		contextMenuStripCopyToClipboard.AccessibleDescription = "Shows the context menu for copying information to the clipboard";
-		contextMenuStripCopyToClipboard.AccessibleName = "Context menu for copying information to the clipboard";
-		contextMenuStripCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuStripCopyToClipboard.AllowClickThrough = true;
-		contextMenuStripCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuStripCopyToClipboard.Items.AddRange(new ToolStripItem[] { toolStripMenuItemCopyToClipboard });
-		contextMenuStripCopyToClipboard.Name = "contextMenuStrip";
-		contextMenuStripCopyToClipboard.Size = new Size(214, 26);
-		contextMenuStripCopyToClipboard.TabStop = true;
-		contextMenuStripCopyToClipboard.Text = "Copy to clipboard";
-		contextMenuStripCopyToClipboard.MouseEnter += Control_Enter;
-		contextMenuStripCopyToClipboard.MouseLeave += Control_Leave;
+		contextMenuCopyToClipboard.AccessibleDescription = "Shows the context menu for copying information to the clipboard";
+		contextMenuCopyToClipboard.AccessibleName = "Context menu for copying information to the clipboard";
+		contextMenuCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuCopyToClipboard.AllowClickThrough = true;
+		contextMenuCopyToClipboard.Font = new Font("Segoe UI", 9F);
+		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboard });
+		contextMenuCopyToClipboard.Name = "contextMenuStrip";
+		contextMenuCopyToClipboard.Size = new Size(214, 26);
+		contextMenuCopyToClipboard.TabStop = true;
+		contextMenuCopyToClipboard.Text = "Copy to clipboard";
+		contextMenuCopyToClipboard.MouseEnter += Control_Enter;
+		contextMenuCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCopyToClipboard
+		// menuItemCopyToClipboard
 		// 
-		toolStripMenuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCopyToClipboard.AutoToolTip = true;
-		toolStripMenuItemCopyToClipboard.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		toolStripMenuItemCopyToClipboard.Name = "toolStripMenuItemCopyToClipboard";
-		toolStripMenuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
-		toolStripMenuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
-		toolStripMenuItemCopyToClipboard.Size = new Size(213, 22);
-		toolStripMenuItemCopyToClipboard.Text = "&Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
-		toolStripMenuItemCopyToClipboard.MouseEnter += Control_Enter;
-		toolStripMenuItemCopyToClipboard.MouseLeave += Control_Leave;
+		menuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
+		menuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
+		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboard.AutoToolTip = true;
+		menuItemCopyToClipboard.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
+		menuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
+		menuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
+		menuItemCopyToClipboard.Size = new Size(213, 22);
+		menuItemCopyToClipboard.Text = "&Copy to clipboard";
+		menuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
+		menuItemCopyToClipboard.MouseEnter += Control_Enter;
+		menuItemCopyToClipboard.MouseLeave += Control_Leave;
 		// 
 		// kryptonNavigatorInfo
 		// 
@@ -246,20 +245,20 @@ partial class AppInfoForm
 		kryptonPageAbout.AccessibleName = "About";
 		kryptonPageAbout.AccessibleRole = AccessibleRole.PageTab;
 		kryptonPageAbout.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageAbout.Controls.Add(kryptonPictureBoxGithub);
-		kryptonPageAbout.Controls.Add(kryptonPictureBoxGithubCopilot);
-		kryptonPageAbout.Controls.Add(kryptonPictureBoxLogo);
-		kryptonPageAbout.Controls.Add(kryptonPictureBoxVisualStudio);
-		kryptonPageAbout.Controls.Add(kryptonPictureBoxDotNet);
-		kryptonPageAbout.Controls.Add(kryptonPictureBoxCSharp);
-		kryptonPageAbout.Controls.Add(kryptonLabelTitle);
-		kryptonPageAbout.Controls.Add(kryptonLabelVersion);
-		kryptonPageAbout.Controls.Add(kryptonLabelCompany);
-		kryptonPageAbout.Controls.Add(kryptonLabelAuthor);
-		kryptonPageAbout.Controls.Add(kryptonLabelDescription);
-		kryptonPageAbout.Controls.Add(kryptonLabelCopyright);
-		kryptonPageAbout.Controls.Add(kryptonLinkLabelWebsite);
-		kryptonPageAbout.Controls.Add(kryptonLinkLabelEmail);
+		kryptonPageAbout.Controls.Add(pictureBoxGithub);
+		kryptonPageAbout.Controls.Add(pictureBoxGithubCopilot);
+		kryptonPageAbout.Controls.Add(pictureBoxLogo);
+		kryptonPageAbout.Controls.Add(pictureBoxVisualStudio);
+		kryptonPageAbout.Controls.Add(pictureBoxDotNet);
+		kryptonPageAbout.Controls.Add(pictureBoxCSharp);
+		kryptonPageAbout.Controls.Add(labelTitle);
+		kryptonPageAbout.Controls.Add(labelVersion);
+		kryptonPageAbout.Controls.Add(labelCompany);
+		kryptonPageAbout.Controls.Add(labelAuthor);
+		kryptonPageAbout.Controls.Add(labelDescription);
+		kryptonPageAbout.Controls.Add(labelCopyright);
+		kryptonPageAbout.Controls.Add(linkLabelWebsite);
+		kryptonPageAbout.Controls.Add(linkLabelEmail);
 		kryptonPageAbout.Flags = 65534;
 		kryptonPageAbout.LastVisibleSet = true;
 		kryptonPageAbout.MinimumSize = new Size(50, 50);
@@ -276,300 +275,300 @@ partial class AppInfoForm
 		kryptonPageAbout.MouseEnter += Control_Enter;
 		kryptonPageAbout.MouseLeave += Control_Leave;
 		// 
-		// kryptonPictureBoxGithub
+		// pictureBoxGithub
 		// 
-		kryptonPictureBoxGithub.AccessibleDescription = "Shows the Github";
-		kryptonPictureBoxGithub.AccessibleName = "Github";
-		kryptonPictureBoxGithub.AccessibleRole = AccessibleRole.Graphic;
-		kryptonPictureBoxGithub.Image = (Image)resources.GetObject("kryptonPictureBoxGithub.Image");
-		kryptonPictureBoxGithub.Location = new Point(213, 207);
-		kryptonPictureBoxGithub.Name = "kryptonPictureBoxGithub";
-		kryptonPictureBoxGithub.Size = new Size(48, 48);
-		kryptonPictureBoxGithub.SizeMode = PictureBoxSizeMode.Zoom;
-		kryptonPictureBoxGithub.TabIndex = 13;
-		kryptonPictureBoxGithub.TabStop = false;
-		kryptonPictureBoxGithub.ToolTipValues.Description = "Hosted on Github";
-		kryptonPictureBoxGithub.ToolTipValues.EnableToolTips = true;
-		kryptonPictureBoxGithub.ToolTipValues.Heading = "Github";
-		kryptonPictureBoxGithub.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonPictureBoxGithub.MouseEnter += Control_Enter;
-		kryptonPictureBoxGithub.MouseLeave += Control_Leave;
+		pictureBoxGithub.AccessibleDescription = "Shows the Github";
+		pictureBoxGithub.AccessibleName = "Github";
+		pictureBoxGithub.AccessibleRole = AccessibleRole.Graphic;
+		pictureBoxGithub.Image = (Image)resources.GetObject("pictureBoxGithub.Image");
+		pictureBoxGithub.Location = new Point(213, 207);
+		pictureBoxGithub.Name = "pictureBoxGithub";
+		pictureBoxGithub.Size = new Size(48, 48);
+		pictureBoxGithub.SizeMode = PictureBoxSizeMode.Zoom;
+		pictureBoxGithub.TabIndex = 13;
+		pictureBoxGithub.TabStop = false;
+		pictureBoxGithub.ToolTipValues.Description = "Hosted on Github";
+		pictureBoxGithub.ToolTipValues.EnableToolTips = true;
+		pictureBoxGithub.ToolTipValues.Heading = "Github";
+		pictureBoxGithub.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		pictureBoxGithub.MouseEnter += Control_Enter;
+		pictureBoxGithub.MouseLeave += Control_Leave;
 		// 
-		// kryptonPictureBoxGithubCopilot
+		// pictureBoxGithubCopilot
 		// 
-		kryptonPictureBoxGithubCopilot.AccessibleDescription = "Shows the Github Copilot";
-		kryptonPictureBoxGithubCopilot.AccessibleName = "Github Copilot";
-		kryptonPictureBoxGithubCopilot.AccessibleRole = AccessibleRole.Graphic;
-		kryptonPictureBoxGithubCopilot.Image = (Image)resources.GetObject("kryptonPictureBoxGithubCopilot.Image");
-		kryptonPictureBoxGithubCopilot.Location = new Point(159, 207);
-		kryptonPictureBoxGithubCopilot.Name = "kryptonPictureBoxGithubCopilot";
-		kryptonPictureBoxGithubCopilot.Size = new Size(48, 48);
-		kryptonPictureBoxGithubCopilot.SizeMode = PictureBoxSizeMode.Zoom;
-		kryptonPictureBoxGithubCopilot.TabIndex = 12;
-		kryptonPictureBoxGithubCopilot.TabStop = false;
-		kryptonPictureBoxGithubCopilot.ToolTipValues.Description = "Supported by Github Copilot";
-		kryptonPictureBoxGithubCopilot.ToolTipValues.EnableToolTips = true;
-		kryptonPictureBoxGithubCopilot.ToolTipValues.Heading = "Github Copilot";
-		kryptonPictureBoxGithubCopilot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonPictureBoxGithubCopilot.MouseEnter += Control_Enter;
-		kryptonPictureBoxGithubCopilot.MouseLeave += Control_Leave;
+		pictureBoxGithubCopilot.AccessibleDescription = "Shows the Github Copilot";
+		pictureBoxGithubCopilot.AccessibleName = "Github Copilot";
+		pictureBoxGithubCopilot.AccessibleRole = AccessibleRole.Graphic;
+		pictureBoxGithubCopilot.Image = (Image)resources.GetObject("pictureBoxGithubCopilot.Image");
+		pictureBoxGithubCopilot.Location = new Point(159, 207);
+		pictureBoxGithubCopilot.Name = "pictureBoxGithubCopilot";
+		pictureBoxGithubCopilot.Size = new Size(48, 48);
+		pictureBoxGithubCopilot.SizeMode = PictureBoxSizeMode.Zoom;
+		pictureBoxGithubCopilot.TabIndex = 12;
+		pictureBoxGithubCopilot.TabStop = false;
+		pictureBoxGithubCopilot.ToolTipValues.Description = "Supported by Github Copilot";
+		pictureBoxGithubCopilot.ToolTipValues.EnableToolTips = true;
+		pictureBoxGithubCopilot.ToolTipValues.Heading = "Github Copilot";
+		pictureBoxGithubCopilot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		pictureBoxGithubCopilot.MouseEnter += Control_Enter;
+		pictureBoxGithubCopilot.MouseLeave += Control_Leave;
 		// 
-		// kryptonPictureBoxLogo
+		// pictureBoxLogo
 		// 
-		kryptonPictureBoxLogo.AccessibleDescription = "Shows the application logo";
-		kryptonPictureBoxLogo.AccessibleName = "Application logo";
-		kryptonPictureBoxLogo.AccessibleRole = AccessibleRole.Graphic;
-		kryptonPictureBoxLogo.Image = (Image)resources.GetObject("kryptonPictureBoxLogo.Image");
-		kryptonPictureBoxLogo.Location = new Point(341, 12);
-		kryptonPictureBoxLogo.Name = "kryptonPictureBoxLogo";
-		kryptonPictureBoxLogo.Size = new Size(150, 150);
-		kryptonPictureBoxLogo.SizeMode = PictureBoxSizeMode.Zoom;
-		kryptonPictureBoxLogo.TabIndex = 11;
-		kryptonPictureBoxLogo.TabStop = false;
-		kryptonPictureBoxLogo.ToolTipValues.Description = "Shows the application logo";
-		kryptonPictureBoxLogo.ToolTipValues.EnableToolTips = true;
-		kryptonPictureBoxLogo.ToolTipValues.Heading = "Application logo";
-		kryptonPictureBoxLogo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonPictureBoxLogo.MouseEnter += Control_Enter;
-		kryptonPictureBoxLogo.MouseLeave += Control_Leave;
+		pictureBoxLogo.AccessibleDescription = "Shows the application logo";
+		pictureBoxLogo.AccessibleName = "Application logo";
+		pictureBoxLogo.AccessibleRole = AccessibleRole.Graphic;
+		pictureBoxLogo.Image = (Image)resources.GetObject("pictureBoxLogo.Image");
+		pictureBoxLogo.Location = new Point(341, 12);
+		pictureBoxLogo.Name = "pictureBoxLogo";
+		pictureBoxLogo.Size = new Size(150, 150);
+		pictureBoxLogo.SizeMode = PictureBoxSizeMode.Zoom;
+		pictureBoxLogo.TabIndex = 11;
+		pictureBoxLogo.TabStop = false;
+		pictureBoxLogo.ToolTipValues.Description = "Shows the application logo";
+		pictureBoxLogo.ToolTipValues.EnableToolTips = true;
+		pictureBoxLogo.ToolTipValues.Heading = "Application logo";
+		pictureBoxLogo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		pictureBoxLogo.MouseEnter += Control_Enter;
+		pictureBoxLogo.MouseLeave += Control_Leave;
 		// 
-		// kryptonPictureBoxVisualStudio
+		// pictureBoxVisualStudio
 		// 
-		kryptonPictureBoxVisualStudio.AccessibleDescription = "Shows the Visual Studio 2026";
-		kryptonPictureBoxVisualStudio.AccessibleName = "Visual Studio 2026";
-		kryptonPictureBoxVisualStudio.AccessibleRole = AccessibleRole.Graphic;
-		kryptonPictureBoxVisualStudio.Image = (Image)resources.GetObject("kryptonPictureBoxVisualStudio.Image");
-		kryptonPictureBoxVisualStudio.Location = new Point(105, 207);
-		kryptonPictureBoxVisualStudio.Name = "kryptonPictureBoxVisualStudio";
-		kryptonPictureBoxVisualStudio.Size = new Size(48, 48);
-		kryptonPictureBoxVisualStudio.SizeMode = PictureBoxSizeMode.Zoom;
-		kryptonPictureBoxVisualStudio.TabIndex = 10;
-		kryptonPictureBoxVisualStudio.TabStop = false;
-		kryptonPictureBoxVisualStudio.ToolTipValues.Description = "Built with Visual Studio 2026";
-		kryptonPictureBoxVisualStudio.ToolTipValues.EnableToolTips = true;
-		kryptonPictureBoxVisualStudio.ToolTipValues.Heading = "Visual Studio 2026";
-		kryptonPictureBoxVisualStudio.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonPictureBoxVisualStudio.MouseEnter += Control_Enter;
-		kryptonPictureBoxVisualStudio.MouseLeave += Control_Leave;
+		pictureBoxVisualStudio.AccessibleDescription = "Shows the Visual Studio 2026";
+		pictureBoxVisualStudio.AccessibleName = "Visual Studio 2026";
+		pictureBoxVisualStudio.AccessibleRole = AccessibleRole.Graphic;
+		pictureBoxVisualStudio.Image = (Image)resources.GetObject("pictureBoxVisualStudio.Image");
+		pictureBoxVisualStudio.Location = new Point(105, 207);
+		pictureBoxVisualStudio.Name = "pictureBoxVisualStudio";
+		pictureBoxVisualStudio.Size = new Size(48, 48);
+		pictureBoxVisualStudio.SizeMode = PictureBoxSizeMode.Zoom;
+		pictureBoxVisualStudio.TabIndex = 10;
+		pictureBoxVisualStudio.TabStop = false;
+		pictureBoxVisualStudio.ToolTipValues.Description = "Built with Visual Studio 2026";
+		pictureBoxVisualStudio.ToolTipValues.EnableToolTips = true;
+		pictureBoxVisualStudio.ToolTipValues.Heading = "Visual Studio 2026";
+		pictureBoxVisualStudio.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		pictureBoxVisualStudio.MouseEnter += Control_Enter;
+		pictureBoxVisualStudio.MouseLeave += Control_Leave;
 		// 
-		// kryptonPictureBoxDotNet
+		// pictureBoxDotNet
 		// 
-		kryptonPictureBoxDotNet.AccessibleDescription = "Shows the Dotnet logo";
-		kryptonPictureBoxDotNet.AccessibleName = "DotNet logo";
-		kryptonPictureBoxDotNet.AccessibleRole = AccessibleRole.Graphic;
-		kryptonPictureBoxDotNet.Image = (Image)resources.GetObject("kryptonPictureBoxDotNet.Image");
-		kryptonPictureBoxDotNet.Location = new Point(0, 207);
-		kryptonPictureBoxDotNet.Name = "kryptonPictureBoxDotNet";
-		kryptonPictureBoxDotNet.Size = new Size(48, 48);
-		kryptonPictureBoxDotNet.SizeMode = PictureBoxSizeMode.Zoom;
-		kryptonPictureBoxDotNet.TabIndex = 9;
-		kryptonPictureBoxDotNet.TabStop = false;
-		kryptonPictureBoxDotNet.ToolTipValues.Description = "Used .NET 10";
-		kryptonPictureBoxDotNet.ToolTipValues.EnableToolTips = true;
-		kryptonPictureBoxDotNet.ToolTipValues.Heading = ".NET 10";
-		kryptonPictureBoxDotNet.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonPictureBoxDotNet.MouseEnter += Control_Enter;
-		kryptonPictureBoxDotNet.MouseLeave += Control_Leave;
+		pictureBoxDotNet.AccessibleDescription = "Shows the DotNet logo";
+		pictureBoxDotNet.AccessibleName = "DotNet logo";
+		pictureBoxDotNet.AccessibleRole = AccessibleRole.Graphic;
+		pictureBoxDotNet.Image = (Image)resources.GetObject("pictureBoxDotNet.Image");
+		pictureBoxDotNet.Location = new Point(0, 207);
+		pictureBoxDotNet.Name = "pictureBoxDotNet";
+		pictureBoxDotNet.Size = new Size(48, 48);
+		pictureBoxDotNet.SizeMode = PictureBoxSizeMode.Zoom;
+		pictureBoxDotNet.TabIndex = 9;
+		pictureBoxDotNet.TabStop = false;
+		pictureBoxDotNet.ToolTipValues.Description = "Used .NET 10";
+		pictureBoxDotNet.ToolTipValues.EnableToolTips = true;
+		pictureBoxDotNet.ToolTipValues.Heading = ".NET 10";
+		pictureBoxDotNet.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		pictureBoxDotNet.MouseEnter += Control_Enter;
+		pictureBoxDotNet.MouseLeave += Control_Leave;
 		// 
-		// kryptonPictureBoxCSharp
+		// pictureBoxCSharp
 		// 
-		kryptonPictureBoxCSharp.AccessibleDescription = "Shows the C# logo";
-		kryptonPictureBoxCSharp.AccessibleName = "C# logo";
-		kryptonPictureBoxCSharp.AccessibleRole = AccessibleRole.Graphic;
-		kryptonPictureBoxCSharp.Image = (Image)resources.GetObject("kryptonPictureBoxCSharp.Image");
-		kryptonPictureBoxCSharp.Location = new Point(51, 207);
-		kryptonPictureBoxCSharp.Name = "kryptonPictureBoxCSharp";
-		kryptonPictureBoxCSharp.Size = new Size(48, 48);
-		kryptonPictureBoxCSharp.SizeMode = PictureBoxSizeMode.Zoom;
-		kryptonPictureBoxCSharp.TabIndex = 8;
-		kryptonPictureBoxCSharp.TabStop = false;
-		kryptonPictureBoxCSharp.ToolTipValues.Description = "Written in C#";
-		kryptonPictureBoxCSharp.ToolTipValues.EnableToolTips = true;
-		kryptonPictureBoxCSharp.ToolTipValues.Heading = "C# logo";
-		kryptonPictureBoxCSharp.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonPictureBoxCSharp.MouseEnter += Control_Enter;
-		kryptonPictureBoxCSharp.MouseLeave += Control_Leave;
+		pictureBoxCSharp.AccessibleDescription = "Shows the C# logo";
+		pictureBoxCSharp.AccessibleName = "C# logo";
+		pictureBoxCSharp.AccessibleRole = AccessibleRole.Graphic;
+		pictureBoxCSharp.Image = (Image)resources.GetObject("pictureBoxCSharp.Image");
+		pictureBoxCSharp.Location = new Point(51, 207);
+		pictureBoxCSharp.Name = "pictureBoxCSharp";
+		pictureBoxCSharp.Size = new Size(48, 48);
+		pictureBoxCSharp.SizeMode = PictureBoxSizeMode.Zoom;
+		pictureBoxCSharp.TabIndex = 8;
+		pictureBoxCSharp.TabStop = false;
+		pictureBoxCSharp.ToolTipValues.Description = "Written in C#";
+		pictureBoxCSharp.ToolTipValues.EnableToolTips = true;
+		pictureBoxCSharp.ToolTipValues.Heading = "C# logo";
+		pictureBoxCSharp.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		pictureBoxCSharp.MouseEnter += Control_Enter;
+		pictureBoxCSharp.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTitle
+		// labelTitle
 		// 
-		kryptonLabelTitle.AccessibleDescription = "Shows the application name";
-		kryptonLabelTitle.AccessibleName = "Application Name";
-		kryptonLabelTitle.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTitle.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelTitle.LabelStyle = LabelStyle.TitlePanel;
-		kryptonLabelTitle.Location = new Point(4, 3);
-		kryptonLabelTitle.Name = "kryptonLabelTitle";
-		kryptonLabelTitle.Size = new Size(129, 29);
-		kryptonLabelTitle.TabIndex = 0;
-		kryptonLabelTitle.ToolTipValues.Description = "Shows the application name.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelTitle.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTitle.ToolTipValues.Heading = "Application name";
-		kryptonLabelTitle.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTitle.Values.Text = "Planetoid-DB";
-		kryptonLabelTitle.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTitle.Enter += Control_Enter;
-		kryptonLabelTitle.Leave += Control_Leave;
-		kryptonLabelTitle.MouseDown += Control_MouseDown;
-		kryptonLabelTitle.MouseEnter += Control_Enter;
-		kryptonLabelTitle.MouseLeave += Control_Leave;
+		labelTitle.AccessibleDescription = "Shows the application name";
+		labelTitle.AccessibleName = "Application Name";
+		labelTitle.AccessibleRole = AccessibleRole.StaticText;
+		labelTitle.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTitle.LabelStyle = LabelStyle.TitlePanel;
+		labelTitle.Location = new Point(4, 3);
+		labelTitle.Name = "labelTitle";
+		labelTitle.Size = new Size(129, 29);
+		labelTitle.TabIndex = 0;
+		labelTitle.ToolTipValues.Description = "Shows the application name.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelTitle.ToolTipValues.EnableToolTips = true;
+		labelTitle.ToolTipValues.Heading = "Application name";
+		labelTitle.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTitle.Values.Text = "Planetoid-DB";
+		labelTitle.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTitle.Enter += Control_Enter;
+		labelTitle.Leave += Control_Leave;
+		labelTitle.MouseDown += Control_MouseDown;
+		labelTitle.MouseEnter += Control_Enter;
+		labelTitle.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelVersion
+		// labelVersion
 		// 
-		kryptonLabelVersion.AccessibleDescription = "Shows the version number";
-		kryptonLabelVersion.AccessibleName = "Version";
-		kryptonLabelVersion.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelVersion.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelVersion.Location = new Point(4, 38);
-		kryptonLabelVersion.Name = "kryptonLabelVersion";
-		kryptonLabelVersion.Size = new Size(95, 20);
-		kryptonLabelVersion.TabIndex = 1;
-		kryptonLabelVersion.ToolTipValues.Description = "Shows the version number.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelVersion.ToolTipValues.EnableToolTips = true;
-		kryptonLabelVersion.ToolTipValues.Heading = "Version number";
-		kryptonLabelVersion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelVersion.Values.Text = "Version: X.X.X.X";
-		kryptonLabelVersion.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelVersion.Enter += Control_Enter;
-		kryptonLabelVersion.Leave += Control_Leave;
-		kryptonLabelVersion.MouseDown += Control_MouseDown;
-		kryptonLabelVersion.MouseEnter += Control_Enter;
-		kryptonLabelVersion.MouseLeave += Control_Leave;
+		labelVersion.AccessibleDescription = "Shows the version number";
+		labelVersion.AccessibleName = "Version";
+		labelVersion.AccessibleRole = AccessibleRole.StaticText;
+		labelVersion.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVersion.Location = new Point(4, 38);
+		labelVersion.Name = "labelVersion";
+		labelVersion.Size = new Size(95, 20);
+		labelVersion.TabIndex = 1;
+		labelVersion.ToolTipValues.Description = "Shows the version number.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelVersion.ToolTipValues.EnableToolTips = true;
+		labelVersion.ToolTipValues.Heading = "Version number";
+		labelVersion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVersion.Values.Text = "Version: X.X.X.X";
+		labelVersion.DoubleClick += CopyToClipboard_DoubleClick;
+		labelVersion.Enter += Control_Enter;
+		labelVersion.Leave += Control_Leave;
+		labelVersion.MouseDown += Control_MouseDown;
+		labelVersion.MouseEnter += Control_Enter;
+		labelVersion.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelCompany
+		// labelCompany
 		// 
-		kryptonLabelCompany.AccessibleDescription = "Shows the company name";
-		kryptonLabelCompany.AccessibleName = "Company";
-		kryptonLabelCompany.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelCompany.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelCompany.Location = new Point(4, 64);
-		kryptonLabelCompany.Name = "kryptonLabelCompany";
-		kryptonLabelCompany.Size = new Size(70, 20);
-		kryptonLabelCompany.TabIndex = 2;
-		kryptonLabelCompany.ToolTipValues.Description = "Shows the company name.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelCompany.ToolTipValues.EnableToolTips = true;
-		kryptonLabelCompany.ToolTipValues.Heading = "Company";
-		kryptonLabelCompany.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelCompany.Values.Text = "[Company]";
-		kryptonLabelCompany.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelCompany.Enter += Control_Enter;
-		kryptonLabelCompany.Leave += Control_Leave;
-		kryptonLabelCompany.MouseDown += Control_MouseDown;
-		kryptonLabelCompany.MouseEnter += Control_Enter;
-		kryptonLabelCompany.MouseLeave += Control_Leave;
+		labelCompany.AccessibleDescription = "Shows the company name";
+		labelCompany.AccessibleName = "Company";
+		labelCompany.AccessibleRole = AccessibleRole.StaticText;
+		labelCompany.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelCompany.Location = new Point(4, 64);
+		labelCompany.Name = "labelCompany";
+		labelCompany.Size = new Size(70, 20);
+		labelCompany.TabIndex = 2;
+		labelCompany.ToolTipValues.Description = "Shows the company name.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelCompany.ToolTipValues.EnableToolTips = true;
+		labelCompany.ToolTipValues.Heading = "Company";
+		labelCompany.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelCompany.Values.Text = "[Company]";
+		labelCompany.DoubleClick += CopyToClipboard_DoubleClick;
+		labelCompany.Enter += Control_Enter;
+		labelCompany.Leave += Control_Leave;
+		labelCompany.MouseDown += Control_MouseDown;
+		labelCompany.MouseEnter += Control_Enter;
+		labelCompany.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAuthor
+		// labelAuthor
 		// 
-		kryptonLabelAuthor.AccessibleDescription = "Shows the author name";
-		kryptonLabelAuthor.AccessibleName = "Author";
-		kryptonLabelAuthor.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAuthor.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelAuthor.Location = new Point(4, 90);
-		kryptonLabelAuthor.Name = "kryptonLabelAuthor";
-		kryptonLabelAuthor.Size = new Size(56, 20);
-		kryptonLabelAuthor.TabIndex = 3;
-		kryptonLabelAuthor.ToolTipValues.Description = "Shows the author name.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelAuthor.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAuthor.ToolTipValues.Heading = "Author";
-		kryptonLabelAuthor.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAuthor.Values.Text = "[Author]";
-		kryptonLabelAuthor.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAuthor.Enter += Control_Enter;
-		kryptonLabelAuthor.Leave += Control_Leave;
-		kryptonLabelAuthor.MouseDown += Control_MouseDown;
-		kryptonLabelAuthor.MouseEnter += Control_Enter;
-		kryptonLabelAuthor.MouseLeave += Control_Leave;
+		labelAuthor.AccessibleDescription = "Shows the author name";
+		labelAuthor.AccessibleName = "Author";
+		labelAuthor.AccessibleRole = AccessibleRole.StaticText;
+		labelAuthor.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAuthor.Location = new Point(4, 90);
+		labelAuthor.Name = "labelAuthor";
+		labelAuthor.Size = new Size(56, 20);
+		labelAuthor.TabIndex = 3;
+		labelAuthor.ToolTipValues.Description = "Shows the author name.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelAuthor.ToolTipValues.EnableToolTips = true;
+		labelAuthor.ToolTipValues.Heading = "Author";
+		labelAuthor.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAuthor.Values.Text = "[Author]";
+		labelAuthor.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAuthor.Enter += Control_Enter;
+		labelAuthor.Leave += Control_Leave;
+		labelAuthor.MouseDown += Control_MouseDown;
+		labelAuthor.MouseEnter += Control_Enter;
+		labelAuthor.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelDescription
+		// labelDescription
 		// 
-		kryptonLabelDescription.AccessibleDescription = "Shows the program description";
-		kryptonLabelDescription.AccessibleName = "Program description";
-		kryptonLabelDescription.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDescription.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelDescription.Location = new Point(4, 116);
-		kryptonLabelDescription.Name = "kryptonLabelDescription";
-		kryptonLabelDescription.Size = new Size(80, 20);
-		kryptonLabelDescription.TabIndex = 4;
-		kryptonLabelDescription.ToolTipValues.Description = "Shows the program description.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelDescription.ToolTipValues.EnableToolTips = true;
-		kryptonLabelDescription.ToolTipValues.Heading = "Description";
-		kryptonLabelDescription.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelDescription.Values.Text = "[Description]";
-		kryptonLabelDescription.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelDescription.Enter += Control_Enter;
-		kryptonLabelDescription.Leave += Control_Leave;
-		kryptonLabelDescription.MouseDown += Control_MouseDown;
-		kryptonLabelDescription.MouseEnter += Control_Enter;
-		kryptonLabelDescription.MouseLeave += Control_Leave;
+		labelDescription.AccessibleDescription = "Shows the program description";
+		labelDescription.AccessibleName = "Program description";
+		labelDescription.AccessibleRole = AccessibleRole.StaticText;
+		labelDescription.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelDescription.Location = new Point(4, 116);
+		labelDescription.Name = "labelDescription";
+		labelDescription.Size = new Size(80, 20);
+		labelDescription.TabIndex = 4;
+		labelDescription.ToolTipValues.Description = "Shows the program description.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelDescription.ToolTipValues.EnableToolTips = true;
+		labelDescription.ToolTipValues.Heading = "Description";
+		labelDescription.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelDescription.Values.Text = "[Description]";
+		labelDescription.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDescription.Enter += Control_Enter;
+		labelDescription.Leave += Control_Leave;
+		labelDescription.MouseDown += Control_MouseDown;
+		labelDescription.MouseEnter += Control_Enter;
+		labelDescription.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelCopyright
+		// labelCopyright
 		// 
-		kryptonLabelCopyright.AccessibleDescription = "Shows the copyright";
-		kryptonLabelCopyright.AccessibleName = "Copyright";
-		kryptonLabelCopyright.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelCopyright.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelCopyright.Location = new Point(4, 142);
-		kryptonLabelCopyright.Name = "kryptonLabelCopyright";
-		kryptonLabelCopyright.Size = new Size(72, 20);
-		kryptonLabelCopyright.TabIndex = 5;
-		kryptonLabelCopyright.ToolTipValues.Description = "Shows the copyright.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelCopyright.ToolTipValues.EnableToolTips = true;
-		kryptonLabelCopyright.ToolTipValues.Heading = "Copyright";
-		kryptonLabelCopyright.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelCopyright.Values.Text = "[Copyright]";
-		kryptonLabelCopyright.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelCopyright.Enter += Control_Enter;
-		kryptonLabelCopyright.Leave += Control_Leave;
-		kryptonLabelCopyright.MouseDown += Control_MouseDown;
-		kryptonLabelCopyright.MouseEnter += Control_Enter;
-		kryptonLabelCopyright.MouseLeave += Control_Leave;
+		labelCopyright.AccessibleDescription = "Shows the copyright";
+		labelCopyright.AccessibleName = "Copyright";
+		labelCopyright.AccessibleRole = AccessibleRole.StaticText;
+		labelCopyright.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelCopyright.Location = new Point(4, 142);
+		labelCopyright.Name = "labelCopyright";
+		labelCopyright.Size = new Size(72, 20);
+		labelCopyright.TabIndex = 5;
+		labelCopyright.ToolTipValues.Description = "Shows the copyright.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelCopyright.ToolTipValues.EnableToolTips = true;
+		labelCopyright.ToolTipValues.Heading = "Copyright";
+		labelCopyright.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelCopyright.Values.Text = "[Copyright]";
+		labelCopyright.DoubleClick += CopyToClipboard_DoubleClick;
+		labelCopyright.Enter += Control_Enter;
+		labelCopyright.Leave += Control_Leave;
+		labelCopyright.MouseDown += Control_MouseDown;
+		labelCopyright.MouseEnter += Control_Enter;
+		labelCopyright.MouseLeave += Control_Leave;
 		// 
-		// kryptonLinkLabelWebsite
+		// linkLabelWebsite
 		// 
-		kryptonLinkLabelWebsite.AccessibleDescription = "Opens the website";
-		kryptonLinkLabelWebsite.AccessibleName = "Website";
-		kryptonLinkLabelWebsite.AccessibleRole = AccessibleRole.Link;
-		kryptonLinkLabelWebsite.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLinkLabelWebsite.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		kryptonLinkLabelWebsite.Location = new Point(420, 206);
-		kryptonLinkLabelWebsite.Name = "kryptonLinkLabelWebsite";
-		kryptonLinkLabelWebsite.Size = new Size(72, 20);
-		kryptonLinkLabelWebsite.TabIndex = 6;
-		kryptonLinkLabelWebsite.ToolTipValues.Description = "Opens the website.";
-		kryptonLinkLabelWebsite.ToolTipValues.EnableToolTips = true;
-		kryptonLinkLabelWebsite.ToolTipValues.Heading = "Website";
-		kryptonLinkLabelWebsite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLinkLabelWebsite.Values.Image = FatcowIcons16px.fatcow_world_16px;
-		kryptonLinkLabelWebsite.Values.Text = "Website";
-		kryptonLinkLabelWebsite.LinkClicked += KryptonLinkLabelWebsite_LinkClick;
-		kryptonLinkLabelWebsite.Enter += Control_Enter;
-		kryptonLinkLabelWebsite.Leave += Control_Leave;
-		kryptonLinkLabelWebsite.MouseDown += Control_MouseDown;
-		kryptonLinkLabelWebsite.MouseEnter += Control_Enter;
-		kryptonLinkLabelWebsite.MouseLeave += Control_Leave;
+		linkLabelWebsite.AccessibleDescription = "Opens the website";
+		linkLabelWebsite.AccessibleName = "Website";
+		linkLabelWebsite.AccessibleRole = AccessibleRole.Link;
+		linkLabelWebsite.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelWebsite.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelWebsite.Location = new Point(420, 206);
+		linkLabelWebsite.Name = "linkLabelWebsite";
+		linkLabelWebsite.Size = new Size(72, 20);
+		linkLabelWebsite.TabIndex = 6;
+		linkLabelWebsite.ToolTipValues.Description = "Opens the website.";
+		linkLabelWebsite.ToolTipValues.EnableToolTips = true;
+		linkLabelWebsite.ToolTipValues.Heading = "Website";
+		linkLabelWebsite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelWebsite.Values.Image = FatcowIcons16px.fatcow_world_16px;
+		linkLabelWebsite.Values.Text = "Website";
+		linkLabelWebsite.LinkClicked += LinkLabelWebsite_LinkClick;
+		linkLabelWebsite.Enter += Control_Enter;
+		linkLabelWebsite.Leave += Control_Leave;
+		linkLabelWebsite.MouseDown += Control_MouseDown;
+		linkLabelWebsite.MouseEnter += Control_Enter;
+		linkLabelWebsite.MouseLeave += Control_Leave;
 		// 
-		// kryptonLinkLabelEmail
+		// linkLabelEmail
 		// 
-		kryptonLinkLabelEmail.AccessibleDescription = "Opens the mail client";
-		kryptonLinkLabelEmail.AccessibleName = "E-Mail";
-		kryptonLinkLabelEmail.AccessibleRole = AccessibleRole.Link;
-		kryptonLinkLabelEmail.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLinkLabelEmail.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		kryptonLinkLabelEmail.Location = new Point(420, 229);
-		kryptonLinkLabelEmail.Name = "kryptonLinkLabelEmail";
-		kryptonLinkLabelEmail.Size = new Size(62, 20);
-		kryptonLinkLabelEmail.TabIndex = 7;
-		kryptonLinkLabelEmail.ToolTipValues.Description = "Opens the mail client.";
-		kryptonLinkLabelEmail.ToolTipValues.EnableToolTips = true;
-		kryptonLinkLabelEmail.ToolTipValues.Heading = "E-Mail";
-		kryptonLinkLabelEmail.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLinkLabelEmail.Values.Image = FatcowIcons16px.fatcow_email_16px;
-		kryptonLinkLabelEmail.Values.Text = "E-Mail";
-		kryptonLinkLabelEmail.LinkClicked += KryptonLinkLabelEmail_LinkClick;
-		kryptonLinkLabelEmail.Enter += Control_Enter;
-		kryptonLinkLabelEmail.Leave += Control_Leave;
-		kryptonLinkLabelEmail.MouseDown += Control_MouseDown;
-		kryptonLinkLabelEmail.MouseEnter += Control_Enter;
-		kryptonLinkLabelEmail.MouseLeave += Control_Leave;
+		linkLabelEmail.AccessibleDescription = "Opens the mail client";
+		linkLabelEmail.AccessibleName = "E-Mail";
+		linkLabelEmail.AccessibleRole = AccessibleRole.Link;
+		linkLabelEmail.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelEmail.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelEmail.Location = new Point(420, 229);
+		linkLabelEmail.Name = "linkLabelEmail";
+		linkLabelEmail.Size = new Size(62, 20);
+		linkLabelEmail.TabIndex = 7;
+		linkLabelEmail.ToolTipValues.Description = "Opens the mail client.";
+		linkLabelEmail.ToolTipValues.EnableToolTips = true;
+		linkLabelEmail.ToolTipValues.Heading = "E-Mail";
+		linkLabelEmail.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelEmail.Values.Image = FatcowIcons16px.fatcow_email_16px;
+		linkLabelEmail.Values.Text = "E-Mail";
+		linkLabelEmail.LinkClicked += LinkLabelEmail_LinkClick;
+		linkLabelEmail.Enter += Control_Enter;
+		linkLabelEmail.Leave += Control_Leave;
+		linkLabelEmail.MouseDown += Control_MouseDown;
+		linkLabelEmail.MouseEnter += Control_Enter;
+		linkLabelEmail.MouseLeave += Control_Leave;
 		// 
 		// kryptonPageComponents
 		// 
@@ -648,7 +647,7 @@ partial class AppInfoForm
 		kryptonNavigatorComponents.NavigatorMode = NavigatorMode.BarTabGroup;
 		kryptonNavigatorComponents.Owner = this;
 		kryptonNavigatorComponents.PageBackStyle = PaletteBackStyle.PanelClient;
-		kryptonNavigatorComponents.Pages.AddRange(new KryptonPage[] { kryptonPageIconsetFatcow, kryptonPageComponentKryptonSuite, kryptonPageComponentNLog, kryptonPageComponentScottPlot, kryptonPageComponentOpenTK });
+		kryptonNavigatorComponents.Pages.AddRange(new KryptonPage[] { kryptonPageIconSetFatcow, kryptonPageComponentKryptonSuite, kryptonPageComponentNLog, kryptonPageComponentScottPlot, kryptonPageComponentOpenTK });
 		kryptonNavigatorComponents.SelectedIndex = 0;
 		kryptonNavigatorComponents.Size = new Size(498, 256);
 		kryptonNavigatorComponents.TabIndex = 0;
@@ -660,144 +659,144 @@ partial class AppInfoForm
 		kryptonNavigatorComponents.MouseEnter += Control_Enter;
 		kryptonNavigatorComponents.MouseLeave += Control_Leave;
 		// 
-		// kryptonPageIconsetFatcow
+		// kryptonPageIconSetFatcow
 		// 
-		kryptonPageIconsetFatcow.AccessibleDescription = "Shows page with FatCow icons information";
-		kryptonPageIconsetFatcow.AccessibleName = "FatCow icons page";
-		kryptonPageIconsetFatcow.AccessibleRole = AccessibleRole.PageTab;
-		kryptonPageIconsetFatcow.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageIconsetFatcow.Controls.Add(kryptonTextBoxLicenseFatcow);
-		kryptonPageIconsetFatcow.Controls.Add(kryptonLabelHeadingFatcowIcons);
-		kryptonPageIconsetFatcow.Controls.Add(kryptonLabelLicenseFatcow);
-		kryptonPageIconsetFatcow.Controls.Add(kryptonLinkLabelWebsiteFatcow);
-		kryptonPageIconsetFatcow.Controls.Add(kryptonLabelAuthorsFatcow);
-		kryptonPageIconsetFatcow.Flags = 65534;
-		kryptonPageIconsetFatcow.LastVisibleSet = true;
-		kryptonPageIconsetFatcow.MinimumSize = new Size(50, 50);
-		kryptonPageIconsetFatcow.Name = "kryptonPageIconsetFatcow";
-		kryptonPageIconsetFatcow.Size = new Size(496, 229);
-		kryptonPageIconsetFatcow.Text = "&FatCow Icons";
-		kryptonPageIconsetFatcow.TextDescription = "FatCow Icons";
-		kryptonPageIconsetFatcow.TextTitle = "FatCow Icons";
-		kryptonPageIconsetFatcow.ToolTipTitle = "FatCow Icons";
-		kryptonPageIconsetFatcow.UniqueName = "kryptonPageIconsetFatcow";
-		kryptonPageIconsetFatcow.Enter += Control_Enter;
-		kryptonPageIconsetFatcow.Leave += Control_Leave;
-		kryptonPageIconsetFatcow.MouseEnter += Control_Enter;
-		kryptonPageIconsetFatcow.MouseLeave += Control_Leave;
+		kryptonPageIconSetFatcow.AccessibleDescription = "Shows page with FatCow icons information";
+		kryptonPageIconSetFatcow.AccessibleName = "FatCow icons page";
+		kryptonPageIconSetFatcow.AccessibleRole = AccessibleRole.PageTab;
+		kryptonPageIconSetFatcow.AutoHiddenSlideSize = new Size(200, 200);
+		kryptonPageIconSetFatcow.Controls.Add(textBoxLicenseFatcow);
+		kryptonPageIconSetFatcow.Controls.Add(labelHeadingFatcowIcons);
+		kryptonPageIconSetFatcow.Controls.Add(labelLicenseFatcow);
+		kryptonPageIconSetFatcow.Controls.Add(linkLabelWebsiteFatcow);
+		kryptonPageIconSetFatcow.Controls.Add(labelAuthorsFatcow);
+		kryptonPageIconSetFatcow.Flags = 65534;
+		kryptonPageIconSetFatcow.LastVisibleSet = true;
+		kryptonPageIconSetFatcow.MinimumSize = new Size(50, 50);
+		kryptonPageIconSetFatcow.Name = "kryptonPageIconSetFatcow";
+		kryptonPageIconSetFatcow.Size = new Size(496, 229);
+		kryptonPageIconSetFatcow.Text = "&FatCow Icons";
+		kryptonPageIconSetFatcow.TextDescription = "FatCow Icons";
+		kryptonPageIconSetFatcow.TextTitle = "FatCow Icons";
+		kryptonPageIconSetFatcow.ToolTipTitle = "FatCow Icons";
+		kryptonPageIconSetFatcow.UniqueName = "kryptonPageIconSetFatcow";
+		kryptonPageIconSetFatcow.Enter += Control_Enter;
+		kryptonPageIconSetFatcow.Leave += Control_Leave;
+		kryptonPageIconSetFatcow.MouseEnter += Control_Enter;
+		kryptonPageIconSetFatcow.MouseLeave += Control_Leave;
 		// 
-		// kryptonTextBoxLicenseFatcow
+		// textBoxLicenseFatcow
 		// 
-		kryptonTextBoxLicenseFatcow.AccessibleDescription = "Shows the CC BY 3.0 license";
-		kryptonTextBoxLicenseFatcow.AccessibleName = "CC BY 3.0 license";
-		kryptonTextBoxLicenseFatcow.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxLicenseFatcow.Location = new Point(6, 58);
-		kryptonTextBoxLicenseFatcow.Multiline = true;
-		kryptonTextBoxLicenseFatcow.Name = "kryptonTextBoxLicenseFatcow";
-		kryptonTextBoxLicenseFatcow.ScrollBars = ScrollBars.Vertical;
-		kryptonTextBoxLicenseFatcow.Size = new Size(485, 163);
-		kryptonTextBoxLicenseFatcow.TabIndex = 4;
-		kryptonTextBoxLicenseFatcow.Text = resources.GetString("kryptonTextBoxLicenseFatcow.Text");
-		kryptonTextBoxLicenseFatcow.ToolTipValues.Description = "Shows the CC BY 3.0 license";
-		kryptonTextBoxLicenseFatcow.ToolTipValues.EnableToolTips = true;
-		kryptonTextBoxLicenseFatcow.ToolTipValues.Heading = "CC BY 3.0 license";
-		kryptonTextBoxLicenseFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTextBoxLicenseFatcow.Enter += Control_Enter;
-		kryptonTextBoxLicenseFatcow.Leave += Control_Leave;
-		kryptonTextBoxLicenseFatcow.MouseDown += Control_MouseDown;
-		kryptonTextBoxLicenseFatcow.MouseEnter += Control_Enter;
-		kryptonTextBoxLicenseFatcow.MouseLeave += Control_Leave;
+		textBoxLicenseFatcow.AccessibleDescription = "Shows the CC BY 3.0 license";
+		textBoxLicenseFatcow.AccessibleName = "CC BY 3.0 license";
+		textBoxLicenseFatcow.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseFatcow.Location = new Point(6, 58);
+		textBoxLicenseFatcow.Multiline = true;
+		textBoxLicenseFatcow.Name = "textBoxLicenseFatcow";
+		textBoxLicenseFatcow.ScrollBars = ScrollBars.Vertical;
+		textBoxLicenseFatcow.Size = new Size(485, 163);
+		textBoxLicenseFatcow.TabIndex = 4;
+		textBoxLicenseFatcow.Text = resources.GetString("textBoxLicenseFatcow.Text");
+		textBoxLicenseFatcow.ToolTipValues.Description = "Shows the CC BY 3.0 license";
+		textBoxLicenseFatcow.ToolTipValues.EnableToolTips = true;
+		textBoxLicenseFatcow.ToolTipValues.Heading = "CC BY 3.0 license";
+		textBoxLicenseFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxLicenseFatcow.Enter += Control_Enter;
+		textBoxLicenseFatcow.Leave += Control_Leave;
+		textBoxLicenseFatcow.MouseDown += Control_MouseDown;
+		textBoxLicenseFatcow.MouseEnter += Control_Enter;
+		textBoxLicenseFatcow.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelHeadingFatcowIcons
+		// labelHeadingFatcowIcons
 		// 
-		kryptonLabelHeadingFatcowIcons.AccessibleDescription = "Heading for the FatCow Icons section";
-		kryptonLabelHeadingFatcowIcons.AccessibleName = "FatCow Icons heading";
-		kryptonLabelHeadingFatcowIcons.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelHeadingFatcowIcons.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelHeadingFatcowIcons.LabelStyle = LabelStyle.BoldControl;
-		kryptonLabelHeadingFatcowIcons.Location = new Point(3, 3);
-		kryptonLabelHeadingFatcowIcons.Name = "kryptonLabelHeadingFatcowIcons";
-		kryptonLabelHeadingFatcowIcons.Size = new Size(87, 20);
-		kryptonLabelHeadingFatcowIcons.TabIndex = 0;
-		kryptonLabelHeadingFatcowIcons.ToolTipValues.Description = "Header for the FatCow Icons section\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelHeadingFatcowIcons.ToolTipValues.EnableToolTips = true;
-		kryptonLabelHeadingFatcowIcons.ToolTipValues.Heading = "FatCow Icons";
-		kryptonLabelHeadingFatcowIcons.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelHeadingFatcowIcons.Values.Text = "FatCow Icons";
-		kryptonLabelHeadingFatcowIcons.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelHeadingFatcowIcons.Enter += Control_Enter;
-		kryptonLabelHeadingFatcowIcons.Leave += Control_Leave;
-		kryptonLabelHeadingFatcowIcons.MouseDown += Control_MouseDown;
-		kryptonLabelHeadingFatcowIcons.MouseEnter += Control_Enter;
-		kryptonLabelHeadingFatcowIcons.MouseLeave += Control_Leave;
+		labelHeadingFatcowIcons.AccessibleDescription = "Heading for the FatCow Icons section";
+		labelHeadingFatcowIcons.AccessibleName = "FatCow Icons heading";
+		labelHeadingFatcowIcons.AccessibleRole = AccessibleRole.StaticText;
+		labelHeadingFatcowIcons.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelHeadingFatcowIcons.LabelStyle = LabelStyle.BoldControl;
+		labelHeadingFatcowIcons.Location = new Point(3, 3);
+		labelHeadingFatcowIcons.Name = "labelHeadingFatcowIcons";
+		labelHeadingFatcowIcons.Size = new Size(87, 20);
+		labelHeadingFatcowIcons.TabIndex = 0;
+		labelHeadingFatcowIcons.ToolTipValues.Description = "Header for the FatCow Icons section\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelHeadingFatcowIcons.ToolTipValues.EnableToolTips = true;
+		labelHeadingFatcowIcons.ToolTipValues.Heading = "FatCow Icons";
+		labelHeadingFatcowIcons.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelHeadingFatcowIcons.Values.Text = "FatCow Icons";
+		labelHeadingFatcowIcons.DoubleClick += CopyToClipboard_DoubleClick;
+		labelHeadingFatcowIcons.Enter += Control_Enter;
+		labelHeadingFatcowIcons.Leave += Control_Leave;
+		labelHeadingFatcowIcons.MouseDown += Control_MouseDown;
+		labelHeadingFatcowIcons.MouseEnter += Control_Enter;
+		labelHeadingFatcowIcons.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelLicenseFatcow
+		// labelLicenseFatcow
 		// 
-		kryptonLabelLicenseFatcow.AccessibleDescription = "Shows the FatCow Icons license";
-		kryptonLabelLicenseFatcow.AccessibleName = "FatCow Icons license";
-		kryptonLabelLicenseFatcow.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelLicenseFatcow.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelLicenseFatcow.Location = new Point(3, 29);
-		kryptonLabelLicenseFatcow.Name = "kryptonLabelLicenseFatcow";
-		kryptonLabelLicenseFatcow.Size = new Size(108, 20);
-		kryptonLabelLicenseFatcow.TabIndex = 2;
-		kryptonLabelLicenseFatcow.ToolTipValues.Description = "Shows the FatCow Icons license.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelLicenseFatcow.ToolTipValues.EnableToolTips = true;
-		kryptonLabelLicenseFatcow.ToolTipValues.Heading = "FatCow Icons license";
-		kryptonLabelLicenseFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelLicenseFatcow.Values.Text = "License: CC BY 3.0";
-		kryptonLabelLicenseFatcow.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelLicenseFatcow.Enter += Control_Enter;
-		kryptonLabelLicenseFatcow.Leave += Control_Leave;
-		kryptonLabelLicenseFatcow.MouseDown += Control_MouseDown;
-		kryptonLabelLicenseFatcow.MouseEnter += Control_Enter;
-		kryptonLabelLicenseFatcow.MouseLeave += Control_Leave;
+		labelLicenseFatcow.AccessibleDescription = "Shows the FatCow Icons license";
+		labelLicenseFatcow.AccessibleName = "FatCow Icons license";
+		labelLicenseFatcow.AccessibleRole = AccessibleRole.StaticText;
+		labelLicenseFatcow.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelLicenseFatcow.Location = new Point(3, 29);
+		labelLicenseFatcow.Name = "labelLicenseFatcow";
+		labelLicenseFatcow.Size = new Size(108, 20);
+		labelLicenseFatcow.TabIndex = 2;
+		labelLicenseFatcow.ToolTipValues.Description = "Shows the FatCow Icons license.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelLicenseFatcow.ToolTipValues.EnableToolTips = true;
+		labelLicenseFatcow.ToolTipValues.Heading = "FatCow Icons license";
+		labelLicenseFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelLicenseFatcow.Values.Text = "License: CC BY 3.0";
+		labelLicenseFatcow.DoubleClick += CopyToClipboard_DoubleClick;
+		labelLicenseFatcow.Enter += Control_Enter;
+		labelLicenseFatcow.Leave += Control_Leave;
+		labelLicenseFatcow.MouseDown += Control_MouseDown;
+		labelLicenseFatcow.MouseEnter += Control_Enter;
+		labelLicenseFatcow.MouseLeave += Control_Leave;
 		// 
-		// kryptonLinkLabelWebsiteFatcow
+		// linkLabelWebsiteFatcow
 		// 
-		kryptonLinkLabelWebsiteFatcow.AccessibleDescription = "Opens the FatCow Icons website";
-		kryptonLinkLabelWebsiteFatcow.AccessibleName = "FatCow Icons website";
-		kryptonLinkLabelWebsiteFatcow.AccessibleRole = AccessibleRole.Link;
-		kryptonLinkLabelWebsiteFatcow.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLinkLabelWebsiteFatcow.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		kryptonLinkLabelWebsiteFatcow.Location = new Point(298, 3);
-		kryptonLinkLabelWebsiteFatcow.Name = "kryptonLinkLabelWebsiteFatcow";
-		kryptonLinkLabelWebsiteFatcow.Size = new Size(189, 20);
-		kryptonLinkLabelWebsiteFatcow.TabIndex = 1;
-		kryptonLinkLabelWebsiteFatcow.ToolTipValues.Description = "Opens the FatCow Icons website.";
-		kryptonLinkLabelWebsiteFatcow.ToolTipValues.EnableToolTips = true;
-		kryptonLinkLabelWebsiteFatcow.ToolTipValues.Heading = "FatCow Icons website";
-		kryptonLinkLabelWebsiteFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLinkLabelWebsiteFatcow.Values.Image = FatcowIcons16px.fatcow_world_16px;
-		kryptonLinkLabelWebsiteFatcow.Values.Text = "https://fatcow.com/free-icons";
-		kryptonLinkLabelWebsiteFatcow.LinkClicked += KryptonLinkLabelFatCow_LinkClick;
-		kryptonLinkLabelWebsiteFatcow.Enter += Control_Enter;
-		kryptonLinkLabelWebsiteFatcow.Leave += Control_Leave;
-		kryptonLinkLabelWebsiteFatcow.MouseDown += Control_MouseDown;
-		kryptonLinkLabelWebsiteFatcow.MouseEnter += Control_Enter;
-		kryptonLinkLabelWebsiteFatcow.MouseLeave += Control_Leave;
+		linkLabelWebsiteFatcow.AccessibleDescription = "Opens the FatCow Icons website";
+		linkLabelWebsiteFatcow.AccessibleName = "FatCow Icons website";
+		linkLabelWebsiteFatcow.AccessibleRole = AccessibleRole.Link;
+		linkLabelWebsiteFatcow.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelWebsiteFatcow.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelWebsiteFatcow.Location = new Point(298, 3);
+		linkLabelWebsiteFatcow.Name = "linkLabelWebsiteFatcow";
+		linkLabelWebsiteFatcow.Size = new Size(189, 20);
+		linkLabelWebsiteFatcow.TabIndex = 1;
+		linkLabelWebsiteFatcow.ToolTipValues.Description = "Opens the FatCow Icons website.";
+		linkLabelWebsiteFatcow.ToolTipValues.EnableToolTips = true;
+		linkLabelWebsiteFatcow.ToolTipValues.Heading = "FatCow Icons website";
+		linkLabelWebsiteFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelWebsiteFatcow.Values.Image = FatcowIcons16px.fatcow_world_16px;
+		linkLabelWebsiteFatcow.Values.Text = "https://fatcow.com/free-icons";
+		linkLabelWebsiteFatcow.LinkClicked += LinkLabelFatCow_LinkClick;
+		linkLabelWebsiteFatcow.Enter += Control_Enter;
+		linkLabelWebsiteFatcow.Leave += Control_Leave;
+		linkLabelWebsiteFatcow.MouseDown += Control_MouseDown;
+		linkLabelWebsiteFatcow.MouseEnter += Control_Enter;
+		linkLabelWebsiteFatcow.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAuthorsFatcow
+		// labelAuthorsFatcow
 		// 
-		kryptonLabelAuthorsFatcow.AccessibleDescription = "Shows the FatCow Icons author";
-		kryptonLabelAuthorsFatcow.AccessibleName = "FatCow Icons author";
-		kryptonLabelAuthorsFatcow.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAuthorsFatcow.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelAuthorsFatcow.Location = new Point(318, 29);
-		kryptonLabelAuthorsFatcow.Name = "kryptonLabelAuthorsFatcow";
-		kryptonLabelAuthorsFatcow.Size = new Size(169, 20);
-		kryptonLabelAuthorsFatcow.TabIndex = 3;
-		kryptonLabelAuthorsFatcow.ToolTipValues.Description = "Shows the FatCow Icons author.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelAuthorsFatcow.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAuthorsFatcow.ToolTipValues.Heading = "FatCow Icons author";
-		kryptonLabelAuthorsFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAuthorsFatcow.Values.Text = "Author: FatCow Web Hosting";
-		kryptonLabelAuthorsFatcow.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAuthorsFatcow.Enter += Control_Enter;
-		kryptonLabelAuthorsFatcow.Leave += Control_Leave;
-		kryptonLabelAuthorsFatcow.MouseDown += Control_MouseDown;
-		kryptonLabelAuthorsFatcow.MouseEnter += Control_Enter;
-		kryptonLabelAuthorsFatcow.MouseLeave += Control_Leave;
+		labelAuthorsFatcow.AccessibleDescription = "Shows the FatCow Icons author";
+		labelAuthorsFatcow.AccessibleName = "FatCow Icons author";
+		labelAuthorsFatcow.AccessibleRole = AccessibleRole.StaticText;
+		labelAuthorsFatcow.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAuthorsFatcow.Location = new Point(318, 29);
+		labelAuthorsFatcow.Name = "labelAuthorsFatcow";
+		labelAuthorsFatcow.Size = new Size(169, 20);
+		labelAuthorsFatcow.TabIndex = 3;
+		labelAuthorsFatcow.ToolTipValues.Description = "Shows the FatCow Icons author.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelAuthorsFatcow.ToolTipValues.EnableToolTips = true;
+		labelAuthorsFatcow.ToolTipValues.Heading = "FatCow Icons author";
+		labelAuthorsFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAuthorsFatcow.Values.Text = "Author: FatCow Web Hosting";
+		labelAuthorsFatcow.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAuthorsFatcow.Enter += Control_Enter;
+		labelAuthorsFatcow.Leave += Control_Leave;
+		labelAuthorsFatcow.MouseDown += Control_MouseDown;
+		labelAuthorsFatcow.MouseEnter += Control_Enter;
+		labelAuthorsFatcow.MouseLeave += Control_Leave;
 		// 
 		// kryptonPageComponentKryptonSuite
 		// 
@@ -805,12 +804,12 @@ partial class AppInfoForm
 		kryptonPageComponentKryptonSuite.AccessibleName = "Krypton Suite page";
 		kryptonPageComponentKryptonSuite.AccessibleRole = AccessibleRole.PageTab;
 		kryptonPageComponentKryptonSuite.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageComponentKryptonSuite.Controls.Add(kryptonTextBoxLicenseKryptonSuite);
-		kryptonPageComponentKryptonSuite.Controls.Add(kryptonLabelHeadingKryptonSuite);
-		kryptonPageComponentKryptonSuite.Controls.Add(kryptonLabelLicenseKryptonSuite);
-		kryptonPageComponentKryptonSuite.Controls.Add(kryptonLabelVersionKryptonSuite);
-		kryptonPageComponentKryptonSuite.Controls.Add(kryptonLinkLabelWebsiteKryptonSuite);
-		kryptonPageComponentKryptonSuite.Controls.Add(kryptonLabelAuthorsKryptonSuite);
+		kryptonPageComponentKryptonSuite.Controls.Add(textBoxLicenseKryptonSuite);
+		kryptonPageComponentKryptonSuite.Controls.Add(labelHeadingKryptonSuite);
+		kryptonPageComponentKryptonSuite.Controls.Add(labelLicenseKryptonSuite);
+		kryptonPageComponentKryptonSuite.Controls.Add(labelVersionKryptonSuite);
+		kryptonPageComponentKryptonSuite.Controls.Add(linkLabelWebsiteKryptonSuite);
+		kryptonPageComponentKryptonSuite.Controls.Add(labelAuthorsKryptonSuite);
 		kryptonPageComponentKryptonSuite.Flags = 65534;
 		kryptonPageComponentKryptonSuite.LastVisibleSet = true;
 		kryptonPageComponentKryptonSuite.MinimumSize = new Size(50, 50);
@@ -826,139 +825,139 @@ partial class AppInfoForm
 		kryptonPageComponentKryptonSuite.MouseEnter += Control_Enter;
 		kryptonPageComponentKryptonSuite.MouseLeave += Control_Leave;
 		// 
-		// kryptonTextBoxLicenseKryptonSuite
+		// textBoxLicenseKryptonSuite
 		// 
-		kryptonTextBoxLicenseKryptonSuite.AccessibleDescription = "Shows the Krypton Suite BSD 3-Clause license";
-		kryptonTextBoxLicenseKryptonSuite.AccessibleName = "Krypton Suite license";
-		kryptonTextBoxLicenseKryptonSuite.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxLicenseKryptonSuite.Location = new Point(6, 84);
-		kryptonTextBoxLicenseKryptonSuite.Multiline = true;
-		kryptonTextBoxLicenseKryptonSuite.Name = "kryptonTextBoxLicenseKryptonSuite";
-		kryptonTextBoxLicenseKryptonSuite.ScrollBars = ScrollBars.Vertical;
-		kryptonTextBoxLicenseKryptonSuite.Size = new Size(485, 137);
-		kryptonTextBoxLicenseKryptonSuite.TabIndex = 5;
-		kryptonTextBoxLicenseKryptonSuite.Text = resources.GetString("kryptonTextBoxLicenseKryptonSuite.Text");
-		kryptonTextBoxLicenseKryptonSuite.ToolTipValues.Description = "Shows the BSD 3-Clause license";
-		kryptonTextBoxLicenseKryptonSuite.ToolTipValues.EnableToolTips = true;
-		kryptonTextBoxLicenseKryptonSuite.ToolTipValues.Heading = "BSD 3-Clause license";
-		kryptonTextBoxLicenseKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTextBoxLicenseKryptonSuite.Enter += Control_Enter;
-		kryptonTextBoxLicenseKryptonSuite.Leave += Control_Leave;
-		kryptonTextBoxLicenseKryptonSuite.MouseEnter += Control_Enter;
-		kryptonTextBoxLicenseKryptonSuite.MouseLeave += Control_Leave;
+		textBoxLicenseKryptonSuite.AccessibleDescription = "Shows the Krypton Suite BSD 3-Clause license";
+		textBoxLicenseKryptonSuite.AccessibleName = "Krypton Suite license";
+		textBoxLicenseKryptonSuite.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseKryptonSuite.Location = new Point(6, 84);
+		textBoxLicenseKryptonSuite.Multiline = true;
+		textBoxLicenseKryptonSuite.Name = "textBoxLicenseKryptonSuite";
+		textBoxLicenseKryptonSuite.ScrollBars = ScrollBars.Vertical;
+		textBoxLicenseKryptonSuite.Size = new Size(485, 137);
+		textBoxLicenseKryptonSuite.TabIndex = 5;
+		textBoxLicenseKryptonSuite.Text = resources.GetString("textBoxLicenseKryptonSuite.Text");
+		textBoxLicenseKryptonSuite.ToolTipValues.Description = "Shows the BSD 3-Clause license";
+		textBoxLicenseKryptonSuite.ToolTipValues.EnableToolTips = true;
+		textBoxLicenseKryptonSuite.ToolTipValues.Heading = "BSD 3-Clause license";
+		textBoxLicenseKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxLicenseKryptonSuite.Enter += Control_Enter;
+		textBoxLicenseKryptonSuite.Leave += Control_Leave;
+		textBoxLicenseKryptonSuite.MouseEnter += Control_Enter;
+		textBoxLicenseKryptonSuite.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelHeadingKryptonSuite
+		// labelHeadingKryptonSuite
 		// 
-		kryptonLabelHeadingKryptonSuite.AccessibleDescription = "Heading for the Krypton Suite section";
-		kryptonLabelHeadingKryptonSuite.AccessibleName = "Krypton Suite heading";
-		kryptonLabelHeadingKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelHeadingKryptonSuite.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelHeadingKryptonSuite.LabelStyle = LabelStyle.BoldControl;
-		kryptonLabelHeadingKryptonSuite.Location = new Point(3, 3);
-		kryptonLabelHeadingKryptonSuite.Name = "kryptonLabelHeadingKryptonSuite";
-		kryptonLabelHeadingKryptonSuite.Size = new Size(191, 20);
-		kryptonLabelHeadingKryptonSuite.TabIndex = 0;
-		kryptonLabelHeadingKryptonSuite.ToolTipValues.Description = "Heading for the Krypton Suite section.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelHeadingKryptonSuite.ToolTipValues.EnableToolTips = true;
-		kryptonLabelHeadingKryptonSuite.ToolTipValues.Heading = "Krypton Suite Standard Toolkit";
-		kryptonLabelHeadingKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelHeadingKryptonSuite.Values.Text = "Krypton Suite Standard Toolkit";
-		kryptonLabelHeadingKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelHeadingKryptonSuite.Enter += Control_Enter;
-		kryptonLabelHeadingKryptonSuite.Leave += Control_Leave;
-		kryptonLabelHeadingKryptonSuite.MouseDown += Control_MouseDown;
-		kryptonLabelHeadingKryptonSuite.MouseEnter += Control_Enter;
-		kryptonLabelHeadingKryptonSuite.MouseLeave += Control_Leave;
+		labelHeadingKryptonSuite.AccessibleDescription = "Heading for the Krypton Suite section";
+		labelHeadingKryptonSuite.AccessibleName = "Krypton Suite heading";
+		labelHeadingKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
+		labelHeadingKryptonSuite.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelHeadingKryptonSuite.LabelStyle = LabelStyle.BoldControl;
+		labelHeadingKryptonSuite.Location = new Point(3, 3);
+		labelHeadingKryptonSuite.Name = "labelHeadingKryptonSuite";
+		labelHeadingKryptonSuite.Size = new Size(191, 20);
+		labelHeadingKryptonSuite.TabIndex = 0;
+		labelHeadingKryptonSuite.ToolTipValues.Description = "Heading for the Krypton Suite section.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelHeadingKryptonSuite.ToolTipValues.EnableToolTips = true;
+		labelHeadingKryptonSuite.ToolTipValues.Heading = "Krypton Suite Standard Toolkit";
+		labelHeadingKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelHeadingKryptonSuite.Values.Text = "Krypton Suite Standard Toolkit";
+		labelHeadingKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
+		labelHeadingKryptonSuite.Enter += Control_Enter;
+		labelHeadingKryptonSuite.Leave += Control_Leave;
+		labelHeadingKryptonSuite.MouseDown += Control_MouseDown;
+		labelHeadingKryptonSuite.MouseEnter += Control_Enter;
+		labelHeadingKryptonSuite.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelLicenseKryptonSuite
+		// labelLicenseKryptonSuite
 		// 
-		kryptonLabelLicenseKryptonSuite.AccessibleDescription = "Shows the Krypton Suite license";
-		kryptonLabelLicenseKryptonSuite.AccessibleName = "Krypton Suite license";
-		kryptonLabelLicenseKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelLicenseKryptonSuite.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelLicenseKryptonSuite.Location = new Point(3, 55);
-		kryptonLabelLicenseKryptonSuite.Name = "kryptonLabelLicenseKryptonSuite";
-		kryptonLabelLicenseKryptonSuite.Size = new Size(129, 20);
-		kryptonLabelLicenseKryptonSuite.TabIndex = 4;
-		kryptonLabelLicenseKryptonSuite.ToolTipValues.Description = "Shows the Krypton Suite license.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelLicenseKryptonSuite.ToolTipValues.EnableToolTips = true;
-		kryptonLabelLicenseKryptonSuite.ToolTipValues.Heading = "Krypton Suite license";
-		kryptonLabelLicenseKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelLicenseKryptonSuite.Values.Text = "License: BSD 3-Clause";
-		kryptonLabelLicenseKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelLicenseKryptonSuite.Enter += Control_Enter;
-		kryptonLabelLicenseKryptonSuite.Leave += Control_Leave;
-		kryptonLabelLicenseKryptonSuite.MouseDown += Control_MouseDown;
-		kryptonLabelLicenseKryptonSuite.MouseEnter += Control_Enter;
-		kryptonLabelLicenseKryptonSuite.MouseLeave += Control_Leave;
+		labelLicenseKryptonSuite.AccessibleDescription = "Shows the Krypton Suite license";
+		labelLicenseKryptonSuite.AccessibleName = "Krypton Suite license";
+		labelLicenseKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
+		labelLicenseKryptonSuite.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelLicenseKryptonSuite.Location = new Point(3, 55);
+		labelLicenseKryptonSuite.Name = "labelLicenseKryptonSuite";
+		labelLicenseKryptonSuite.Size = new Size(129, 20);
+		labelLicenseKryptonSuite.TabIndex = 4;
+		labelLicenseKryptonSuite.ToolTipValues.Description = "Shows the Krypton Suite license.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelLicenseKryptonSuite.ToolTipValues.EnableToolTips = true;
+		labelLicenseKryptonSuite.ToolTipValues.Heading = "Krypton Suite license";
+		labelLicenseKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelLicenseKryptonSuite.Values.Text = "License: BSD 3-Clause";
+		labelLicenseKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
+		labelLicenseKryptonSuite.Enter += Control_Enter;
+		labelLicenseKryptonSuite.Leave += Control_Leave;
+		labelLicenseKryptonSuite.MouseDown += Control_MouseDown;
+		labelLicenseKryptonSuite.MouseEnter += Control_Enter;
+		labelLicenseKryptonSuite.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelVersionKryptonSuite
+		// labelVersionKryptonSuite
 		// 
-		kryptonLabelVersionKryptonSuite.AccessibleDescription = "Shows the Krypton Suite version";
-		kryptonLabelVersionKryptonSuite.AccessibleName = "Krypton Suite version";
-		kryptonLabelVersionKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelVersionKryptonSuite.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelVersionKryptonSuite.Location = new Point(3, 29);
-		kryptonLabelVersionKryptonSuite.Name = "kryptonLabelVersionKryptonSuite";
-		kryptonLabelVersionKryptonSuite.Size = new Size(125, 20);
-		kryptonLabelVersionKryptonSuite.TabIndex = 2;
-		kryptonLabelVersionKryptonSuite.ToolTipValues.Description = "Shows the Krypton Suite version.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelVersionKryptonSuite.ToolTipValues.EnableToolTips = true;
-		kryptonLabelVersionKryptonSuite.ToolTipValues.Heading = "Krypton Suite version";
-		kryptonLabelVersionKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelVersionKryptonSuite.Values.Text = "Version: 105.26.7.201";
-		kryptonLabelVersionKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelVersionKryptonSuite.Enter += Control_Enter;
-		kryptonLabelVersionKryptonSuite.Leave += Control_Leave;
-		kryptonLabelVersionKryptonSuite.MouseDown += Control_MouseDown;
-		kryptonLabelVersionKryptonSuite.MouseEnter += Control_Enter;
-		kryptonLabelVersionKryptonSuite.MouseLeave += Control_Leave;
+		labelVersionKryptonSuite.AccessibleDescription = "Shows the Krypton Suite version";
+		labelVersionKryptonSuite.AccessibleName = "Krypton Suite version";
+		labelVersionKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
+		labelVersionKryptonSuite.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVersionKryptonSuite.Location = new Point(3, 29);
+		labelVersionKryptonSuite.Name = "labelVersionKryptonSuite";
+		labelVersionKryptonSuite.Size = new Size(125, 20);
+		labelVersionKryptonSuite.TabIndex = 2;
+		labelVersionKryptonSuite.ToolTipValues.Description = "Shows the Krypton Suite version.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelVersionKryptonSuite.ToolTipValues.EnableToolTips = true;
+		labelVersionKryptonSuite.ToolTipValues.Heading = "Krypton Suite version";
+		labelVersionKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVersionKryptonSuite.Values.Text = "Version: 105.26.7.201";
+		labelVersionKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
+		labelVersionKryptonSuite.Enter += Control_Enter;
+		labelVersionKryptonSuite.Leave += Control_Leave;
+		labelVersionKryptonSuite.MouseDown += Control_MouseDown;
+		labelVersionKryptonSuite.MouseEnter += Control_Enter;
+		labelVersionKryptonSuite.MouseLeave += Control_Leave;
 		// 
-		// kryptonLinkLabelWebsiteKryptonSuite
+		// linkLabelWebsiteKryptonSuite
 		// 
-		kryptonLinkLabelWebsiteKryptonSuite.AccessibleDescription = "Opens the Krypton Suite website";
-		kryptonLinkLabelWebsiteKryptonSuite.AccessibleName = "Krypton Suite website";
-		kryptonLinkLabelWebsiteKryptonSuite.AccessibleRole = AccessibleRole.Link;
-		kryptonLinkLabelWebsiteKryptonSuite.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLinkLabelWebsiteKryptonSuite.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		kryptonLinkLabelWebsiteKryptonSuite.Location = new Point(277, 3);
-		kryptonLinkLabelWebsiteKryptonSuite.Name = "kryptonLinkLabelWebsiteKryptonSuite";
-		kryptonLinkLabelWebsiteKryptonSuite.Size = new Size(210, 20);
-		kryptonLinkLabelWebsiteKryptonSuite.TabIndex = 1;
-		kryptonLinkLabelWebsiteKryptonSuite.ToolTipValues.Description = "Opens the Krypton Suite GitHub page.\r\nRight-click to copy the information to the clipboard.";
-		kryptonLinkLabelWebsiteKryptonSuite.ToolTipValues.EnableToolTips = true;
-		kryptonLinkLabelWebsiteKryptonSuite.ToolTipValues.Heading = "Krypton Suite website";
-		kryptonLinkLabelWebsiteKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLinkLabelWebsiteKryptonSuite.Values.Image = FatcowIcons16px.fatcow_world_16px;
-		kryptonLinkLabelWebsiteKryptonSuite.Values.Text = "https://github.com/Krypton-Suite";
-		kryptonLinkLabelWebsiteKryptonSuite.LinkClicked += KryptonLinkLabelKryptonSuite_LinkClick;
-		kryptonLinkLabelWebsiteKryptonSuite.Enter += Control_Enter;
-		kryptonLinkLabelWebsiteKryptonSuite.Leave += Control_Leave;
-		kryptonLinkLabelWebsiteKryptonSuite.MouseDown += Control_MouseDown;
-		kryptonLinkLabelWebsiteKryptonSuite.MouseEnter += Control_Enter;
-		kryptonLinkLabelWebsiteKryptonSuite.MouseLeave += Control_Leave;
+		linkLabelWebsiteKryptonSuite.AccessibleDescription = "Opens the Krypton Suite website";
+		linkLabelWebsiteKryptonSuite.AccessibleName = "Krypton Suite website";
+		linkLabelWebsiteKryptonSuite.AccessibleRole = AccessibleRole.Link;
+		linkLabelWebsiteKryptonSuite.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelWebsiteKryptonSuite.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelWebsiteKryptonSuite.Location = new Point(277, 3);
+		linkLabelWebsiteKryptonSuite.Name = "linkLabelWebsiteKryptonSuite";
+		linkLabelWebsiteKryptonSuite.Size = new Size(210, 20);
+		linkLabelWebsiteKryptonSuite.TabIndex = 1;
+		linkLabelWebsiteKryptonSuite.ToolTipValues.Description = "Opens the Krypton Suite GitHub page.\r\nRight-click to copy the information to the clipboard.";
+		linkLabelWebsiteKryptonSuite.ToolTipValues.EnableToolTips = true;
+		linkLabelWebsiteKryptonSuite.ToolTipValues.Heading = "Krypton Suite website";
+		linkLabelWebsiteKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelWebsiteKryptonSuite.Values.Image = FatcowIcons16px.fatcow_world_16px;
+		linkLabelWebsiteKryptonSuite.Values.Text = "https://github.com/Krypton-Suite";
+		linkLabelWebsiteKryptonSuite.LinkClicked += LinkLabelKryptonSuite_LinkClick;
+		linkLabelWebsiteKryptonSuite.Enter += Control_Enter;
+		linkLabelWebsiteKryptonSuite.Leave += Control_Leave;
+		linkLabelWebsiteKryptonSuite.MouseDown += Control_MouseDown;
+		linkLabelWebsiteKryptonSuite.MouseEnter += Control_Enter;
+		linkLabelWebsiteKryptonSuite.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAuthorsKryptonSuite
+		// labelAuthorsKryptonSuite
 		// 
-		kryptonLabelAuthorsKryptonSuite.AccessibleDescription = "Shows the Krypton Suite authors";
-		kryptonLabelAuthorsKryptonSuite.AccessibleName = "Krypton Suite authors";
-		kryptonLabelAuthorsKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAuthorsKryptonSuite.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelAuthorsKryptonSuite.Location = new Point(282, 29);
-		kryptonLabelAuthorsKryptonSuite.Name = "kryptonLabelAuthorsKryptonSuite";
-		kryptonLabelAuthorsKryptonSuite.Size = new Size(205, 20);
-		kryptonLabelAuthorsKryptonSuite.TabIndex = 3;
-		kryptonLabelAuthorsKryptonSuite.ToolTipValues.Description = "Shows the Krypton Suite authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelAuthorsKryptonSuite.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAuthorsKryptonSuite.ToolTipValues.Heading = "Krypton Suite authors";
-		kryptonLabelAuthorsKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAuthorsKryptonSuite.Values.Text = "Authors: Krypton-Suite contributors";
-		kryptonLabelAuthorsKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAuthorsKryptonSuite.Enter += Control_Enter;
-		kryptonLabelAuthorsKryptonSuite.Leave += Control_Leave;
-		kryptonLabelAuthorsKryptonSuite.MouseDown += Control_MouseDown;
-		kryptonLabelAuthorsKryptonSuite.MouseEnter += Control_Enter;
-		kryptonLabelAuthorsKryptonSuite.MouseLeave += Control_Leave;
+		labelAuthorsKryptonSuite.AccessibleDescription = "Shows the Krypton Suite authors";
+		labelAuthorsKryptonSuite.AccessibleName = "Krypton Suite authors";
+		labelAuthorsKryptonSuite.AccessibleRole = AccessibleRole.StaticText;
+		labelAuthorsKryptonSuite.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAuthorsKryptonSuite.Location = new Point(282, 29);
+		labelAuthorsKryptonSuite.Name = "labelAuthorsKryptonSuite";
+		labelAuthorsKryptonSuite.Size = new Size(205, 20);
+		labelAuthorsKryptonSuite.TabIndex = 3;
+		labelAuthorsKryptonSuite.ToolTipValues.Description = "Shows the Krypton Suite authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelAuthorsKryptonSuite.ToolTipValues.EnableToolTips = true;
+		labelAuthorsKryptonSuite.ToolTipValues.Heading = "Krypton Suite authors";
+		labelAuthorsKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAuthorsKryptonSuite.Values.Text = "Authors: Krypton-Suite contributors";
+		labelAuthorsKryptonSuite.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAuthorsKryptonSuite.Enter += Control_Enter;
+		labelAuthorsKryptonSuite.Leave += Control_Leave;
+		labelAuthorsKryptonSuite.MouseDown += Control_MouseDown;
+		labelAuthorsKryptonSuite.MouseEnter += Control_Enter;
+		labelAuthorsKryptonSuite.MouseLeave += Control_Leave;
 		// 
 		// kryptonPageComponentNLog
 		// 
@@ -966,12 +965,12 @@ partial class AppInfoForm
 		kryptonPageComponentNLog.AccessibleName = "NLog information page";
 		kryptonPageComponentNLog.AccessibleRole = AccessibleRole.PageTab;
 		kryptonPageComponentNLog.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageComponentNLog.Controls.Add(kryptonTextBoxLicenseNlog);
-		kryptonPageComponentNLog.Controls.Add(kryptonLabelHeadingNlog);
-		kryptonPageComponentNLog.Controls.Add(kryptonLabelLicenseNlog);
-		kryptonPageComponentNLog.Controls.Add(kryptonLabelVersionNlog);
-		kryptonPageComponentNLog.Controls.Add(kryptonLinkLabelWebsiteNlog);
-		kryptonPageComponentNLog.Controls.Add(kryptonLabelAuthorsNlog);
+		kryptonPageComponentNLog.Controls.Add(textBoxLicenseNlog);
+		kryptonPageComponentNLog.Controls.Add(labelHeadingNlog);
+		kryptonPageComponentNLog.Controls.Add(labelLicenseNlog);
+		kryptonPageComponentNLog.Controls.Add(labelVersionNlog);
+		kryptonPageComponentNLog.Controls.Add(linkLabelWebsiteNlog);
+		kryptonPageComponentNLog.Controls.Add(labelAuthorsNlog);
 		kryptonPageComponentNLog.Flags = 65534;
 		kryptonPageComponentNLog.LastVisibleSet = true;
 		kryptonPageComponentNLog.MinimumSize = new Size(50, 50);
@@ -985,139 +984,139 @@ partial class AppInfoForm
 		kryptonPageComponentNLog.MouseEnter += Control_Enter;
 		kryptonPageComponentNLog.MouseLeave += Control_Leave;
 		// 
-		// kryptonTextBoxLicenseNlog
+		// textBoxLicenseNlog
 		// 
-		kryptonTextBoxLicenseNlog.AccessibleDescription = "Shows the BSD 3-Clause license";
-		kryptonTextBoxLicenseNlog.AccessibleName = "BSD 3-Clause license";
-		kryptonTextBoxLicenseNlog.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxLicenseNlog.Location = new Point(6, 84);
-		kryptonTextBoxLicenseNlog.Multiline = true;
-		kryptonTextBoxLicenseNlog.Name = "kryptonTextBoxLicenseNlog";
-		kryptonTextBoxLicenseNlog.ScrollBars = ScrollBars.Vertical;
-		kryptonTextBoxLicenseNlog.Size = new Size(484, 137);
-		kryptonTextBoxLicenseNlog.TabIndex = 5;
-		kryptonTextBoxLicenseNlog.Text = resources.GetString("kryptonTextBoxLicenseNlog.Text");
-		kryptonTextBoxLicenseNlog.ToolTipValues.Description = "Shows the BSD 3-Clause license";
-		kryptonTextBoxLicenseNlog.ToolTipValues.EnableToolTips = true;
-		kryptonTextBoxLicenseNlog.ToolTipValues.Heading = "BSD 3-Clause License";
-		kryptonTextBoxLicenseNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTextBoxLicenseNlog.Enter += Control_Enter;
-		kryptonTextBoxLicenseNlog.Leave += Control_Leave;
-		kryptonTextBoxLicenseNlog.MouseEnter += Control_Enter;
-		kryptonTextBoxLicenseNlog.MouseLeave += Control_Leave;
+		textBoxLicenseNlog.AccessibleDescription = "Shows the BSD 3-Clause license";
+		textBoxLicenseNlog.AccessibleName = "BSD 3-Clause license";
+		textBoxLicenseNlog.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseNlog.Location = new Point(6, 84);
+		textBoxLicenseNlog.Multiline = true;
+		textBoxLicenseNlog.Name = "textBoxLicenseNlog";
+		textBoxLicenseNlog.ScrollBars = ScrollBars.Vertical;
+		textBoxLicenseNlog.Size = new Size(484, 137);
+		textBoxLicenseNlog.TabIndex = 5;
+		textBoxLicenseNlog.Text = resources.GetString("textBoxLicenseNlog.Text");
+		textBoxLicenseNlog.ToolTipValues.Description = "Shows the BSD 3-Clause license";
+		textBoxLicenseNlog.ToolTipValues.EnableToolTips = true;
+		textBoxLicenseNlog.ToolTipValues.Heading = "BSD 3-Clause License";
+		textBoxLicenseNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxLicenseNlog.Enter += Control_Enter;
+		textBoxLicenseNlog.Leave += Control_Leave;
+		textBoxLicenseNlog.MouseEnter += Control_Enter;
+		textBoxLicenseNlog.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelHeadingNlog
+		// labelHeadingNlog
 		// 
-		kryptonLabelHeadingNlog.AccessibleDescription = "Heading for the NLog section";
-		kryptonLabelHeadingNlog.AccessibleName = "NLog heading";
-		kryptonLabelHeadingNlog.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelHeadingNlog.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelHeadingNlog.LabelStyle = LabelStyle.BoldControl;
-		kryptonLabelHeadingNlog.Location = new Point(3, 3);
-		kryptonLabelHeadingNlog.Name = "kryptonLabelHeadingNlog";
-		kryptonLabelHeadingNlog.Size = new Size(42, 20);
-		kryptonLabelHeadingNlog.TabIndex = 0;
-		kryptonLabelHeadingNlog.ToolTipValues.Description = "Heading for the NLog section.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelHeadingNlog.ToolTipValues.EnableToolTips = true;
-		kryptonLabelHeadingNlog.ToolTipValues.Heading = "NLog";
-		kryptonLabelHeadingNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelHeadingNlog.Values.Text = "NLog";
-		kryptonLabelHeadingNlog.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelHeadingNlog.Enter += Control_Enter;
-		kryptonLabelHeadingNlog.Leave += Control_Leave;
-		kryptonLabelHeadingNlog.MouseDown += Control_MouseDown;
-		kryptonLabelHeadingNlog.MouseEnter += Control_Enter;
-		kryptonLabelHeadingNlog.MouseLeave += Control_Leave;
+		labelHeadingNlog.AccessibleDescription = "Heading for the NLog section";
+		labelHeadingNlog.AccessibleName = "NLog heading";
+		labelHeadingNlog.AccessibleRole = AccessibleRole.StaticText;
+		labelHeadingNlog.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelHeadingNlog.LabelStyle = LabelStyle.BoldControl;
+		labelHeadingNlog.Location = new Point(3, 3);
+		labelHeadingNlog.Name = "labelHeadingNlog";
+		labelHeadingNlog.Size = new Size(42, 20);
+		labelHeadingNlog.TabIndex = 0;
+		labelHeadingNlog.ToolTipValues.Description = "Heading for the NLog section.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelHeadingNlog.ToolTipValues.EnableToolTips = true;
+		labelHeadingNlog.ToolTipValues.Heading = "NLog";
+		labelHeadingNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelHeadingNlog.Values.Text = "NLog";
+		labelHeadingNlog.DoubleClick += CopyToClipboard_DoubleClick;
+		labelHeadingNlog.Enter += Control_Enter;
+		labelHeadingNlog.Leave += Control_Leave;
+		labelHeadingNlog.MouseDown += Control_MouseDown;
+		labelHeadingNlog.MouseEnter += Control_Enter;
+		labelHeadingNlog.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelLicenseNlog
+		// labelLicenseNlog
 		// 
-		kryptonLabelLicenseNlog.AccessibleDescription = "Shows the NLog license";
-		kryptonLabelLicenseNlog.AccessibleName = "NLog license";
-		kryptonLabelLicenseNlog.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelLicenseNlog.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelLicenseNlog.Location = new Point(3, 55);
-		kryptonLabelLicenseNlog.Name = "kryptonLabelLicenseNlog";
-		kryptonLabelLicenseNlog.Size = new Size(129, 20);
-		kryptonLabelLicenseNlog.TabIndex = 4;
-		kryptonLabelLicenseNlog.ToolTipValues.Description = "Shows the NLog license.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelLicenseNlog.ToolTipValues.EnableToolTips = true;
-		kryptonLabelLicenseNlog.ToolTipValues.Heading = "NLog license";
-		kryptonLabelLicenseNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelLicenseNlog.Values.Text = "License: BSD 3-Clause";
-		kryptonLabelLicenseNlog.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelLicenseNlog.Enter += Control_Enter;
-		kryptonLabelLicenseNlog.Leave += Control_Leave;
-		kryptonLabelLicenseNlog.MouseDown += Control_MouseDown;
-		kryptonLabelLicenseNlog.MouseEnter += Control_Enter;
-		kryptonLabelLicenseNlog.MouseLeave += Control_Leave;
+		labelLicenseNlog.AccessibleDescription = "Shows the NLog license";
+		labelLicenseNlog.AccessibleName = "NLog license";
+		labelLicenseNlog.AccessibleRole = AccessibleRole.StaticText;
+		labelLicenseNlog.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelLicenseNlog.Location = new Point(3, 55);
+		labelLicenseNlog.Name = "labelLicenseNlog";
+		labelLicenseNlog.Size = new Size(129, 20);
+		labelLicenseNlog.TabIndex = 4;
+		labelLicenseNlog.ToolTipValues.Description = "Shows the NLog license.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelLicenseNlog.ToolTipValues.EnableToolTips = true;
+		labelLicenseNlog.ToolTipValues.Heading = "NLog license";
+		labelLicenseNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelLicenseNlog.Values.Text = "License: BSD 3-Clause";
+		labelLicenseNlog.DoubleClick += CopyToClipboard_DoubleClick;
+		labelLicenseNlog.Enter += Control_Enter;
+		labelLicenseNlog.Leave += Control_Leave;
+		labelLicenseNlog.MouseDown += Control_MouseDown;
+		labelLicenseNlog.MouseEnter += Control_Enter;
+		labelLicenseNlog.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelVersionNlog
+		// labelVersionNlog
 		// 
-		kryptonLabelVersionNlog.AccessibleDescription = "Shows the NLog version";
-		kryptonLabelVersionNlog.AccessibleName = "NLog version";
-		kryptonLabelVersionNlog.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelVersionNlog.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelVersionNlog.Location = new Point(3, 29);
-		kryptonLabelVersionNlog.Name = "kryptonLabelVersionNlog";
-		kryptonLabelVersionNlog.Size = new Size(83, 20);
-		kryptonLabelVersionNlog.TabIndex = 2;
-		kryptonLabelVersionNlog.ToolTipValues.Description = "Shows the NLog version.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelVersionNlog.ToolTipValues.EnableToolTips = true;
-		kryptonLabelVersionNlog.ToolTipValues.Heading = "NLog version";
-		kryptonLabelVersionNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelVersionNlog.Values.Text = "Version: 6.2.1";
-		kryptonLabelVersionNlog.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelVersionNlog.Enter += Control_Enter;
-		kryptonLabelVersionNlog.Leave += Control_Leave;
-		kryptonLabelVersionNlog.MouseDown += Control_MouseDown;
-		kryptonLabelVersionNlog.MouseEnter += Control_Enter;
-		kryptonLabelVersionNlog.MouseLeave += Control_Leave;
+		labelVersionNlog.AccessibleDescription = "Shows the NLog version";
+		labelVersionNlog.AccessibleName = "NLog version";
+		labelVersionNlog.AccessibleRole = AccessibleRole.StaticText;
+		labelVersionNlog.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVersionNlog.Location = new Point(3, 29);
+		labelVersionNlog.Name = "labelVersionNlog";
+		labelVersionNlog.Size = new Size(83, 20);
+		labelVersionNlog.TabIndex = 2;
+		labelVersionNlog.ToolTipValues.Description = "Shows the NLog version.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelVersionNlog.ToolTipValues.EnableToolTips = true;
+		labelVersionNlog.ToolTipValues.Heading = "NLog version";
+		labelVersionNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVersionNlog.Values.Text = "Version: 6.2.1";
+		labelVersionNlog.DoubleClick += CopyToClipboard_DoubleClick;
+		labelVersionNlog.Enter += Control_Enter;
+		labelVersionNlog.Leave += Control_Leave;
+		labelVersionNlog.MouseDown += Control_MouseDown;
+		labelVersionNlog.MouseEnter += Control_Enter;
+		labelVersionNlog.MouseLeave += Control_Leave;
 		// 
-		// kryptonLinkLabelWebsiteNlog
+		// linkLabelWebsiteNlog
 		// 
-		kryptonLinkLabelWebsiteNlog.AccessibleDescription = "Opens the NLog website";
-		kryptonLinkLabelWebsiteNlog.AccessibleName = "NLog website";
-		kryptonLinkLabelWebsiteNlog.AccessibleRole = AccessibleRole.Link;
-		kryptonLinkLabelWebsiteNlog.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLinkLabelWebsiteNlog.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		kryptonLinkLabelWebsiteNlog.Location = new Point(331, 3);
-		kryptonLinkLabelWebsiteNlog.Name = "kryptonLinkLabelWebsiteNlog";
-		kryptonLinkLabelWebsiteNlog.Size = new Size(157, 20);
-		kryptonLinkLabelWebsiteNlog.TabIndex = 1;
-		kryptonLinkLabelWebsiteNlog.ToolTipValues.Description = "Opens the NLog website.\r\nRight-click to copy the information to the clipboard.";
-		kryptonLinkLabelWebsiteNlog.ToolTipValues.EnableToolTips = true;
-		kryptonLinkLabelWebsiteNlog.ToolTipValues.Heading = "NLog website";
-		kryptonLinkLabelWebsiteNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLinkLabelWebsiteNlog.Values.Image = FatcowIcons16px.fatcow_world_16px;
-		kryptonLinkLabelWebsiteNlog.Values.Text = "https://nlog-project.org";
-		kryptonLinkLabelWebsiteNlog.LinkClicked += KryptonLinkLabelNLog_LinkClick;
-		kryptonLinkLabelWebsiteNlog.Enter += Control_Enter;
-		kryptonLinkLabelWebsiteNlog.Leave += Control_Leave;
-		kryptonLinkLabelWebsiteNlog.MouseDown += Control_MouseDown;
-		kryptonLinkLabelWebsiteNlog.MouseEnter += Control_Enter;
-		kryptonLinkLabelWebsiteNlog.MouseLeave += Control_Leave;
+		linkLabelWebsiteNlog.AccessibleDescription = "Opens the NLog website";
+		linkLabelWebsiteNlog.AccessibleName = "NLog website";
+		linkLabelWebsiteNlog.AccessibleRole = AccessibleRole.Link;
+		linkLabelWebsiteNlog.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelWebsiteNlog.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelWebsiteNlog.Location = new Point(331, 3);
+		linkLabelWebsiteNlog.Name = "linkLabelWebsiteNlog";
+		linkLabelWebsiteNlog.Size = new Size(157, 20);
+		linkLabelWebsiteNlog.TabIndex = 1;
+		linkLabelWebsiteNlog.ToolTipValues.Description = "Opens the NLog website.\r\nRight-click to copy the information to the clipboard.";
+		linkLabelWebsiteNlog.ToolTipValues.EnableToolTips = true;
+		linkLabelWebsiteNlog.ToolTipValues.Heading = "NLog website";
+		linkLabelWebsiteNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelWebsiteNlog.Values.Image = FatcowIcons16px.fatcow_world_16px;
+		linkLabelWebsiteNlog.Values.Text = "https://nlog-project.org";
+		linkLabelWebsiteNlog.LinkClicked += LinkLabelNLog_LinkClick;
+		linkLabelWebsiteNlog.Enter += Control_Enter;
+		linkLabelWebsiteNlog.Leave += Control_Leave;
+		linkLabelWebsiteNlog.MouseDown += Control_MouseDown;
+		linkLabelWebsiteNlog.MouseEnter += Control_Enter;
+		linkLabelWebsiteNlog.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAuthorsNlog
+		// labelAuthorsNlog
 		// 
-		kryptonLabelAuthorsNlog.AccessibleDescription = "Shows the NLog authors";
-		kryptonLabelAuthorsNlog.AccessibleName = "NLog authors";
-		kryptonLabelAuthorsNlog.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAuthorsNlog.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelAuthorsNlog.Location = new Point(211, 29);
-		kryptonLabelAuthorsNlog.Name = "kryptonLabelAuthorsNlog";
-		kryptonLabelAuthorsNlog.Size = new Size(277, 20);
-		kryptonLabelAuthorsNlog.TabIndex = 3;
-		kryptonLabelAuthorsNlog.ToolTipValues.Description = "Shows the NLog authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelAuthorsNlog.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAuthorsNlog.ToolTipValues.Heading = "NLog authors";
-		kryptonLabelAuthorsNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAuthorsNlog.Values.Text = "Authors: J. Kowalski, K. Christensen, J. Verdurmen";
-		kryptonLabelAuthorsNlog.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAuthorsNlog.Enter += Control_Enter;
-		kryptonLabelAuthorsNlog.Leave += Control_Leave;
-		kryptonLabelAuthorsNlog.MouseDown += Control_MouseDown;
-		kryptonLabelAuthorsNlog.MouseEnter += Control_Enter;
-		kryptonLabelAuthorsNlog.MouseLeave += Control_Leave;
+		labelAuthorsNlog.AccessibleDescription = "Shows the NLog authors";
+		labelAuthorsNlog.AccessibleName = "NLog authors";
+		labelAuthorsNlog.AccessibleRole = AccessibleRole.StaticText;
+		labelAuthorsNlog.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAuthorsNlog.Location = new Point(211, 29);
+		labelAuthorsNlog.Name = "labelAuthorsNlog";
+		labelAuthorsNlog.Size = new Size(277, 20);
+		labelAuthorsNlog.TabIndex = 3;
+		labelAuthorsNlog.ToolTipValues.Description = "Shows the NLog authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelAuthorsNlog.ToolTipValues.EnableToolTips = true;
+		labelAuthorsNlog.ToolTipValues.Heading = "NLog authors";
+		labelAuthorsNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAuthorsNlog.Values.Text = "Authors: J. Kowalski, K. Christensen, J. Verdurmen";
+		labelAuthorsNlog.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAuthorsNlog.Enter += Control_Enter;
+		labelAuthorsNlog.Leave += Control_Leave;
+		labelAuthorsNlog.MouseDown += Control_MouseDown;
+		labelAuthorsNlog.MouseEnter += Control_Enter;
+		labelAuthorsNlog.MouseLeave += Control_Leave;
 		// 
 		// kryptonPageComponentScottPlot
 		// 
@@ -1125,12 +1124,12 @@ partial class AppInfoForm
 		kryptonPageComponentScottPlot.AccessibleName = "ScottPlot information page";
 		kryptonPageComponentScottPlot.AccessibleRole = AccessibleRole.PageTab;
 		kryptonPageComponentScottPlot.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageComponentScottPlot.Controls.Add(kryptonTextBoxLicenseScottPlot);
-		kryptonPageComponentScottPlot.Controls.Add(kryptonLabelHeadingScottPlot);
-		kryptonPageComponentScottPlot.Controls.Add(kryptonLabelLicenseScottPlot);
-		kryptonPageComponentScottPlot.Controls.Add(kryptonLabelVersionScottPlot);
-		kryptonPageComponentScottPlot.Controls.Add(kryptonLinkLabelWebsiteScottPlot);
-		kryptonPageComponentScottPlot.Controls.Add(kryptonLabelAuthorsScottPlot);
+		kryptonPageComponentScottPlot.Controls.Add(textBoxLicenseScottPlot);
+		kryptonPageComponentScottPlot.Controls.Add(labelHeadingScottPlot);
+		kryptonPageComponentScottPlot.Controls.Add(labelLicenseScottPlot);
+		kryptonPageComponentScottPlot.Controls.Add(labelVersionScottPlot);
+		kryptonPageComponentScottPlot.Controls.Add(linkLabelWebsiteScottPlot);
+		kryptonPageComponentScottPlot.Controls.Add(labelAuthorsScottPlot);
 		kryptonPageComponentScottPlot.Flags = 65534;
 		kryptonPageComponentScottPlot.LastVisibleSet = true;
 		kryptonPageComponentScottPlot.MinimumSize = new Size(150, 50);
@@ -1146,134 +1145,134 @@ partial class AppInfoForm
 		kryptonPageComponentScottPlot.MouseEnter += Control_Enter;
 		kryptonPageComponentScottPlot.MouseLeave += Control_Leave;
 		// 
-		// kryptonTextBoxLicenseScottPlot
+		// textBoxLicenseScottPlot
 		// 
-		kryptonTextBoxLicenseScottPlot.AccessibleDescription = "Shows the MIT license";
-		kryptonTextBoxLicenseScottPlot.AccessibleName = "MIT license";
-		kryptonTextBoxLicenseScottPlot.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxLicenseScottPlot.Location = new Point(6, 84);
-		kryptonTextBoxLicenseScottPlot.Multiline = true;
-		kryptonTextBoxLicenseScottPlot.Name = "kryptonTextBoxLicenseScottPlot";
-		kryptonTextBoxLicenseScottPlot.ScrollBars = ScrollBars.Vertical;
-		kryptonTextBoxLicenseScottPlot.Size = new Size(484, 137);
-		kryptonTextBoxLicenseScottPlot.TabIndex = 11;
-		kryptonTextBoxLicenseScottPlot.Text = resources.GetString("kryptonTextBoxLicenseScottPlot.Text");
-		kryptonTextBoxLicenseScottPlot.ToolTipValues.Description = "Shows the MIT license";
-		kryptonTextBoxLicenseScottPlot.ToolTipValues.EnableToolTips = true;
-		kryptonTextBoxLicenseScottPlot.ToolTipValues.Heading = "MIT License";
-		kryptonTextBoxLicenseScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTextBoxLicenseScottPlot.Enter += Control_Enter;
-		kryptonTextBoxLicenseScottPlot.Leave += Control_Leave;
-		kryptonTextBoxLicenseScottPlot.MouseEnter += Control_Enter;
-		kryptonTextBoxLicenseScottPlot.MouseLeave += Control_Leave;
+		textBoxLicenseScottPlot.AccessibleDescription = "Shows the MIT license";
+		textBoxLicenseScottPlot.AccessibleName = "MIT license";
+		textBoxLicenseScottPlot.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseScottPlot.Location = new Point(6, 84);
+		textBoxLicenseScottPlot.Multiline = true;
+		textBoxLicenseScottPlot.Name = "textBoxLicenseScottPlot";
+		textBoxLicenseScottPlot.ScrollBars = ScrollBars.Vertical;
+		textBoxLicenseScottPlot.Size = new Size(484, 137);
+		textBoxLicenseScottPlot.TabIndex = 11;
+		textBoxLicenseScottPlot.Text = resources.GetString("textBoxLicenseScottPlot.Text");
+		textBoxLicenseScottPlot.ToolTipValues.Description = "Shows the MIT license";
+		textBoxLicenseScottPlot.ToolTipValues.EnableToolTips = true;
+		textBoxLicenseScottPlot.ToolTipValues.Heading = "MIT License";
+		textBoxLicenseScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxLicenseScottPlot.Enter += Control_Enter;
+		textBoxLicenseScottPlot.Leave += Control_Leave;
+		textBoxLicenseScottPlot.MouseEnter += Control_Enter;
+		textBoxLicenseScottPlot.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelHeadingScottPlot
+		// labelHeadingScottPlot
 		// 
-		kryptonLabelHeadingScottPlot.AccessibleDescription = "Heading for the ScottPlot section";
-		kryptonLabelHeadingScottPlot.AccessibleName = "ScottPlot heading";
-		kryptonLabelHeadingScottPlot.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelHeadingScottPlot.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelHeadingScottPlot.LabelStyle = LabelStyle.BoldControl;
-		kryptonLabelHeadingScottPlot.Location = new Point(3, 3);
-		kryptonLabelHeadingScottPlot.Name = "kryptonLabelHeadingScottPlot";
-		kryptonLabelHeadingScottPlot.Size = new Size(64, 20);
-		kryptonLabelHeadingScottPlot.TabIndex = 6;
-		kryptonLabelHeadingScottPlot.ToolTipValues.Description = "Heading for the ScottPlot section.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelHeadingScottPlot.ToolTipValues.EnableToolTips = true;
-		kryptonLabelHeadingScottPlot.ToolTipValues.Heading = "ScottPlot";
-		kryptonLabelHeadingScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelHeadingScottPlot.Values.Text = "ScottPlot";
-		kryptonLabelHeadingScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelHeadingScottPlot.Enter += Control_Enter;
-		kryptonLabelHeadingScottPlot.Leave += Control_Leave;
-		kryptonLabelHeadingScottPlot.MouseEnter += Control_Enter;
-		kryptonLabelHeadingScottPlot.MouseLeave += Control_Leave;
+		labelHeadingScottPlot.AccessibleDescription = "Heading for the ScottPlot section";
+		labelHeadingScottPlot.AccessibleName = "ScottPlot heading";
+		labelHeadingScottPlot.AccessibleRole = AccessibleRole.StaticText;
+		labelHeadingScottPlot.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelHeadingScottPlot.LabelStyle = LabelStyle.BoldControl;
+		labelHeadingScottPlot.Location = new Point(3, 3);
+		labelHeadingScottPlot.Name = "labelHeadingScottPlot";
+		labelHeadingScottPlot.Size = new Size(64, 20);
+		labelHeadingScottPlot.TabIndex = 6;
+		labelHeadingScottPlot.ToolTipValues.Description = "Heading for the ScottPlot section.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelHeadingScottPlot.ToolTipValues.EnableToolTips = true;
+		labelHeadingScottPlot.ToolTipValues.Heading = "ScottPlot";
+		labelHeadingScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelHeadingScottPlot.Values.Text = "ScottPlot";
+		labelHeadingScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
+		labelHeadingScottPlot.Enter += Control_Enter;
+		labelHeadingScottPlot.Leave += Control_Leave;
+		labelHeadingScottPlot.MouseEnter += Control_Enter;
+		labelHeadingScottPlot.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelLicenseScottPlot
+		// labelLicenseScottPlot
 		// 
-		kryptonLabelLicenseScottPlot.AccessibleDescription = "Shows the ScottPlot license";
-		kryptonLabelLicenseScottPlot.AccessibleName = "ScottPlot license";
-		kryptonLabelLicenseScottPlot.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelLicenseScottPlot.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelLicenseScottPlot.Location = new Point(3, 55);
-		kryptonLabelLicenseScottPlot.Name = "kryptonLabelLicenseScottPlot";
-		kryptonLabelLicenseScottPlot.Size = new Size(117, 20);
-		kryptonLabelLicenseScottPlot.TabIndex = 10;
-		kryptonLabelLicenseScottPlot.ToolTipValues.Description = "Shows the ScottPlot license.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelLicenseScottPlot.ToolTipValues.EnableToolTips = true;
-		kryptonLabelLicenseScottPlot.ToolTipValues.Heading = "ScottPlot license";
-		kryptonLabelLicenseScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelLicenseScottPlot.Values.Text = "License: MIT license";
-		kryptonLabelLicenseScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelLicenseScottPlot.Enter += Control_Enter;
-		kryptonLabelLicenseScottPlot.Leave += Control_Leave;
-		kryptonLabelLicenseScottPlot.MouseEnter += Control_Enter;
-		kryptonLabelLicenseScottPlot.MouseLeave += Control_Leave;
+		labelLicenseScottPlot.AccessibleDescription = "Shows the ScottPlot license";
+		labelLicenseScottPlot.AccessibleName = "ScottPlot license";
+		labelLicenseScottPlot.AccessibleRole = AccessibleRole.StaticText;
+		labelLicenseScottPlot.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelLicenseScottPlot.Location = new Point(3, 55);
+		labelLicenseScottPlot.Name = "labelLicenseScottPlot";
+		labelLicenseScottPlot.Size = new Size(117, 20);
+		labelLicenseScottPlot.TabIndex = 10;
+		labelLicenseScottPlot.ToolTipValues.Description = "Shows the ScottPlot license.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelLicenseScottPlot.ToolTipValues.EnableToolTips = true;
+		labelLicenseScottPlot.ToolTipValues.Heading = "ScottPlot license";
+		labelLicenseScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelLicenseScottPlot.Values.Text = "License: MIT license";
+		labelLicenseScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
+		labelLicenseScottPlot.Enter += Control_Enter;
+		labelLicenseScottPlot.Leave += Control_Leave;
+		labelLicenseScottPlot.MouseEnter += Control_Enter;
+		labelLicenseScottPlot.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelVersionScottPlot
+		// labelVersionScottPlot
 		// 
-		kryptonLabelVersionScottPlot.AccessibleDescription = "Shows the ScottPlot version";
-		kryptonLabelVersionScottPlot.AccessibleName = "ScottPlot version";
-		kryptonLabelVersionScottPlot.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelVersionScottPlot.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelVersionScottPlot.Location = new Point(3, 29);
-		kryptonLabelVersionScottPlot.Name = "kryptonLabelVersionScottPlot";
-		kryptonLabelVersionScottPlot.Size = new Size(89, 20);
-		kryptonLabelVersionScottPlot.TabIndex = 8;
-		kryptonLabelVersionScottPlot.ToolTipValues.Description = "Shows the ScottPlot version.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelVersionScottPlot.ToolTipValues.EnableToolTips = true;
-		kryptonLabelVersionScottPlot.ToolTipValues.Heading = "ScottPlot version";
-		kryptonLabelVersionScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelVersionScottPlot.Values.Text = "Version: 5.1.59";
-		kryptonLabelVersionScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelVersionScottPlot.Enter += Control_Enter;
-		kryptonLabelVersionScottPlot.Leave += Control_Leave;
-		kryptonLabelVersionScottPlot.MouseEnter += Control_Enter;
-		kryptonLabelVersionScottPlot.MouseLeave += Control_Leave;
+		labelVersionScottPlot.AccessibleDescription = "Shows the ScottPlot version";
+		labelVersionScottPlot.AccessibleName = "ScottPlot version";
+		labelVersionScottPlot.AccessibleRole = AccessibleRole.StaticText;
+		labelVersionScottPlot.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVersionScottPlot.Location = new Point(3, 29);
+		labelVersionScottPlot.Name = "labelVersionScottPlot";
+		labelVersionScottPlot.Size = new Size(89, 20);
+		labelVersionScottPlot.TabIndex = 8;
+		labelVersionScottPlot.ToolTipValues.Description = "Shows the ScottPlot version.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelVersionScottPlot.ToolTipValues.EnableToolTips = true;
+		labelVersionScottPlot.ToolTipValues.Heading = "ScottPlot version";
+		labelVersionScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVersionScottPlot.Values.Text = "Version: 5.1.59";
+		labelVersionScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
+		labelVersionScottPlot.Enter += Control_Enter;
+		labelVersionScottPlot.Leave += Control_Leave;
+		labelVersionScottPlot.MouseEnter += Control_Enter;
+		labelVersionScottPlot.MouseLeave += Control_Leave;
 		// 
-		// kryptonLinkLabelWebsiteScottPlot
+		// linkLabelWebsiteScottPlot
 		// 
-		kryptonLinkLabelWebsiteScottPlot.AccessibleDescription = "Opens the ScottPlot website";
-		kryptonLinkLabelWebsiteScottPlot.AccessibleName = "ScottPlot website";
-		kryptonLinkLabelWebsiteScottPlot.AccessibleRole = AccessibleRole.Link;
-		kryptonLinkLabelWebsiteScottPlot.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLinkLabelWebsiteScottPlot.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		kryptonLinkLabelWebsiteScottPlot.Location = new Point(352, 3);
-		kryptonLinkLabelWebsiteScottPlot.Name = "kryptonLinkLabelWebsiteScottPlot";
-		kryptonLinkLabelWebsiteScottPlot.Size = new Size(136, 20);
-		kryptonLinkLabelWebsiteScottPlot.TabIndex = 7;
-		kryptonLinkLabelWebsiteScottPlot.ToolTipValues.Description = "Opens the ScottPlot website.\r\nRight-click to copy the information to the clipboard.";
-		kryptonLinkLabelWebsiteScottPlot.ToolTipValues.EnableToolTips = true;
-		kryptonLinkLabelWebsiteScottPlot.ToolTipValues.Heading = "ScottPlot website";
-		kryptonLinkLabelWebsiteScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLinkLabelWebsiteScottPlot.Values.Image = FatcowIcons16px.fatcow_world_16px;
-		kryptonLinkLabelWebsiteScottPlot.Values.Text = "https://scottplot.net";
-		kryptonLinkLabelWebsiteScottPlot.LinkClicked += KryptonLinkLabelWebsiteScottPlot_LinkClick;
-		kryptonLinkLabelWebsiteScottPlot.Enter += Control_Enter;
-		kryptonLinkLabelWebsiteScottPlot.Leave += Control_Leave;
-		kryptonLinkLabelWebsiteScottPlot.MouseEnter += Control_Enter;
-		kryptonLinkLabelWebsiteScottPlot.MouseLeave += Control_Leave;
+		linkLabelWebsiteScottPlot.AccessibleDescription = "Opens the ScottPlot website";
+		linkLabelWebsiteScottPlot.AccessibleName = "ScottPlot website";
+		linkLabelWebsiteScottPlot.AccessibleRole = AccessibleRole.Link;
+		linkLabelWebsiteScottPlot.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelWebsiteScottPlot.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelWebsiteScottPlot.Location = new Point(352, 3);
+		linkLabelWebsiteScottPlot.Name = "linkLabelWebsiteScottPlot";
+		linkLabelWebsiteScottPlot.Size = new Size(136, 20);
+		linkLabelWebsiteScottPlot.TabIndex = 7;
+		linkLabelWebsiteScottPlot.ToolTipValues.Description = "Opens the ScottPlot website.\r\nRight-click to copy the information to the clipboard.";
+		linkLabelWebsiteScottPlot.ToolTipValues.EnableToolTips = true;
+		linkLabelWebsiteScottPlot.ToolTipValues.Heading = "ScottPlot website";
+		linkLabelWebsiteScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelWebsiteScottPlot.Values.Image = FatcowIcons16px.fatcow_world_16px;
+		linkLabelWebsiteScottPlot.Values.Text = "https://scottplot.net";
+		linkLabelWebsiteScottPlot.LinkClicked += LinkLabelWebsiteScottPlot_LinkClick;
+		linkLabelWebsiteScottPlot.Enter += Control_Enter;
+		linkLabelWebsiteScottPlot.Leave += Control_Leave;
+		linkLabelWebsiteScottPlot.MouseEnter += Control_Enter;
+		linkLabelWebsiteScottPlot.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAuthorsScottPlot
+		// labelAuthorsScottPlot
 		// 
-		kryptonLabelAuthorsScottPlot.AccessibleDescription = "Shows the ScottPlot author";
-		kryptonLabelAuthorsScottPlot.AccessibleName = "ScottPlot author";
-		kryptonLabelAuthorsScottPlot.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAuthorsScottPlot.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelAuthorsScottPlot.Location = new Point(364, 29);
-		kryptonLabelAuthorsScottPlot.Name = "kryptonLabelAuthorsScottPlot";
-		kryptonLabelAuthorsScottPlot.Size = new Size(126, 20);
-		kryptonLabelAuthorsScottPlot.TabIndex = 9;
-		kryptonLabelAuthorsScottPlot.ToolTipValues.Description = "Shows the ScottPlot authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelAuthorsScottPlot.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAuthorsScottPlot.ToolTipValues.Heading = "ScottPlot authors";
-		kryptonLabelAuthorsScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAuthorsScottPlot.Values.Text = "Author: Scott Harden";
-		kryptonLabelAuthorsScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAuthorsScottPlot.Enter += Control_Enter;
-		kryptonLabelAuthorsScottPlot.Leave += Control_Leave;
-		kryptonLabelAuthorsScottPlot.MouseEnter += Control_Enter;
-		kryptonLabelAuthorsScottPlot.MouseLeave += Control_Leave;
+		labelAuthorsScottPlot.AccessibleDescription = "Shows the ScottPlot author";
+		labelAuthorsScottPlot.AccessibleName = "ScottPlot author";
+		labelAuthorsScottPlot.AccessibleRole = AccessibleRole.StaticText;
+		labelAuthorsScottPlot.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAuthorsScottPlot.Location = new Point(364, 29);
+		labelAuthorsScottPlot.Name = "labelAuthorsScottPlot";
+		labelAuthorsScottPlot.Size = new Size(126, 20);
+		labelAuthorsScottPlot.TabIndex = 9;
+		labelAuthorsScottPlot.ToolTipValues.Description = "Shows the ScottPlot authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelAuthorsScottPlot.ToolTipValues.EnableToolTips = true;
+		labelAuthorsScottPlot.ToolTipValues.Heading = "ScottPlot authors";
+		labelAuthorsScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAuthorsScottPlot.Values.Text = "Author: Scott Harden";
+		labelAuthorsScottPlot.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAuthorsScottPlot.Enter += Control_Enter;
+		labelAuthorsScottPlot.Leave += Control_Leave;
+		labelAuthorsScottPlot.MouseEnter += Control_Enter;
+		labelAuthorsScottPlot.MouseLeave += Control_Leave;
 		// 
 		// kryptonPageComponentOpenTK
 		// 
@@ -1281,12 +1280,12 @@ partial class AppInfoForm
 		kryptonPageComponentOpenTK.AccessibleName = "OpenTK information page";
 		kryptonPageComponentOpenTK.AccessibleRole = AccessibleRole.PageTab;
 		kryptonPageComponentOpenTK.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageComponentOpenTK.Controls.Add(kryptonTextBoxLicenseOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(kryptonLabelHeadingOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(kryptonLabelLicenseOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(kryptonLabelVersionOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(kryptonLinkLabelWebsiteOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(kryptonLabelAuthorsOpenTK);
+		kryptonPageComponentOpenTK.Controls.Add(textBoxLicenseOpenTK);
+		kryptonPageComponentOpenTK.Controls.Add(labelHeadingOpenTK);
+		kryptonPageComponentOpenTK.Controls.Add(labelLicenseOpenTK);
+		kryptonPageComponentOpenTK.Controls.Add(labelVersionOpenTK);
+		kryptonPageComponentOpenTK.Controls.Add(linkLabelWebsiteOpenTK);
+		kryptonPageComponentOpenTK.Controls.Add(labelAuthorsOpenTK);
 		kryptonPageComponentOpenTK.Flags = 65534;
 		kryptonPageComponentOpenTK.LastVisibleSet = true;
 		kryptonPageComponentOpenTK.MinimumSize = new Size(150, 50);
@@ -1302,134 +1301,134 @@ partial class AppInfoForm
 		kryptonPageComponentOpenTK.MouseEnter += Control_Enter;
 		kryptonPageComponentOpenTK.MouseLeave += Control_Leave;
 		// 
-		// kryptonTextBoxLicenseOpenTK
+		// textBoxLicenseOpenTK
 		// 
-		kryptonTextBoxLicenseOpenTK.AccessibleDescription = "Shows the MIT license";
-		kryptonTextBoxLicenseOpenTK.AccessibleName = "MIT license";
-		kryptonTextBoxLicenseOpenTK.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxLicenseOpenTK.Location = new Point(6, 84);
-		kryptonTextBoxLicenseOpenTK.Multiline = true;
-		kryptonTextBoxLicenseOpenTK.Name = "kryptonTextBoxLicenseOpenTK";
-		kryptonTextBoxLicenseOpenTK.ScrollBars = ScrollBars.Vertical;
-		kryptonTextBoxLicenseOpenTK.Size = new Size(484, 137);
-		kryptonTextBoxLicenseOpenTK.TabIndex = 11;
-		kryptonTextBoxLicenseOpenTK.Text = resources.GetString("kryptonTextBoxLicenseOpenTK.Text");
-		kryptonTextBoxLicenseOpenTK.ToolTipValues.Description = "Shows the MIT license";
-		kryptonTextBoxLicenseOpenTK.ToolTipValues.EnableToolTips = true;
-		kryptonTextBoxLicenseOpenTK.ToolTipValues.Heading = "MIT License";
-		kryptonTextBoxLicenseOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTextBoxLicenseOpenTK.Enter += Control_Enter;
-		kryptonTextBoxLicenseOpenTK.Leave += Control_Leave;
-		kryptonTextBoxLicenseOpenTK.MouseEnter += Control_Enter;
-		kryptonTextBoxLicenseOpenTK.MouseLeave += Control_Leave;
+		textBoxLicenseOpenTK.AccessibleDescription = "Shows the MIT license";
+		textBoxLicenseOpenTK.AccessibleName = "MIT license";
+		textBoxLicenseOpenTK.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseOpenTK.Location = new Point(6, 84);
+		textBoxLicenseOpenTK.Multiline = true;
+		textBoxLicenseOpenTK.Name = "textBoxLicenseOpenTK";
+		textBoxLicenseOpenTK.ScrollBars = ScrollBars.Vertical;
+		textBoxLicenseOpenTK.Size = new Size(484, 137);
+		textBoxLicenseOpenTK.TabIndex = 11;
+		textBoxLicenseOpenTK.Text = resources.GetString("textBoxLicenseOpenTK.Text");
+		textBoxLicenseOpenTK.ToolTipValues.Description = "Shows the MIT license";
+		textBoxLicenseOpenTK.ToolTipValues.EnableToolTips = true;
+		textBoxLicenseOpenTK.ToolTipValues.Heading = "MIT License";
+		textBoxLicenseOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxLicenseOpenTK.Enter += Control_Enter;
+		textBoxLicenseOpenTK.Leave += Control_Leave;
+		textBoxLicenseOpenTK.MouseEnter += Control_Enter;
+		textBoxLicenseOpenTK.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelHeadingOpenTK
+		// labelHeadingOpenTK
 		// 
-		kryptonLabelHeadingOpenTK.AccessibleDescription = "Heading for the OpenTK section";
-		kryptonLabelHeadingOpenTK.AccessibleName = "OpenTK heading";
-		kryptonLabelHeadingOpenTK.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelHeadingOpenTK.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelHeadingOpenTK.LabelStyle = LabelStyle.BoldControl;
-		kryptonLabelHeadingOpenTK.Location = new Point(3, 3);
-		kryptonLabelHeadingOpenTK.Name = "kryptonLabelHeadingOpenTK";
-		kryptonLabelHeadingOpenTK.Size = new Size(57, 20);
-		kryptonLabelHeadingOpenTK.TabIndex = 6;
-		kryptonLabelHeadingOpenTK.ToolTipValues.Description = "Heading for the OpenTK section.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelHeadingOpenTK.ToolTipValues.EnableToolTips = true;
-		kryptonLabelHeadingOpenTK.ToolTipValues.Heading = "OpenTK";
-		kryptonLabelHeadingOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelHeadingOpenTK.Values.Text = "OpenTK";
-		kryptonLabelHeadingOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelHeadingOpenTK.Enter += Control_Enter;
-		kryptonLabelHeadingOpenTK.Leave += Control_Leave;
-		kryptonLabelHeadingOpenTK.MouseEnter += Control_Enter;
-		kryptonLabelHeadingOpenTK.MouseLeave += Control_Leave;
+		labelHeadingOpenTK.AccessibleDescription = "Heading for the OpenTK section";
+		labelHeadingOpenTK.AccessibleName = "OpenTK heading";
+		labelHeadingOpenTK.AccessibleRole = AccessibleRole.StaticText;
+		labelHeadingOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelHeadingOpenTK.LabelStyle = LabelStyle.BoldControl;
+		labelHeadingOpenTK.Location = new Point(3, 3);
+		labelHeadingOpenTK.Name = "labelHeadingOpenTK";
+		labelHeadingOpenTK.Size = new Size(57, 20);
+		labelHeadingOpenTK.TabIndex = 6;
+		labelHeadingOpenTK.ToolTipValues.Description = "Heading for the OpenTK section.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelHeadingOpenTK.ToolTipValues.EnableToolTips = true;
+		labelHeadingOpenTK.ToolTipValues.Heading = "OpenTK";
+		labelHeadingOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelHeadingOpenTK.Values.Text = "OpenTK";
+		labelHeadingOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
+		labelHeadingOpenTK.Enter += Control_Enter;
+		labelHeadingOpenTK.Leave += Control_Leave;
+		labelHeadingOpenTK.MouseEnter += Control_Enter;
+		labelHeadingOpenTK.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelLicenseOpenTK
+		// labelLicenseOpenTK
 		// 
-		kryptonLabelLicenseOpenTK.AccessibleDescription = "Shows the OpenTK license";
-		kryptonLabelLicenseOpenTK.AccessibleName = "OpenTK license";
-		kryptonLabelLicenseOpenTK.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelLicenseOpenTK.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelLicenseOpenTK.Location = new Point(3, 55);
-		kryptonLabelLicenseOpenTK.Name = "kryptonLabelLicenseOpenTK";
-		kryptonLabelLicenseOpenTK.Size = new Size(117, 20);
-		kryptonLabelLicenseOpenTK.TabIndex = 10;
-		kryptonLabelLicenseOpenTK.ToolTipValues.Description = "Shows the OpenTK license.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelLicenseOpenTK.ToolTipValues.EnableToolTips = true;
-		kryptonLabelLicenseOpenTK.ToolTipValues.Heading = "OpenTK license";
-		kryptonLabelLicenseOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelLicenseOpenTK.Values.Text = "License: MIT license";
-		kryptonLabelLicenseOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelLicenseOpenTK.Enter += Control_Enter;
-		kryptonLabelLicenseOpenTK.Leave += Control_Leave;
-		kryptonLabelLicenseOpenTK.MouseEnter += Control_Enter;
-		kryptonLabelLicenseOpenTK.MouseLeave += Control_Leave;
+		labelLicenseOpenTK.AccessibleDescription = "Shows the OpenTK license";
+		labelLicenseOpenTK.AccessibleName = "OpenTK license";
+		labelLicenseOpenTK.AccessibleRole = AccessibleRole.StaticText;
+		labelLicenseOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelLicenseOpenTK.Location = new Point(3, 55);
+		labelLicenseOpenTK.Name = "labelLicenseOpenTK";
+		labelLicenseOpenTK.Size = new Size(117, 20);
+		labelLicenseOpenTK.TabIndex = 10;
+		labelLicenseOpenTK.ToolTipValues.Description = "Shows the OpenTK license.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelLicenseOpenTK.ToolTipValues.EnableToolTips = true;
+		labelLicenseOpenTK.ToolTipValues.Heading = "OpenTK license";
+		labelLicenseOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelLicenseOpenTK.Values.Text = "License: MIT license";
+		labelLicenseOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
+		labelLicenseOpenTK.Enter += Control_Enter;
+		labelLicenseOpenTK.Leave += Control_Leave;
+		labelLicenseOpenTK.MouseEnter += Control_Enter;
+		labelLicenseOpenTK.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelVersionOpenTK
+		// labelVersionOpenTK
 		// 
-		kryptonLabelVersionOpenTK.AccessibleDescription = "Shows the OpenTK version";
-		kryptonLabelVersionOpenTK.AccessibleName = "OpenTK version";
-		kryptonLabelVersionOpenTK.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelVersionOpenTK.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelVersionOpenTK.Location = new Point(3, 29);
-		kryptonLabelVersionOpenTK.Name = "kryptonLabelVersionOpenTK";
-		kryptonLabelVersionOpenTK.Size = new Size(83, 20);
-		kryptonLabelVersionOpenTK.TabIndex = 8;
-		kryptonLabelVersionOpenTK.ToolTipValues.Description = "Shows the OpenTK version.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelVersionOpenTK.ToolTipValues.EnableToolTips = true;
-		kryptonLabelVersionOpenTK.ToolTipValues.Heading = "OpenTK version";
-		kryptonLabelVersionOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelVersionOpenTK.Values.Text = "Version: 4.9.4";
-		kryptonLabelVersionOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelVersionOpenTK.Enter += Control_Enter;
-		kryptonLabelVersionOpenTK.Leave += Control_Leave;
-		kryptonLabelVersionOpenTK.MouseEnter += Control_Enter;
-		kryptonLabelVersionOpenTK.MouseLeave += Control_Leave;
+		labelVersionOpenTK.AccessibleDescription = "Shows the OpenTK version";
+		labelVersionOpenTK.AccessibleName = "OpenTK version";
+		labelVersionOpenTK.AccessibleRole = AccessibleRole.StaticText;
+		labelVersionOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVersionOpenTK.Location = new Point(3, 29);
+		labelVersionOpenTK.Name = "labelVersionOpenTK";
+		labelVersionOpenTK.Size = new Size(83, 20);
+		labelVersionOpenTK.TabIndex = 8;
+		labelVersionOpenTK.ToolTipValues.Description = "Shows the OpenTK version.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelVersionOpenTK.ToolTipValues.EnableToolTips = true;
+		labelVersionOpenTK.ToolTipValues.Heading = "OpenTK version";
+		labelVersionOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVersionOpenTK.Values.Text = "Version: 4.9.4";
+		labelVersionOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
+		labelVersionOpenTK.Enter += Control_Enter;
+		labelVersionOpenTK.Leave += Control_Leave;
+		labelVersionOpenTK.MouseEnter += Control_Enter;
+		labelVersionOpenTK.MouseLeave += Control_Leave;
 		// 
-		// kryptonLinkLabelWebsiteOpenTK
+		// linkLabelWebsiteOpenTK
 		// 
-		kryptonLinkLabelWebsiteOpenTK.AccessibleDescription = "Opens the OpenTK website";
-		kryptonLinkLabelWebsiteOpenTK.AccessibleName = "OpenTK website";
-		kryptonLinkLabelWebsiteOpenTK.AccessibleRole = AccessibleRole.Link;
-		kryptonLinkLabelWebsiteOpenTK.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLinkLabelWebsiteOpenTK.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		kryptonLinkLabelWebsiteOpenTK.Location = new Point(275, 3);
-		kryptonLinkLabelWebsiteOpenTK.Name = "kryptonLinkLabelWebsiteOpenTK";
-		kryptonLinkLabelWebsiteOpenTK.Size = new Size(216, 20);
-		kryptonLinkLabelWebsiteOpenTK.TabIndex = 7;
-		kryptonLinkLabelWebsiteOpenTK.ToolTipValues.Description = "Opens the OpenTK website.\r\nRight-click to copy the information to the clipboard.";
-		kryptonLinkLabelWebsiteOpenTK.ToolTipValues.EnableToolTips = true;
-		kryptonLinkLabelWebsiteOpenTK.ToolTipValues.Heading = "OpenTK website";
-		kryptonLinkLabelWebsiteOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLinkLabelWebsiteOpenTK.Values.Image = FatcowIcons16px.fatcow_world_16px;
-		kryptonLinkLabelWebsiteOpenTK.Values.Text = "https://github.com/opentk/opentk";
-		kryptonLinkLabelWebsiteOpenTK.LinkClicked += KryptonLinkLabelWebsiteOpenTK_LinkClick;
-		kryptonLinkLabelWebsiteOpenTK.Enter += Control_Enter;
-		kryptonLinkLabelWebsiteOpenTK.Leave += Control_Leave;
-		kryptonLinkLabelWebsiteOpenTK.MouseEnter += Control_Enter;
-		kryptonLinkLabelWebsiteOpenTK.MouseLeave += Control_Leave;
+		linkLabelWebsiteOpenTK.AccessibleDescription = "Opens the OpenTK website";
+		linkLabelWebsiteOpenTK.AccessibleName = "OpenTK website";
+		linkLabelWebsiteOpenTK.AccessibleRole = AccessibleRole.Link;
+		linkLabelWebsiteOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelWebsiteOpenTK.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelWebsiteOpenTK.Location = new Point(275, 3);
+		linkLabelWebsiteOpenTK.Name = "linkLabelWebsiteOpenTK";
+		linkLabelWebsiteOpenTK.Size = new Size(216, 20);
+		linkLabelWebsiteOpenTK.TabIndex = 7;
+		linkLabelWebsiteOpenTK.ToolTipValues.Description = "Opens the OpenTK website.\r\nRight-click to copy the information to the clipboard.";
+		linkLabelWebsiteOpenTK.ToolTipValues.EnableToolTips = true;
+		linkLabelWebsiteOpenTK.ToolTipValues.Heading = "OpenTK website";
+		linkLabelWebsiteOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelWebsiteOpenTK.Values.Image = FatcowIcons16px.fatcow_world_16px;
+		linkLabelWebsiteOpenTK.Values.Text = "https://github.com/opentk/opentk";
+		linkLabelWebsiteOpenTK.LinkClicked += LinkLabelWebsiteOpenTK_LinkClick;
+		linkLabelWebsiteOpenTK.Enter += Control_Enter;
+		linkLabelWebsiteOpenTK.Leave += Control_Leave;
+		linkLabelWebsiteOpenTK.MouseEnter += Control_Enter;
+		linkLabelWebsiteOpenTK.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAuthorsOpenTK
+		// labelAuthorsOpenTK
 		// 
-		kryptonLabelAuthorsOpenTK.AccessibleDescription = "Shows the OpenTK authors";
-		kryptonLabelAuthorsOpenTK.AccessibleName = "OpenTK authors";
-		kryptonLabelAuthorsOpenTK.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAuthorsOpenTK.ContextMenuStrip = contextMenuStripCopyToClipboard;
-		kryptonLabelAuthorsOpenTK.Location = new Point(354, 29);
-		kryptonLabelAuthorsOpenTK.Name = "kryptonLabelAuthorsOpenTK";
-		kryptonLabelAuthorsOpenTK.Size = new Size(136, 20);
-		kryptonLabelAuthorsOpenTK.TabIndex = 9;
-		kryptonLabelAuthorsOpenTK.ToolTipValues.Description = "Shows the OpenTK authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		kryptonLabelAuthorsOpenTK.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAuthorsOpenTK.ToolTipValues.Heading = "OpenTK authors";
-		kryptonLabelAuthorsOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAuthorsOpenTK.Values.Text = "Authors: Team OpenTK";
-		kryptonLabelAuthorsOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAuthorsOpenTK.Enter += Control_Enter;
-		kryptonLabelAuthorsOpenTK.Leave += Control_Leave;
-		kryptonLabelAuthorsOpenTK.MouseEnter += Control_Enter;
-		kryptonLabelAuthorsOpenTK.MouseLeave += Control_Leave;
+		labelAuthorsOpenTK.AccessibleDescription = "Shows the OpenTK authors";
+		labelAuthorsOpenTK.AccessibleName = "OpenTK authors";
+		labelAuthorsOpenTK.AccessibleRole = AccessibleRole.StaticText;
+		labelAuthorsOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAuthorsOpenTK.Location = new Point(354, 29);
+		labelAuthorsOpenTK.Name = "labelAuthorsOpenTK";
+		labelAuthorsOpenTK.Size = new Size(136, 20);
+		labelAuthorsOpenTK.TabIndex = 9;
+		labelAuthorsOpenTK.ToolTipValues.Description = "Shows the OpenTK authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelAuthorsOpenTK.ToolTipValues.EnableToolTips = true;
+		labelAuthorsOpenTK.ToolTipValues.Heading = "OpenTK authors";
+		labelAuthorsOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAuthorsOpenTK.Values.Text = "Authors: Team OpenTK";
+		labelAuthorsOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAuthorsOpenTK.Enter += Control_Enter;
+		labelAuthorsOpenTK.Leave += Control_Leave;
+		labelAuthorsOpenTK.MouseEnter += Control_Enter;
+		labelAuthorsOpenTK.MouseLeave += Control_Leave;
 		// 
 		// imageListTabAbout
 		// 
@@ -1458,51 +1457,51 @@ partial class AppInfoForm
 		pictureBoxBanner.MouseEnter += Control_Enter;
 		pictureBoxBanner.MouseLeave += Control_Leave;
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "pane";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(pictureBoxBanner);
-		kryptonPanelMain.Controls.Add(kryptonNavigatorInfo);
-		kryptonPanelMain.Controls.Add(kryptonStatusStrip);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(511, 490);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Text = "Main panel";
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Leave;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Leave;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "pane";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(pictureBoxBanner);
+		panelMain.Controls.Add(kryptonNavigatorInfo);
+		panelMain.Controls.Add(statusStrip);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(511, 490);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Text = "Main panel";
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 468);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.ProgressBars = null;
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(511, 22);
-		kryptonStatusStrip.SizingGrip = false;
-		kryptonStatusStrip.TabIndex = 1;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 468);
+		statusStrip.Name = "statusStrip";
+		statusStrip.Padding = new Padding(1, 0, 16, 0);
+		statusStrip.ProgressBars = null;
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(511, 22);
+		statusStrip.SizingGrip = false;
+		statusStrip.TabIndex = 1;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -1511,7 +1510,7 @@ partial class AppInfoForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -1519,22 +1518,22 @@ partial class AppInfoForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -1565,7 +1564,7 @@ partial class AppInfoForm
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(511, 490);
 		ControlBox = false;
-		Controls.Add(kryptonPanelMain);
+		Controls.Add(panelMain);
 		FormBorderStyle = FormBorderStyle.FixedToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
@@ -1580,23 +1579,23 @@ partial class AppInfoForm
 		Leave += Control_Leave;
 		MouseEnter += Control_Enter;
 		MouseLeave += Control_Leave;
-		contextMenuStripCopyToClipboard.ResumeLayout(false);
+		contextMenuCopyToClipboard.ResumeLayout(false);
 		((ISupportInitialize)kryptonNavigatorInfo).EndInit();
 		((ISupportInitialize)kryptonPageAbout).EndInit();
 		kryptonPageAbout.ResumeLayout(false);
 		kryptonPageAbout.PerformLayout();
-		((ISupportInitialize)kryptonPictureBoxGithub).EndInit();
-		((ISupportInitialize)kryptonPictureBoxGithubCopilot).EndInit();
-		((ISupportInitialize)kryptonPictureBoxLogo).EndInit();
-		((ISupportInitialize)kryptonPictureBoxVisualStudio).EndInit();
-		((ISupportInitialize)kryptonPictureBoxDotNet).EndInit();
-		((ISupportInitialize)kryptonPictureBoxCSharp).EndInit();
+		((ISupportInitialize)pictureBoxGithub).EndInit();
+		((ISupportInitialize)pictureBoxGithubCopilot).EndInit();
+		((ISupportInitialize)pictureBoxLogo).EndInit();
+		((ISupportInitialize)pictureBoxVisualStudio).EndInit();
+		((ISupportInitialize)pictureBoxDotNet).EndInit();
+		((ISupportInitialize)pictureBoxCSharp).EndInit();
 		((ISupportInitialize)kryptonPageComponents).EndInit();
 		kryptonPageComponents.ResumeLayout(false);
 		((ISupportInitialize)kryptonNavigatorComponents).EndInit();
-		((ISupportInitialize)kryptonPageIconsetFatcow).EndInit();
-		kryptonPageIconsetFatcow.ResumeLayout(false);
-		kryptonPageIconsetFatcow.PerformLayout();
+		((ISupportInitialize)kryptonPageIconSetFatcow).EndInit();
+		kryptonPageIconSetFatcow.ResumeLayout(false);
+		kryptonPageIconSetFatcow.PerformLayout();
 		((ISupportInitialize)kryptonPageComponentKryptonSuite).EndInit();
 		kryptonPageComponentKryptonSuite.ResumeLayout(false);
 		kryptonPageComponentKryptonSuite.PerformLayout();
@@ -1610,77 +1609,201 @@ partial class AppInfoForm
 		kryptonPageComponentOpenTK.ResumeLayout(false);
 		kryptonPageComponentOpenTK.PerformLayout();
 		((ISupportInitialize)pictureBoxBanner).EndInit();
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
-		kryptonPanelMain.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
+		panelMain.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
 	#endregion
 
-	private KryptonPictureBox pictureBoxBanner;
-	private KryptonLabel kryptonLabelTitle;
-	private KryptonLabel kryptonLabelVersion;
-	private KryptonLabel kryptonLabelCompany;
-	private KryptonLabel kryptonLabelAuthor;
-	private KryptonLabel kryptonLabelDescription;
-	private KryptonLabel kryptonLabelCopyright;
-	private KryptonLinkLabel kryptonLinkLabelWebsite;
-	private KryptonLinkLabel kryptonLinkLabelEmail;
-	private KryptonNavigator kryptonNavigatorInfo;
-	private KryptonPage kryptonPageAbout;
-	private KryptonPage kryptonPageComponents;
-	private KryptonLabel kryptonLabelHeadingKryptonSuite;
-	private KryptonLabel kryptonLabelVersionKryptonSuite;
-	private KryptonLabel kryptonLabelAuthorsKryptonSuite;
-	private KryptonLinkLabel kryptonLinkLabelWebsiteKryptonSuite;
-	private KryptonLabel kryptonLabelLicenseKryptonSuite;
-	private KryptonLabel kryptonLabelHeadingNlog;
-	private KryptonLabel kryptonLabelVersionNlog;
-	private KryptonLabel kryptonLabelAuthorsNlog;
-	private KryptonLinkLabel kryptonLinkLabelWebsiteNlog;
-	private KryptonLabel kryptonLabelLicenseNlog;
-	private KryptonLabel kryptonLabelHeadingFatcowIcons;
-	private KryptonLabel kryptonLabelAuthorsFatcow;
-	private KryptonLinkLabel kryptonLinkLabelWebsiteFatcow;
-	private KryptonLabel kryptonLabelLicenseFatcow;
-	private KryptonPanel kryptonPanelMain;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonManager kryptonManager;
-	private ContextMenuStrip contextMenuStripCopyToClipboard;
-	private ToolStripMenuItem toolStripMenuItemCopyToClipboard;
-	private KryptonNavigator kryptonNavigatorComponents;
-	private KryptonPage kryptonPageIconsetFatcow;
-	private KryptonPage kryptonPageComponentKryptonSuite;
-	private KryptonPage kryptonPageComponentNLog;
-	private KryptonTextBox kryptonTextBoxLicenseFatcow;
-	private KryptonTextBox kryptonTextBoxLicenseKryptonSuite;
-	private KryptonTextBox kryptonTextBoxLicenseNlog;
-	private KryptonPictureBox kryptonPictureBoxCSharp;
-	private KryptonPictureBox kryptonPictureBoxDotNet;
-	private KryptonPictureBox kryptonPictureBoxVisualStudio;
-	private KryptonPictureBox kryptonPictureBoxLogo;
-	private ImageList imageListTabAbout;
-	private KryptonPictureBox kryptonPictureBoxGithub;
-	private KryptonPictureBox kryptonPictureBoxGithubCopilot;
-	private KryptonPage kryptonPageComponentScottPlot;
-	private KryptonPage kryptonPageComponentOpenTK;
-	private KryptonTextBox kryptonTextBoxLicenseScottPlot;
-	private KryptonLabel kryptonLabelHeadingScottPlot;
-	private KryptonLabel kryptonLabelLicenseScottPlot;
-	private KryptonLabel kryptonLabelVersionScottPlot;
-	private KryptonLinkLabel kryptonLinkLabelWebsiteScottPlot;
-	private KryptonLabel kryptonLabelAuthorsScottPlot;
-	private KryptonTextBox kryptonTextBoxLicenseOpenTK;
-	private KryptonLabel kryptonLabelHeadingOpenTK;
-	private KryptonLabel kryptonLabelLicenseOpenTK;
-	private KryptonLabel kryptonLabelVersionOpenTK;
-	private KryptonLinkLabel kryptonLinkLabelWebsiteOpenTK;
-	private KryptonLabel kryptonLabelAuthorsOpenTK;
+	/// <summary>Provides the context menu used to copy selected application information to the clipboard.</summary>
+	private ContextMenuStrip contextMenuCopyToClipboard;
+	
+	/// <summary>The context menu used to control the display of controls in the status bar.</summary>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	
+	/// <summary>Stores the images used by the tabs on the About form.</summary>
+	private ImageList imageListTabAbout;
+	
+	/// <summary>The Krypton label that displays the title.</summary>
+	private KryptonLabel labelTitle;
+	
+	/// <summary>Label that displays the application version.</summary>
+	private KryptonLabel labelVersion;
+	
+	/// <summary>Displays company information.</summary>
+	private KryptonLabel labelCompany;
+	
+	/// <summary>The label that displays the author name.</summary>
+	private KryptonLabel labelAuthor;
+	
+	/// <summary>Displays descriptive text in the application information form.</summary>
+	private KryptonLabel labelDescription;
+	
+	/// <summary>Displays the application copyright information.</summary>
+	private KryptonLabel labelCopyright;
+	
+	/// <summary>Represents the Krypton label used to display the heading.</summary>
+	private KryptonLabel labelHeadingKryptonSuite;
+	
+	/// <summary>Gets or sets the label that displays the Krypton Suite version.</summary>
+	private KryptonLabel labelVersionKryptonSuite;
+	
+	/// <summary>Displays author attribution for the Krypton Suite.</summary>
+	private KryptonLabel labelAuthorsKryptonSuite;
+	
+	/// <summary>The label that displays the Krypton Suite licensing information.</summary>
+	private KryptonLabel labelLicenseKryptonSuite;
+	
+	/// <summary>Gets or sets the Krypton label that displays the heading for the NLog section.</summary>
+	private KryptonLabel labelHeadingNlog;
+	
+	/// <summary>Displays the NLog version.</summary>
+	private KryptonLabel labelVersionNlog;
+	
+	/// <summary>Gets or sets the label that displays author information for NLog.</summary>
+	private KryptonLabel labelAuthorsNlog;
+	
+	/// <summary>Represents the label that displays licensing information for NLog.</summary>
+	private KryptonLabel labelLicenseNlog;
+	
+	/// <summary>Heading label for Fatcow icons.</summary>
+	private KryptonLabel labelHeadingFatcowIcons;
+	
+	/// <summary>Label that identifies the Fatcow authors.</summary>
+	private KryptonLabel labelAuthorsFatcow;
+	
+	/// <summary>Displays the licensing information for the FatCow icon set.</summary>
+	private KryptonLabel labelLicenseFatcow;
+	
+	/// <summary>The label that displays the ScottPlot heading.</summary>
+	private KryptonLabel labelHeadingScottPlot;
+	
+	/// <summary>Displays license information for ScottPlot.</summary>
+	private KryptonLabel labelLicenseScottPlot;
+	
+	/// <summary>The label that displays the ScottPlot library version.</summary>
+	private KryptonLabel labelVersionScottPlot;
+	
+	/// <summary>Label displaying the ScottPlot author attribution.</summary>
+	private KryptonLabel labelAuthorsScottPlot;
+	
+	/// <summary>The heading label for the OpenTK section.</summary>
+	private KryptonLabel labelHeadingOpenTK;
+	
+	/// <summary>The label that displays the OpenTK license information.</summary>
+	private KryptonLabel labelLicenseOpenTK;
+	
+	/// <summary>Gets or sets the label that displays the OpenTK version.</summary>
+	private KryptonLabel labelVersionOpenTK;
+	
+	/// <summary>Gets or sets the label that identifies the OpenTK authors.</summary>
+	private KryptonLabel labelAuthorsOpenTK;
+	
+	/// <summary>Represents the link label used to display the website.</summary>
+	private KryptonLinkLabel linkLabelWebsite;
+	
+	/// <summary>Represents the link label used to display the email address.</summary>
+	private KryptonLinkLabel linkLabelEmail;
+	
+	/// <summary>The Krypton link label that provides access to the Krypton Suite website.</summary>
+	private KryptonLinkLabel linkLabelWebsiteKryptonSuite;
+	
+	/// <summary>Represents the link label that displays the NLog website.</summary>
+	private KryptonLinkLabel linkLabelWebsiteNlog;
+	
+	/// <summary>Represents the link label for the Fatcow website.</summary>
+	private KryptonLinkLabel linkLabelWebsiteFatcow;
+	
+	/// <summary>Provides a link to the ScottPlot website.</summary>
+	private KryptonLinkLabel linkLabelWebsiteScottPlot;
+	
+	/// <summary>Represents the link label used to open the OpenTK website.</summary>
+	private KryptonLinkLabel linkLabelWebsiteOpenTK;
+	
+	/// <summary>Manages Krypton theming and visual styles for the form.</summary>
+	private KryptonManager kryptonManager;
+	
+	/// <summary>Represents the Krypton navigator used to display application information.</summary>
+	private KryptonNavigator kryptonNavigatorInfo;
+	
+	/// <summary>Stores the Krypton navigator component used by the application information interface.</summary>
+	private KryptonNavigator kryptonNavigatorComponents;
+	
+	/// <summary>Gets or sets the Krypton page containing the application information.</summary>
+	private KryptonPage kryptonPageAbout;
+	
+	/// <summary>The Krypton page that contains the component controls.</summary>
+	private KryptonPage kryptonPageComponents;
+	
+	/// <summary>Represents the Krypton page used for the FatCow icon set.</summary>
+	private KryptonPage kryptonPageIconSetFatcow;
+	
+	/// <summary>The Krypton page component used by the Krypton Suite.</summary>
+	private KryptonPage kryptonPageComponentKryptonSuite;
+	
+	/// <summary>The Krypton page component used for NLog-related controls.</summary>
+	private KryptonPage kryptonPageComponentNLog;
+	
+	/// <summary>Stores the Krypton page component used for ScottPlot.</summary>
+	private KryptonPage kryptonPageComponentScottPlot;
+	
+	/// <summary>Krypton page component that contains the OpenTK application information view.</summary>
+	private KryptonPage kryptonPageComponentOpenTK;
+	
+	/// <summary>Gets or sets the main panel.</summary>
+	private KryptonPanel panelMain;
+	
+	/// <summary>Represents the banner image displayed in the application.</summary>
+	private KryptonPictureBox pictureBoxBanner;
+	
+	/// <summary>Picture box used to display C#-related information.</summary>
+	private KryptonPictureBox pictureBoxCSharp;
+	
+	/// <summary>The picture box that displays the .NET information.</summary>
+	private KryptonPictureBox pictureBoxDotNet;
+	
+	/// <summary>
+	/// Represents the picture box used to display Visual Studio branding.</summary>
+	private KryptonPictureBox pictureBoxVisualStudio;
+	
+	/// <summary>Gets or sets the picture box that displays the application logo.</summary>
+	private KryptonPictureBox pictureBoxLogo;
+	
+	/// <summary>Represents the GitHub picture box control.</summary>
+	private KryptonPictureBox pictureBoxGithub;
+	
+	/// <summary>Gets or sets the picture box that displays the GitHub Copilot branding.</summary>
+	private KryptonPictureBox pictureBoxGithubCopilot;
+	
+	/// <summary>Status strip for displaying application status information.</summary>
+	private KryptonStatusStrip statusStrip;
+	
+	/// <summary>Gets or sets the text box used to display license information for Fatcow.</summary>
+	private KryptonTextBox textBoxLicenseFatcow;
+	
+	/// <summary>The text box used to display the Krypton Suite license.</summary>
+	private KryptonTextBox textBoxLicenseKryptonSuite;
+	
+	/// <summary>Stores the license information text box used by the application.</summary>
+	private KryptonTextBox textBoxLicenseNlog;
+	
+	/// <summary>Gets or sets the text box used to enter or display the ScottPlot license.</summary>
+	private KryptonTextBox textBoxLicenseScottPlot;
+	
+	/// <summary>The text box used to display the OpenTK license.</summary>
+	private KryptonTextBox textBoxLicenseOpenTK;
+	
+	/// <summary>Gets or sets the menu item that copies the selected content to the clipboard.</summary>
+	private ToolStripMenuItem menuItemCopyToClipboard;
+	
+	/// <summary>Menu item that controls the visibility of the information label.</summary>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+	
+	/// <summary>The status bar label that displays application information.</summary>
+	private ToolStripStatusLabel labelInformation;
 }
