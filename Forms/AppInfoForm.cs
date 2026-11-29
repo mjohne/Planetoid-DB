@@ -32,13 +32,25 @@ namespace Planetoid_DB;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class AppInfoForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used to log messages and errors for the class.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
+	/// <summary>Indicates whether the banner animation is currently running to prevent overlapping animations.</summary>
+	/// <remarks>This field is used to track the state of the banner animation, ensuring that a new animation does not start while a previous one is still in progress.</remarks>
+	private bool _isBannerAnimationRunning;
+
+	#endregion
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region constructor
 
@@ -56,7 +68,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -223,7 +235,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Fired when the application info form loads. Populates UI labels with product, version, company, description, and copyright information from the assembly, sets a static author label, and clears the status area.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -240,12 +252,12 @@ internal partial class AppInfoForm : BaseKryptonForm
 		// Play the open sound in the background to indicate that the form has been opened
 		AudioPlayback.PlayOpenSound();
 		// Populate the labels with assembly information and static author information
-		kryptonLabelTitle.Text = AssemblyInfo.AssemblyProduct;
-		kryptonLabelVersion.Text = string.Format(format: I18nStrings.VersionTemplate, arg0: AssemblyInfo.AssemblyVersion, provider: CultureInfo.CurrentCulture);
-		kryptonLabelCompany.Text = $"Company: {AssemblyInfo.AssemblyCompany}";
-		kryptonLabelAuthor.Text = "Author: Michael Johne";
-		kryptonLabelDescription.Text = AssemblyInfo.AssemblyDescription;
-		kryptonLabelCopyright.Text = AssemblyInfo.AssemblyCopyright;
+		labelTitle.Text = AssemblyInfo.AssemblyProduct;
+		labelVersion.Text = string.Format(format: I18nStrings.VersionTemplate, arg0: AssemblyInfo.AssemblyVersion, provider: CultureInfo.CurrentCulture);
+		labelCompany.Text = $"Company: {AssemblyInfo.AssemblyCompany}";
+		labelAuthor.Text = "Author: Michael Johne";
+		labelDescription.Text = AssemblyInfo.AssemblyDescription;
+		labelCopyright.Text = AssemblyInfo.AssemblyCopyright;
 		ClearStatusBar(label: labelInformation);
 	}
 
@@ -273,7 +285,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	/// <remarks>This event handler is typically attached to a link label representing the application's website. When the link is clicked, the configured system homepage URL is opened using the default web browser.</remarks>
-	private void KryptonLinkLabelWebsite_LinkClick(object sender, EventArgs e)
+	private void LinkLabelWebsite_LinkClick(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Opening system homepage: {Settings.Default.systemHomepage}");
 		// Ensure that an event source was supplied
@@ -287,81 +299,77 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>Use this event handler to navigate to the website specified by the link label's text when the label's LinkClicked event is raised.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void KryptonLinkLabelKryptonSuite_LinkClick(object sender, EventArgs e)
+	private void LinkLabelKryptonSuite_LinkClick(object sender, EventArgs e)
 	{
-		logger.Info(message: $"Opening Krypton Suite website: {kryptonLinkLabelWebsiteKryptonSuite.Text}");
+		logger.Info(message: $"Opening Krypton Suite website: {linkLabelWebsiteKryptonSuite.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenWebsite(fileName: kryptonLinkLabelWebsiteKryptonSuite.Text);
+		OpenWebsite(fileName: linkLabelWebsiteKryptonSuite.Text);
 	}
 
 	/// <summary>Handles the LinkClicked event for the NLog website link label and opens the associated website in the default browser.</summary>
 	/// <remarks>This event handler is typically attached to a link label representing the NLog website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void KryptonLinkLabelNLog_LinkClick(object sender, EventArgs e)
+	private void LinkLabelNLog_LinkClick(object sender, EventArgs e)
 	{
-		logger.Info(message: $"Opening NLog website: {kryptonLinkLabelWebsiteNlog.Text}");
+		logger.Info(message: $"Opening NLog website: {linkLabelWebsiteNlog.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenWebsite(fileName: kryptonLinkLabelWebsiteNlog.Text);
+		OpenWebsite(fileName: linkLabelWebsiteNlog.Text);
 	}
 
 	/// <summary>Handles the LinkClicked event for the OpenTK website link label and opens the associated website in the default browser.</summary>
 	/// <remarks>This event handler is typically attached to a link label representing the OpenTK website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void KryptonLinkLabelWebsiteOpenTK_LinkClick(object sender, EventArgs e)
+	private void LinkLabelWebsiteOpenTK_LinkClick(object sender, EventArgs e)
 	{
-		logger.Info(message: $"Opening OpenTK website: {kryptonLinkLabelWebsiteOpenTK.Text}");
+		logger.Info(message: $"Opening OpenTK website: {linkLabelWebsiteOpenTK.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenWebsite(fileName: kryptonLinkLabelWebsiteOpenTK.Text);
+		OpenWebsite(fileName: linkLabelWebsiteOpenTK.Text);
 	}
 
 	/// <summary>Handles the LinkClicked event for the ScottPlot website link label and opens the associated website in the default browser.</summary>
 	/// <remarks>This event handler is typically attached to a link label representing the ScottPlot website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void KryptonLinkLabelWebsiteScottPlot_LinkClick(object sender, EventArgs e)
+	private void LinkLabelWebsiteScottPlot_LinkClick(object sender, EventArgs e)
 	{
-		logger.Info(message: $"Opening ScottPlot website: {kryptonLinkLabelWebsiteScottPlot.Text}");
+		logger.Info(message: $"Opening ScottPlot website: {linkLabelWebsiteScottPlot.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenWebsite(fileName: kryptonLinkLabelWebsiteScottPlot.Text);
+		OpenWebsite(fileName: linkLabelWebsiteScottPlot.Text);
 	}
 
 	/// <summary>Handles the LinkClicked event for the FatCow Icons website link label and opens the associated website in the default browser.</summary>
 	/// <remarks>This event handler is typically attached to a link label representing the FatCow Icons website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void KryptonLinkLabelFatCow_LinkClick(object sender, EventArgs e)
+	private void LinkLabelFatCow_LinkClick(object sender, EventArgs e)
 	{
-		logger.Info(message: $"Opening FatCow Icons website: {kryptonLinkLabelWebsiteFatcow.Text}");
+		logger.Info(message: $"Opening FatCow Icons website: {linkLabelWebsiteFatcow.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenWebsite(fileName: kryptonLinkLabelWebsiteFatcow.Text);
+		OpenWebsite(fileName: linkLabelWebsiteFatcow.Text);
 	}
-
-	/// <summary>Indicates whether the banner animation is currently running to prevent overlapping animations.</summary>
-	/// <remarks>This field is used to track the state of the banner animation, ensuring that a new animation does not start while a previous one is still in progress.</remarks>
-	private bool _isBannerAnimationRunning;
 
 	/// <summary>Handles the LinkClicked event for the email link label and attempts to open the user's default mail client with a new message addressed to the application's support email.</summary>
 	/// <remarks>This event handler is typically attached to a link label representing the application's support email. When the link is clicked, the default mail client is opened with a new message addressed to the specified email.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private async void KryptonLinkLabelEmail_LinkClick(object sender, EventArgs e)
+	private async void LinkLabelEmail_LinkClick(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -419,7 +427,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -427,7 +435,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
