@@ -7,7 +7,7 @@
   <ItemGroup>
     <PackageVersion Include="Krypton.Docking" Version="105.26.7.201" />
     <PackageVersion Include="Krypton.Navigator" Version="105.26.7.201" />
-    <PackageVersion Include="Krypton.Ribbon" Version="105.26.7.201" />
+    <PackageVersion Include="Krypton.Ribbon" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Ultimate" Version="95.25.5.145" />
     <PackageVersion Include="Krypton.Workspace" Version="105.26.7.201" />
