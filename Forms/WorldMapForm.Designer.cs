@@ -117,7 +117,6 @@ partial class WorldMapForm
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
 		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(1000, 22);
@@ -287,8 +286,6 @@ partial class WorldMapForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// WorldMapForm
 		// 
@@ -299,12 +296,8 @@ partial class WorldMapForm
 		AutoScaleMode = AutoScaleMode.Font;
 		AutoScroll = true;
 		ClientSize = new Size(1000, 672);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
 		MinimumSize = new Size(640, 400);
 		Name = "WorldMapForm";
 		SizeGripStyle = SizeGripStyle.Hide;

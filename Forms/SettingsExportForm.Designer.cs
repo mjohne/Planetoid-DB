@@ -57,9 +57,9 @@ partial class SettingsExportForm
 		buttonExportJson = new KryptonButton();
 		buttonExportYaml = new KryptonButton();
 		kryptonStatusStrip = new KryptonStatusStrip();
-		labelInformation = new ToolStripStatusLabel();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		labelInformation = new ToolStripStatusLabel();
 		((ISupportInitialize)kryptonPanel).BeginInit();
 		kryptonPanel.SuspendLayout();
 		tableLayoutPanelButtons.SuspendLayout();
@@ -70,8 +70,6 @@ partial class SettingsExportForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// kryptonPanel
 		// 
@@ -127,7 +125,6 @@ partial class SettingsExportForm
 		buttonExportCsv.Name = "buttonExportCsv";
 		buttonExportCsv.Size = new Size(78, 39);
 		buttonExportCsv.TabIndex = 0;
-		buttonExportCsv.Values.DropDownArrowColor = Color.Empty;
 		buttonExportCsv.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_excel_16px;
 		buttonExportCsv.Values.Text = "CSV";
 		buttonExportCsv.Click += ButtonExportCsv_Click;
@@ -146,7 +143,6 @@ partial class SettingsExportForm
 		buttonExportIni.Name = "buttonExportIni";
 		buttonExportIni.Size = new Size(78, 39);
 		buttonExportIni.TabIndex = 1;
-		buttonExportIni.Values.DropDownArrowColor = Color.Empty;
 		buttonExportIni.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_gear_16px;
 		buttonExportIni.Values.Text = "INI";
 		buttonExportIni.Click += ButtonExportIni_Click;
@@ -165,7 +161,6 @@ partial class SettingsExportForm
 		buttonExportXml.Name = "buttonExportXml";
 		buttonExportXml.Size = new Size(78, 39);
 		buttonExportXml.TabIndex = 2;
-		buttonExportXml.Values.DropDownArrowColor = Color.Empty;
 		buttonExportXml.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_code_16px;
 		buttonExportXml.Values.Text = "XML";
 		buttonExportXml.Click += ButtonExportXml_Click;
@@ -184,7 +179,6 @@ partial class SettingsExportForm
 		buttonExportJson.Name = "buttonExportJson";
 		buttonExportJson.Size = new Size(78, 39);
 		buttonExportJson.TabIndex = 3;
-		buttonExportJson.Values.DropDownArrowColor = Color.Empty;
 		buttonExportJson.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_code_red_16px;
 		buttonExportJson.Values.Text = "JSON";
 		buttonExportJson.Click += ButtonExportJson_Click;
@@ -203,7 +197,6 @@ partial class SettingsExportForm
 		buttonExportYaml.Name = "buttonExportYaml";
 		buttonExportYaml.Size = new Size(78, 39);
 		buttonExportYaml.TabIndex = 4;
-		buttonExportYaml.Values.DropDownArrowColor = Color.Empty;
 		buttonExportYaml.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_code_red_16px;
 		buttonExportYaml.Values.Text = "YAML";
 		buttonExportYaml.Click += ButtonExportYaml_Click;
@@ -224,7 +217,6 @@ partial class SettingsExportForm
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 69);
 		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(444, 22);
@@ -235,19 +227,6 @@ partial class SettingsExportForm
 		kryptonStatusStrip.MouseEnter += Control_Enter;
 		kryptonStatusStrip.MouseLeave += Control_Leave;
 		// 
-		// labelInformation
-		// 
-		labelInformation.AccessibleDescription = "Shows some information";
-		labelInformation.AccessibleName = "Some information";
-		labelInformation.AccessibleRole = AccessibleRole.StaticText;
-		labelInformation.AutoToolTip = true;
-		labelInformation.Image = Resources.FatcowIcons16px.fatcow_lightbulb_16px;
-		labelInformation.Name = "labelInformation";
-		labelInformation.Size = new Size(144, 17);
-		labelInformation.Text = "some information here";
-		labelInformation.MouseEnter += Control_Enter;
-		labelInformation.MouseLeave += Control_Leave;
-		// 
 		// contextMenuShowControlsInStatusBar
 		// 
 		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
@@ -257,7 +236,7 @@ partial class SettingsExportForm
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
 		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
@@ -280,6 +259,19 @@ partial class SettingsExportForm
 		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
 		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
+		// labelInformation
+		// 
+		labelInformation.AccessibleDescription = "Shows some information";
+		labelInformation.AccessibleName = "Some information";
+		labelInformation.AccessibleRole = AccessibleRole.StaticText;
+		labelInformation.AutoToolTip = true;
+		labelInformation.Image = Resources.FatcowIcons16px.fatcow_lightbulb_16px;
+		labelInformation.Name = "labelInformation";
+		labelInformation.Size = new Size(144, 17);
+		labelInformation.Text = "some information here";
+		labelInformation.MouseEnter += Control_Enter;
+		labelInformation.MouseLeave += Control_Leave;
+		// 
 		// SettingsExportForm
 		// 
 		AccessibleDescription = "Export program settings to CSV, INI, XML, JSON or YAML";
@@ -288,14 +280,10 @@ partial class SettingsExportForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(444, 91);
-		ControlBox = false;
 		Controls.Add(kryptonPanel);
 		Controls.Add(kryptonStatusStrip);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "SettingsExportForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;

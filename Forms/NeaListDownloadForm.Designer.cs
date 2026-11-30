@@ -46,151 +46,151 @@ partial class NeaListDownloadForm
 		components = new System.ComponentModel.Container();
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NeaListDownloadForm));
 		toolStripContainer = new ToolStripContainer();
-		kryptonStatusStrip = new Krypton.Toolkit.KryptonStatusStrip();
+		kryptonStatusStrip = new KryptonStatusStrip();
+		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
+		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		tableLayoutPanel = new Krypton.Toolkit.KryptonTableLayoutPanel();
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus15Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus14Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus13Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus12Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus11Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus10Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus09Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus08Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus07Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus06Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus05Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus04Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus03Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus02Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus01Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListToday = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus01Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus02Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus03Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus04Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus05Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus06Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus07Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus08Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus09Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus10Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus11Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus12Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus13Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus14Days = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson = new Krypton.Toolkit.KryptonButton();
-		kryptonLabelNeaListTodayPlus15Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus14Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus13Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus12Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus11Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus10Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus09Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus08Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus07Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus06Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus05Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus04Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus03Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus02Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayPlus01Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListToday = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus01Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus02Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus03Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus04Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus05Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus06Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus07Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus08Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus09Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus10Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus11Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus12Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus13Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus14Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelNeaListTodayMinus15Days = new Krypton.Toolkit.KryptonLabel();
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat = new Krypton.Toolkit.KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus15Days = new Krypton.Toolkit.KryptonButton();
-		kryptonToolStrip = new Krypton.Toolkit.KryptonToolStrip();
+		tableLayoutPanel = new KryptonTableLayoutPanel();
+		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus15Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus14Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus13Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus12Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus11Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus10Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus09Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus08Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus07Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus06Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus05Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus04Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus03Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus02Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayMinus01Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListToday = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus01Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus02Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus03Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus04Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus05Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus06Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus07Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus08Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus09Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus10Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus11Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus12Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus13Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus14Days = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson = new KryptonButton();
+		kryptonLabelNeaListTodayPlus15Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus14Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus13Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus12Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus11Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus10Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus09Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus08Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus07Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus06Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus05Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus04Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus03Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus02Days = new KryptonLabel();
+		kryptonLabelNeaListTodayPlus01Days = new KryptonLabel();
+		kryptonLabelNeaListToday = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus01Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus02Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus03Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus04Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus05Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus06Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus07Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus08Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus09Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus10Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus11Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus12Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus13Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus14Days = new KryptonLabel();
+		kryptonLabelNeaListTodayMinus15Days = new KryptonLabel();
+		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat = new KryptonButton();
+		kryptonButtonDownloadNeaListTodayPlus15Days = new KryptonButton();
+		kryptonToolStrip = new KryptonToolStrip();
 		toolStripDropDownButtonBulkDownloadNeaLists = new ToolStripDropDownButton();
 		contextMenuStripBulkDownloads = new ContextMenuStrip(components);
 		toolStripMenuItemBulkDownloadsTxt = new ToolStripMenuItem();
 		toolStripMenuItemBulkDownloadsExtendedDatGz = new ToolStripMenuItem();
 		toolStripMenuItemBulkDownloadsExtendedJsonGz = new ToolStripMenuItem();
-		kryptonManager = new Krypton.Toolkit.KryptonManager(components);
-		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		kryptonManager = new KryptonManager(components);
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
 		kryptonStatusStrip.SuspendLayout();
+		contextMenuShowControlsInStatusBar.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
 		kryptonToolStrip.SuspendLayout();
 		contextMenuStripBulkDownloads.SuspendLayout();
-		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
 		// toolStripContainer
@@ -244,7 +244,7 @@ partial class NeaListDownloadForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Enter;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -256,8 +256,7 @@ partial class NeaListDownloadForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.ProgressBars = null;
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(731, 22);
@@ -268,6 +267,38 @@ partial class NeaListDownloadForm
 		kryptonStatusStrip.Leave += Control_Enter;
 		kryptonStatusStrip.MouseEnter += Control_Enter;
 		kryptonStatusStrip.MouseLeave += Control_Enter;
+		// 
+		// contextMenuShowControlsInStatusBar
+		// 
+		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
+		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
+		contextMenuShowControlsInStatusBar.TabStop = true;
+		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
+		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
+		// 
+		// toolStripMenuItemShowInformationLabel
+		// 
+		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
+		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
+		toolStripMenuItemShowInformationLabel.Checked = true;
+		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
+		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
+		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
+		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
+		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
+		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -475,7 +506,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Heading = "NEAs today - 15 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus15DaysExtJson_Click;
@@ -499,7 +529,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Heading = "NEAs today - 15 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus15DaysExtDat_Click;
@@ -523,7 +552,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus15Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus15Days.ToolTipValues.Heading = "NEAs today - 15 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus15Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus15Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus15Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus15Days.Click += KryptonButtonDownloadNeaListTodayMinus15Days_Click;
@@ -547,7 +575,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Heading = "NEAs today - 14 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus14DaysExtJson_Click;
@@ -571,7 +598,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Heading = "NEAs today - 14 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus14DaysExtDat_Click;
@@ -595,7 +621,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus14Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus14Days.ToolTipValues.Heading = "NEAs today - 14 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus14Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus14Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus14Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus14Days.Click += KryptonButtonDownloadNeaListTodayMinus14Days_Click;
@@ -619,7 +644,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Heading = "NEAs today - 13 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus13DaysExtJson_Click;
@@ -643,7 +667,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Heading = "NEAs today - 13 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus13DaysExtDat_Click;
@@ -667,7 +690,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus13Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus13Days.ToolTipValues.Heading = "NEAs today - 13 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus13Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus13Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus13Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus13Days.Click += KryptonButtonDownloadNeaListTodayMinus13Days_Click;
@@ -691,7 +713,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Heading = "NEAs today - 12 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus12DaysExtJson_Click;
@@ -715,7 +736,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Heading = "NEAs today - 12 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus12DaysExtDat_Click;
@@ -739,7 +759,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus12Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus12Days.ToolTipValues.Heading = "NEAs today - 12 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus12Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus12Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus12Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus12Days.Click += KryptonButtonDownloadNeaListTodayMinus12Days_Click;
@@ -763,7 +782,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Heading = "NEAs today - 11 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus11DaysExtJson_Click;
@@ -787,7 +805,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Heading = "NEAs today - 11 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus11DaysExtDat_Click;
@@ -811,7 +828,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus11Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus11Days.ToolTipValues.Heading = "NEAs today - 11 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus11Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus11Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus11Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus11Days.Click += KryptonButtonDownloadNeaListTodayMinus11Days_Click;
@@ -835,7 +851,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Heading = "NEAs today - 10 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus10DaysExtJson_Click;
@@ -859,7 +874,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Heading = "NEAs today - 10 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus10DaysExtDat_Click;
@@ -883,7 +897,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus10Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus10Days.ToolTipValues.Heading = "NEAs today - 10 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus10Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus10Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus10Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus10Days.Click += KryptonButtonDownloadNeaListTodayMinus10Days_Click;
@@ -907,7 +920,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Heading = "NEAs today - 9 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus09DaysExtJson_Click;
@@ -931,7 +943,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Heading = "NEAs today - 9 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus09DaysExtDat_Click;
@@ -955,7 +966,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus09Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus09Days.ToolTipValues.Heading = "NEAs today - 9 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus09Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus09Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus09Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus09Days.Click += KryptonButtonDownloadNeaListTodayMinus09Days_Click;
@@ -979,7 +989,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Heading = "NEAs today - 8 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus08DaysExtJson_Click;
@@ -1003,7 +1012,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Heading = "NEAs today - 8 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus08DaysExtDat_Click;
@@ -1027,7 +1035,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus08Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus08Days.ToolTipValues.Heading = "NEAs today - 8 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus08Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus08Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus08Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus08Days.Click += KryptonButtonDownloadNeaListTodayMinus08Days_Click;
@@ -1051,7 +1058,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Heading = "NEAs today - 7 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus07DaysExtJson_Click;
@@ -1075,7 +1081,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Heading = "NEAs today - 7 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus07DaysExtDat_Click;
@@ -1099,7 +1104,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus07Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus07Days.ToolTipValues.Heading = "NEAs today - 7 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus07Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus07Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus07Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus07Days.Click += KryptonButtonDownloadNeaListTodayMinus07Days_Click;
@@ -1123,7 +1127,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Heading = "NEAs today - 6 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus06DaysExtJson_Click;
@@ -1147,7 +1150,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Heading = "NEAs today - 6 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus06DaysExtDat_Click;
@@ -1171,7 +1173,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus06Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus06Days.ToolTipValues.Heading = "NEAs today - 6 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus06Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus06Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus06Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus06Days.Click += KryptonButtonDownloadNeaListTodayMinus06Days_Click;
@@ -1195,7 +1196,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Heading = "NEAs today - 5 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus05DaysExtJson_Click;
@@ -1219,7 +1219,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Heading = "NEAs today - 5 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus05DaysExtDat_Click;
@@ -1243,7 +1242,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus05Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus05Days.ToolTipValues.Heading = "NEAs today - 5 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus05Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus05Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus05Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus05Days.Click += KryptonButtonDownloadNeaListTodayMinus05Days_Click;
@@ -1267,7 +1265,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Heading = "NEAs today - 4 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus04DaysExtJson_Click;
@@ -1291,7 +1288,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Heading = "NEAs today - 4 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus04DaysExtDat_Click;
@@ -1315,7 +1311,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus04Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus04Days.ToolTipValues.Heading = "NEAs today - 4 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus04Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus04Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus04Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus04Days.Click += KryptonButtonDownloadNeaListTodayMinus04Days_Click;
@@ -1339,7 +1334,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Heading = "NEAs today - 3 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus03DaysExtJson_Click;
@@ -1363,7 +1357,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Heading = "NEAs today - 3 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus03DaysExtDat_Click;
@@ -1387,7 +1380,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus03Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus03Days.ToolTipValues.Heading = "NEAs today - 3 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus03Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus03Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus03Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus03Days.Click += KryptonButtonDownloadNeaListTodayMinus03Days_Click;
@@ -1411,7 +1403,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Heading = "NEAs today - 2 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus02DaysExtJson_Click;
@@ -1435,7 +1426,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Heading = "NEAs today  - 2 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus02DaysExtDat_Click;
@@ -1459,7 +1449,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus02Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus02Days.ToolTipValues.Heading = "NEAs today - 2 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus02Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus02Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus02Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus02Days.Click += KryptonButtonDownloadNeaListTodayMinus02Days_Click;
@@ -1483,7 +1472,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Heading = "NEAs today - 1 day as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus01DaysExtJson_Click;
@@ -1507,7 +1495,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Heading = "NEAs today - 1 day as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus01DaysExtDat_Click;
@@ -1531,7 +1518,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayMinus01Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayMinus01Days.ToolTipValues.Heading = "NEAs today -1 day as .TXT file";
 		kryptonButtonDownloadNeaListTodayMinus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus01Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayMinus01Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayMinus01Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayMinus01Days.Click += KryptonButtonDownloadNeaListTodayMinus01Days_Click;
@@ -1555,7 +1541,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayExtJson.ToolTipValues.Heading = "NEAs today as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayExtJson.Click += KryptonButtonDownloadNeaListTodayExtJson_Click;
@@ -1579,7 +1564,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayExtDat.ToolTipValues.Heading = "NEAs today as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayExtDat.Click += KryptonButtonDownloadNeaListTodayExtDat_Click;
@@ -1603,7 +1587,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListToday.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListToday.ToolTipValues.Heading = "NEAs today as .TXT file";
 		kryptonButtonDownloadNeaListToday.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListToday.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListToday.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListToday.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListToday.Click += KryptonButtonDownloadNeaListToday_Click;
@@ -1627,7 +1610,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Heading = "NEAs today + 1 day as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus01DaysExtJson_Click;
@@ -1651,7 +1633,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Heading = "NEAs today 1 day as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus01DaysExtDat_Click;
@@ -1675,7 +1656,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus01Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus01Days.ToolTipValues.Heading = "NEAs today + 1 day as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus01Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus01Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus01Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus01Days.Click += KryptonButtonDownloadNeaListTodayPlus01Days_Click;
@@ -1699,7 +1679,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Heading = "NEAs today + 2 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus02DaysExtJson_Click;
@@ -1723,7 +1702,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Heading = "NEAs today + 2 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus02DaysExtDat_Click;
@@ -1747,7 +1725,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus02Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus02Days.ToolTipValues.Heading = "NEAs today + 2 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus02Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus02Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus02Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus02Days.Click += KryptonButtonDownloadNeaListTodayPlus02Days_Click;
@@ -1771,7 +1748,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Heading = "NEAs today + 3 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus03DaysExtJson_Click;
@@ -1795,7 +1771,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Heading = "NEAs today + 3 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus03DaysExtDat_Click;
@@ -1819,7 +1794,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus03Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus03Days.ToolTipValues.Heading = "NEAs today + 3 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus03Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus03Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus03Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus03Days.Click += KryptonButtonDownloadNeaListTodayPlus03Days_Click;
@@ -1843,7 +1817,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Heading = "NEAs today + 4 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus04DaysExtJson_Click;
@@ -1867,7 +1840,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Heading = "NEAs today + 4 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus04DaysExtDat_Click;
@@ -1891,7 +1863,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus04Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus04Days.ToolTipValues.Heading = "NEAs today + 4 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus04Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus04Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus04Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus04Days.Click += KryptonButtonDownloadNeaListTodayPlus04Days_Click;
@@ -1915,7 +1886,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Heading = "NEAs today + 5 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus05DaysExtJson_Click;
@@ -1939,7 +1909,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Heading = "NEAs today + 5 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus05DaysExtDat_Click;
@@ -1963,7 +1932,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus05Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus05Days.ToolTipValues.Heading = "NEAs today + 5 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus05Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus05Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus05Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus05Days.Click += KryptonButtonDownloadNeaListTodayPlus05Days_Click;
@@ -1987,7 +1955,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Heading = "NEAs today + 6 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus06DaysExtJson_Click;
@@ -2011,7 +1978,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Heading = "NEAs today + 6 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus06DaysExtDat_Click;
@@ -2035,7 +2001,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus06Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus06Days.ToolTipValues.Heading = "NEAs today + 6 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus06Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus06Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus06Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus06Days.Click += KryptonButtonDownloadNeaListTodayPlus06Days_Click;
@@ -2059,7 +2024,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Heading = "NEAs today + 7 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus07DaysExtJson_Click;
@@ -2083,7 +2047,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Heading = "NEAs today + 7 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus07DaysExtDat_Click;
@@ -2107,7 +2070,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus07Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus07Days.ToolTipValues.Heading = "NEAs today + 7 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus07Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus07Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus07Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus07Days.Click += KryptonButtonDownloadNeaListTodayPlus07Days_Click;
@@ -2131,7 +2093,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Heading = "NEAs today + 8 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus08DaysExtJson_Click;
@@ -2155,7 +2116,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Heading = "NEAs today + 8 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus08DaysExtDat_Click;
@@ -2179,7 +2139,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus08Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus08Days.ToolTipValues.Heading = "NEAs today + 8 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus08Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus08Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus08Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus08Days.Click += KryptonButtonDownloadNeaListTodayPlus08Days_Click;
@@ -2203,7 +2162,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Heading = "NEAs today + 9 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus09DaysExtJson_Click;
@@ -2227,7 +2185,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Heading = "NEAs today + 9 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus09DaysExtDat_Click;
@@ -2251,7 +2208,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus09Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus09Days.ToolTipValues.Heading = "NEAs today + 9 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus09Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus09Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus09Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus09Days.Click += KryptonButtonDownloadNeaListTodayPlus09Days_Click;
@@ -2275,7 +2231,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Heading = "NEAs today + 10 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus10DaysExtJson_Click;
@@ -2299,7 +2254,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Heading = "NEAs today + 10 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus10DaysExtDat_Click;
@@ -2323,7 +2277,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus10Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus10Days.ToolTipValues.Heading = "NEAs today + 10 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus10Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus10Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus10Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus10Days.Click += KryptonButtonDownloadNeaListTodayPlus10Days_Click;
@@ -2347,7 +2300,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Heading = "NEAs today + 11 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus11DaysExtJson_Click;
@@ -2371,7 +2323,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Heading = "NEAs today + 11 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus11DaysExtDat_Click;
@@ -2395,7 +2346,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus11Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus11Days.ToolTipValues.Heading = "NEAs today + 11 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus11Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus11Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus11Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus11Days.Click += KryptonButtonDownloadNeaListTodayPlus11Days_Click;
@@ -2419,7 +2369,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Heading = "NEAs today + 12 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus12DaysExtJson_Click;
@@ -2443,7 +2392,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Heading = "NEAs today + 12 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus12DaysExtDat_Click;
@@ -2467,7 +2415,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus12Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus12Days.ToolTipValues.Heading = "NEAs today + 12 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus12Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus12Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus12Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus12Days.Click += KryptonButtonDownloadNeaListTodayPlus12Days_Click;
@@ -2491,7 +2438,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Heading = "NEAs today + 13 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus13DaysExtJson_Click;
@@ -2515,7 +2461,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Heading = "NEAs today + 13 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus13DaysExtDat_Click;
@@ -2539,7 +2484,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus13Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus13Days.ToolTipValues.Heading = "NEAs today + 13 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus13Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus13Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus13Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus13Days.Click += KryptonButtonDownloadNeaListTodayPlus13Days_Click;
@@ -2563,7 +2507,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Heading = "NEAs today + 14 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus14DaysExtJson_Click;
@@ -2587,7 +2530,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Heading = "NEAs today + 14 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus14DaysExtDat_Click;
@@ -2611,7 +2553,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus14Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus14Days.ToolTipValues.Heading = "NEAs today + 14 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus14Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus14Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus14Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus14Days.Click += KryptonButtonDownloadNeaListTodayPlus14Days_Click;
@@ -2635,7 +2576,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Heading = "NEAs today + 15 days as .EXTENDED.JSON.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus15DaysExtJson_Click;
@@ -3310,7 +3250,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Heading = "NEAs today + 15 days as .EXTENDED.DAT.GZ file";
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
 		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus15DaysExtDat_Click;
@@ -3334,7 +3273,6 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus15Days.ToolTipValues.EnableToolTips = true;
 		kryptonButtonDownloadNeaListTodayPlus15Days.ToolTipValues.Heading = "NEAs today + 15 days as .TXT file";
 		kryptonButtonDownloadNeaListTodayPlus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus15Days.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonDownloadNeaListTodayPlus15Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
 		kryptonButtonDownloadNeaListTodayPlus15Days.Values.Text = "Download .TXT";
 		kryptonButtonDownloadNeaListTodayPlus15Days.Click += KryptonButtonDownloadNeaListTodayPlus15Days_Click;
@@ -3434,41 +3372,7 @@ partial class NeaListDownloadForm
 		// 
 		// kryptonManager
 		// 
-		kryptonManager.GlobalPaletteMode = Krypton.Toolkit.PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
-		// 
-		// contextMenuShowControlsInStatusBar
-		// 
-		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
-		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
-		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
-		contextMenuShowControlsInStatusBar.TabStop = true;
-		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
-		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
-		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
-		// 
-		// menuItemShowInformationLabel
-		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
 		// 
 		// NeaListDownloadForm
 		// 
@@ -3478,12 +3382,8 @@ partial class NeaListDownloadForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(731, 857);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "NeaListDownloadForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;
@@ -3499,12 +3399,12 @@ partial class NeaListDownloadForm
 		toolStripContainer.PerformLayout();
 		kryptonStatusStrip.ResumeLayout(false);
 		kryptonStatusStrip.PerformLayout();
+		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		tableLayoutPanel.ResumeLayout(false);
 		tableLayoutPanel.PerformLayout();
 		kryptonToolStrip.ResumeLayout(false);
 		kryptonToolStrip.PerformLayout();
 		contextMenuStripBulkDownloads.ResumeLayout(false);
-		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 

@@ -27,13 +27,21 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class AcknowledgementsForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the application to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
+	#endregion
+
+	#region Protectec override properties
+
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -50,7 +58,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Gets a short debugger display string for this instance.</summary>
 	/// <remarks>This property is used to provide a visual representation of the object in the debugger.</remarks>
@@ -102,7 +110,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to open the Minor Planet Center website.</remarks>
-	private void KryptonButtonOpenWebsiteMpc_Click(object sender, EventArgs e)
+	private void ButtonOpenWebsiteMpc_Click(object sender, EventArgs e)
 	{
 		string website = "https://minorplanetcenter.net/";
 		logger.Info(message: $"Opening Minor Planet Center website: {website}");
@@ -118,7 +126,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to open the International Astronomical Union website.</remarks>
-	private void KryptonButtonOpenWebsiteIau_Click(object sender, EventArgs e)
+	private void ButtonOpenWebsiteIau_Click(object sender, EventArgs e)
 	{
 		string website = "https://www.iau.org/";
 		logger.Info(message: $"Opening International Astronomical Union website: {website}");
@@ -134,7 +142,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to open the Smithsonian Astrophysical Observatory website.</remarks>
-	private void KryptonButtonOpenWebsiteSao_Click(object sender, EventArgs e)
+	private void ButtonOpenWebsiteSao_Click(object sender, EventArgs e)
 	{
 		string website = "https://www.cfa.harvard.edu/sao/";
 		logger.Info(message: $"Opening Smithsonian Astrophysical Observatory website: {website}");
@@ -149,7 +157,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -157,7 +165,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}

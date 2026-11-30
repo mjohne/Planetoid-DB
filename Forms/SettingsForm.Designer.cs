@@ -101,42 +101,51 @@ namespace Planetoid_DB;
 		toolStripContainerSettings = new ToolStripContainer();
 		kryptonPanelMain = new KryptonPanel();
 		kryptonStatusStrip = new KryptonStatusStrip();
-		labelInformation = new ToolStripStatusLabel();
-		kryptonManager = new KryptonManager(components);
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		labelInformation = new ToolStripStatusLabel();
+		kryptonManager = new KryptonManager(components);
 		tabControlSettings.SuspendLayout();
 		tabPageGeneral.SuspendLayout();
 		((ISupportInitialize)groupBoxApplicationBehavior).BeginInit();
 		((ISupportInitialize)groupBoxApplicationBehavior.Panel).BeginInit();
 		groupBoxApplicationBehavior.Panel.SuspendLayout();
+		groupBoxApplicationBehavior.SuspendLayout();
 		((ISupportInitialize)groupBoxInteraction).BeginInit();
 		((ISupportInitialize)groupBoxInteraction.Panel).BeginInit();
 		groupBoxInteraction.Panel.SuspendLayout();
+		groupBoxInteraction.SuspendLayout();
 		tabPageNavigator.SuspendLayout();
 		((ISupportInitialize)groupBoxStartingPosition).BeginInit();
 		((ISupportInitialize)groupBoxStartingPosition.Panel).BeginInit();
 		groupBoxStartingPosition.Panel.SuspendLayout();
+		groupBoxStartingPosition.SuspendLayout();
 		((ISupportInitialize)groupBoxNavigationStep).BeginInit();
 		((ISupportInitialize)groupBoxNavigationStep.Panel).BeginInit();
 		groupBoxNavigationStep.Panel.SuspendLayout();
+		groupBoxNavigationStep.SuspendLayout();
 		tabPageDatabaseUpdate.SuspendLayout();
 		((ISupportInitialize)groupBoxStartupUpdate).BeginInit();
 		((ISupportInitialize)groupBoxStartupUpdate.Panel).BeginInit();
 		groupBoxStartupUpdate.Panel.SuspendLayout();
+		groupBoxStartupUpdate.SuspendLayout();
 		((ISupportInitialize)groupBoxBackgroundUpdate).BeginInit();
 		((ISupportInitialize)groupBoxBackgroundUpdate.Panel).BeginInit();
 		groupBoxBackgroundUpdate.Panel.SuspendLayout();
+		groupBoxBackgroundUpdate.SuspendLayout();
 		((ISupportInitialize)groupBoxDownloadOptions).BeginInit();
 		((ISupportInitialize)groupBoxDownloadOptions.Panel).BeginInit();
 		groupBoxDownloadOptions.Panel.SuspendLayout();
+		groupBoxDownloadOptions.SuspendLayout();
 		tabPageAppearance.SuspendLayout();
 		((ISupportInitialize)groupBoxTheme).BeginInit();
 		((ISupportInitialize)groupBoxTheme.Panel).BeginInit();
 		groupBoxTheme.Panel.SuspendLayout();
+		groupBoxTheme.SuspendLayout();
 		((ISupportInitialize)groupBoxIconSet).BeginInit();
 		((ISupportInitialize)groupBoxIconSet.Panel).BeginInit();
 		groupBoxIconSet.Panel.SuspendLayout();
+		groupBoxIconSet.SuspendLayout();
 		kryptonToolStripIcons.SuspendLayout();
 		toolStripContainerSettings.ContentPanel.SuspendLayout();
 		toolStripContainerSettings.TopToolStripPanel.SuspendLayout();
@@ -181,7 +190,7 @@ namespace Planetoid_DB;
 		groupBoxApplicationBehavior.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxApplicationBehavior.Location = new Point(5, 4);
 		// 
-		// 
+		// groupBoxApplicationBehavior.Panel
 		// 
 		groupBoxApplicationBehavior.Panel.Controls.Add(checkBoxStayAlwaysOnTop);
 		groupBoxApplicationBehavior.Panel.Controls.Add(checkBoxShowSplashScreen);
@@ -246,7 +255,7 @@ namespace Planetoid_DB;
 		groupBoxInteraction.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxInteraction.Location = new Point(5, 130);
 		// 
-		// 
+		// groupBoxInteraction.Panel
 		// 
 		groupBoxInteraction.Panel.Controls.Add(checkBoxCopyToClipboardOnDoubleClick);
 		groupBoxInteraction.Panel.Controls.Add(checkBoxLinkToTerminology);
@@ -306,7 +315,7 @@ namespace Planetoid_DB;
 		groupBoxStartingPosition.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxStartingPosition.Location = new Point(5, 4);
 		// 
-		// 
+		// groupBoxStartingPosition.Panel
 		// 
 		groupBoxStartingPosition.Panel.Controls.Add(radioButtonStartFirst);
 		groupBoxStartingPosition.Panel.Controls.Add(radioButtonStartLast);
@@ -418,7 +427,6 @@ namespace Planetoid_DB;
 		numericUpDownStartSpecificItem.AccessibleName = "Start item index";
 		numericUpDownStartSpecificItem.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownStartSpecificItem.Enabled = false;
-		numericUpDownStartSpecificItem.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownStartSpecificItem.Location = new Point(115, 138);
 		numericUpDownStartSpecificItem.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
 		numericUpDownStartSpecificItem.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
@@ -437,7 +445,7 @@ namespace Planetoid_DB;
 		groupBoxNavigationStep.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxNavigationStep.Location = new Point(5, 210);
 		// 
-		// 
+		// groupBoxNavigationStep.Panel
 		// 
 		groupBoxNavigationStep.Panel.Controls.Add(labelStepSize);
 		groupBoxNavigationStep.Panel.Controls.Add(numericUpDownStepSize);
@@ -461,7 +469,6 @@ namespace Planetoid_DB;
 		numericUpDownStepSize.AccessibleDescription = "Number of records to skip per navigation step button press";
 		numericUpDownStepSize.AccessibleName = "Navigation step size";
 		numericUpDownStepSize.AccessibleRole = AccessibleRole.SpinButton;
-		numericUpDownStepSize.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownStepSize.Location = new Point(115, 3);
 		numericUpDownStepSize.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
 		numericUpDownStepSize.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
@@ -493,7 +500,7 @@ namespace Planetoid_DB;
 		groupBoxStartupUpdate.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxStartupUpdate.Location = new Point(5, 4);
 		// 
-		// 
+		// groupBoxStartupUpdate.Panel
 		// 
 		groupBoxStartupUpdate.Panel.Controls.Add(checkBoxCheckUpdateOnStartup);
 		groupBoxStartupUpdate.Panel.Controls.Add(checkBoxAutoDownloadOnStartup);
@@ -558,7 +565,7 @@ namespace Planetoid_DB;
 		groupBoxBackgroundUpdate.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxBackgroundUpdate.Location = new Point(5, 125);
 		// 
-		// 
+		// groupBoxBackgroundUpdate.Panel
 		// 
 		groupBoxBackgroundUpdate.Panel.Controls.Add(checkBoxCheckUpdateInBackground);
 		groupBoxBackgroundUpdate.Panel.Controls.Add(checkBoxAutoDownloadInBackground);
@@ -623,7 +630,7 @@ namespace Planetoid_DB;
 		groupBoxDownloadOptions.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxDownloadOptions.Location = new Point(5, 246);
 		// 
-		// 
+		// groupBoxDownloadOptions.Panel
 		// 
 		groupBoxDownloadOptions.Panel.Controls.Add(labelDownloadTimeout);
 		groupBoxDownloadOptions.Panel.Controls.Add(numericUpDownDownloadTimeout);
@@ -649,7 +656,6 @@ namespace Planetoid_DB;
 		numericUpDownDownloadTimeout.AccessibleDescription = "Maximum time in seconds to wait for a database download to complete";
 		numericUpDownDownloadTimeout.AccessibleName = "Download timeout";
 		numericUpDownDownloadTimeout.AccessibleRole = AccessibleRole.SpinButton;
-		numericUpDownDownloadTimeout.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownDownloadTimeout.Location = new Point(210, 3);
 		numericUpDownDownloadTimeout.Maximum = new decimal(new int[] { 3600, 0, 0, 0 });
 		numericUpDownDownloadTimeout.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
@@ -676,10 +682,8 @@ namespace Planetoid_DB;
 		numericUpDownMaxRetries.AccessibleDescription = "Maximum number of times a failed database download is retried";
 		numericUpDownMaxRetries.AccessibleName = "Maximum download retries";
 		numericUpDownMaxRetries.AccessibleRole = AccessibleRole.SpinButton;
-		numericUpDownMaxRetries.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaxRetries.Location = new Point(210, 30);
 		numericUpDownMaxRetries.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
-		numericUpDownMaxRetries.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaxRetries.Name = "numericUpDownMaxRetries";
 		numericUpDownMaxRetries.Size = new Size(100, 22);
 		numericUpDownMaxRetries.TabIndex = 3;
@@ -707,7 +711,7 @@ namespace Planetoid_DB;
 		groupBoxTheme.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxTheme.Location = new Point(5, 4);
 		// 
-		// 
+		// groupBoxTheme.Panel
 		// 
 		groupBoxTheme.Panel.Controls.Add(labelTheme);
 		groupBoxTheme.Panel.Controls.Add(comboBoxTheme);
@@ -749,7 +753,7 @@ namespace Planetoid_DB;
 		groupBoxIconSet.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		groupBoxIconSet.Location = new Point(5, 75);
 		// 
-		// 
+		// groupBoxIconSet.Panel
 		// 
 		groupBoxIconSet.Panel.Controls.Add(radioButtonIconsFatcow);
 		groupBoxIconSet.Panel.Controls.Add(radioButtonIconsSilk);
@@ -926,7 +930,6 @@ namespace Planetoid_DB;
 		kryptonStatusStrip.Location = new Point(0, 428);
 		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(620, 22);
@@ -934,23 +937,6 @@ namespace Planetoid_DB;
 		kryptonStatusStrip.TabIndex = 1;
 		kryptonStatusStrip.TabStop = true;
 		kryptonStatusStrip.Text = "Status bar";
-		// 
-		// labelInformation
-		// 
-		labelInformation.AccessibleDescription = "Shows information about the focused control";
-		labelInformation.AccessibleName = "Information";
-		labelInformation.AccessibleRole = AccessibleRole.StaticText;
-		labelInformation.AutoToolTip = true;
-		labelInformation.Image = FatcowIcons16px.fatcow_lightbulb_16px;
-		labelInformation.Name = "labelInformation";
-		labelInformation.Size = new Size(144, 17);
-		labelInformation.Text = "some information here";
-		// 
-		// kryptonManager
-		// 
-		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -961,7 +947,7 @@ namespace Planetoid_DB;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
 		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
@@ -984,6 +970,21 @@ namespace Planetoid_DB;
 		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
 		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
+		// labelInformation
+		// 
+		labelInformation.AccessibleDescription = "Shows information about the focused control";
+		labelInformation.AccessibleName = "Information";
+		labelInformation.AccessibleRole = AccessibleRole.StaticText;
+		labelInformation.AutoToolTip = true;
+		labelInformation.Image = FatcowIcons16px.fatcow_lightbulb_16px;
+		labelInformation.Name = "labelInformation";
+		labelInformation.Size = new Size(144, 17);
+		labelInformation.Text = "some information here";
+		// 
+		// kryptonManager
+		// 
+		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
+		// 
 		// SettingsForm
 		// 
 		AccessibleDescription = "Configure application settings including window behavior, navigation preferences, database update options, and visual appearance.";
@@ -992,14 +993,10 @@ namespace Planetoid_DB;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(620, 450);
-		ControlBox = false;
 		Controls.Add(kryptonStatusStrip);
 		Controls.Add(toolStripContainerSettings);
-		FormBorderStyle = FormBorderStyle.FixedToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "SettingsForm";
 		StartPosition = FormStartPosition.CenterScreen;
 		Text = "Settings";
@@ -1011,41 +1008,50 @@ namespace Planetoid_DB;
 		groupBoxApplicationBehavior.Panel.ResumeLayout(false);
 		groupBoxApplicationBehavior.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxApplicationBehavior).EndInit();
+		groupBoxApplicationBehavior.ResumeLayout(false);
 		((ISupportInitialize)groupBoxInteraction.Panel).EndInit();
 		groupBoxInteraction.Panel.ResumeLayout(false);
 		groupBoxInteraction.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxInteraction).EndInit();
+		groupBoxInteraction.ResumeLayout(false);
 		tabPageNavigator.ResumeLayout(false);
 		((ISupportInitialize)groupBoxStartingPosition.Panel).EndInit();
 		groupBoxStartingPosition.Panel.ResumeLayout(false);
 		groupBoxStartingPosition.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxStartingPosition).EndInit();
+		groupBoxStartingPosition.ResumeLayout(false);
 		((ISupportInitialize)groupBoxNavigationStep.Panel).EndInit();
 		groupBoxNavigationStep.Panel.ResumeLayout(false);
 		groupBoxNavigationStep.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxNavigationStep).EndInit();
+		groupBoxNavigationStep.ResumeLayout(false);
 		tabPageDatabaseUpdate.ResumeLayout(false);
 		((ISupportInitialize)groupBoxStartupUpdate.Panel).EndInit();
 		groupBoxStartupUpdate.Panel.ResumeLayout(false);
 		groupBoxStartupUpdate.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxStartupUpdate).EndInit();
+		groupBoxStartupUpdate.ResumeLayout(false);
 		((ISupportInitialize)groupBoxBackgroundUpdate.Panel).EndInit();
 		groupBoxBackgroundUpdate.Panel.ResumeLayout(false);
 		groupBoxBackgroundUpdate.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxBackgroundUpdate).EndInit();
+		groupBoxBackgroundUpdate.ResumeLayout(false);
 		((ISupportInitialize)groupBoxDownloadOptions.Panel).EndInit();
 		groupBoxDownloadOptions.Panel.ResumeLayout(false);
 		groupBoxDownloadOptions.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxDownloadOptions).EndInit();
+		groupBoxDownloadOptions.ResumeLayout(false);
 		tabPageAppearance.ResumeLayout(false);
 		((ISupportInitialize)groupBoxTheme.Panel).EndInit();
 		groupBoxTheme.Panel.ResumeLayout(false);
 		groupBoxTheme.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxTheme).EndInit();
+		groupBoxTheme.ResumeLayout(false);
 		((ISupportInitialize)groupBoxIconSet.Panel).EndInit();
 		groupBoxIconSet.Panel.ResumeLayout(false);
 		groupBoxIconSet.Panel.PerformLayout();
 		((ISupportInitialize)groupBoxIconSet).EndInit();
+		groupBoxIconSet.ResumeLayout(false);
 		kryptonToolStripIcons.ResumeLayout(false);
 		kryptonToolStripIcons.PerformLayout();
 		toolStripContainerSettings.ContentPanel.ResumeLayout(false);

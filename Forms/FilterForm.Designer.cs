@@ -105,6 +105,8 @@ partial class FilterForm
 		buttonResetOrbitalEccentricity = new KryptonButton();
 		labelHeaderElement = new KryptonLabel();
 		kryptonStatusStrip = new KryptonStatusStrip();
+		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
+		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonManager = new KryptonManager(components);
 		toolStripContainer = new ToolStripContainer();
@@ -112,21 +114,19 @@ partial class FilterForm
 		toolStripButtonApply = new ToolStripButton();
 		toolStripButtonCancel = new ToolStripButton();
 		toolStripButtonReset = new ToolStripButton();
-		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		((ISupportInitialize)kryptonPanelMain).BeginInit();
 		kryptonPanelMain.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
 		kryptonStatusStrip.SuspendLayout();
+		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
 		kryptonToolStrip.SuspendLayout();
-		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
-		// panelMain
+		// kryptonPanelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the data";
 		kryptonPanelMain.AccessibleName = "Panel";
@@ -135,7 +135,7 @@ partial class FilterForm
 		kryptonPanelMain.Controls.Add(tableLayoutPanel);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
+		kryptonPanelMain.Name = "kryptonPanelMain";
 		kryptonPanelMain.Size = new Size(514, 290);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
@@ -307,7 +307,6 @@ partial class FilterForm
 		buttonResetRmsResidual.ToolTipValues.EnableToolTips = true;
 		buttonResetRmsResidual.ToolTipValues.Heading = "Reset the minimum and maximum of ";
 		buttonResetRmsResidual.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetRmsResidual.Values.DropDownArrowColor = Color.Empty;
 		buttonResetRmsResidual.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetRmsResidual.Values.Text = "";
 		buttonResetRmsResidual.Click += ButtonResetRmsResidual_Click;
@@ -331,7 +330,6 @@ partial class FilterForm
 		buttonResetNumberOfObservations.ToolTipValues.EnableToolTips = true;
 		buttonResetNumberOfObservations.ToolTipValues.Heading = "Reset the minimum and maximum of number of observations";
 		buttonResetNumberOfObservations.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetNumberOfObservations.Values.DropDownArrowColor = Color.Empty;
 		buttonResetNumberOfObservations.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetNumberOfObservations.Values.Text = "";
 		buttonResetNumberOfObservations.Click += ButtonResetNumberOfObservations_Click;
@@ -355,7 +353,6 @@ partial class FilterForm
 		buttonNumberOfOppositions.ToolTipValues.EnableToolTips = true;
 		buttonNumberOfOppositions.ToolTipValues.Heading = "Reset the minimum and maximum of number of oppositions";
 		buttonNumberOfOppositions.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonNumberOfOppositions.Values.DropDownArrowColor = Color.Empty;
 		buttonNumberOfOppositions.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonNumberOfOppositions.Values.Text = "";
 		buttonNumberOfOppositions.Click += ButtonNumberOfOppositions_Click;
@@ -379,7 +376,6 @@ partial class FilterForm
 		buttonResetSlopeParameter.ToolTipValues.EnableToolTips = true;
 		buttonResetSlopeParameter.ToolTipValues.Heading = "Reset the minimum and maximum of slope parameter";
 		buttonResetSlopeParameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetSlopeParameter.Values.DropDownArrowColor = Color.Empty;
 		buttonResetSlopeParameter.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetSlopeParameter.Values.Text = "";
 		buttonResetSlopeParameter.Click += ButtonResetSlopeParameter_Click;
@@ -403,7 +399,6 @@ partial class FilterForm
 		buttonResetAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
 		buttonResetAbsoluteMagnitude.ToolTipValues.Heading = "Reset the minimum and maximum of absolute magnitude";
 		buttonResetAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetAbsoluteMagnitude.Values.DropDownArrowColor = Color.Empty;
 		buttonResetAbsoluteMagnitude.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetAbsoluteMagnitude.Values.Text = "";
 		buttonResetAbsoluteMagnitude.Click += ButtonResetAbsoluteMagnitude_Click;
@@ -427,7 +422,6 @@ partial class FilterForm
 		buttonResetSemiMajorAxis.ToolTipValues.EnableToolTips = true;
 		buttonResetSemiMajorAxis.ToolTipValues.Heading = "Reset the minimum and maximum of semi-major axis";
 		buttonResetSemiMajorAxis.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetSemiMajorAxis.Values.DropDownArrowColor = Color.Empty;
 		buttonResetSemiMajorAxis.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetSemiMajorAxis.Values.Text = "";
 		buttonResetSemiMajorAxis.Click += ButtonResetSemiMajorAxis_Click;
@@ -451,7 +445,6 @@ partial class FilterForm
 		buttonResetMeanDailyMotion.ToolTipValues.EnableToolTips = true;
 		buttonResetMeanDailyMotion.ToolTipValues.Heading = "Reset the minimum and maximum of mean daily motion";
 		buttonResetMeanDailyMotion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetMeanDailyMotion.Values.DropDownArrowColor = Color.Empty;
 		buttonResetMeanDailyMotion.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetMeanDailyMotion.Values.Text = "";
 		buttonResetMeanDailyMotion.Click += ButtonResetMeanDailyMotion_Click;
@@ -475,7 +468,6 @@ partial class FilterForm
 		buttonResetLongitudeOfTheAscendingNode.ToolTipValues.EnableToolTips = true;
 		buttonResetLongitudeOfTheAscendingNode.ToolTipValues.Heading = "Reset the minimum and maximum of longitude of the ascending node";
 		buttonResetLongitudeOfTheAscendingNode.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetLongitudeOfTheAscendingNode.Values.DropDownArrowColor = Color.Empty;
 		buttonResetLongitudeOfTheAscendingNode.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetLongitudeOfTheAscendingNode.Values.Text = "";
 		buttonResetLongitudeOfTheAscendingNode.Click += ButtonResetLongitudeOfTheAscendingNode_Click;
@@ -499,7 +491,6 @@ partial class FilterForm
 		buttonResetArgumentOfThePerihelion.ToolTipValues.EnableToolTips = true;
 		buttonResetArgumentOfThePerihelion.ToolTipValues.Heading = "Reset the minimum and maximum of argument of the perihelion";
 		buttonResetArgumentOfThePerihelion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetArgumentOfThePerihelion.Values.DropDownArrowColor = Color.Empty;
 		buttonResetArgumentOfThePerihelion.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetArgumentOfThePerihelion.Values.Text = "";
 		buttonResetArgumentOfThePerihelion.Click += ButtonResetArgumentOfThePerihelion_Click;
@@ -523,7 +514,6 @@ partial class FilterForm
 		buttonResetMeanAnomalyAtTheEpoch.ToolTipValues.EnableToolTips = true;
 		buttonResetMeanAnomalyAtTheEpoch.ToolTipValues.Heading = "Reset the minimum and maximum of mean anomaly at the epoch";
 		buttonResetMeanAnomalyAtTheEpoch.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetMeanAnomalyAtTheEpoch.Values.DropDownArrowColor = Color.Empty;
 		buttonResetMeanAnomalyAtTheEpoch.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetMeanAnomalyAtTheEpoch.Values.Text = "";
 		buttonResetMeanAnomalyAtTheEpoch.Click += ButtonResetMeanAnomalyAtTheEpoch_Click;
@@ -540,20 +530,16 @@ partial class FilterForm
 		numericUpDownMaximumRmsResidual.AllowDecimals = true;
 		numericUpDownMaximumRmsResidual.DecimalPlaces = 8;
 		numericUpDownMaximumRmsResidual.Dock = DockStyle.Fill;
-		numericUpDownMaximumRmsResidual.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumRmsResidual.Location = new Point(340, 262);
 		numericUpDownMaximumRmsResidual.Margin = new Padding(0);
-		numericUpDownMaximumRmsResidual.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumRmsResidual.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumRmsResidual.Name = "numericUpDownMaximumRmsResidual";
-		numericUpDownMaximumRmsResidual.Size = new Size(100, 22);
+		numericUpDownMaximumRmsResidual.Size = new Size(100, 28);
 		numericUpDownMaximumRmsResidual.TabIndex = 50;
 		numericUpDownMaximumRmsResidual.ThousandsSeparator = true;
 		numericUpDownMaximumRmsResidual.ToolTipValues.Description = "Shows the maximum of r.m.s. residual.";
 		numericUpDownMaximumRmsResidual.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumRmsResidual.ToolTipValues.Heading = "Maximum of r.m.s. residual";
 		numericUpDownMaximumRmsResidual.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumRmsResidual.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumRmsResidual.ValueChanged += NumericUpDownMaximumRmsResidual_ValueChanged;
 		numericUpDownMaximumRmsResidual.Enter += Control_Enter;
 		numericUpDownMaximumRmsResidual.Leave += Control_Leave;
@@ -566,11 +552,8 @@ partial class FilterForm
 		numericUpDownMaximumNumberOfObservations.AccessibleName = "Maximum of number of observations";
 		numericUpDownMaximumNumberOfObservations.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMaximumNumberOfObservations.Dock = DockStyle.Fill;
-		numericUpDownMaximumNumberOfObservations.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumNumberOfObservations.Location = new Point(340, 240);
 		numericUpDownMaximumNumberOfObservations.Margin = new Padding(0);
-		numericUpDownMaximumNumberOfObservations.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumNumberOfObservations.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumNumberOfObservations.Name = "numericUpDownMaximumNumberOfObservations";
 		numericUpDownMaximumNumberOfObservations.Size = new Size(100, 22);
 		numericUpDownMaximumNumberOfObservations.TabIndex = 46;
@@ -579,7 +562,6 @@ partial class FilterForm
 		numericUpDownMaximumNumberOfObservations.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumNumberOfObservations.ToolTipValues.Heading = "Maximum of number of observations";
 		numericUpDownMaximumNumberOfObservations.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumNumberOfObservations.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumNumberOfObservations.ValueChanged += NumericUpDownMaximumNumberOfObservations_ValueChanged;
 		numericUpDownMaximumNumberOfObservations.Enter += Control_Enter;
 		numericUpDownMaximumNumberOfObservations.Leave += Control_Leave;
@@ -592,11 +574,8 @@ partial class FilterForm
 		numericUpDownMaximumNumberOfOppositions.AccessibleName = "Maximum of number of oppositions";
 		numericUpDownMaximumNumberOfOppositions.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMaximumNumberOfOppositions.Dock = DockStyle.Fill;
-		numericUpDownMaximumNumberOfOppositions.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumNumberOfOppositions.Location = new Point(340, 218);
 		numericUpDownMaximumNumberOfOppositions.Margin = new Padding(0);
-		numericUpDownMaximumNumberOfOppositions.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumNumberOfOppositions.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumNumberOfOppositions.Name = "numericUpDownMaximumNumberOfOppositions";
 		numericUpDownMaximumNumberOfOppositions.Size = new Size(100, 22);
 		numericUpDownMaximumNumberOfOppositions.TabIndex = 42;
@@ -605,7 +584,6 @@ partial class FilterForm
 		numericUpDownMaximumNumberOfOppositions.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumNumberOfOppositions.ToolTipValues.Heading = "Maximum of number of oppositions";
 		numericUpDownMaximumNumberOfOppositions.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumNumberOfOppositions.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumNumberOfOppositions.ValueChanged += NumericUpDownMaximumNumberOfOppositions_ValueChanged;
 		numericUpDownMaximumNumberOfOppositions.Enter += Control_Enter;
 		numericUpDownMaximumNumberOfOppositions.Leave += Control_Leave;
@@ -620,11 +598,8 @@ partial class FilterForm
 		numericUpDownMaximumSlopeParameter.AllowDecimals = true;
 		numericUpDownMaximumSlopeParameter.DecimalPlaces = 8;
 		numericUpDownMaximumSlopeParameter.Dock = DockStyle.Fill;
-		numericUpDownMaximumSlopeParameter.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumSlopeParameter.Location = new Point(340, 196);
 		numericUpDownMaximumSlopeParameter.Margin = new Padding(0);
-		numericUpDownMaximumSlopeParameter.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumSlopeParameter.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumSlopeParameter.Name = "numericUpDownMaximumSlopeParameter";
 		numericUpDownMaximumSlopeParameter.Size = new Size(100, 22);
 		numericUpDownMaximumSlopeParameter.TabIndex = 38;
@@ -633,7 +608,6 @@ partial class FilterForm
 		numericUpDownMaximumSlopeParameter.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumSlopeParameter.ToolTipValues.Heading = "Maximum of slope parameter";
 		numericUpDownMaximumSlopeParameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumSlopeParameter.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumSlopeParameter.ValueChanged += NumericUpDownMaximumSlopeParameter_ValueChanged;
 		numericUpDownMaximumSlopeParameter.Enter += Control_Enter;
 		numericUpDownMaximumSlopeParameter.Leave += Control_Leave;
@@ -648,11 +622,8 @@ partial class FilterForm
 		numericUpDownMaximumAbsoluteMagnitude.AllowDecimals = true;
 		numericUpDownMaximumAbsoluteMagnitude.DecimalPlaces = 8;
 		numericUpDownMaximumAbsoluteMagnitude.Dock = DockStyle.Fill;
-		numericUpDownMaximumAbsoluteMagnitude.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumAbsoluteMagnitude.Location = new Point(340, 174);
 		numericUpDownMaximumAbsoluteMagnitude.Margin = new Padding(0);
-		numericUpDownMaximumAbsoluteMagnitude.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumAbsoluteMagnitude.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumAbsoluteMagnitude.Name = "numericUpDownMaximumAbsoluteMagnitude";
 		numericUpDownMaximumAbsoluteMagnitude.Size = new Size(100, 22);
 		numericUpDownMaximumAbsoluteMagnitude.TabIndex = 34;
@@ -661,7 +632,6 @@ partial class FilterForm
 		numericUpDownMaximumAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumAbsoluteMagnitude.ToolTipValues.Heading = "Maximum of absolute magnitude";
 		numericUpDownMaximumAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumAbsoluteMagnitude.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumAbsoluteMagnitude.ValueChanged += NumericUpDownMaximumAbsoluteMagnitude_ValueChanged;
 		numericUpDownMaximumAbsoluteMagnitude.Enter += Control_Enter;
 		numericUpDownMaximumAbsoluteMagnitude.Leave += Control_Leave;
@@ -676,11 +646,8 @@ partial class FilterForm
 		numericUpDownMaximumSemiMajorAxis.AllowDecimals = true;
 		numericUpDownMaximumSemiMajorAxis.DecimalPlaces = 8;
 		numericUpDownMaximumSemiMajorAxis.Dock = DockStyle.Fill;
-		numericUpDownMaximumSemiMajorAxis.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumSemiMajorAxis.Location = new Point(340, 152);
 		numericUpDownMaximumSemiMajorAxis.Margin = new Padding(0);
-		numericUpDownMaximumSemiMajorAxis.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumSemiMajorAxis.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumSemiMajorAxis.Name = "numericUpDownMaximumSemiMajorAxis";
 		numericUpDownMaximumSemiMajorAxis.Size = new Size(100, 22);
 		numericUpDownMaximumSemiMajorAxis.TabIndex = 30;
@@ -689,7 +656,6 @@ partial class FilterForm
 		numericUpDownMaximumSemiMajorAxis.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumSemiMajorAxis.ToolTipValues.Heading = "Maximum of semi-major axis";
 		numericUpDownMaximumSemiMajorAxis.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumSemiMajorAxis.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumSemiMajorAxis.ValueChanged += NumericUpDownMaximumSemiMajorAxis_ValueChanged;
 		numericUpDownMaximumSemiMajorAxis.Enter += Control_Enter;
 		numericUpDownMaximumSemiMajorAxis.Leave += Control_Leave;
@@ -704,11 +670,8 @@ partial class FilterForm
 		numericUpDownMaximumMeanDailyMotion.AllowDecimals = true;
 		numericUpDownMaximumMeanDailyMotion.DecimalPlaces = 8;
 		numericUpDownMaximumMeanDailyMotion.Dock = DockStyle.Fill;
-		numericUpDownMaximumMeanDailyMotion.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumMeanDailyMotion.Location = new Point(340, 130);
 		numericUpDownMaximumMeanDailyMotion.Margin = new Padding(0);
-		numericUpDownMaximumMeanDailyMotion.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumMeanDailyMotion.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumMeanDailyMotion.Name = "numericUpDownMaximumMeanDailyMotion";
 		numericUpDownMaximumMeanDailyMotion.Size = new Size(100, 22);
 		numericUpDownMaximumMeanDailyMotion.TabIndex = 26;
@@ -717,7 +680,6 @@ partial class FilterForm
 		numericUpDownMaximumMeanDailyMotion.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumMeanDailyMotion.ToolTipValues.Heading = "Maximum of mean daily motion";
 		numericUpDownMaximumMeanDailyMotion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumMeanDailyMotion.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumMeanDailyMotion.ValueChanged += NumericUpDownMaximumMeanDailyMotion_ValueChanged;
 		numericUpDownMaximumMeanDailyMotion.Enter += Control_Enter;
 		numericUpDownMaximumMeanDailyMotion.Leave += Control_Leave;
@@ -732,11 +694,8 @@ partial class FilterForm
 		numericUpDownMaximumOrbitalEccentricity.AllowDecimals = true;
 		numericUpDownMaximumOrbitalEccentricity.DecimalPlaces = 8;
 		numericUpDownMaximumOrbitalEccentricity.Dock = DockStyle.Fill;
-		numericUpDownMaximumOrbitalEccentricity.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumOrbitalEccentricity.Location = new Point(340, 108);
 		numericUpDownMaximumOrbitalEccentricity.Margin = new Padding(0);
-		numericUpDownMaximumOrbitalEccentricity.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumOrbitalEccentricity.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumOrbitalEccentricity.Name = "numericUpDownMaximumOrbitalEccentricity";
 		numericUpDownMaximumOrbitalEccentricity.Size = new Size(100, 22);
 		numericUpDownMaximumOrbitalEccentricity.TabIndex = 22;
@@ -745,7 +704,6 @@ partial class FilterForm
 		numericUpDownMaximumOrbitalEccentricity.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumOrbitalEccentricity.ToolTipValues.Heading = "Maximum of orbital eccentricity";
 		numericUpDownMaximumOrbitalEccentricity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumOrbitalEccentricity.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumOrbitalEccentricity.ValueChanged += NumericUpDownMaximumOrbitalEccentricity_ValueChanged;
 		numericUpDownMaximumOrbitalEccentricity.Enter += Control_Enter;
 		numericUpDownMaximumOrbitalEccentricity.Leave += Control_Leave;
@@ -760,11 +718,8 @@ partial class FilterForm
 		numericUpDownMaximumInclination.AllowDecimals = true;
 		numericUpDownMaximumInclination.DecimalPlaces = 8;
 		numericUpDownMaximumInclination.Dock = DockStyle.Fill;
-		numericUpDownMaximumInclination.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumInclination.Location = new Point(340, 86);
 		numericUpDownMaximumInclination.Margin = new Padding(0);
-		numericUpDownMaximumInclination.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumInclination.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumInclination.Name = "numericUpDownMaximumInclination";
 		numericUpDownMaximumInclination.Size = new Size(100, 22);
 		numericUpDownMaximumInclination.TabIndex = 18;
@@ -773,7 +728,6 @@ partial class FilterForm
 		numericUpDownMaximumInclination.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumInclination.ToolTipValues.Heading = "Maximum of inclination to the ecliptic";
 		numericUpDownMaximumInclination.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumInclination.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumInclination.ValueChanged += NumericUpDownMaximumInclination_ValueChanged;
 		numericUpDownMaximumInclination.Enter += Control_Enter;
 		numericUpDownMaximumInclination.Leave += Control_Leave;
@@ -788,11 +742,8 @@ partial class FilterForm
 		numericUpDownMaximumLongitudeOfTheAscendingNode.AllowDecimals = true;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.DecimalPlaces = 8;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Dock = DockStyle.Fill;
-		numericUpDownMaximumLongitudeOfTheAscendingNode.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Location = new Point(340, 64);
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Margin = new Padding(0);
-		numericUpDownMaximumLongitudeOfTheAscendingNode.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumLongitudeOfTheAscendingNode.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Name = "numericUpDownMaximumLongitudeOfTheAscendingNode";
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Size = new Size(100, 22);
 		numericUpDownMaximumLongitudeOfTheAscendingNode.TabIndex = 14;
@@ -801,7 +752,6 @@ partial class FilterForm
 		numericUpDownMaximumLongitudeOfTheAscendingNode.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.ToolTipValues.Heading = "Maximum of longitude of the ascending node";
 		numericUpDownMaximumLongitudeOfTheAscendingNode.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumLongitudeOfTheAscendingNode.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumLongitudeOfTheAscendingNode.ValueChanged += NumericUpDownMaximumLongitudeOfTheAscendingNode_ValueChanged;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Enter += Control_Enter;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Leave += Control_Leave;
@@ -816,11 +766,8 @@ partial class FilterForm
 		numericUpDownMaximumArgumentOfThePerihelion.AllowDecimals = true;
 		numericUpDownMaximumArgumentOfThePerihelion.DecimalPlaces = 8;
 		numericUpDownMaximumArgumentOfThePerihelion.Dock = DockStyle.Fill;
-		numericUpDownMaximumArgumentOfThePerihelion.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumArgumentOfThePerihelion.Location = new Point(340, 42);
 		numericUpDownMaximumArgumentOfThePerihelion.Margin = new Padding(0);
-		numericUpDownMaximumArgumentOfThePerihelion.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumArgumentOfThePerihelion.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumArgumentOfThePerihelion.Name = "numericUpDownMaximumArgumentOfThePerihelion";
 		numericUpDownMaximumArgumentOfThePerihelion.Size = new Size(100, 22);
 		numericUpDownMaximumArgumentOfThePerihelion.TabIndex = 10;
@@ -829,7 +776,6 @@ partial class FilterForm
 		numericUpDownMaximumArgumentOfThePerihelion.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumArgumentOfThePerihelion.ToolTipValues.Heading = "Maximum of argument of the perihelion";
 		numericUpDownMaximumArgumentOfThePerihelion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumArgumentOfThePerihelion.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumArgumentOfThePerihelion.ValueChanged += NumericUpDownMaximumArgumentOfThePerihelion_ValueChanged;
 		numericUpDownMaximumArgumentOfThePerihelion.Enter += Control_Enter;
 		numericUpDownMaximumArgumentOfThePerihelion.Leave += Control_Leave;
@@ -843,11 +789,8 @@ partial class FilterForm
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.AllowDecimals = true;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.DecimalPlaces = 8;
-		numericUpDownMaximumMeanAnomalyAtTheEpoch.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Location = new Point(340, 20);
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Margin = new Padding(0);
-		numericUpDownMaximumMeanAnomalyAtTheEpoch.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMaximumMeanAnomalyAtTheEpoch.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Name = "numericUpDownMaximumMeanAnomalyAtTheEpoch";
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Size = new Size(100, 22);
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.TabIndex = 6;
@@ -856,7 +799,6 @@ partial class FilterForm
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.ToolTipValues.Heading = "Maximum of mean anomaly at the epoch";
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumMeanAnomalyAtTheEpoch.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.ValueChanged += NumericUpDownMaximumMeanAnomalyAtTheEpoch_ValueChanged;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Enter += Control_Enter;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Leave += Control_Leave;
@@ -871,20 +813,16 @@ partial class FilterForm
 		numericUpDownMinimumRmsResidual.AllowDecimals = true;
 		numericUpDownMinimumRmsResidual.DecimalPlaces = 8;
 		numericUpDownMinimumRmsResidual.Dock = DockStyle.Fill;
-		numericUpDownMinimumRmsResidual.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumRmsResidual.Location = new Point(238, 262);
 		numericUpDownMinimumRmsResidual.Margin = new Padding(0);
-		numericUpDownMinimumRmsResidual.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumRmsResidual.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumRmsResidual.Name = "numericUpDownMinimumRmsResidual";
-		numericUpDownMinimumRmsResidual.Size = new Size(102, 22);
+		numericUpDownMinimumRmsResidual.Size = new Size(102, 28);
 		numericUpDownMinimumRmsResidual.TabIndex = 49;
 		numericUpDownMinimumRmsResidual.ThousandsSeparator = true;
 		numericUpDownMinimumRmsResidual.ToolTipValues.Description = "Shows the minimum of r.m.s. residual.";
 		numericUpDownMinimumRmsResidual.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumRmsResidual.ToolTipValues.Heading = "Minimum of r.m.s. residual";
 		numericUpDownMinimumRmsResidual.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumRmsResidual.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumRmsResidual.ValueChanged += NumericUpDownMinimumRmsResidual_ValueChanged;
 		numericUpDownMinimumRmsResidual.Enter += Control_Enter;
 		numericUpDownMinimumRmsResidual.Leave += Control_Leave;
@@ -897,11 +835,8 @@ partial class FilterForm
 		numericUpDownMinimumNumberOfObservations.AccessibleName = "Minimum of number of observations";
 		numericUpDownMinimumNumberOfObservations.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMinimumNumberOfObservations.Dock = DockStyle.Fill;
-		numericUpDownMinimumNumberOfObservations.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumNumberOfObservations.Location = new Point(238, 240);
 		numericUpDownMinimumNumberOfObservations.Margin = new Padding(0);
-		numericUpDownMinimumNumberOfObservations.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumNumberOfObservations.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumNumberOfObservations.Name = "numericUpDownMinimumNumberOfObservations";
 		numericUpDownMinimumNumberOfObservations.Size = new Size(102, 22);
 		numericUpDownMinimumNumberOfObservations.TabIndex = 45;
@@ -910,7 +845,6 @@ partial class FilterForm
 		numericUpDownMinimumNumberOfObservations.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumNumberOfObservations.ToolTipValues.Heading = "Minimum of number of observations";
 		numericUpDownMinimumNumberOfObservations.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumNumberOfObservations.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumNumberOfObservations.ValueChanged += NumericUpDownMinimumNumberOfObservations_ValueChanged;
 		numericUpDownMinimumNumberOfObservations.Enter += Control_Enter;
 		numericUpDownMinimumNumberOfObservations.Leave += Control_Leave;
@@ -923,11 +857,8 @@ partial class FilterForm
 		numericUpDownMinimumNumberOfOppositions.AccessibleName = "Minimum of number of oppositions";
 		numericUpDownMinimumNumberOfOppositions.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMinimumNumberOfOppositions.Dock = DockStyle.Fill;
-		numericUpDownMinimumNumberOfOppositions.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumNumberOfOppositions.Location = new Point(238, 218);
 		numericUpDownMinimumNumberOfOppositions.Margin = new Padding(0);
-		numericUpDownMinimumNumberOfOppositions.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumNumberOfOppositions.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumNumberOfOppositions.Name = "numericUpDownMinimumNumberOfOppositions";
 		numericUpDownMinimumNumberOfOppositions.Size = new Size(102, 22);
 		numericUpDownMinimumNumberOfOppositions.TabIndex = 41;
@@ -936,7 +867,6 @@ partial class FilterForm
 		numericUpDownMinimumNumberOfOppositions.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumNumberOfOppositions.ToolTipValues.Heading = "Minimum of number of oppositions";
 		numericUpDownMinimumNumberOfOppositions.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumNumberOfOppositions.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumNumberOfOppositions.ValueChanged += NumericUpDownMinimumNumberOfOppositions_ValueChanged;
 		numericUpDownMinimumNumberOfOppositions.Enter += Control_Enter;
 		numericUpDownMinimumNumberOfOppositions.Leave += Control_Leave;
@@ -951,11 +881,8 @@ partial class FilterForm
 		numericUpDownMinimumSlopeParameter.AllowDecimals = true;
 		numericUpDownMinimumSlopeParameter.DecimalPlaces = 8;
 		numericUpDownMinimumSlopeParameter.Dock = DockStyle.Fill;
-		numericUpDownMinimumSlopeParameter.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumSlopeParameter.Location = new Point(238, 196);
 		numericUpDownMinimumSlopeParameter.Margin = new Padding(0);
-		numericUpDownMinimumSlopeParameter.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumSlopeParameter.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumSlopeParameter.Name = "numericUpDownMinimumSlopeParameter";
 		numericUpDownMinimumSlopeParameter.Size = new Size(102, 22);
 		numericUpDownMinimumSlopeParameter.TabIndex = 37;
@@ -964,7 +891,6 @@ partial class FilterForm
 		numericUpDownMinimumSlopeParameter.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumSlopeParameter.ToolTipValues.Heading = "Minimum of slope parameter";
 		numericUpDownMinimumSlopeParameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumSlopeParameter.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumSlopeParameter.ValueChanged += NumericUpDownMinimumSlopeParameter_ValueChanged;
 		numericUpDownMinimumSlopeParameter.Enter += Control_Enter;
 		numericUpDownMinimumSlopeParameter.Leave += Control_Leave;
@@ -979,11 +905,8 @@ partial class FilterForm
 		numericUpDownMinimumAbsoluteMagnitude.AllowDecimals = true;
 		numericUpDownMinimumAbsoluteMagnitude.DecimalPlaces = 8;
 		numericUpDownMinimumAbsoluteMagnitude.Dock = DockStyle.Fill;
-		numericUpDownMinimumAbsoluteMagnitude.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumAbsoluteMagnitude.Location = new Point(238, 174);
 		numericUpDownMinimumAbsoluteMagnitude.Margin = new Padding(0);
-		numericUpDownMinimumAbsoluteMagnitude.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumAbsoluteMagnitude.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumAbsoluteMagnitude.Name = "numericUpDownMinimumAbsoluteMagnitude";
 		numericUpDownMinimumAbsoluteMagnitude.Size = new Size(102, 22);
 		numericUpDownMinimumAbsoluteMagnitude.TabIndex = 33;
@@ -992,7 +915,6 @@ partial class FilterForm
 		numericUpDownMinimumAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumAbsoluteMagnitude.ToolTipValues.Heading = "Minimum of absolute magnitude";
 		numericUpDownMinimumAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumAbsoluteMagnitude.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumAbsoluteMagnitude.ValueChanged += NumericUpDownMinimumAbsoluteMagnitude_ValueChanged;
 		numericUpDownMinimumAbsoluteMagnitude.Enter += Control_Enter;
 		numericUpDownMinimumAbsoluteMagnitude.Leave += Control_Leave;
@@ -1007,11 +929,8 @@ partial class FilterForm
 		numericUpDownMinimumSemiMajorAxis.AllowDecimals = true;
 		numericUpDownMinimumSemiMajorAxis.DecimalPlaces = 8;
 		numericUpDownMinimumSemiMajorAxis.Dock = DockStyle.Fill;
-		numericUpDownMinimumSemiMajorAxis.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumSemiMajorAxis.Location = new Point(238, 152);
 		numericUpDownMinimumSemiMajorAxis.Margin = new Padding(0);
-		numericUpDownMinimumSemiMajorAxis.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumSemiMajorAxis.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumSemiMajorAxis.Name = "numericUpDownMinimumSemiMajorAxis";
 		numericUpDownMinimumSemiMajorAxis.Size = new Size(102, 22);
 		numericUpDownMinimumSemiMajorAxis.TabIndex = 29;
@@ -1020,7 +939,6 @@ partial class FilterForm
 		numericUpDownMinimumSemiMajorAxis.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumSemiMajorAxis.ToolTipValues.Heading = "Minimum of semi-major axis";
 		numericUpDownMinimumSemiMajorAxis.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumSemiMajorAxis.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumSemiMajorAxis.ValueChanged += NumericUpDownMinimumSemiMajorAxis_ValueChanged;
 		numericUpDownMinimumSemiMajorAxis.Enter += Control_Enter;
 		numericUpDownMinimumSemiMajorAxis.Leave += Control_Leave;
@@ -1035,11 +953,8 @@ partial class FilterForm
 		numericUpDownMinimumMeanDailyMotion.AllowDecimals = true;
 		numericUpDownMinimumMeanDailyMotion.DecimalPlaces = 8;
 		numericUpDownMinimumMeanDailyMotion.Dock = DockStyle.Fill;
-		numericUpDownMinimumMeanDailyMotion.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumMeanDailyMotion.Location = new Point(238, 130);
 		numericUpDownMinimumMeanDailyMotion.Margin = new Padding(0);
-		numericUpDownMinimumMeanDailyMotion.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumMeanDailyMotion.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumMeanDailyMotion.Name = "numericUpDownMinimumMeanDailyMotion";
 		numericUpDownMinimumMeanDailyMotion.Size = new Size(102, 22);
 		numericUpDownMinimumMeanDailyMotion.TabIndex = 25;
@@ -1048,7 +963,6 @@ partial class FilterForm
 		numericUpDownMinimumMeanDailyMotion.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumMeanDailyMotion.ToolTipValues.Heading = "Minimum of mean daily motion";
 		numericUpDownMinimumMeanDailyMotion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumMeanDailyMotion.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumMeanDailyMotion.ValueChanged += NumericUpDownMinimumMeanDailyMotion_ValueChanged;
 		numericUpDownMinimumMeanDailyMotion.Enter += Control_Enter;
 		numericUpDownMinimumMeanDailyMotion.Leave += Control_Leave;
@@ -1063,11 +977,8 @@ partial class FilterForm
 		numericUpDownMinimumOrbitalEccentricity.AllowDecimals = true;
 		numericUpDownMinimumOrbitalEccentricity.DecimalPlaces = 8;
 		numericUpDownMinimumOrbitalEccentricity.Dock = DockStyle.Fill;
-		numericUpDownMinimumOrbitalEccentricity.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumOrbitalEccentricity.Location = new Point(238, 108);
 		numericUpDownMinimumOrbitalEccentricity.Margin = new Padding(0);
-		numericUpDownMinimumOrbitalEccentricity.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumOrbitalEccentricity.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumOrbitalEccentricity.Name = "numericUpDownMinimumOrbitalEccentricity";
 		numericUpDownMinimumOrbitalEccentricity.Size = new Size(102, 22);
 		numericUpDownMinimumOrbitalEccentricity.TabIndex = 21;
@@ -1076,7 +987,6 @@ partial class FilterForm
 		numericUpDownMinimumOrbitalEccentricity.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumOrbitalEccentricity.ToolTipValues.Heading = "Minimum of orbital eccentricity";
 		numericUpDownMinimumOrbitalEccentricity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumOrbitalEccentricity.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumOrbitalEccentricity.ValueChanged += NumericUpDownMinimumOrbitalEccentricity_ValueChanged;
 		numericUpDownMinimumOrbitalEccentricity.Enter += Control_Enter;
 		numericUpDownMinimumOrbitalEccentricity.Leave += Control_Leave;
@@ -1091,11 +1001,8 @@ partial class FilterForm
 		numericUpDownMinimumInclination.AllowDecimals = true;
 		numericUpDownMinimumInclination.DecimalPlaces = 8;
 		numericUpDownMinimumInclination.Dock = DockStyle.Fill;
-		numericUpDownMinimumInclination.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumInclination.Location = new Point(238, 86);
 		numericUpDownMinimumInclination.Margin = new Padding(0);
-		numericUpDownMinimumInclination.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumInclination.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumInclination.Name = "numericUpDownMinimumInclination";
 		numericUpDownMinimumInclination.Size = new Size(102, 22);
 		numericUpDownMinimumInclination.TabIndex = 17;
@@ -1104,7 +1011,6 @@ partial class FilterForm
 		numericUpDownMinimumInclination.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumInclination.ToolTipValues.Heading = "Minimum of inclination to the ecliptic";
 		numericUpDownMinimumInclination.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumInclination.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumInclination.ValueChanged += NumericUpDownMinimumInclination_ValueChanged;
 		numericUpDownMinimumInclination.Enter += Control_Enter;
 		numericUpDownMinimumInclination.Leave += Control_Leave;
@@ -1119,11 +1025,8 @@ partial class FilterForm
 		numericUpDownMinimumLongitudeOfTheAscendingNode.AllowDecimals = true;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.DecimalPlaces = 8;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Dock = DockStyle.Fill;
-		numericUpDownMinimumLongitudeOfTheAscendingNode.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Location = new Point(238, 64);
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Margin = new Padding(0);
-		numericUpDownMinimumLongitudeOfTheAscendingNode.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumLongitudeOfTheAscendingNode.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Name = "numericUpDownMinimumLongitudeOfTheAscendingNode";
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Size = new Size(102, 22);
 		numericUpDownMinimumLongitudeOfTheAscendingNode.TabIndex = 13;
@@ -1132,7 +1035,6 @@ partial class FilterForm
 		numericUpDownMinimumLongitudeOfTheAscendingNode.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.ToolTipValues.Heading = "Minimum of longitude of the ascending node";
 		numericUpDownMinimumLongitudeOfTheAscendingNode.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumLongitudeOfTheAscendingNode.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumLongitudeOfTheAscendingNode.ValueChanged += NumericUpDownMinimumLongitudeOfTheAscendingNode_ValueChanged;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Enter += Control_Enter;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Leave += Control_Leave;
@@ -1147,18 +1049,14 @@ partial class FilterForm
 		numericUpDownMinimumArgumentOfThePerihelion.AllowDecimals = true;
 		numericUpDownMinimumArgumentOfThePerihelion.DecimalPlaces = 8;
 		numericUpDownMinimumArgumentOfThePerihelion.Dock = DockStyle.Fill;
-		numericUpDownMinimumArgumentOfThePerihelion.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumArgumentOfThePerihelion.Location = new Point(238, 42);
 		numericUpDownMinimumArgumentOfThePerihelion.Margin = new Padding(0);
-		numericUpDownMinimumArgumentOfThePerihelion.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumArgumentOfThePerihelion.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumArgumentOfThePerihelion.Name = "numericUpDownMinimumArgumentOfThePerihelion";
 		numericUpDownMinimumArgumentOfThePerihelion.Size = new Size(102, 22);
 		numericUpDownMinimumArgumentOfThePerihelion.TabIndex = 9;
 		numericUpDownMinimumArgumentOfThePerihelion.ThousandsSeparator = true;
 		numericUpDownMinimumArgumentOfThePerihelion.ToolTipValues.Description = "Shows the minimum of argument of the perihelion.";
 		numericUpDownMinimumArgumentOfThePerihelion.ToolTipValues.Heading = "Minimum of argument of the perihelion";
-		numericUpDownMinimumArgumentOfThePerihelion.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumArgumentOfThePerihelion.ValueChanged += NumericUpDownMinimumArgumentOfThePerihelion_ValueChanged;
 		numericUpDownMinimumArgumentOfThePerihelion.Enter += Control_Enter;
 		numericUpDownMinimumArgumentOfThePerihelion.Leave += Control_Leave;
@@ -1194,11 +1092,8 @@ partial class FilterForm
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.AllowDecimals = true;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.DecimalPlaces = 8;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Dock = DockStyle.Fill;
-		numericUpDownMinimumMeanAnomalyAtTheEpoch.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Location = new Point(238, 20);
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Margin = new Padding(0);
-		numericUpDownMinimumMeanAnomalyAtTheEpoch.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
-		numericUpDownMinimumMeanAnomalyAtTheEpoch.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Name = "numericUpDownMinimumMeanAnomalyAtTheEpoch";
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Size = new Size(102, 22);
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.TabIndex = 5;
@@ -1207,7 +1102,6 @@ partial class FilterForm
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.ToolTipValues.Heading = "Minimum of mean anomaly at the epoch";
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumMeanAnomalyAtTheEpoch.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.ValueChanged += NumericUpDownMinimumMeanAnomalyAtTheEpoch_ValueChanged;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Enter += Control_Enter;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Leave += Control_Leave;
@@ -1460,7 +1354,6 @@ partial class FilterForm
 		buttonResetInclination.ToolTipValues.EnableToolTips = true;
 		buttonResetInclination.ToolTipValues.Heading = "Reset the minimum and maximum of inclination to the ecliptic";
 		buttonResetInclination.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetInclination.Values.DropDownArrowColor = Color.Empty;
 		buttonResetInclination.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetInclination.Values.Text = "";
 		buttonResetInclination.Click += ButtonResetInclination_Click;
@@ -1484,7 +1377,6 @@ partial class FilterForm
 		buttonResetOrbitalEccentricity.ToolTipValues.EnableToolTips = true;
 		buttonResetOrbitalEccentricity.ToolTipValues.Heading = "Reset the minimum and maximum of orbital eccentricity";
 		buttonResetOrbitalEccentricity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonResetOrbitalEccentricity.Values.DropDownArrowColor = Color.Empty;
 		buttonResetOrbitalEccentricity.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetOrbitalEccentricity.Values.Text = "";
 		buttonResetOrbitalEccentricity.Click += ButtonResetOrbitalEccentricity_Click;
@@ -1515,7 +1407,7 @@ partial class FilterForm
 		labelHeaderElement.MouseEnter += Control_Enter;
 		labelHeaderElement.MouseLeave += Control_Leave;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -1527,15 +1419,46 @@ partial class FilterForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(514, 22);
 		kryptonStatusStrip.TabIndex = 4;
 		kryptonStatusStrip.TabStop = true;
 		kryptonStatusStrip.Text = "Status bar";
+		// 
+		// contextMenuShowControlsInStatusBar
+		// 
+		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
+		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
+		contextMenuShowControlsInStatusBar.TabStop = true;
+		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
+		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
+		// 
+		// toolStripMenuItemShowInformationLabel
+		// 
+		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
+		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
+		toolStripMenuItemShowInformationLabel.Checked = true;
+		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
+		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
+		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
+		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
+		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
+		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -1551,8 +1474,6 @@ partial class FilterForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// toolStripContainer
 		// 
@@ -1660,38 +1581,6 @@ partial class FilterForm
 		toolStripButtonReset.MouseEnter += Control_Enter;
 		toolStripButtonReset.MouseLeave += Control_Leave;
 		// 
-		// contextMenuShowControlsInStatusBar
-		// 
-		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
-		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
-		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
-		contextMenuShowControlsInStatusBar.TabStop = true;
-		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
-		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
-		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
-		// 
-		// menuItemShowInformationLabel
-		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
-		// 
 		// FilterForm
 		// 
 		AccessibleDescription = "Shows the filter";
@@ -1700,13 +1589,9 @@ partial class FilterForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(514, 337);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "FilterForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterParent;
@@ -1719,6 +1604,7 @@ partial class FilterForm
 		tableLayoutPanel.PerformLayout();
 		kryptonStatusStrip.ResumeLayout(false);
 		kryptonStatusStrip.PerformLayout();
+		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
@@ -1728,7 +1614,6 @@ partial class FilterForm
 		toolStripContainer.PerformLayout();
 		kryptonToolStrip.ResumeLayout(false);
 		kryptonToolStrip.PerformLayout();
-		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
 
 	}

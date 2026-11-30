@@ -103,7 +103,6 @@ partial class LicenseForm
 		buttonReadOnline.ToolTipValues.EnableToolTips = true;
 		buttonReadOnline.ToolTipValues.Heading = "Read online";
 		buttonReadOnline.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonReadOnline.Values.DropDownArrowColor = Color.Empty;
 		buttonReadOnline.Values.Image = FatcowIcons16px.fatcow_external_16px;
 		buttonReadOnline.Values.Text = "&Read online";
 		buttonReadOnline.Click += ButtonReadOnline_Click;
@@ -125,7 +124,6 @@ partial class LicenseForm
 		buttonCopyLicenseToClipboard.ToolTipValues.EnableToolTips = true;
 		buttonCopyLicenseToClipboard.ToolTipValues.Heading = "Copy the license to the clipboard";
 		buttonCopyLicenseToClipboard.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonCopyLicenseToClipboard.Values.DropDownArrowColor = Color.Empty;
 		buttonCopyLicenseToClipboard.Values.Image = FatcowIcons16px.fatcow_clipboard_empty_16px;
 		buttonCopyLicenseToClipboard.Values.Text = "&Copy to clipboard";
 		buttonCopyLicenseToClipboard.Click += ButtonCopyLicenseToClipboard_Click;
@@ -147,7 +145,6 @@ partial class LicenseForm
 		buttonSaveLicense.ToolTipValues.EnableToolTips = true;
 		buttonSaveLicense.ToolTipValues.Heading = "Save the license";
 		buttonSaveLicense.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonSaveLicense.Values.DropDownArrowColor = Color.Empty;
 		buttonSaveLicense.Values.Image = FatcowIcons16px.fatcow_diskette_16px;
 		buttonSaveLicense.Values.Text = "&Save license";
 		buttonSaveLicense.Click += ButtonSaveLicense_ClickAsync;
@@ -170,7 +167,6 @@ partial class LicenseForm
 		buttonClose.ToolTipValues.EnableToolTips = true;
 		buttonClose.ToolTipValues.Heading = "Close";
 		buttonClose.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonClose.Values.DropDownArrowColor = Color.Empty;
 		buttonClose.Values.Image = FatcowIcons16px.fatcow_cancel_16px;
 		buttonClose.Values.Text = "C&lose";
 		buttonClose.Enter += Control_Enter;
@@ -233,7 +229,6 @@ partial class LicenseForm
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		statusStrip.Location = new Point(0, 221);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(577, 22);
@@ -291,8 +286,6 @@ partial class LicenseForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// LicenseForm
 		// 
@@ -302,12 +295,8 @@ partial class LicenseForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(577, 243);
-		ControlBox = false;
 		Controls.Add(panelMain);
-		FormBorderStyle = FormBorderStyle.FixedToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "LicenseForm";
 		StartPosition = FormStartPosition.CenterScreen;
 		Text = "License: GPL-3.0";

@@ -41,6 +41,8 @@ partial class DistanceConversionForm
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DistanceConversionForm));
 		toolStripContainer = new ToolStripContainer();
 		kryptonStatusStrip = new Krypton.Toolkit.KryptonStatusStrip();
+		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
+		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonPanelMain = new Krypton.Toolkit.KryptonPanel();
 		kryptonNumericUpDownMeter = new Krypton.Toolkit.KryptonNumericUpDown();
@@ -80,15 +82,13 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownMercurialUnit = new Krypton.Toolkit.KryptonNumericUpDown();
 		kryptonLabelMercurialUnit = new Krypton.Toolkit.KryptonLabel();
 		kryptonManager = new Krypton.Toolkit.KryptonManager(components);
-		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
 		kryptonStatusStrip.SuspendLayout();
+		contextMenuShowControlsInStatusBar.SuspendLayout();
 		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).BeginInit();
 		kryptonPanelMain.SuspendLayout();
-		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
 		// toolStripContainer
@@ -142,7 +142,7 @@ partial class DistanceConversionForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -154,8 +154,7 @@ partial class DistanceConversionForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.ProgressBars = null;
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(358, 22);
@@ -166,6 +165,38 @@ partial class DistanceConversionForm
 		kryptonStatusStrip.Leave += Control_Leave;
 		kryptonStatusStrip.MouseEnter += Control_Enter;
 		kryptonStatusStrip.MouseLeave += Control_Leave;
+		// 
+		// contextMenuShowControlsInStatusBar
+		// 
+		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
+		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
+		contextMenuShowControlsInStatusBar.TabStop = true;
+		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
+		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
+		// 
+		// toolStripMenuItemShowInformationLabel
+		// 
+		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
+		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
+		toolStripMenuItemShowInformationLabel.Checked = true;
+		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
+		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
+		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
+		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
+		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
+		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -180,7 +211,7 @@ partial class DistanceConversionForm
 		labelInformation.MouseEnter += Control_Enter;
 		labelInformation.MouseLeave += Control_Leave;
 		// 
-		// panelMain
+		// kryptonPanelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the controls";
 		kryptonPanelMain.AccessibleName = "Main panel";
@@ -224,7 +255,7 @@ partial class DistanceConversionForm
 		kryptonPanelMain.Controls.Add(kryptonLabelMercurialUnit);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
+		kryptonPanelMain.Name = "kryptonPanelMain";
 		kryptonPanelMain.Size = new Size(358, 504);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
@@ -240,10 +271,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownMeter.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownMeter.AllowDecimals = true;
 		kryptonNumericUpDownMeter.DecimalPlaces = 10;
-		kryptonNumericUpDownMeter.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownMeter.Location = new Point(192, 12);
 		kryptonNumericUpDownMeter.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownMeter.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownMeter.Name = "kryptonNumericUpDownMeter";
 		kryptonNumericUpDownMeter.Size = new Size(142, 22);
 		kryptonNumericUpDownMeter.TabIndex = 1;
@@ -252,7 +281,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownMeter.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownMeter.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownMeter.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownMeter.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownMeter.ValueChanged += KryptonNumericUpDownMeter_ValueChanged;
 		kryptonNumericUpDownMeter.Enter += Control_Enter;
 		kryptonNumericUpDownMeter.Leave += Control_Leave;
@@ -286,10 +314,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownKilometer.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownKilometer.AllowDecimals = true;
 		kryptonNumericUpDownKilometer.DecimalPlaces = 10;
-		kryptonNumericUpDownKilometer.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownKilometer.Location = new Point(192, 40);
 		kryptonNumericUpDownKilometer.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownKilometer.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownKilometer.Name = "kryptonNumericUpDownKilometer";
 		kryptonNumericUpDownKilometer.Size = new Size(142, 22);
 		kryptonNumericUpDownKilometer.TabIndex = 3;
@@ -298,7 +324,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownKilometer.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownKilometer.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownKilometer.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownKilometer.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownKilometer.ValueChanged += KryptonNumericUpDownKilometer_ValueChanged;
 		kryptonNumericUpDownKilometer.Enter += Control_Enter;
 		kryptonNumericUpDownKilometer.Leave += Control_Leave;
@@ -332,10 +357,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLandMile.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownLandMile.AllowDecimals = true;
 		kryptonNumericUpDownLandMile.DecimalPlaces = 10;
-		kryptonNumericUpDownLandMile.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownLandMile.Location = new Point(192, 68);
 		kryptonNumericUpDownLandMile.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownLandMile.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLandMile.Name = "kryptonNumericUpDownLandMile";
 		kryptonNumericUpDownLandMile.Size = new Size(142, 22);
 		kryptonNumericUpDownLandMile.TabIndex = 5;
@@ -344,7 +367,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLandMile.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownLandMile.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownLandMile.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownLandMile.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLandMile.ValueChanged += KryptonNumericUpDownLandMile_ValueChanged;
 		kryptonNumericUpDownLandMile.Enter += Control_Enter;
 		kryptonNumericUpDownLandMile.Leave += Control_Leave;
@@ -378,10 +400,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownNauticalMile.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownNauticalMile.AllowDecimals = true;
 		kryptonNumericUpDownNauticalMile.DecimalPlaces = 10;
-		kryptonNumericUpDownNauticalMile.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownNauticalMile.Location = new Point(192, 96);
 		kryptonNumericUpDownNauticalMile.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownNauticalMile.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownNauticalMile.Name = "kryptonNumericUpDownNauticalMile";
 		kryptonNumericUpDownNauticalMile.Size = new Size(142, 22);
 		kryptonNumericUpDownNauticalMile.TabIndex = 7;
@@ -390,7 +410,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownNauticalMile.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownNauticalMile.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownNauticalMile.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownNauticalMile.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownNauticalMile.ValueChanged += KryptonNumericUpDownNauticalMile_ValueChanged;
 		kryptonNumericUpDownNauticalMile.Enter += Control_Enter;
 		kryptonNumericUpDownNauticalMile.Leave += Control_Leave;
@@ -424,10 +443,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightMillisecond.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownLightMillisecond.AllowDecimals = true;
 		kryptonNumericUpDownLightMillisecond.DecimalPlaces = 10;
-		kryptonNumericUpDownLightMillisecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownLightMillisecond.Location = new Point(192, 124);
 		kryptonNumericUpDownLightMillisecond.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownLightMillisecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightMillisecond.Name = "kryptonNumericUpDownLightMillisecond";
 		kryptonNumericUpDownLightMillisecond.Size = new Size(142, 22);
 		kryptonNumericUpDownLightMillisecond.TabIndex = 9;
@@ -436,7 +453,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightMillisecond.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownLightMillisecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownLightMillisecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownLightMillisecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightMillisecond.ValueChanged += KryptonNumericUpDownLightMillisecond_ValueChanged;
 		kryptonNumericUpDownLightMillisecond.Enter += Control_Enter;
 		kryptonNumericUpDownLightMillisecond.Leave += Control_Leave;
@@ -470,10 +486,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightSecond.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownLightSecond.AllowDecimals = true;
 		kryptonNumericUpDownLightSecond.DecimalPlaces = 10;
-		kryptonNumericUpDownLightSecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownLightSecond.Location = new Point(192, 152);
 		kryptonNumericUpDownLightSecond.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownLightSecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightSecond.Name = "kryptonNumericUpDownLightSecond";
 		kryptonNumericUpDownLightSecond.Size = new Size(142, 22);
 		kryptonNumericUpDownLightSecond.TabIndex = 11;
@@ -482,7 +496,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightSecond.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownLightSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownLightSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownLightSecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightSecond.ValueChanged += KryptonNumericUpDownLightSecond_ValueChanged;
 		kryptonNumericUpDownLightSecond.Enter += Control_Enter;
 		kryptonNumericUpDownLightSecond.Leave += Control_Leave;
@@ -516,10 +529,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightMinute.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownLightMinute.AllowDecimals = true;
 		kryptonNumericUpDownLightMinute.DecimalPlaces = 10;
-		kryptonNumericUpDownLightMinute.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownLightMinute.Location = new Point(192, 180);
 		kryptonNumericUpDownLightMinute.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownLightMinute.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightMinute.Name = "kryptonNumericUpDownLightMinute";
 		kryptonNumericUpDownLightMinute.Size = new Size(142, 22);
 		kryptonNumericUpDownLightMinute.TabIndex = 13;
@@ -528,7 +539,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightMinute.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownLightMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownLightMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownLightMinute.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightMinute.ValueChanged += KryptonNumericUpDownLightMinute_ValueChanged;
 		kryptonNumericUpDownLightMinute.Enter += Control_Enter;
 		kryptonNumericUpDownLightMinute.Leave += Control_Leave;
@@ -562,10 +572,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightHour.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownLightHour.AllowDecimals = true;
 		kryptonNumericUpDownLightHour.DecimalPlaces = 10;
-		kryptonNumericUpDownLightHour.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownLightHour.Location = new Point(192, 208);
 		kryptonNumericUpDownLightHour.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownLightHour.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightHour.Name = "kryptonNumericUpDownLightHour";
 		kryptonNumericUpDownLightHour.Size = new Size(142, 22);
 		kryptonNumericUpDownLightHour.TabIndex = 15;
@@ -574,7 +582,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightHour.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownLightHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownLightHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownLightHour.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightHour.ValueChanged += KryptonNumericUpDownLightHour_ValueChanged;
 		kryptonNumericUpDownLightHour.Enter += Control_Enter;
 		kryptonNumericUpDownLightHour.Leave += Control_Leave;
@@ -608,10 +615,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightDay.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownLightDay.AllowDecimals = true;
 		kryptonNumericUpDownLightDay.DecimalPlaces = 10;
-		kryptonNumericUpDownLightDay.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownLightDay.Location = new Point(192, 236);
 		kryptonNumericUpDownLightDay.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownLightDay.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightDay.Name = "kryptonNumericUpDownLightDay";
 		kryptonNumericUpDownLightDay.Size = new Size(142, 22);
 		kryptonNumericUpDownLightDay.TabIndex = 17;
@@ -620,7 +625,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLightDay.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownLightDay.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownLightDay.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownLightDay.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLightDay.ValueChanged += KryptonNumericUpDownLightDay_ValueChanged;
 		kryptonNumericUpDownLightDay.Enter += Control_Enter;
 		kryptonNumericUpDownLightDay.Leave += Control_Leave;
@@ -654,10 +658,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownNeptunianUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownNeptunianUnit.AllowDecimals = true;
 		kryptonNumericUpDownNeptunianUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownNeptunianUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownNeptunianUnit.Location = new Point(192, 470);
 		kryptonNumericUpDownNeptunianUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownNeptunianUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownNeptunianUnit.Name = "kryptonNumericUpDownNeptunianUnit";
 		kryptonNumericUpDownNeptunianUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownNeptunianUnit.TabIndex = 35;
@@ -666,7 +668,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownNeptunianUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownNeptunianUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownNeptunianUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownNeptunianUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownNeptunianUnit.ValueChanged += KryptonNumericUpDownNeptunianUnit_ValueChanged;
 		kryptonNumericUpDownNeptunianUnit.Enter += Control_Enter;
 		kryptonNumericUpDownNeptunianUnit.Leave += Control_Leave;
@@ -700,10 +701,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownUranianUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownUranianUnit.AllowDecimals = true;
 		kryptonNumericUpDownUranianUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownUranianUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownUranianUnit.Location = new Point(192, 444);
 		kryptonNumericUpDownUranianUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownUranianUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownUranianUnit.Name = "kryptonNumericUpDownUranianUnit";
 		kryptonNumericUpDownUranianUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownUranianUnit.TabIndex = 33;
@@ -712,7 +711,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownUranianUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownUranianUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownUranianUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownUranianUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownUranianUnit.ValueChanged += KryptonNumericUpDownUranianUnit_ValueChanged;
 		kryptonNumericUpDownUranianUnit.Enter += Control_Enter;
 		kryptonNumericUpDownUranianUnit.Leave += Control_Leave;
@@ -746,10 +744,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownSaturnianUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownSaturnianUnit.AllowDecimals = true;
 		kryptonNumericUpDownSaturnianUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownSaturnianUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownSaturnianUnit.Location = new Point(192, 418);
 		kryptonNumericUpDownSaturnianUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownSaturnianUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownSaturnianUnit.Name = "kryptonNumericUpDownSaturnianUnit";
 		kryptonNumericUpDownSaturnianUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownSaturnianUnit.TabIndex = 31;
@@ -758,7 +754,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownSaturnianUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownSaturnianUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownSaturnianUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownSaturnianUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownSaturnianUnit.ValueChanged += KryptonNumericUpDownSaturnianUnit_ValueChanged;
 		kryptonNumericUpDownSaturnianUnit.Enter += Control_Enter;
 		kryptonNumericUpDownSaturnianUnit.Leave += Control_Leave;
@@ -792,10 +787,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownJovianUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownJovianUnit.AllowDecimals = true;
 		kryptonNumericUpDownJovianUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownJovianUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownJovianUnit.Location = new Point(192, 392);
 		kryptonNumericUpDownJovianUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownJovianUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownJovianUnit.Name = "kryptonNumericUpDownJovianUnit";
 		kryptonNumericUpDownJovianUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownJovianUnit.TabIndex = 29;
@@ -804,7 +797,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownJovianUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownJovianUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownJovianUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownJovianUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownJovianUnit.ValueChanged += KryptonNumericUpDownJovianUnit_ValueChanged;
 		kryptonNumericUpDownJovianUnit.Enter += Control_Enter;
 		kryptonNumericUpDownJovianUnit.Leave += Control_Leave;
@@ -838,10 +830,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownMartianUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownMartianUnit.AllowDecimals = true;
 		kryptonNumericUpDownMartianUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownMartianUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownMartianUnit.Location = new Point(192, 366);
 		kryptonNumericUpDownMartianUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownMartianUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownMartianUnit.Name = "kryptonNumericUpDownMartianUnit";
 		kryptonNumericUpDownMartianUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownMartianUnit.TabIndex = 27;
@@ -850,7 +840,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownMartianUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownMartianUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownMartianUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownMartianUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownMartianUnit.ValueChanged += KryptonNumericUpDownMartianUnit_ValueChanged;
 		kryptonNumericUpDownMartianUnit.Enter += Control_Enter;
 		kryptonNumericUpDownMartianUnit.Leave += Control_Leave;
@@ -884,10 +873,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLunarUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownLunarUnit.AllowDecimals = true;
 		kryptonNumericUpDownLunarUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownLunarUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownLunarUnit.Location = new Point(192, 340);
 		kryptonNumericUpDownLunarUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownLunarUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLunarUnit.Name = "kryptonNumericUpDownLunarUnit";
 		kryptonNumericUpDownLunarUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownLunarUnit.TabIndex = 25;
@@ -896,7 +883,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownLunarUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownLunarUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownLunarUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownLunarUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownLunarUnit.ValueChanged += KryptonNumericUpDownLunarUnit_ValueChanged;
 		kryptonNumericUpDownLunarUnit.Enter += Control_Enter;
 		kryptonNumericUpDownLunarUnit.Leave += Control_Leave;
@@ -930,10 +916,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownTerrestrialUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownTerrestrialUnit.AllowDecimals = true;
 		kryptonNumericUpDownTerrestrialUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownTerrestrialUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownTerrestrialUnit.Location = new Point(192, 314);
 		kryptonNumericUpDownTerrestrialUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownTerrestrialUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownTerrestrialUnit.Name = "kryptonNumericUpDownTerrestrialUnit";
 		kryptonNumericUpDownTerrestrialUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownTerrestrialUnit.TabIndex = 23;
@@ -942,7 +926,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownTerrestrialUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownTerrestrialUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownTerrestrialUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownTerrestrialUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownTerrestrialUnit.ValueChanged += KryptonNumericUpDownTerrestrialUnit_ValueChanged;
 		kryptonNumericUpDownTerrestrialUnit.Enter += Control_Enter;
 		kryptonNumericUpDownTerrestrialUnit.Leave += Control_Leave;
@@ -976,10 +959,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownVenusianUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownVenusianUnit.AllowDecimals = true;
 		kryptonNumericUpDownVenusianUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownVenusianUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownVenusianUnit.Location = new Point(192, 288);
 		kryptonNumericUpDownVenusianUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownVenusianUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownVenusianUnit.Name = "kryptonNumericUpDownVenusianUnit";
 		kryptonNumericUpDownVenusianUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownVenusianUnit.TabIndex = 21;
@@ -988,7 +969,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownVenusianUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownVenusianUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownVenusianUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownVenusianUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownVenusianUnit.ValueChanged += KryptonNumericUpDownVenusianUnit_ValueChanged;
 		kryptonNumericUpDownVenusianUnit.Enter += Control_Enter;
 		kryptonNumericUpDownVenusianUnit.Leave += Control_Leave;
@@ -1022,10 +1002,8 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownMercurialUnit.AccessibleRole = AccessibleRole.SpinButton;
 		kryptonNumericUpDownMercurialUnit.AllowDecimals = true;
 		kryptonNumericUpDownMercurialUnit.DecimalPlaces = 10;
-		kryptonNumericUpDownMercurialUnit.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		kryptonNumericUpDownMercurialUnit.Location = new Point(192, 262);
 		kryptonNumericUpDownMercurialUnit.Maximum = new decimal(new int[] { -1, -1, -1, 0 });
-		kryptonNumericUpDownMercurialUnit.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownMercurialUnit.Name = "kryptonNumericUpDownMercurialUnit";
 		kryptonNumericUpDownMercurialUnit.Size = new Size(142, 22);
 		kryptonNumericUpDownMercurialUnit.TabIndex = 19;
@@ -1034,7 +1012,6 @@ partial class DistanceConversionForm
 		kryptonNumericUpDownMercurialUnit.ToolTipValues.Heading = "Distance size";
 		kryptonNumericUpDownMercurialUnit.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		kryptonNumericUpDownMercurialUnit.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownMercurialUnit.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		kryptonNumericUpDownMercurialUnit.ValueChanged += KryptonNumericUpDownMercurialUnit_ValueChanged;
 		kryptonNumericUpDownMercurialUnit.Enter += Control_Enter;
 		kryptonNumericUpDownMercurialUnit.Leave += Control_Leave;
@@ -1064,40 +1041,6 @@ partial class DistanceConversionForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = Krypton.Toolkit.PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
-		// 
-		// contextMenuShowControlsInStatusBar
-		// 
-		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
-		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
-		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
-		contextMenuShowControlsInStatusBar.TabStop = true;
-		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
-		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
-		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
-		// 
-		// menuItemShowInformationLabel
-		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// DistanceConversionForm
 		// 
@@ -1107,12 +1050,8 @@ partial class DistanceConversionForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(358, 526);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "DistanceConversionForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;
@@ -1126,10 +1065,10 @@ partial class DistanceConversionForm
 		toolStripContainer.PerformLayout();
 		kryptonStatusStrip.ResumeLayout(false);
 		kryptonStatusStrip.PerformLayout();
+		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).EndInit();
 		kryptonPanelMain.ResumeLayout(false);
 		kryptonPanelMain.PerformLayout();
-		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 

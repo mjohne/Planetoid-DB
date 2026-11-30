@@ -115,6 +115,7 @@ partial class AppInfoForm
 		kryptonManager = new KryptonManager(components);
 		contextMenuCopyToClipboard.SuspendLayout();
 		((ISupportInitialize)kryptonNavigatorInfo).BeginInit();
+		kryptonNavigatorInfo.SuspendLayout();
 		((ISupportInitialize)kryptonPageAbout).BeginInit();
 		kryptonPageAbout.SuspendLayout();
 		((ISupportInitialize)pictureBoxGithub).BeginInit();
@@ -126,6 +127,7 @@ partial class AppInfoForm
 		((ISupportInitialize)kryptonPageComponents).BeginInit();
 		kryptonPageComponents.SuspendLayout();
 		((ISupportInitialize)kryptonNavigatorComponents).BeginInit();
+		kryptonNavigatorComponents.SuspendLayout();
 		((ISupportInitialize)kryptonPageIconSetFatcow).BeginInit();
 		kryptonPageIconSetFatcow.SuspendLayout();
 		((ISupportInitialize)kryptonPageComponentKryptonSuite).BeginInit();
@@ -183,29 +185,21 @@ partial class AppInfoForm
 		// 
 		// 
 		// 
-		kryptonNavigatorInfo.Button.CloseButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorInfo.Button.CloseButton.ToolTipBody = "Closes the pages";
 		kryptonNavigatorInfo.Button.CloseButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorInfo.Button.CloseButton.ToolTipTitle = "Close";
 		kryptonNavigatorInfo.Button.CloseButton.UniqueName = "ec501bd5d08c4ef39217d5d57d3b38ca";
-		kryptonNavigatorInfo.Button.CloseButtonAction = CloseButtonAction.RemovePageAndDispose;
 		kryptonNavigatorInfo.Button.CloseButtonDisplay = ButtonDisplay.Hide;
 		// 
 		// 
 		// 
-		kryptonNavigatorInfo.Button.ContextButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorInfo.Button.ContextButton.ToolTipBody = "Shows the page list";
 		kryptonNavigatorInfo.Button.ContextButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorInfo.Button.ContextButton.ToolTipTitle = "Page list";
 		kryptonNavigatorInfo.Button.ContextButton.UniqueName = "9466d212c2d145f48390b32504f50a7d";
-		kryptonNavigatorInfo.Button.ContextButtonAction = ContextButtonAction.SelectPage;
-		kryptonNavigatorInfo.Button.ContextButtonDisplay = ButtonDisplay.Logic;
-		kryptonNavigatorInfo.Button.ContextMenuMapImage = MapKryptonPageImage.Small;
-		kryptonNavigatorInfo.Button.ContextMenuMapText = MapKryptonPageText.TextTitle;
 		// 
 		// 
 		// 
-		kryptonNavigatorInfo.Button.NextButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorInfo.Button.NextButton.ToolTipBody = "Selects the next page";
 		kryptonNavigatorInfo.Button.NextButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorInfo.Button.NextButton.ToolTipTitle = "Next page";
@@ -215,18 +209,14 @@ partial class AppInfoForm
 		// 
 		// 
 		// 
-		kryptonNavigatorInfo.Button.PreviousButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorInfo.Button.PreviousButton.ToolTipBody = "Selects the previous page";
 		kryptonNavigatorInfo.Button.PreviousButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorInfo.Button.PreviousButton.ToolTipTitle = "Previous page";
 		kryptonNavigatorInfo.Button.PreviousButton.UniqueName = "fd82cb55d3b843acb66caea47946cf42";
 		kryptonNavigatorInfo.Button.PreviousButtonAction = DirectionButtonAction.SelectPage;
 		kryptonNavigatorInfo.Button.PreviousButtonDisplay = ButtonDisplay.ShowEnabled;
-		kryptonNavigatorInfo.ControlKryptonFormFeatures = false;
 		kryptonNavigatorInfo.Location = new Point(4, 181);
-		kryptonNavigatorInfo.NavigatorMode = NavigatorMode.BarTabGroup;
 		kryptonNavigatorInfo.Owner = this;
-		kryptonNavigatorInfo.PageBackStyle = PaletteBackStyle.PanelClient;
 		kryptonNavigatorInfo.Pages.AddRange(new KryptonPage[] { kryptonPageAbout, kryptonPageComponents });
 		kryptonNavigatorInfo.SelectedIndex = 0;
 		kryptonNavigatorInfo.Size = new Size(500, 283);
@@ -263,7 +253,7 @@ partial class AppInfoForm
 		kryptonPageAbout.LastVisibleSet = true;
 		kryptonPageAbout.MinimumSize = new Size(50, 50);
 		kryptonPageAbout.Name = "kryptonPageAbout";
-		kryptonPageAbout.Size = new Size(498, 256);
+		kryptonPageAbout.Size = new Size(498, 250);
 		kryptonPageAbout.Text = "&About";
 		kryptonPageAbout.TextDescription = "Shows information about the application";
 		kryptonPageAbout.TextTitle = "Application information";
@@ -280,7 +270,6 @@ partial class AppInfoForm
 		pictureBoxGithub.AccessibleDescription = "Shows the Github";
 		pictureBoxGithub.AccessibleName = "Github";
 		pictureBoxGithub.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxGithub.Image = (Image)resources.GetObject("pictureBoxGithub.Image");
 		pictureBoxGithub.Location = new Point(213, 207);
 		pictureBoxGithub.Name = "pictureBoxGithub";
 		pictureBoxGithub.Size = new Size(48, 48);
@@ -299,7 +288,6 @@ partial class AppInfoForm
 		pictureBoxGithubCopilot.AccessibleDescription = "Shows the Github Copilot";
 		pictureBoxGithubCopilot.AccessibleName = "Github Copilot";
 		pictureBoxGithubCopilot.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxGithubCopilot.Image = (Image)resources.GetObject("pictureBoxGithubCopilot.Image");
 		pictureBoxGithubCopilot.Location = new Point(159, 207);
 		pictureBoxGithubCopilot.Name = "pictureBoxGithubCopilot";
 		pictureBoxGithubCopilot.Size = new Size(48, 48);
@@ -318,7 +306,6 @@ partial class AppInfoForm
 		pictureBoxLogo.AccessibleDescription = "Shows the application logo";
 		pictureBoxLogo.AccessibleName = "Application logo";
 		pictureBoxLogo.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxLogo.Image = (Image)resources.GetObject("pictureBoxLogo.Image");
 		pictureBoxLogo.Location = new Point(341, 12);
 		pictureBoxLogo.Name = "pictureBoxLogo";
 		pictureBoxLogo.Size = new Size(150, 150);
@@ -337,7 +324,6 @@ partial class AppInfoForm
 		pictureBoxVisualStudio.AccessibleDescription = "Shows the Visual Studio 2026";
 		pictureBoxVisualStudio.AccessibleName = "Visual Studio 2026";
 		pictureBoxVisualStudio.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxVisualStudio.Image = (Image)resources.GetObject("pictureBoxVisualStudio.Image");
 		pictureBoxVisualStudio.Location = new Point(105, 207);
 		pictureBoxVisualStudio.Name = "pictureBoxVisualStudio";
 		pictureBoxVisualStudio.Size = new Size(48, 48);
@@ -356,7 +342,6 @@ partial class AppInfoForm
 		pictureBoxDotNet.AccessibleDescription = "Shows the DotNet logo";
 		pictureBoxDotNet.AccessibleName = "DotNet logo";
 		pictureBoxDotNet.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxDotNet.Image = (Image)resources.GetObject("pictureBoxDotNet.Image");
 		pictureBoxDotNet.Location = new Point(0, 207);
 		pictureBoxDotNet.Name = "pictureBoxDotNet";
 		pictureBoxDotNet.Size = new Size(48, 48);
@@ -375,7 +360,6 @@ partial class AppInfoForm
 		pictureBoxCSharp.AccessibleDescription = "Shows the C# logo";
 		pictureBoxCSharp.AccessibleName = "C# logo";
 		pictureBoxCSharp.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxCSharp.Image = (Image)resources.GetObject("pictureBoxCSharp.Image");
 		pictureBoxCSharp.Location = new Point(51, 207);
 		pictureBoxCSharp.Name = "pictureBoxCSharp";
 		pictureBoxCSharp.Size = new Size(48, 48);
@@ -598,33 +582,24 @@ partial class AppInfoForm
 		kryptonNavigatorComponents.AccessibleDescription = "Navigator with components information";
 		kryptonNavigatorComponents.AccessibleName = "Components information navigator";
 		kryptonNavigatorComponents.AccessibleRole = AccessibleRole.PageTabList;
-		kryptonNavigatorComponents.Button.ButtonDisplayLogic = ButtonDisplayLogic.Context;
 		// 
 		// 
 		// 
-		kryptonNavigatorComponents.Button.CloseButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorComponents.Button.CloseButton.ToolTipBody = "Closes the page";
 		kryptonNavigatorComponents.Button.CloseButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorComponents.Button.CloseButton.ToolTipTitle = "Close";
 		kryptonNavigatorComponents.Button.CloseButton.UniqueName = "27f78aafad23410ba9b2b883f0bb0243";
-		kryptonNavigatorComponents.Button.CloseButtonAction = CloseButtonAction.RemovePageAndDispose;
 		kryptonNavigatorComponents.Button.CloseButtonDisplay = ButtonDisplay.Hide;
 		// 
 		// 
 		// 
-		kryptonNavigatorComponents.Button.ContextButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorComponents.Button.ContextButton.ToolTipBody = "Shows the page list";
 		kryptonNavigatorComponents.Button.ContextButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorComponents.Button.ContextButton.ToolTipTitle = "Page list";
 		kryptonNavigatorComponents.Button.ContextButton.UniqueName = "247f49f004fe48e08db0c6f373b31bdb";
-		kryptonNavigatorComponents.Button.ContextButtonAction = ContextButtonAction.SelectPage;
-		kryptonNavigatorComponents.Button.ContextButtonDisplay = ButtonDisplay.Logic;
-		kryptonNavigatorComponents.Button.ContextMenuMapImage = MapKryptonPageImage.Small;
-		kryptonNavigatorComponents.Button.ContextMenuMapText = MapKryptonPageText.TextTitle;
 		// 
 		// 
 		// 
-		kryptonNavigatorComponents.Button.NextButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorComponents.Button.NextButton.ToolTipBody = "Shows the next page";
 		kryptonNavigatorComponents.Button.NextButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorComponents.Button.NextButton.ToolTipTitle = "Next page";
@@ -634,19 +609,15 @@ partial class AppInfoForm
 		// 
 		// 
 		// 
-		kryptonNavigatorComponents.Button.PreviousButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorComponents.Button.PreviousButton.ToolTipBody = "Selects the previous page";
 		kryptonNavigatorComponents.Button.PreviousButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorComponents.Button.PreviousButton.ToolTipTitle = "Previous page";
 		kryptonNavigatorComponents.Button.PreviousButton.UniqueName = "c208cd47320945af9de152303ddc206c";
 		kryptonNavigatorComponents.Button.PreviousButtonAction = DirectionButtonAction.SelectPage;
 		kryptonNavigatorComponents.Button.PreviousButtonDisplay = ButtonDisplay.ShowEnabled;
-		kryptonNavigatorComponents.ControlKryptonFormFeatures = false;
 		kryptonNavigatorComponents.Dock = DockStyle.Fill;
 		kryptonNavigatorComponents.Location = new Point(0, 0);
-		kryptonNavigatorComponents.NavigatorMode = NavigatorMode.BarTabGroup;
 		kryptonNavigatorComponents.Owner = this;
-		kryptonNavigatorComponents.PageBackStyle = PaletteBackStyle.PanelClient;
 		kryptonNavigatorComponents.Pages.AddRange(new KryptonPage[] { kryptonPageIconSetFatcow, kryptonPageComponentKryptonSuite, kryptonPageComponentNLog, kryptonPageComponentScottPlot, kryptonPageComponentOpenTK });
 		kryptonNavigatorComponents.SelectedIndex = 0;
 		kryptonNavigatorComponents.Size = new Size(498, 256);
@@ -674,7 +645,7 @@ partial class AppInfoForm
 		kryptonPageIconSetFatcow.LastVisibleSet = true;
 		kryptonPageIconSetFatcow.MinimumSize = new Size(50, 50);
 		kryptonPageIconSetFatcow.Name = "kryptonPageIconSetFatcow";
-		kryptonPageIconSetFatcow.Size = new Size(496, 229);
+		kryptonPageIconSetFatcow.Size = new Size(496, 223);
 		kryptonPageIconSetFatcow.Text = "&FatCow Icons";
 		kryptonPageIconSetFatcow.TextDescription = "FatCow Icons";
 		kryptonPageIconSetFatcow.TextTitle = "FatCow Icons";
@@ -696,7 +667,6 @@ partial class AppInfoForm
 		textBoxLicenseFatcow.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseFatcow.Size = new Size(485, 163);
 		textBoxLicenseFatcow.TabIndex = 4;
-		textBoxLicenseFatcow.Text = resources.GetString("textBoxLicenseFatcow.Text");
 		textBoxLicenseFatcow.ToolTipValues.Description = "Shows the CC BY 3.0 license";
 		textBoxLicenseFatcow.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseFatcow.ToolTipValues.Heading = "CC BY 3.0 license";
@@ -836,7 +806,6 @@ partial class AppInfoForm
 		textBoxLicenseKryptonSuite.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseKryptonSuite.Size = new Size(485, 137);
 		textBoxLicenseKryptonSuite.TabIndex = 5;
-		textBoxLicenseKryptonSuite.Text = resources.GetString("textBoxLicenseKryptonSuite.Text");
 		textBoxLicenseKryptonSuite.ToolTipValues.Description = "Shows the BSD 3-Clause license";
 		textBoxLicenseKryptonSuite.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseKryptonSuite.ToolTipValues.Heading = "BSD 3-Clause license";
@@ -995,7 +964,6 @@ partial class AppInfoForm
 		textBoxLicenseNlog.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseNlog.Size = new Size(484, 137);
 		textBoxLicenseNlog.TabIndex = 5;
-		textBoxLicenseNlog.Text = resources.GetString("textBoxLicenseNlog.Text");
 		textBoxLicenseNlog.ToolTipValues.Description = "Shows the BSD 3-Clause license";
 		textBoxLicenseNlog.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseNlog.ToolTipValues.Heading = "BSD 3-Clause License";
@@ -1156,7 +1124,6 @@ partial class AppInfoForm
 		textBoxLicenseScottPlot.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseScottPlot.Size = new Size(484, 137);
 		textBoxLicenseScottPlot.TabIndex = 11;
-		textBoxLicenseScottPlot.Text = resources.GetString("textBoxLicenseScottPlot.Text");
 		textBoxLicenseScottPlot.ToolTipValues.Description = "Shows the MIT license";
 		textBoxLicenseScottPlot.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseScottPlot.ToolTipValues.Heading = "MIT License";
@@ -1312,7 +1279,6 @@ partial class AppInfoForm
 		textBoxLicenseOpenTK.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseOpenTK.Size = new Size(484, 137);
 		textBoxLicenseOpenTK.TabIndex = 11;
-		textBoxLicenseOpenTK.Text = resources.GetString("textBoxLicenseOpenTK.Text");
 		textBoxLicenseOpenTK.ToolTipValues.Description = "Shows the MIT license";
 		textBoxLicenseOpenTK.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseOpenTK.ToolTipValues.Heading = "MIT License";
@@ -1492,7 +1458,6 @@ partial class AppInfoForm
 		statusStrip.Location = new Point(0, 468);
 		statusStrip.Name = "statusStrip";
 		statusStrip.Padding = new Padding(1, 0, 16, 0);
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(511, 22);
@@ -1552,8 +1517,6 @@ partial class AppInfoForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// AppInfoForm
 		// 
@@ -1563,13 +1526,9 @@ partial class AppInfoForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(511, 490);
-		ControlBox = false;
 		Controls.Add(panelMain);
-		FormBorderStyle = FormBorderStyle.FixedToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "AppInfoForm";
 		StartPosition = FormStartPosition.CenterScreen;
 		Text = "Program information";
@@ -1581,6 +1540,7 @@ partial class AppInfoForm
 		MouseLeave += Control_Leave;
 		contextMenuCopyToClipboard.ResumeLayout(false);
 		((ISupportInitialize)kryptonNavigatorInfo).EndInit();
+		kryptonNavigatorInfo.ResumeLayout(false);
 		((ISupportInitialize)kryptonPageAbout).EndInit();
 		kryptonPageAbout.ResumeLayout(false);
 		kryptonPageAbout.PerformLayout();
@@ -1593,6 +1553,7 @@ partial class AppInfoForm
 		((ISupportInitialize)kryptonPageComponents).EndInit();
 		kryptonPageComponents.ResumeLayout(false);
 		((ISupportInitialize)kryptonNavigatorComponents).EndInit();
+		kryptonNavigatorComponents.ResumeLayout(false);
 		((ISupportInitialize)kryptonPageIconSetFatcow).EndInit();
 		kryptonPageIconSetFatcow.ResumeLayout(false);
 		kryptonPageIconSetFatcow.PerformLayout();
