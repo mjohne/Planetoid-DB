@@ -57,9 +57,9 @@ partial class SettingsImportForm
 		buttonImportJson = new KryptonButton();
 		buttonImportYaml = new KryptonButton();
 		kryptonStatusStrip = new KryptonStatusStrip();
-		labelInformation = new ToolStripStatusLabel();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		labelInformation = new ToolStripStatusLabel();
 		((ISupportInitialize)kryptonPanel).BeginInit();
 		kryptonPanel.SuspendLayout();
 		tableLayoutPanelButtons.SuspendLayout();
@@ -70,8 +70,6 @@ partial class SettingsImportForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// kryptonPanel
 		// 
@@ -127,7 +125,6 @@ partial class SettingsImportForm
 		buttonImportCsv.Name = "buttonImportCsv";
 		buttonImportCsv.Size = new Size(78, 39);
 		buttonImportCsv.TabIndex = 0;
-		buttonImportCsv.Values.DropDownArrowColor = Color.Empty;
 		buttonImportCsv.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_excel_16px;
 		buttonImportCsv.Values.Text = "CSV";
 		buttonImportCsv.Click += ButtonImportCsv_Click;
@@ -146,7 +143,6 @@ partial class SettingsImportForm
 		buttonImportIni.Name = "buttonImportIni";
 		buttonImportIni.Size = new Size(78, 39);
 		buttonImportIni.TabIndex = 1;
-		buttonImportIni.Values.DropDownArrowColor = Color.Empty;
 		buttonImportIni.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_gear_16px;
 		buttonImportIni.Values.Text = "INI";
 		buttonImportIni.Click += ButtonImportIni_Click;
@@ -165,7 +161,6 @@ partial class SettingsImportForm
 		buttonImportXml.Name = "buttonImportXml";
 		buttonImportXml.Size = new Size(78, 39);
 		buttonImportXml.TabIndex = 2;
-		buttonImportXml.Values.DropDownArrowColor = Color.Empty;
 		buttonImportXml.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_code_16px;
 		buttonImportXml.Values.Text = "XML";
 		buttonImportXml.Click += ButtonImportXml_Click;
@@ -184,7 +179,6 @@ partial class SettingsImportForm
 		buttonImportJson.Name = "buttonImportJson";
 		buttonImportJson.Size = new Size(78, 39);
 		buttonImportJson.TabIndex = 3;
-		buttonImportJson.Values.DropDownArrowColor = Color.Empty;
 		buttonImportJson.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_code_red_16px;
 		buttonImportJson.Values.Text = "JSON";
 		buttonImportJson.Click += ButtonImportJson_Click;
@@ -203,7 +197,6 @@ partial class SettingsImportForm
 		buttonImportYaml.Name = "buttonImportYaml";
 		buttonImportYaml.Size = new Size(78, 39);
 		buttonImportYaml.TabIndex = 4;
-		buttonImportYaml.Values.DropDownArrowColor = Color.Empty;
 		buttonImportYaml.Values.Image = Resources.FatcowIcons16px.fatcow_page_white_code_red_16px;
 		buttonImportYaml.Values.Text = "YAML";
 		buttonImportYaml.Click += ButtonImportYaml_Click;
@@ -224,7 +217,6 @@ partial class SettingsImportForm
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 69);
 		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(444, 22);
@@ -235,19 +227,6 @@ partial class SettingsImportForm
 		kryptonStatusStrip.MouseEnter += Control_Enter;
 		kryptonStatusStrip.MouseLeave += Control_Leave;
 		// 
-		// labelInformation
-		// 
-		labelInformation.AccessibleDescription = "Shows some information";
-		labelInformation.AccessibleName = "Some information";
-		labelInformation.AccessibleRole = AccessibleRole.StaticText;
-		labelInformation.AutoToolTip = true;
-		labelInformation.Image = Resources.FatcowIcons16px.fatcow_lightbulb_16px;
-		labelInformation.Name = "labelInformation";
-		labelInformation.Size = new Size(144, 17);
-		labelInformation.Text = "some information here";
-		labelInformation.MouseEnter += Control_Enter;
-		labelInformation.MouseLeave += Control_Leave;
-		// 
 		// contextMenuShowControlsInStatusBar
 		// 
 		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
@@ -257,7 +236,7 @@ partial class SettingsImportForm
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
 		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
@@ -280,6 +259,19 @@ partial class SettingsImportForm
 		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
 		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
+		// labelInformation
+		// 
+		labelInformation.AccessibleDescription = "Shows some information";
+		labelInformation.AccessibleName = "Some information";
+		labelInformation.AccessibleRole = AccessibleRole.StaticText;
+		labelInformation.AutoToolTip = true;
+		labelInformation.Image = Resources.FatcowIcons16px.fatcow_lightbulb_16px;
+		labelInformation.Name = "labelInformation";
+		labelInformation.Size = new Size(144, 17);
+		labelInformation.Text = "some information here";
+		labelInformation.MouseEnter += Control_Enter;
+		labelInformation.MouseLeave += Control_Leave;
+		// 
 		// SettingsImportForm
 		// 
 		AccessibleDescription = "Import program settings from CSV, INI, XML, JSON or YAML";
@@ -289,14 +281,10 @@ partial class SettingsImportForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(444, 91);
-		ControlBox = false;
 		Controls.Add(kryptonPanel);
 		Controls.Add(kryptonStatusStrip);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "SettingsImportForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;

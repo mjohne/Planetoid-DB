@@ -128,7 +128,6 @@ partial class ArchiveMpcorbForm
 		kryptonButtonBrowseSource.ToolTipValues.EnableToolTips = true;
 		kryptonButtonBrowseSource.ToolTipValues.Heading = "Browse the MPCORB full path";
 		kryptonButtonBrowseSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonBrowseSource.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonBrowseSource.Values.Image = FatcowIcons16px.fatcow_folder_16px;
 		kryptonButtonBrowseSource.Values.Text = "Browse (&1)";
 		kryptonButtonBrowseSource.Click += KryptonButtonBrowseSource_Click;
@@ -137,7 +136,7 @@ partial class ArchiveMpcorbForm
 		kryptonButtonBrowseSource.MouseEnter += Control_Enter;
 		kryptonButtonBrowseSource.MouseLeave += Control_Leave;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -149,9 +148,8 @@ partial class ArchiveMpcorbForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(657, 22);
@@ -178,7 +176,7 @@ partial class ArchiveMpcorbForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// menuItemShowInformationLabel
+		// toolStripMenuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -187,7 +185,7 @@ partial class ArchiveMpcorbForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -254,7 +252,7 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripIcons);
 		// 
-		// panelMain
+		// kryptonPanelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the data";
 		kryptonPanelMain.AccessibleName = "Panel";
@@ -264,7 +262,7 @@ partial class ArchiveMpcorbForm
 		kryptonPanelMain.Controls.Add(groupBoxSource);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
+		kryptonPanelMain.Name = "kryptonPanelMain";
 		kryptonPanelMain.Size = new Size(657, 141);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
@@ -313,7 +311,6 @@ partial class ArchiveMpcorbForm
 		kryptonButtonBrowseTarget.ToolTipValues.EnableToolTips = true;
 		kryptonButtonBrowseTarget.ToolTipValues.Heading = "Browse the MPCORB full path";
 		kryptonButtonBrowseTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonBrowseTarget.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonBrowseTarget.Values.Image = FatcowIcons16px.fatcow_folder_16px;
 		kryptonButtonBrowseTarget.Values.Text = "Browse (&2)";
 		kryptonButtonBrowseTarget.Click += KryptonButtonBrowseTarget_Click;
@@ -595,10 +592,6 @@ partial class ArchiveMpcorbForm
 		kryptonProgressBarToolStripItemCompression.AutoToolTip = true;
 		kryptonProgressBarToolStripItemCompression.Name = "kryptonProgressBarToolStripItemCompression";
 		kryptonProgressBarToolStripItemCompression.Size = new Size(300, 22);
-		kryptonProgressBarToolStripItemCompression.StateCommon.Back.Color1 = Color.Green;
-		kryptonProgressBarToolStripItemCompression.StateDisabled.Back.ColorStyle = PaletteColorStyle.OneNote;
-		kryptonProgressBarToolStripItemCompression.StateNormal.Back.ColorStyle = PaletteColorStyle.OneNote;
-		kryptonProgressBarToolStripItemCompression.Values.Text = "";
 		kryptonProgressBarToolStripItemCompression.MouseEnter += Control_Enter;
 		kryptonProgressBarToolStripItemCompression.MouseLeave += Control_Leave;
 		// 
@@ -610,13 +603,9 @@ partial class ArchiveMpcorbForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(657, 188);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.FixedToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "ArchiveMpcorbForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;

@@ -46,6 +46,7 @@ partial class EphemeridesForm
 		labelInformation = new ToolStripStatusLabel();
 		toolStripContainer = new ToolStripContainer();
 		panelMain = new KryptonPanel();
+		buttonOpenCitiesList = new KryptonButton();
 		dropButtonSaveList = new KryptonDropButton();
 		contextMenuSaveToFile = new ContextMenuStrip(components);
 		menuItemTextFiles = new ToolStripMenuItem();
@@ -123,7 +124,6 @@ partial class EphemeridesForm
 		dateTimePickerEphemeridesBegin = new KryptonDateTimePicker();
 		labelEphemeridesBegin = new KryptonLabel();
 		kryptonManager = new KryptonManager(components);
-		buttonOpenCitiesList = new KryptonButton();
 		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
@@ -148,7 +148,6 @@ partial class EphemeridesForm
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		statusStrip.Location = new Point(0, 0);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(800, 22);
@@ -290,6 +289,27 @@ partial class EphemeridesForm
 		panelMain.TabIndex = 0;
 		panelMain.TabStop = true;
 		// 
+		// buttonOpenCitiesList
+		// 
+		buttonOpenCitiesList.AccessibleDescription = "Opens the cities list";
+		buttonOpenCitiesList.AccessibleName = "Cities";
+		buttonOpenCitiesList.AccessibleRole = AccessibleRole.PushButton;
+		buttonOpenCitiesList.Location = new Point(171, 200);
+		buttonOpenCitiesList.Name = "buttonOpenCitiesList";
+		buttonOpenCitiesList.Size = new Size(76, 29);
+		buttonOpenCitiesList.TabIndex = 13;
+		buttonOpenCitiesList.ToolTipValues.Description = "Opens the cities list";
+		buttonOpenCitiesList.ToolTipValues.EnableToolTips = true;
+		buttonOpenCitiesList.ToolTipValues.Heading = "Cities";
+		buttonOpenCitiesList.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		buttonOpenCitiesList.Values.Image = FatcowIcons16px.fatcow_building_16px;
+		buttonOpenCitiesList.Values.Text = "Cities";
+		buttonOpenCitiesList.Click += ButtonOpenCitiesList_Click;
+		buttonOpenCitiesList.Enter += Control_Enter;
+		buttonOpenCitiesList.Leave += Control_Leave;
+		buttonOpenCitiesList.MouseEnter += Control_Enter;
+		buttonOpenCitiesList.MouseLeave += Control_Leave;
+		// 
 		// dropButtonSaveList
 		// 
 		dropButtonSaveList.AccessibleDescription = "Saves the list as file";
@@ -304,8 +324,6 @@ partial class EphemeridesForm
 		dropButtonSaveList.ToolTipValues.Description = "Saves the list as file";
 		dropButtonSaveList.ToolTipValues.EnableToolTips = true;
 		dropButtonSaveList.ToolTipValues.Heading = "Save list";
-		dropButtonSaveList.ToolTipValues.ShowIntervalDelay = 500;
-		dropButtonSaveList.Values.DropDownArrowColor = Color.Empty;
 		dropButtonSaveList.Values.Image = FatcowIcons16px.fatcow_diskette_16px;
 		dropButtonSaveList.Values.Text = "Save list";
 		dropButtonSaveList.Enter += Control_Enter;
@@ -646,7 +664,7 @@ partial class EphemeridesForm
 		menuItemSaveAsHtml.AutoToolTip = true;
 		menuItemSaveAsHtml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
 		menuItemSaveAsHtml.Name = "menuItemSaveAsHtml";
-		menuItemSaveAsHtml.Size = new Size(180, 22);
+		menuItemSaveAsHtml.Size = new Size(163, 22);
 		menuItemSaveAsHtml.Text = "Save as &HTML";
 		menuItemSaveAsHtml.Click += SaveAsHtml_Click;
 		menuItemSaveAsHtml.MouseEnter += Control_Enter;
@@ -660,7 +678,7 @@ partial class EphemeridesForm
 		menuItemSaveAsXml.AutoToolTip = true;
 		menuItemSaveAsXml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
 		menuItemSaveAsXml.Name = "menuItemSaveAsXml";
-		menuItemSaveAsXml.Size = new Size(180, 22);
+		menuItemSaveAsXml.Size = new Size(163, 22);
 		menuItemSaveAsXml.Text = "Save as &XML";
 		menuItemSaveAsXml.Click += SaveAsXml_Click;
 		menuItemSaveAsXml.MouseEnter += Control_Enter;
@@ -674,7 +692,7 @@ partial class EphemeridesForm
 		menuItemSaveAsDocBook.AutoToolTip = true;
 		menuItemSaveAsDocBook.Image = FatcowIcons16px.fatcow_page_white_code_16px;
 		menuItemSaveAsDocBook.Name = "menuItemSaveAsDocBook";
-		menuItemSaveAsDocBook.Size = new Size(180, 22);
+		menuItemSaveAsDocBook.Size = new Size(163, 22);
 		menuItemSaveAsDocBook.Text = "Save as &DocBook";
 		menuItemSaveAsDocBook.Click += SaveAsDocBook_Click;
 		menuItemSaveAsDocBook.MouseEnter += Control_Enter;
@@ -702,7 +720,7 @@ partial class EphemeridesForm
 		menuItemSaveAsJson.AutoToolTip = true;
 		menuItemSaveAsJson.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
 		menuItemSaveAsJson.Name = "menuItemSaveAsJson";
-		menuItemSaveAsJson.Size = new Size(180, 22);
+		menuItemSaveAsJson.Size = new Size(146, 22);
 		menuItemSaveAsJson.Text = "Save as &JSON";
 		menuItemSaveAsJson.Click += SaveAsJson_Click;
 		menuItemSaveAsJson.MouseEnter += Control_Enter;
@@ -716,7 +734,7 @@ partial class EphemeridesForm
 		menuItemSaveAsToml.AutoToolTip = true;
 		menuItemSaveAsToml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
 		menuItemSaveAsToml.Name = "menuItemSaveAsToml";
-		menuItemSaveAsToml.Size = new Size(180, 22);
+		menuItemSaveAsToml.Size = new Size(146, 22);
 		menuItemSaveAsToml.Text = "Save as &TOML";
 		menuItemSaveAsToml.Click += SaveAsToml_Click;
 		menuItemSaveAsToml.MouseEnter += Control_Enter;
@@ -730,7 +748,7 @@ partial class EphemeridesForm
 		menuItemSaveAsYaml.AutoToolTip = true;
 		menuItemSaveAsYaml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
 		menuItemSaveAsYaml.Name = "menuItemSaveAsYaml";
-		menuItemSaveAsYaml.Size = new Size(180, 22);
+		menuItemSaveAsYaml.Size = new Size(146, 22);
 		menuItemSaveAsYaml.Text = "Save as &YAML";
 		menuItemSaveAsYaml.Click += SaveAsYaml_Click;
 		menuItemSaveAsYaml.MouseEnter += Control_Enter;
@@ -758,7 +776,7 @@ partial class EphemeridesForm
 		menuItemSaveAsSql.AutoToolTip = true;
 		menuItemSaveAsSql.Image = FatcowIcons16px.fatcow_page_white_database_16px;
 		menuItemSaveAsSql.Name = "menuItemSaveAsSql";
-		menuItemSaveAsSql.Size = new Size(180, 22);
+		menuItemSaveAsSql.Size = new Size(168, 22);
 		menuItemSaveAsSql.Text = "Save as &SQL script";
 		menuItemSaveAsSql.Click += SaveAsSql_Click;
 		menuItemSaveAsSql.MouseEnter += Control_Enter;
@@ -772,7 +790,7 @@ partial class EphemeridesForm
 		menuItemSaveAsSqlite.AutoToolTip = true;
 		menuItemSaveAsSqlite.Image = FatcowIcons16px.fatcow_page_white_database_16px;
 		menuItemSaveAsSqlite.Name = "menuItemSaveAsSqlite";
-		menuItemSaveAsSqlite.Size = new Size(180, 22);
+		menuItemSaveAsSqlite.Size = new Size(168, 22);
 		menuItemSaveAsSqlite.Text = "Save as SQ&Lite";
 		menuItemSaveAsSqlite.Click += SaveAsSqlite_Click;
 		menuItemSaveAsSqlite.MouseEnter += Control_Enter;
@@ -902,7 +920,6 @@ partial class EphemeridesForm
 		dropButtonLoadEphemerisFile.TabIndex = 12;
 		dropButtonLoadEphemerisFile.ToolTipValues.Description = "Loads a JPL DE440/DE441 binary ephemeris file (e.g. linux_p1550p2650.440) for highest accuracy";
 		dropButtonLoadEphemerisFile.ToolTipValues.Heading = "Load DE440/441";
-		dropButtonLoadEphemerisFile.Values.DropDownArrowColor = Color.Empty;
 		dropButtonLoadEphemerisFile.Values.Image = FatcowIcons16px.fatcow_folder_16px;
 		dropButtonLoadEphemerisFile.Values.Text = "Load &DE440/441";
 		dropButtonLoadEphemerisFile.Click += ButtonLoadEphemerisFile_Click;
@@ -990,7 +1007,6 @@ partial class EphemeridesForm
 		buttonOpenWorldMap.ToolTipValues.EnableToolTips = true;
 		buttonOpenWorldMap.ToolTipValues.Heading = "World map";
 		buttonOpenWorldMap.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonOpenWorldMap.Values.DropDownArrowColor = Color.Empty;
 		buttonOpenWorldMap.Values.Image = FatcowIcons16px.fatcow_map_16px;
 		buttonOpenWorldMap.Values.Text = "World map";
 		buttonOpenWorldMap.Click += ButtonOpenWorldMap_Click;
@@ -1035,9 +1051,6 @@ partial class EphemeridesForm
 		progressBar.Name = "progressBar";
 		progressBar.Size = new Size(772, 20);
 		progressBar.TabIndex = 29;
-		progressBar.TextBackdropColor = Color.Empty;
-		progressBar.TextShadowColor = Color.Empty;
-		progressBar.Values.Text = "";
 		progressBar.MouseEnter += Control_Enter;
 		progressBar.MouseLeave += Control_Leave;
 		// 
@@ -1055,7 +1068,6 @@ partial class EphemeridesForm
 		buttonCancel.ToolTipValues.EnableToolTips = true;
 		buttonCancel.ToolTipValues.Heading = "Cancel";
 		buttonCancel.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonCancel.Values.DropDownArrowColor = Color.Empty;
 		buttonCancel.Values.Image = FatcowIcons16px.fatcow_cancel_16px;
 		buttonCancel.Values.Text = "C&ancel";
 		buttonCancel.Click += ButtonCancel_Click;
@@ -1077,7 +1089,6 @@ partial class EphemeridesForm
 		buttonCalculate.ToolTipValues.EnableToolTips = true;
 		buttonCalculate.ToolTipValues.Heading = "Calculate";
 		buttonCalculate.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonCalculate.Values.DropDownArrowColor = Color.Empty;
 		buttonCalculate.Values.Image = FatcowIcons16px.fatcow_calculator_16px;
 		buttonCalculate.Values.Text = "&Calculate";
 		buttonCalculate.Click += ButtonCalculate_Click;
@@ -1154,10 +1165,8 @@ partial class EphemeridesForm
 		numericUpDownMinimumMoonSeparation.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMinimumMoonSeparation.AllowDecimals = true;
 		numericUpDownMinimumMoonSeparation.DecimalPlaces = 1;
-		numericUpDownMinimumMoonSeparation.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumMoonSeparation.Location = new Point(560, 107);
 		numericUpDownMinimumMoonSeparation.Maximum = new decimal(new int[] { 180, 0, 0, 0 });
-		numericUpDownMinimumMoonSeparation.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumMoonSeparation.Name = "numericUpDownMinimumMoonSeparation";
 		numericUpDownMinimumMoonSeparation.Size = new Size(120, 22);
 		numericUpDownMinimumMoonSeparation.TabIndex = 22;
@@ -1165,7 +1174,6 @@ partial class EphemeridesForm
 		numericUpDownMinimumMoonSeparation.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumMoonSeparation.ToolTipValues.Heading = "Minimum angular distance between object and Moon";
 		numericUpDownMinimumMoonSeparation.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumMoonSeparation.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumMoonSeparation.Enter += Control_Enter;
 		numericUpDownMinimumMoonSeparation.Leave += Control_Leave;
 		numericUpDownMinimumMoonSeparation.MouseEnter += Control_Enter;
@@ -1242,7 +1250,6 @@ partial class EphemeridesForm
 		numericUpDownMaximumSunAltitude.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMaximumSunAltitude.AllowDecimals = true;
 		numericUpDownMaximumSunAltitude.DecimalPlaces = 1;
-		numericUpDownMaximumSunAltitude.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMaximumSunAltitude.Location = new Point(560, 45);
 		numericUpDownMaximumSunAltitude.Maximum = new decimal(new int[] { 90, 0, 0, 0 });
 		numericUpDownMaximumSunAltitude.Minimum = new decimal(new int[] { 90, 0, 0, int.MinValue });
@@ -1285,10 +1292,8 @@ partial class EphemeridesForm
 		numericUpDownMinimumAltitude.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownMinimumAltitude.AllowDecimals = true;
 		numericUpDownMinimumAltitude.DecimalPlaces = 1;
-		numericUpDownMinimumAltitude.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownMinimumAltitude.Location = new Point(560, 14);
 		numericUpDownMinimumAltitude.Maximum = new decimal(new int[] { 90, 0, 0, 0 });
-		numericUpDownMinimumAltitude.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownMinimumAltitude.Name = "numericUpDownMinimumAltitude";
 		numericUpDownMinimumAltitude.Size = new Size(120, 22);
 		numericUpDownMinimumAltitude.TabIndex = 16;
@@ -1337,7 +1342,6 @@ partial class EphemeridesForm
 		numericUpDownElevation.ToolTipValues.EnableToolTips = true;
 		numericUpDownElevation.ToolTipValues.Heading = "Elevation of the observer";
 		numericUpDownElevation.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownElevation.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownElevation.Enter += Control_Enter;
 		numericUpDownElevation.Leave += Control_Leave;
 		numericUpDownElevation.MouseEnter += Control_Enter;
@@ -1380,7 +1384,6 @@ partial class EphemeridesForm
 		numericUpDownLongitude.ToolTipValues.EnableToolTips = true;
 		numericUpDownLongitude.ToolTipValues.Heading = "Geographic longitude of the observer";
 		numericUpDownLongitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownLongitude.Value = new decimal(new int[] { 0, 0, 0, 0 });
 		numericUpDownLongitude.Enter += Control_Enter;
 		numericUpDownLongitude.Leave += Control_Leave;
 		numericUpDownLongitude.MouseEnter += Control_Enter;
@@ -1455,7 +1458,6 @@ partial class EphemeridesForm
 		numericUpDownStepsInDays.AccessibleRole = AccessibleRole.SpinButton;
 		numericUpDownStepsInDays.AllowDecimals = true;
 		numericUpDownStepsInDays.DecimalPlaces = 4;
-		numericUpDownStepsInDays.Increment = new decimal(new int[] { 1, 0, 0, 0 });
 		numericUpDownStepsInDays.Location = new Point(190, 76);
 		numericUpDownStepsInDays.Maximum = new decimal(new int[] { 3650, 0, 0, 0 });
 		numericUpDownStepsInDays.Minimum = new decimal(new int[] { 1, 0, 0, 262144 });
@@ -1572,30 +1574,6 @@ partial class EphemeridesForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
-		// 
-		// buttonOpenCitiesList
-		// 
-		buttonOpenCitiesList.AccessibleDescription = "Opens the cities list";
-		buttonOpenCitiesList.AccessibleName = "Cities";
-		buttonOpenCitiesList.AccessibleRole = AccessibleRole.PushButton;
-		buttonOpenCitiesList.Location = new Point(171, 200);
-		buttonOpenCitiesList.Name = "buttonOpenCitiesList";
-		buttonOpenCitiesList.Size = new Size(76, 29);
-		buttonOpenCitiesList.TabIndex = 13;
-		buttonOpenCitiesList.ToolTipValues.Description = "Opens the cities list";
-		buttonOpenCitiesList.ToolTipValues.EnableToolTips = true;
-		buttonOpenCitiesList.ToolTipValues.Heading = "Cities";
-		buttonOpenCitiesList.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		buttonOpenCitiesList.Values.DropDownArrowColor = Color.Empty;
-		buttonOpenCitiesList.Values.Image = FatcowIcons16px.fatcow_building_16px;
-		buttonOpenCitiesList.Values.Text = "Cities";
-		buttonOpenCitiesList.Click += ButtonOpenCitiesList_Click;
-		buttonOpenCitiesList.Enter += Control_Enter;
-		buttonOpenCitiesList.Leave += Control_Leave;
-		buttonOpenCitiesList.MouseEnter += Control_Enter;
-		buttonOpenCitiesList.MouseLeave += Control_Leave;
 		// 
 		// EphemeridesForm
 		// 
@@ -1605,13 +1583,9 @@ partial class EphemeridesForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(800, 640);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		MinimumSize = new Size(816, 600);
 		Name = "EphemeridesForm";
 		SizeGripStyle = SizeGripStyle.Hide;

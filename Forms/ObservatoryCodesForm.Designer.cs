@@ -221,7 +221,7 @@ partial class ObservatoryCodesForm
 		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { menuItemTextFiles, menuItemWriterDocuments, menuItemSpreadsheetDocuments, menuItemXmlDocuments, menuItemConfigurationFiles, menuItemDatabaseScripts, menuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
 		contextMenuSaveToFile.OwnerItem = dropDownButtonSaveList;
-		contextMenuSaveToFile.Size = new Size(202, 180);
+		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
 		contextMenuSaveToFile.Text = "&Save list";
 		contextMenuSaveToFile.MouseEnter += Control_Enter;
@@ -813,7 +813,6 @@ partial class ObservatoryCodesForm
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		statusStrip.Location = new Point(0, 0);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(735, 22);
@@ -867,8 +866,6 @@ partial class ObservatoryCodesForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// toolStripContainer
 		// 
@@ -999,13 +996,9 @@ partial class ObservatoryCodesForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(735, 404);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "ObservatoryCodesForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;

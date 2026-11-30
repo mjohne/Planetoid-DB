@@ -62,7 +62,7 @@ partial class ThemeTestForm
 		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
 		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the data";
 		kryptonPanelMain.AccessibleName = "Panel";
@@ -72,7 +72,7 @@ partial class ThemeTestForm
 		kryptonPanelMain.Controls.Add(statusStrip);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
+		kryptonPanelMain.Name = "panelMain";
 		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
 		kryptonPanelMain.Size = new Size(212, 399);
 		kryptonPanelMain.TabIndex = 2;
@@ -178,7 +178,7 @@ partial class ThemeTestForm
 		ClientSize = new Size(212, 399);
 		ControlBox = false;
 		Controls.Add(kryptonPanelMain);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
+		FormBorderStyle = FormBorderStyle.Sizable;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		MaximizeBox = false;
 		MinimizeBox = false;

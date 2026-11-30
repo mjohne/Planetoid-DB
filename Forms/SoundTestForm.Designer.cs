@@ -52,10 +52,10 @@ partial class SoundTestForm
 		kryptonButtonPlaySendDataSound = new KryptonButton();
 		kryptonButtonPlayStartSound = new KryptonButton();
 		kryptonStatusStrip = new KryptonStatusStrip();
-		labelInformation = new ToolStripStatusLabel();
-		kryptonManager = new KryptonManager(components);
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		labelInformation = new ToolStripStatusLabel();
+		kryptonManager = new KryptonManager(components);
 		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).BeginInit();
 		kryptonPanelMain.SuspendLayout();
 		kryptonStatusStrip.SuspendLayout();
@@ -98,7 +98,6 @@ partial class SoundTestForm
 		kryptonButtonPlayCloseSound.ToolTipValues.Description = "Plays the close sound";
 		kryptonButtonPlayCloseSound.ToolTipValues.EnableToolTips = true;
 		kryptonButtonPlayCloseSound.ToolTipValues.Heading = "Close sound";
-		kryptonButtonPlayCloseSound.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonPlayCloseSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
 		kryptonButtonPlayCloseSound.Values.Text = "&Close";
 		kryptonButtonPlayCloseSound.Click += KryptonButtonPlayCloseSound_Click;
@@ -119,7 +118,6 @@ partial class SoundTestForm
 		kryptonButtonPlayOpenSound.ToolTipValues.Description = "Plays the open sound";
 		kryptonButtonPlayOpenSound.ToolTipValues.EnableToolTips = true;
 		kryptonButtonPlayOpenSound.ToolTipValues.Heading = "Open sound";
-		kryptonButtonPlayOpenSound.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonPlayOpenSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
 		kryptonButtonPlayOpenSound.Values.Text = "&Open";
 		kryptonButtonPlayOpenSound.Click += KryptonButtonPlayOpenSound_Click;
@@ -140,7 +138,6 @@ partial class SoundTestForm
 		kryptonButtonPlayShutDownSound.ToolTipValues.Description = "Plays the shut down sound";
 		kryptonButtonPlayShutDownSound.ToolTipValues.EnableToolTips = true;
 		kryptonButtonPlayShutDownSound.ToolTipValues.Heading = "Shut down sound";
-		kryptonButtonPlayShutDownSound.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonPlayShutDownSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
 		kryptonButtonPlayShutDownSound.Values.Text = "Shut do&wn";
 		kryptonButtonPlayShutDownSound.Click += KryptonButtonPlayShutDownSound_Click;
@@ -161,7 +158,6 @@ partial class SoundTestForm
 		kryptonButtonPlaySendDataSound.ToolTipValues.Description = "Plays the send data sound";
 		kryptonButtonPlaySendDataSound.ToolTipValues.EnableToolTips = true;
 		kryptonButtonPlaySendDataSound.ToolTipValues.Heading = "Send data sound";
-		kryptonButtonPlaySendDataSound.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonPlaySendDataSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
 		kryptonButtonPlaySendDataSound.Values.Text = "Send &data";
 		kryptonButtonPlaySendDataSound.Click += KryptonButtonPlaySendDataSound_Click;
@@ -182,7 +178,6 @@ partial class SoundTestForm
 		kryptonButtonPlayStartSound.ToolTipValues.Description = "Plays the start sound";
 		kryptonButtonPlayStartSound.ToolTipValues.EnableToolTips = true;
 		kryptonButtonPlayStartSound.ToolTipValues.Heading = "Start sound";
-		kryptonButtonPlayStartSound.Values.DropDownArrowColor = Color.Empty;
 		kryptonButtonPlayStartSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
 		kryptonButtonPlayStartSound.Values.Text = "&Start";
 		kryptonButtonPlayStartSound.Click += KryptonButtonPlayStartSound_Click;
@@ -203,7 +198,6 @@ partial class SoundTestForm
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 165);
 		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(190, 22);
@@ -215,25 +209,6 @@ partial class SoundTestForm
 		kryptonStatusStrip.MouseEnter += Control_Enter;
 		kryptonStatusStrip.MouseLeave += Control_Leave;
 		// 
-		// labelInformation
-		// 
-		labelInformation.AccessibleDescription = "Shows some information";
-		labelInformation.AccessibleName = "Some information";
-		labelInformation.AccessibleRole = AccessibleRole.StaticText;
-		labelInformation.AutoToolTip = true;
-		labelInformation.Image = Resources.FatcowIcons16px.fatcow_lightbulb_16px;
-		labelInformation.Name = "labelInformation";
-		labelInformation.Size = new Size(144, 17);
-		labelInformation.Text = "some information here";
-		labelInformation.MouseEnter += Control_Enter;
-		labelInformation.MouseLeave += Control_Leave;
-		// 
-		// kryptonManager
-		// 
-		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
-		// 
 		// contextMenuShowControlsInStatusBar
 		// 
 		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
@@ -243,7 +218,7 @@ partial class SoundTestForm
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
 		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
@@ -266,6 +241,23 @@ partial class SoundTestForm
 		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
 		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
+		// labelInformation
+		// 
+		labelInformation.AccessibleDescription = "Shows some information";
+		labelInformation.AccessibleName = "Some information";
+		labelInformation.AccessibleRole = AccessibleRole.StaticText;
+		labelInformation.AutoToolTip = true;
+		labelInformation.Image = Resources.FatcowIcons16px.fatcow_lightbulb_16px;
+		labelInformation.Name = "labelInformation";
+		labelInformation.Size = new Size(144, 17);
+		labelInformation.Text = "some information here";
+		labelInformation.MouseEnter += Control_Enter;
+		labelInformation.MouseLeave += Control_Leave;
+		// 
+		// kryptonManager
+		// 
+		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
+		// 
 		// SoundTestForm
 		// 
 		AccessibleDescription = "Tests the sounds";
@@ -274,12 +266,8 @@ partial class SoundTestForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(190, 187);
-		ControlBox = false;
 		Controls.Add(kryptonPanelMain);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "SoundTestForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;

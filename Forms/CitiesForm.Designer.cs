@@ -66,13 +66,13 @@ partial class CitiesForm
 		menuItemCopyLongitudeValue = new ToolStripMenuItem();
 		separator3 = new ToolStripSeparator();
 		menuItemCopyValueFormattedOverview = new ToolStripMenuItem();
+		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		toolStripMain = new KryptonToolStrip();
 		buttonCommitCoordinates = new ToolStripButton();
 		buttonCancel = new ToolStripButton();
 		separator1 = new ToolStripSeparator();
 		buttonExpandOrCollapseCitiesList = new ToolStripButton();
 		separator2 = new ToolStripSeparator();
-		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		dropDownButtonSaveList = new ToolStripDropDownButton();
 		contextMenuSaveToFile = new ContextMenuStrip(components);
 		menuItemTextFiles = new ToolStripMenuItem();
@@ -193,7 +193,6 @@ partial class CitiesForm
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		statusStrip.Location = new Point(0, 0);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(517, 22);
@@ -406,6 +405,20 @@ partial class CitiesForm
 		menuItemCopyValueFormattedOverview.Text = "C&opy formatted &overview (State / City / Latitude / Longitude)";
 		menuItemCopyValueFormattedOverview.Click += MenuItemCopyValueFormattedOverview_Click;
 		// 
+		// dropDownButtonCopyToClipboard
+		// 
+		dropDownButtonCopyToClipboard.AccessibleDescription = "Copies a selected name to clipboard";
+		dropDownButtonCopyToClipboard.AccessibleName = "Copy to clipboard";
+		dropDownButtonCopyToClipboard.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonCopyToClipboard.DropDown = contextMenuCopyToClipboard;
+		dropDownButtonCopyToClipboard.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
+		dropDownButtonCopyToClipboard.ImageTransparentColor = Color.Magenta;
+		dropDownButtonCopyToClipboard.Name = "dropDownButtonCopyToClipboard";
+		dropDownButtonCopyToClipboard.Size = new Size(131, 22);
+		dropDownButtonCopyToClipboard.Text = "C&opy to clipboard";
+		dropDownButtonCopyToClipboard.MouseEnter += Control_Enter;
+		dropDownButtonCopyToClipboard.MouseLeave += Control_Leave;
+		// 
 		// toolStripMain
 		// 
 		toolStripMain.AccessibleDescription = "Toolbar for the observatory codes form";
@@ -491,20 +504,6 @@ partial class CitiesForm
 		separator2.MouseEnter += Control_Enter;
 		separator2.MouseLeave += Control_Leave;
 		// 
-		// dropDownButtonCopyToClipboard
-		// 
-		dropDownButtonCopyToClipboard.AccessibleDescription = "Copies a selected name to clipboard";
-		dropDownButtonCopyToClipboard.AccessibleName = "Copy to clipboard";
-		dropDownButtonCopyToClipboard.AccessibleRole = AccessibleRole.PushButton;
-		dropDownButtonCopyToClipboard.DropDown = contextMenuCopyToClipboard;
-		dropDownButtonCopyToClipboard.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
-		dropDownButtonCopyToClipboard.ImageTransparentColor = Color.Magenta;
-		dropDownButtonCopyToClipboard.Name = "dropDownButtonCopyToClipboard";
-		dropDownButtonCopyToClipboard.Size = new Size(131, 22);
-		dropDownButtonCopyToClipboard.Text = "C&opy to clipboard";
-		dropDownButtonCopyToClipboard.MouseEnter += Control_Enter;
-		dropDownButtonCopyToClipboard.MouseLeave += Control_Leave;
-		// 
 		// dropDownButtonSaveList
 		// 
 		dropDownButtonSaveList.AccessibleDescription = "Saves the list as file";
@@ -514,7 +513,7 @@ partial class CitiesForm
 		dropDownButtonSaveList.Image = FatcowIcons16px.fatcow_diskette_16px;
 		dropDownButtonSaveList.ImageTransparentColor = Color.Magenta;
 		dropDownButtonSaveList.Name = "dropDownButtonSaveList";
-		dropDownButtonSaveList.Size = new Size(78, 20);
+		dropDownButtonSaveList.Size = new Size(78, 22);
 		dropDownButtonSaveList.Text = "&Save list";
 		dropDownButtonSaveList.MouseEnter += Control_Enter;
 		dropDownButtonSaveList.MouseLeave += Control_Leave;
@@ -1099,8 +1098,6 @@ partial class CitiesForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// CitiesForm
 		// 
@@ -1109,12 +1106,8 @@ partial class CitiesForm
 		AutoScaleMode = AutoScaleMode.Font;
 		AutoScroll = true;
 		ClientSize = new Size(517, 450);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "CitiesForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;
