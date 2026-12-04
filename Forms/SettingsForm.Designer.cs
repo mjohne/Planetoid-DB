@@ -862,9 +862,9 @@ namespace Planetoid_DB;
 		toolStripButtonCancel.MouseEnter += Control_Enter;
 		toolStripButtonCancel.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator1
+		// separator1
 		// 
-		toolStripSeparator1.Name = "toolStripSeparator1";
+		toolStripSeparator1.Name = "separator1";
 		toolStripSeparator1.Size = new Size(6, 25);
 		// 
 		// toolStripButtonLoadDefaultSettings
@@ -902,7 +902,7 @@ namespace Planetoid_DB;
 		// 
 		toolStripContainerSettings.TopToolStripPanel.Controls.Add(kryptonToolStripIcons);
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the settings";
 		kryptonPanelMain.AccessibleName = "Settings panel";
@@ -911,13 +911,13 @@ namespace Planetoid_DB;
 		kryptonPanelMain.Controls.Add(tabControlSettings);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
+		kryptonPanelMain.Name = "panelMain";
 		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
 		kryptonPanelMain.Size = new Size(620, 425);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows information about the focused control";
 		kryptonStatusStrip.AccessibleName = "Status bar";
@@ -928,7 +928,7 @@ namespace Planetoid_DB;
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 428);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
@@ -953,7 +953,7 @@ namespace Planetoid_DB;
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -962,7 +962,7 @@ namespace Planetoid_DB;
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";

@@ -124,7 +124,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonToolStripProgress.SuspendLayout();
 		SuspendLayout();
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the data";
 		kryptonPanelMain.AccessibleName = "Panel";
@@ -133,7 +133,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonPanelMain.Controls.Add(kryptonTextBoxOutput);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
+		kryptonPanelMain.Name = "panelMain";
 		kryptonPanelMain.Size = new Size(617, 338);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
@@ -165,7 +165,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonTextBoxOutput.MouseEnter += Control_Enter;
 		kryptonTextBoxOutput.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -177,7 +177,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(617, 22);
@@ -204,7 +204,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -213,7 +213,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -336,12 +336,12 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		toolStripButtonCancel.MouseEnter += Control_Enter;
 		toolStripButtonCancel.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator1
+		// separator1
 		// 
 		toolStripSeparator1.AccessibleDescription = "Just a separator";
 		toolStripSeparator1.AccessibleName = "Just a separator";
 		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "toolStripSeparator1";
+		toolStripSeparator1.Name = "separator1";
 		toolStripSeparator1.Size = new Size(6, 26);
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
@@ -403,12 +403,12 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		toolStripNumericUpDownElementsCount.MouseEnter += Control_Enter;
 		toolStripNumericUpDownElementsCount.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator2
+		// separator2
 		// 
 		toolStripSeparator2.AccessibleDescription = "Just a separator";
 		toolStripSeparator2.AccessibleName = "Just a separator";
 		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "toolStripSeparator2";
+		toolStripSeparator2.Name = "separator2";
 		toolStripSeparator2.Size = new Size(6, 26);
 		toolStripSeparator2.MouseEnter += Control_Enter;
 		toolStripSeparator2.MouseLeave += Control_Leave;
@@ -1025,13 +1025,13 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonToolStripProgress.MouseEnter += Control_Enter;
 		kryptonToolStripProgress.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelProgress
+		// labelProgress
 		// 
 		toolStripLabelProgress.AccessibleDescription = "Shows the progress of comparing";
 		toolStripLabelProgress.AccessibleName = "Progress";
 		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
 		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "toolStripLabelProgress";
+		toolStripLabelProgress.Name = "labelProgress";
 		toolStripLabelProgress.Size = new Size(52, 23);
 		toolStripLabelProgress.Text = "Pro&gress";
 		toolStripLabelProgress.MouseEnter += Control_Enter;

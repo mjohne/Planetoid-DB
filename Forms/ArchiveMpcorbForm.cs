@@ -13,8 +13,6 @@
  * See LICENSE file in the project root for license information.
  */
 
-using Krypton.Toolkit;
-
 using NLog;
 
 using Planetoid_DB.Forms;
@@ -127,14 +125,14 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 			_ => ".zip"
 		};
 		// Prefer the existing target directory; if empty, default to the source file's directory
-		string directory = Path.GetDirectoryName(path: kryptonTextBoxTarget.Text) ?? string.Empty;
+		string directory = Path.GetDirectoryName(path: textBoxTarget.Text) ?? string.Empty;
 		if (string.IsNullOrWhiteSpace(value: directory))
 		{
 			logger.Debug(message: "Target directory is empty, using source file's directory.");
-			directory = Path.GetDirectoryName(path: kryptonTextBoxSource.Text) ?? string.Empty;
+			directory = Path.GetDirectoryName(path: textBoxSource.Text) ?? string.Empty;
 		}
 		// Construct the new target file path using the directory, timestamp, and selected extension, and update the target text box
-		kryptonTextBoxTarget.Text = string.IsNullOrEmpty(value: directory)
+		textBoxTarget.Text = string.IsNullOrEmpty(value: directory)
 			? $"MPCORB-{timestamp}{extension}"
 			: Path.Combine(path1: directory, path2: $"MPCORB-{timestamp}{extension}");
 	}
@@ -189,6 +187,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>This method reads data from the source stream and writes it to the destination stream in chunks, updating the progress bar and status label on the UI thread. It also calculates and displays statistics such as elapsed time, estimated remaining time, and compression ratio.</remarks>
 	private async Task CopyStreamWithProgressAsync(Stream source, Stream destination, long totalBytes, Stream outputStream, string compressionLevel, Stopwatch stopwatch, CancellationToken token)
 	{
+		// Validate input parameters to ensure they are not null or empty
 		ArgumentNullException.ThrowIfNull(argument: source);
 		ArgumentNullException.ThrowIfNull(argument: destination);
 		ArgumentNullException.ThrowIfNull(argument: outputStream);
@@ -249,20 +248,22 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 							// Ensure the progress value does not exceed 100%
 							int currentProgress = Math.Min(progress, 100);
 							// Update the progress bar value and text to reflect the current progress percentage
-							kryptonProgressBarToolStripItemCompression.Value = currentProgress;
-							kryptonProgressBarToolStripItemCompression.Text = $"{currentProgress} %";
+							progressBarCompression.Value = currentProgress;
+							progressBarCompression.Text = $"{currentProgress} %";
 							// Update the tooltip text of the progress bar to provide additional information to the user
-							kryptonProgressBarToolStripItemCompression.ToolTipText = kryptonProgressBarToolStripItemCompression.Text;
+							progressBarCompression.ToolTipText = progressBarCompression.Text;
 							// Update the status label with detailed information about the archiving process, including elapsed time, estimated remaining time, compression level, bytes read, bytes written, and estimated final size
 							labelInformation.Text = $"Time: {elapsed:hh\\:mm\\:ss} / {remaining:hh\\:mm\\:ss} | Level: {compressionLevel} | Read: {FormatBytes(bytes: totalRead)} | Written: {FormatBytes(bytes: totalWritten)} | Est. Size: {FormatBytes(bytes: estimatedSize)}";
 							// Update the Windows taskbar progress indicator to reflect the current progress percentage, ensuring that the progress value is clamped between 0 and 100
 							TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)currentProgress, progressMax: 100);
 						}));
 					}
+					// Catch specific exceptions that may occur when updating the UI elements and log warnings for each case
 					catch (ObjectDisposedException ex)
 					{
 						logger.Warn(exception: ex, message: "ObjectDisposedException occurred while updating UI.");
 					}
+					// Catch specific exceptions that may occur when updating the UI elements and log warnings for each case
 					catch (InvalidOperationException ex)
 					{
 						logger.Warn(exception: ex, message: "InvalidOperationException occurred while updating UI.");
@@ -310,7 +311,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 		if (File.Exists(path: defaultPath))
 		{
 			// Set the default path in the source textbox
-			kryptonTextBoxSource.Text = Path.GetFullPath(path: defaultPath);
+			textBoxSource.Text = Path.GetFullPath(path: defaultPath);
 		}
 		// If the default path does not exist, log a warning
 		else
@@ -368,8 +369,9 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the KryptonButtonBrowse instance.</param>
 	/// <param name="e">The event data associated with the button click event.</param>
 	/// <remarks>This method opens a file dialog for the user to select a source file. If the current text in the source textbox is a valid file path, it will be pre-selected in the dialog. Once the user selects a file and confirms, the selected file path is set in the source textbox.</remarks>
-	private void KryptonButtonBrowseSource_Click(object sender, EventArgs e)
+	private void ButtonBrowseSource_Click(object sender, EventArgs e)
 	{
+		// Log that the Browse Source button was clicked
 		logger.Info(message: "Browse Source button clicked.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -381,9 +383,9 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 			Filter = "DAT files (*.dat)|*.dat|All files (*.*)|*.*"
 		};
 		// If the current text in the source textbox is a valid file path, set it as the initial file name in the dialog
-		if (File.Exists(path: kryptonTextBoxSource.Text))
+		if (File.Exists(path: textBoxSource.Text))
 		{
-			openFileDialog.FileName = kryptonTextBoxSource.Text;
+			openFileDialog.FileName = textBoxSource.Text;
 		}
 		else
 		{
@@ -393,7 +395,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 		if (openFileDialog.ShowDialog(owner: this) == DialogResult.OK)
 		{
 			logger.Debug(message: $"Selected source file: {openFileDialog.FileName}");
-			kryptonTextBoxSource.Text = openFileDialog.FileName;
+			textBoxSource.Text = openFileDialog.FileName;
 		}
 	}
 
@@ -401,8 +403,9 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the button that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
 	/// <remarks>This event handler uses a SaveFileDialog to allow the user to select a target file path for the archive. The selected path is then displayed in the corresponding text box.</remarks>
-	private void KryptonButtonBrowseTarget_Click(object sender, EventArgs e)
+	private void ButtonBrowseTarget_Click(object sender, EventArgs e)
 	{
+		// Log that the Browse Target button was clicked
 		logger.Info(message: "Browse Target button clicked.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -412,15 +415,15 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 		using SaveFileDialog saveFileDialog = new()
 		{
 			RestoreDirectory = false,
-			InitialDirectory = Path.GetDirectoryName(path: kryptonTextBoxTarget.Text),
-			FileName = Path.GetFileName(path: kryptonTextBoxTarget.Text),
+			InitialDirectory = Path.GetDirectoryName(path: textBoxTarget.Text),
+			FileName = Path.GetFileName(path: textBoxTarget.Text),
 			Filter = $"{format} Archive (*{extension})|*{extension}"
 		};
 		// Show the save file dialog and if the user does not select a file and click OK, leave the existing target path unchanged
 		if (saveFileDialog.ShowDialog(owner: this) == DialogResult.OK)
 		{
 			logger.Debug(message: $"Selected target file: {saveFileDialog.FileName}");
-			kryptonTextBoxTarget.Text = saveFileDialog.FileName;
+			textBoxTarget.Text = saveFileDialog.FileName;
 		}
 	}
 
@@ -428,8 +431,9 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>This method validates the existence of the source file, prompts the user to select a target archive file, and starts the archiving process in the background. The operation supports cancellation and progress reporting. If the process is cancelled or fails, the UI is updated accordingly and any partially created archive file is deleted.</remarks>
 	/// <param name="sender">The source of the event, typically the archive button control that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private async void ToolStripButtonArchive_Click(object sender, EventArgs e)
+	private async void ButtonArchive_Click(object sender, EventArgs e)
 	{
+		// Log that the Archive button was clicked
 		logger.Info(message: "Archive button clicked.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -443,7 +447,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 			return;
 		}
 		// Get the source file path from the textbox and check if it exists. If it does not exist, show an error message and return
-		string sourceFile = kryptonTextBoxSource.Text;
+		string sourceFile = textBoxSource.Text;
 		if (!File.Exists(path: sourceFile))
 		{
 			logger.Warn(message: $"Source file not found: {sourceFile}");
@@ -457,21 +461,21 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 			compressionLevel = CompressionLevel.Optimal;
 		}
 		// Get the target file path from the save file dialog
-		string targetFile = kryptonTextBoxTarget.Text;
+		string targetFile = textBoxTarget.Text;
 		// Create a new CancellationTokenSource for the archiving operation and get the associated CancellationToken
 		cancellationTokenSource = new CancellationTokenSource();
 		CancellationToken cancellationToken = cancellationTokenSource.Token;
 		// Update the UI to reflect that the archiving process has started, disabling relevant controls and resetting the progress bar
-		toolStripButtonArchive.Text = "Cancel";
-		toolStripButtonArchive.Image = FatcowIcons16px.fatcow_cancel_16px;
-		kryptonProgressBarToolStripItemCompression.Value = 0;
-		kryptonProgressBarToolStripItemCompression.Text = "0 %";
-		kryptonProgressBarToolStripItemCompression.ToolTipText = kryptonProgressBarToolStripItemCompression.Text;
+		buttonArchive.Text = "Cancel";
+		buttonArchive.Image = FatcowIcons16px.fatcow_cancel_16px;
+		progressBarCompression.Value = 0;
+		progressBarCompression.Text = "0 %";
+		progressBarCompression.ToolTipText = progressBarCompression.Text;
 		labelInformation.Text = "Archiving...";
-		toolStripDropDownButtonFormat.Enabled = false;
-		toolStripDropDownButtonCompression.Enabled = false;
-		kryptonGroupBoxSource.Enabled = false;
-		kryptonGroupBoxTarget.Enabled = false;
+		dropDownButtonFormat.Enabled = false;
+		dropDownButtonCompression.Enabled = false;
+		groupBoxSource.Enabled = false;
+		groupBoxTarget.Enabled = false;
 		// Start the archiving process in a background task to avoid blocking the UI thread
 		try
 		{
@@ -494,21 +498,29 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 					default:
 					case "Zip":
 						{
+							// Create a ZipArchive for the target stream in Create mode, allowing for the addition of entries
 							using ZipArchive archive = new(stream: targetStream, mode: ZipArchiveMode.Create);
+							// Create a new entry in the ZipArchive with the specified entry name and compression level
 							ZipArchiveEntry entry = archive.CreateEntry(entryName: Path.GetFileName(path: sourceFile), compressionLevel: compressionLevel);
+							// Open the entry stream for writing and copy the data from the source stream to the entry stream while reporting progress
 							using Stream entryStream = await entry.OpenAsync(cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
+							// Call the CopyStreamWithProgressAsync method to copy data from the source stream to the entry stream, updating progress and handling cancellation
 							await CopyStreamWithProgressAsync(source: sourceStream, destination: entryStream, totalBytes: totalBytes, outputStream: targetStream, compressionLevel: currentCompressionStr, stopwatch: stopwatch, token: cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 							break;
 						}
 					case "GZip":
 						{
+							// Create a GZipStream for the target stream with the specified compression level, allowing for data compression
 							using GZipStream compressionStream = new(stream: targetStream, compressionLevel: compressionLevel);
+							// Call the CopyStreamWithProgressAsync method to copy data from the source stream to the GZipStream, updating progress and handling cancellation
 							await CopyStreamWithProgressAsync(source: sourceStream, destination: compressionStream, totalBytes: totalBytes, outputStream: targetStream, compressionLevel: currentCompressionStr, stopwatch: stopwatch, token: cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 							break;
 						}
 					case "Brotli":
 						{
+							// Create a BrotliStream for the target stream with the specified compression level, allowing for data compression
 							using BrotliStream compressionStream = new(stream: targetStream, compressionLevel: compressionLevel);
+							// Call the CopyStreamWithProgressAsync method to copy data from the source stream to the BrotliStream, updating progress and handling cancellation
 							await CopyStreamWithProgressAsync(source: sourceStream, destination: compressionStream, totalBytes: totalBytes, outputStream: targetStream, compressionLevel: currentCompressionStr, stopwatch: stopwatch, token: cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 							break;
 						}
@@ -516,7 +528,8 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 			}, cancellationToken: cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 			// If the archiving process completes successfully without cancellation, update the status label and show a success message box
 			labelInformation.Text = "Archiving completed successfully.";
-			_ = KryptonMessageBox.Show(owner: this, text: "Archiving completed successfully.", caption: "Success", buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+			logger.Info(message: "Archiving completed successfully.");
+			ShowInfoMessage(message: "Archiving completed successfully.");
 		}
 		// Catch an OperationCanceledException to handle the case where the archiving process was cancelled by the user. Update the status label and attempt to delete the partially created target file if it exists
 		catch (OperationCanceledException CancelEx)
@@ -550,16 +563,16 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 		{
 			cancellationTokenSource?.Dispose();
 			cancellationTokenSource = null;
-			toolStripButtonArchive.Text = "Archive";
-			toolStripButtonArchive.Enabled = true;
-			toolStripButtonArchive.Image = FatcowIcons16px.fatcow_package_16px;
-			kryptonProgressBarToolStripItemCompression.Value = 0;
-			kryptonProgressBarToolStripItemCompression.Text = "0 %";
-			kryptonProgressBarToolStripItemCompression.ToolTipText = kryptonProgressBarToolStripItemCompression.Text;
-			toolStripDropDownButtonFormat.Enabled = true;
-			toolStripDropDownButtonCompression.Enabled = true;
-			kryptonGroupBoxSource.Enabled = true;
-			kryptonGroupBoxTarget.Enabled = true;
+			buttonArchive.Text = "Archive";
+			buttonArchive.Enabled = true;
+			buttonArchive.Image = FatcowIcons16px.fatcow_package_16px;
+			progressBarCompression.Value = 0;
+			progressBarCompression.Text = "0 %";
+			progressBarCompression.ToolTipText = progressBarCompression.Text;
+			dropDownButtonFormat.Enabled = true;
+			dropDownButtonCompression.Enabled = true;
+			groupBoxSource.Enabled = true;
+			groupBoxTarget.Enabled = true;
 		}
 	}
 
@@ -567,16 +580,17 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the archive format to 'Zip' when the corresponding menu item is selected. This action will automatically deselect other available format options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void ToolStripMenuItemFormatZip_Click(object sender, EventArgs e)
+	private void MenuItemFormatZip_Click(object sender, EventArgs e)
 	{
+		// Log that the 'Zip' format menu item was clicked
 		logger.Info(message: "Zip format selected.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Uncheck the other format options when the "Zip" menu item is clicked
-		toolStripMenuItemFormatGzip.Checked = false;
-		toolStripMenuItemFormatBrotli.Checked = false;
+		menuItemFormatGzip.Checked = false;
+		menuItemFormatBrotli.Checked = false;
 		// Set the format to "Zip" when the corresponding menu item is clicked, and uncheck the other format options
 		format = formats[0];
 		// Determine the timestamp for the default file name based on the online last modified date or the current time if the online date is not available
@@ -587,16 +601,17 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the archive format to 'GZip' when the corresponding menu item is selected. This action will automatically deselect other available format options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void ToolStripMenuItemFormatGzip_Click(object sender, EventArgs e)
+	private void MenuItemFormatGzip_Click(object sender, EventArgs e)
 	{
+		// Log that the 'GZip' format menu item was clicked
 		logger.Info(message: "GZip format selected.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Uncheck the other format options when the "GZip" menu item is clicked
-		toolStripMenuItemFormatZip.Checked = false;
-		toolStripMenuItemFormatBrotli.Checked = false;
+		menuItemFormatZip.Checked = false;
+		menuItemFormatBrotli.Checked = false;
 		// Set the format to "GZip" when the corresponding menu item is clicked, and uncheck the other format options
 		format = formats[1];
 		// Determine the timestamp for the default file name based on the online last modified date or the current time if the online date is not available
@@ -607,16 +622,17 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the archive format to 'Brotli' when the corresponding menu item is selected. This action will automatically deselect other available format options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void ToolStripMenuItemFormatBrotli_Click(object sender, EventArgs e)
+	private void MenuItemFormatBrotli_Click(object sender, EventArgs e)
 	{
+		// Log that the 'Brotli' format menu item was clicked
 		logger.Info(message: "Brotli format selected.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Uncheck the other format options when the "Brotli" menu item is clicked
-		toolStripMenuItemFormatZip.Checked = false;
-		toolStripMenuItemFormatGzip.Checked = false;
+		menuItemFormatZip.Checked = false;
+		menuItemFormatGzip.Checked = false;
 		// Set the format to "Brotli" when the corresponding menu item is clicked, and uncheck the other format options
 		format = formats[2];
 		// Determine the timestamp for the default file name based on the online last modified date or the current time if the online date is not available
@@ -627,17 +643,18 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'Optimal' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void ToolStripMenuItemCompressionOptimal_Click(object sender, EventArgs e)
+	private void MenuItemCompressionOptimal_Click(object sender, EventArgs e)
 	{
+		// Log that the 'Optimal' compression level menu item was clicked
 		logger.Info(message: "Optimal compression level selected.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Uncheck the other compression level options when the "Optimal" menu item is clicked
-		toolStripMenuItemCompressionFastest.Checked = false;
-		toolStripMenuItemCompressionNo.Checked = false;
-		toolStripMenuItemCompressionSmallestSize.Checked = false;
+		menuItemCompressionFastest.Checked = false;
+		menuItemCompressionNo.Checked = false;
+		menuItemCompressionSmallestSize.Checked = false;
 		// Set the compression level to "Optimal" when the corresponding menu item is clicked, and uncheck the other compression level options
 		compressionString = compressionLevels[0];
 	}
@@ -646,17 +663,18 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'Fastest' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void ToolStripMenuItemCompressionFastest_Click(object sender, EventArgs e)
+	private void MenuItemCompressionFastest_Click(object sender, EventArgs e)
 	{
+		// Log that the 'Fastest' compression level menu item was clicked
 		logger.Info(message: "Fastest compression level selected.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Uncheck the other compression level options when the "Fastest" menu item is clicked
-		toolStripMenuItemCompressionOptimal.Checked = false;
-		toolStripMenuItemCompressionNo.Checked = false;
-		toolStripMenuItemCompressionSmallestSize.Checked = false;
+		menuItemCompressionOptimal.Checked = false;
+		menuItemCompressionNo.Checked = false;
+		menuItemCompressionSmallestSize.Checked = false;
 		// Set the compression level to "Fastest" when the corresponding menu item is clicked, and uncheck the other compression level options
 		compressionString = compressionLevels[1];
 	}
@@ -665,17 +683,18 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'No' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void ToolStripMenuItemCompressionNo_Click(object sender, EventArgs e)
+	private void MenuItemCompressionNo_Click(object sender, EventArgs e)
 	{
+		// Log that the 'No' compression level menu item was clicked
 		logger.Info(message: "No compression level selected.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Uncheck the other compression level options when the "No" menu item is clicked
-		toolStripMenuItemCompressionOptimal.Checked = false;
-		toolStripMenuItemCompressionFastest.Checked = false;
-		toolStripMenuItemCompressionSmallestSize.Checked = false;
+		menuItemCompressionOptimal.Checked = false;
+		menuItemCompressionFastest.Checked = false;
+		menuItemCompressionSmallestSize.Checked = false;
 		// Set the compression level to "No" when the corresponding menu item is clicked, and uncheck the other compression level options
 		compressionString = compressionLevels[2];
 	}
@@ -684,17 +703,18 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'SmallestSize' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void ToolStripMenuItemCompressionSmallestSize_Click(object sender, EventArgs e)
+	private void MenuItemCompressionSmallestSize_Click(object sender, EventArgs e)
 	{
+		// Log that the 'SmallestSize' compression level menu item was clicked
 		logger.Info(message: "SmallestSize compression level selected.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Uncheck the other compression level options when the "SmallestSize" menu item is clicked
-		toolStripMenuItemCompressionOptimal.Checked = false;
-		toolStripMenuItemCompressionFastest.Checked = false;
-		toolStripMenuItemCompressionNo.Checked = false;
+		menuItemCompressionOptimal.Checked = false;
+		menuItemCompressionFastest.Checked = false;
+		menuItemCompressionNo.Checked = false;
 		// Set the compression level to "SmallestSize" when the corresponding menu item is clicked, and uncheck the other compression level options
 		compressionString = compressionLevels[3];
 	}
@@ -702,15 +722,15 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
-		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
-		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
+		// Log the action of clicking of MenuItemShowInformationLabel
+		logger.Info(message: $"MenuItemShowInformationLabel clicked.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}

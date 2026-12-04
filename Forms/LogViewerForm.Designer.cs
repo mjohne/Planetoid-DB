@@ -127,7 +127,7 @@ partial class LogViewerForm
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the log event data";
 		kryptonPanelMain.AccessibleName = "Log events panel";
@@ -136,7 +136,7 @@ partial class LogViewerForm
 		kryptonPanelMain.Controls.Add(listView);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
+		kryptonPanelMain.Name = "panelMain";
 		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
 		kryptonPanelMain.Size = new Size(654, 384);
 		kryptonPanelMain.TabIndex = 0;
@@ -788,7 +788,7 @@ partial class LogViewerForm
 		toolStripDropDownButtonSaveList.MouseEnter += Control_Enter;
 		toolStripDropDownButtonSaveList.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information about the log events";
 		kryptonStatusStrip.AccessibleName = "Status bar";
@@ -800,7 +800,7 @@ partial class LogViewerForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(654, 22);
@@ -827,7 +827,7 @@ partial class LogViewerForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -836,7 +836,7 @@ partial class LogViewerForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -954,32 +954,32 @@ partial class LogViewerForm
 		toolStripButtonDeleteAll.MouseEnter += Control_Enter;
 		toolStripButtonDeleteAll.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator1
+		// separator1
 		// 
 		toolStripSeparator1.AccessibleDescription = "Just a separator";
 		toolStripSeparator1.AccessibleName = "Just a separator";
 		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "toolStripSeparator1";
+		toolStripSeparator1.Name = "separator1";
 		toolStripSeparator1.Size = new Size(6, 25);
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator2
+		// separator2
 		// 
 		toolStripSeparator2.AccessibleDescription = "Just a separator";
 		toolStripSeparator2.AccessibleName = "Just a separator";
 		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "toolStripSeparator2";
+		toolStripSeparator2.Name = "separator2";
 		toolStripSeparator2.Size = new Size(6, 25);
 		toolStripSeparator2.MouseEnter += Control_Enter;
 		toolStripSeparator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelProgress
+		// labelProgress
 		// 
 		toolStripLabelProgress.AccessibleDescription = "Shows the label for the progress bar";
 		toolStripLabelProgress.AccessibleName = "Progress label";
 		toolStripLabelProgress.AccessibleRole = AccessibleRole.ProgressBar;
-		toolStripLabelProgress.Name = "toolStripLabelProgress";
+		toolStripLabelProgress.Name = "labelProgress";
 		toolStripLabelProgress.Size = new Size(53, 22);
 		toolStripLabelProgress.Text = "&Loading:";
 		toolStripLabelProgress.MouseEnter += Control_Enter;

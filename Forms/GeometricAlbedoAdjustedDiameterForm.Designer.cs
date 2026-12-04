@@ -144,7 +144,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.SuspendLayout();
 		SuspendLayout();
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the data";
 		kryptonPanelMain.AccessibleName = "Panel";
@@ -162,7 +162,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		kryptonPanelMain.Controls.Add(kryptonGroupBoxGeometricAlbedoAdjustedDiameter);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
+		kryptonPanelMain.Name = "panelMain";
 		kryptonPanelMain.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormMain;
 		kryptonPanelMain.Size = new Size(577, 505);
 		kryptonPanelMain.TabIndex = 0;
@@ -1536,7 +1536,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		kryptonTrackBarAbsoluteMagnitude.MouseEnter += Control_Enter;
 		kryptonTrackBarAbsoluteMagnitude.MouseLeave += Control_Enter;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -1547,7 +1547,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 483);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(577, 22);
@@ -1574,7 +1574,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -1583,7 +1583,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";

@@ -129,12 +129,12 @@ partial class CoordinateTransformationForm
 		tableLayoutPanel.MouseEnter += Control_Enter;
 		tableLayoutPanel.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelSource
+		// labelSource
 		// 
 		kryptonLabelSource.Anchor = AnchorStyles.Left;
 		kryptonLabelSource.Location = new Point(0, 1);
 		kryptonLabelSource.Margin = new Padding(0);
-		kryptonLabelSource.Name = "kryptonLabelSource";
+		kryptonLabelSource.Name = "labelSource";
 		kryptonLabelSource.Size = new Size(83, 20);
 		kryptonLabelSource.TabIndex = 0;
 		kryptonLabelSource.Values.Text = "Convert from";
@@ -161,7 +161,7 @@ partial class CoordinateTransformationForm
 		kryptonComboBoxSource.MouseEnter += Control_Enter;
 		kryptonComboBoxSource.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTarget
+		// labelTarget
 		// 
 		kryptonLabelTarget.AccessibleDescription = I18nStrings.CoordinateConversionTargetAccessibleDescription;
 		kryptonLabelTarget.AccessibleName = I18nStrings.CoordinateConversionTargetLabel;
@@ -169,7 +169,7 @@ partial class CoordinateTransformationForm
 		kryptonLabelTarget.Anchor = AnchorStyles.Left;
 		kryptonLabelTarget.Location = new Point(334, 1);
 		kryptonLabelTarget.Margin = new Padding(0);
-		kryptonLabelTarget.Name = "kryptonLabelTarget";
+		kryptonLabelTarget.Name = "labelTarget";
 		kryptonLabelTarget.Size = new Size(68, 20);
 		kryptonLabelTarget.TabIndex = 2;
 		kryptonLabelTarget.Values.Text = "Convert to";
@@ -508,7 +508,7 @@ partial class CoordinateTransformationForm
 		toolStripMenuItemCopyToClipboard.MouseEnter += Control_Enter;
 		toolStripMenuItemCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -520,7 +520,7 @@ partial class CoordinateTransformationForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
@@ -548,7 +548,7 @@ partial class CoordinateTransformationForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -557,7 +557,7 @@ partial class CoordinateTransformationForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
