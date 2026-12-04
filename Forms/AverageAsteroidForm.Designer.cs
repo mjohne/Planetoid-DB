@@ -143,7 +143,7 @@ partial class AverageAsteroidForm
 		kryptonToolStripMain.SuspendLayout();
 		SuspendLayout();
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the average planetoid data";
 		kryptonPanelMain.AccessibleName = "Panel";
@@ -152,7 +152,7 @@ partial class AverageAsteroidForm
 		kryptonPanelMain.Controls.Add(listView);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
+		kryptonPanelMain.Name = "panelMain";
 		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
 		kryptonPanelMain.Size = new Size(732, 275);
 		kryptonPanelMain.TabIndex = 0;
@@ -871,7 +871,7 @@ partial class AverageAsteroidForm
 		toolStripDropDownButtonSaveToFile.MouseEnter += Control_Enter;
 		toolStripDropDownButtonSaveToFile.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -883,7 +883,7 @@ partial class AverageAsteroidForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(732, 22);
@@ -910,7 +910,7 @@ partial class AverageAsteroidForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -919,7 +919,7 @@ partial class AverageAsteroidForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -1046,12 +1046,12 @@ partial class AverageAsteroidForm
 		toolStripButtonCancel.MouseEnter += Control_Enter;
 		toolStripButtonCancel.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator2
+		// separator2
 		// 
 		toolStripSeparator2.AccessibleDescription = "Just a separator";
 		toolStripSeparator2.AccessibleName = "Separator";
 		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "toolStripSeparator2";
+		toolStripSeparator2.Name = "separator2";
 		toolStripSeparator2.Size = new Size(6, 26);
 		toolStripSeparator2.MouseEnter += Control_Enter;
 		toolStripSeparator2.MouseLeave += Control_Leave;
@@ -1072,23 +1072,23 @@ partial class AverageAsteroidForm
 		toolStripMenuItemCopyToClipboard.MouseEnter += Control_Enter;
 		toolStripMenuItemCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator1
+		// separator1
 		// 
 		toolStripSeparator1.AccessibleDescription = "Just a separator";
 		toolStripSeparator1.AccessibleName = "Separator";
 		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "toolStripSeparator1";
+		toolStripSeparator1.Name = "separator1";
 		toolStripSeparator1.Size = new Size(6, 26);
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelProgress
+		// labelProgress
 		// 
 		toolStripLabelProgress.AccessibleDescription = "Shows the progress";
 		toolStripLabelProgress.AccessibleName = "Progress";
 		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
 		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "toolStripLabelProgress";
+		toolStripLabelProgress.Name = "labelProgress";
 		toolStripLabelProgress.Size = new Size(52, 23);
 		toolStripLabelProgress.Text = "Pro&gress";
 		toolStripLabelProgress.MouseEnter += Control_Enter;

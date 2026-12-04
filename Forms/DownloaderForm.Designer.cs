@@ -1045,7 +1045,7 @@ partial class DownloaderForm
 		labelTime.MouseEnter += Control_Enter;
 		labelTime.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -1057,7 +1057,7 @@ partial class DownloaderForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(581, 22);
@@ -1080,7 +1080,7 @@ partial class DownloaderForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -1089,7 +1089,7 @@ partial class DownloaderForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -1219,13 +1219,13 @@ partial class DownloaderForm
 		toolStripSeparator.Name = "toolStripSeparator";
 		toolStripSeparator.Size = new Size(6, 25);
 		// 
-		// toolStripLabelProgress
+		// labelProgress
 		// 
 		toolStripLabelProgress.AccessibleDescription = "Shows the progress of the download";
 		toolStripLabelProgress.AccessibleName = "Progress";
 		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
 		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "toolStripLabelProgress";
+		toolStripLabelProgress.Name = "labelProgress";
 		toolStripLabelProgress.Size = new Size(52, 22);
 		toolStripLabelProgress.Text = "&Progress";
 		toolStripLabelProgress.MouseEnter += Control_Enter;

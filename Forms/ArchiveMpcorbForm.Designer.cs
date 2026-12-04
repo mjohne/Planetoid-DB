@@ -54,119 +54,119 @@ partial class ArchiveMpcorbForm
 	{
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(ArchiveMpcorbForm));
-		kryptonTextBoxSource = new KryptonTextBox();
-		kryptonButtonBrowseSource = new KryptonButton();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		textBoxSource = new KryptonTextBox();
+		buttonBrowseSource = new KryptonButton();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		toolStripContainer = new ToolStripContainer();
-		kryptonPanelMain = new KryptonPanel();
-		kryptonGroupBoxTarget = new KryptonGroupBox();
-		kryptonLabelTarget = new KryptonLabel();
-		kryptonButtonBrowseTarget = new KryptonButton();
-		kryptonTextBoxTarget = new KryptonTextBox();
-		kryptonGroupBoxSource = new KryptonGroupBox();
-		kryptonLabelSource = new KryptonLabel();
+		panelMain = new KryptonPanel();
+		groupBoxTarget = new KryptonGroupBox();
+		labelTarget = new KryptonLabel();
+		buttonBrowseTarget = new KryptonButton();
+		textBoxTarget = new KryptonTextBox();
+		groupBoxSource = new KryptonGroupBox();
+		labelSource = new KryptonLabel();
 		toolStripIcons = new KryptonToolStrip();
-		toolStripButtonArchive = new ToolStripButton();
-		toolStripSeparator1 = new ToolStripSeparator();
-		toolStripDropDownButtonFormat = new ToolStripDropDownButton();
-		toolStripMenuItemFormatZip = new ToolStripMenuItem();
-		toolStripMenuItemFormatGzip = new ToolStripMenuItem();
-		toolStripMenuItemFormatBrotli = new ToolStripMenuItem();
-		toolStripDropDownButtonCompression = new ToolStripDropDownButton();
-		toolStripMenuItemCompressionOptimal = new ToolStripMenuItem();
-		toolStripMenuItemCompressionFastest = new ToolStripMenuItem();
-		toolStripMenuItemCompressionNo = new ToolStripMenuItem();
-		toolStripMenuItemCompressionSmallestSize = new ToolStripMenuItem();
-		toolStripSeparator2 = new ToolStripSeparator();
-		toolStripLabelProgress = new ToolStripLabel();
-		kryptonProgressBarToolStripItemCompression = new KryptonProgressBarToolStripItem();
-		kryptonStatusStrip.SuspendLayout();
+		buttonArchive = new ToolStripButton();
+		separator1 = new ToolStripSeparator();
+		dropDownButtonFormat = new ToolStripDropDownButton();
+		menuItemFormatZip = new ToolStripMenuItem();
+		menuItemFormatGzip = new ToolStripMenuItem();
+		menuItemFormatBrotli = new ToolStripMenuItem();
+		dropDownButtonCompression = new ToolStripDropDownButton();
+		menuItemCompressionOptimal = new ToolStripMenuItem();
+		menuItemCompressionFastest = new ToolStripMenuItem();
+		menuItemCompressionNo = new ToolStripMenuItem();
+		menuItemCompressionSmallestSize = new ToolStripMenuItem();
+		separator2 = new ToolStripSeparator();
+		labelProgress = new ToolStripLabel();
+		progressBarCompression = new KryptonProgressBarToolStripItem();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
-		((ISupportInitialize)kryptonGroupBoxTarget).BeginInit();
-		((ISupportInitialize)kryptonGroupBoxTarget.Panel).BeginInit();
-		kryptonGroupBoxTarget.Panel.SuspendLayout();
-		kryptonGroupBoxTarget.SuspendLayout();
-		((ISupportInitialize)kryptonGroupBoxSource).BeginInit();
-		((ISupportInitialize)kryptonGroupBoxSource.Panel).BeginInit();
-		kryptonGroupBoxSource.Panel.SuspendLayout();
-		kryptonGroupBoxSource.SuspendLayout();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
+		((ISupportInitialize)groupBoxTarget).BeginInit();
+		((ISupportInitialize)groupBoxTarget.Panel).BeginInit();
+		groupBoxTarget.Panel.SuspendLayout();
+		groupBoxTarget.SuspendLayout();
+		((ISupportInitialize)groupBoxSource).BeginInit();
+		((ISupportInitialize)groupBoxSource.Panel).BeginInit();
+		groupBoxSource.Panel.SuspendLayout();
+		groupBoxSource.SuspendLayout();
 		toolStripIcons.SuspendLayout();
 		SuspendLayout();
 		// 
-		// kryptonTextBoxSource
+		// textBoxSource
 		// 
-		kryptonTextBoxSource.AccessibleDescription = "Inputs the full path name of the MPCORB.DAT file as source";
-		kryptonTextBoxSource.AccessibleName = "MPCORB full path";
-		kryptonTextBoxSource.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxSource.Location = new Point(92, 3);
-		kryptonTextBoxSource.Name = "kryptonTextBoxSource";
-		kryptonTextBoxSource.Size = new Size(432, 23);
-		kryptonTextBoxSource.TabIndex = 1;
-		kryptonTextBoxSource.Tag = new Point(92, 3);
-		kryptonTextBoxSource.ToolTipValues.Description = "Inputs the full path name of the MPCORB.DAT file as source";
-		kryptonTextBoxSource.ToolTipValues.EnableToolTips = true;
-		kryptonTextBoxSource.ToolTipValues.Heading = "MPCORB full path";
-		kryptonTextBoxSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTextBoxSource.Enter += Control_Enter;
-		kryptonTextBoxSource.Leave += Control_Leave;
-		kryptonTextBoxSource.MouseEnter += Control_Enter;
-		kryptonTextBoxSource.MouseLeave += Control_Leave;
+		textBoxSource.AccessibleDescription = "Inputs the full path name of the MPCORB.DAT file as source";
+		textBoxSource.AccessibleName = "MPCORB full path";
+		textBoxSource.AccessibleRole = AccessibleRole.Text;
+		textBoxSource.Location = new Point(92, 3);
+		textBoxSource.Name = "textBoxSource";
+		textBoxSource.Size = new Size(432, 23);
+		textBoxSource.TabIndex = 1;
+		textBoxSource.Tag = new Point(92, 3);
+		textBoxSource.ToolTipValues.Description = "Inputs the full path name of the MPCORB.DAT file as source";
+		textBoxSource.ToolTipValues.EnableToolTips = true;
+		textBoxSource.ToolTipValues.Heading = "MPCORB full path";
+		textBoxSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxSource.Enter += Control_Enter;
+		textBoxSource.Leave += Control_Leave;
+		textBoxSource.MouseEnter += Control_Enter;
+		textBoxSource.MouseLeave += Control_Leave;
 		// 
-		// kryptonButtonBrowseSource
+		// buttonBrowseSource
 		// 
-		kryptonButtonBrowseSource.AccessibleDescription = "Browses the full path name of the MPCORB.DAT file as source";
-		kryptonButtonBrowseSource.AccessibleName = "Browse the MPCORB full path";
-		kryptonButtonBrowseSource.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonBrowseSource.Location = new Point(532, 3);
-		kryptonButtonBrowseSource.Name = "kryptonButtonBrowseSource";
-		kryptonButtonBrowseSource.Size = new Size(89, 23);
-		kryptonButtonBrowseSource.TabIndex = 2;
-		kryptonButtonBrowseSource.Tag = new Point(532, 3);
-		kryptonButtonBrowseSource.ToolTipValues.Description = "Browses the full path name of the MPCORB.DAT file as source";
-		kryptonButtonBrowseSource.ToolTipValues.EnableToolTips = true;
-		kryptonButtonBrowseSource.ToolTipValues.Heading = "Browse the MPCORB full path";
-		kryptonButtonBrowseSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonBrowseSource.Values.Image = FatcowIcons16px.fatcow_folder_16px;
-		kryptonButtonBrowseSource.Values.Text = "Browse (&1)";
-		kryptonButtonBrowseSource.Click += KryptonButtonBrowseSource_Click;
-		kryptonButtonBrowseSource.Enter += Control_Enter;
-		kryptonButtonBrowseSource.Leave += Control_Leave;
-		kryptonButtonBrowseSource.MouseEnter += Control_Enter;
-		kryptonButtonBrowseSource.MouseLeave += Control_Leave;
+		buttonBrowseSource.AccessibleDescription = "Browses the full path name of the MPCORB.DAT file as source";
+		buttonBrowseSource.AccessibleName = "Browse the MPCORB full path";
+		buttonBrowseSource.AccessibleRole = AccessibleRole.PushButton;
+		buttonBrowseSource.Location = new Point(532, 3);
+		buttonBrowseSource.Name = "buttonBrowseSource";
+		buttonBrowseSource.Size = new Size(89, 23);
+		buttonBrowseSource.TabIndex = 2;
+		buttonBrowseSource.Tag = new Point(532, 3);
+		buttonBrowseSource.ToolTipValues.Description = "Browses the full path name of the MPCORB.DAT file as source";
+		buttonBrowseSource.ToolTipValues.EnableToolTips = true;
+		buttonBrowseSource.ToolTipValues.Heading = "Browse the MPCORB full path";
+		buttonBrowseSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		buttonBrowseSource.Values.Image = FatcowIcons16px.fatcow_folder_16px;
+		buttonBrowseSource.Values.Text = "Browse (&1)";
+		buttonBrowseSource.Click += ButtonBrowseSource_Click;
+		buttonBrowseSource.Enter += Control_Enter;
+		buttonBrowseSource.Leave += Control_Leave;
+		buttonBrowseSource.MouseEnter += Control_Enter;
+		buttonBrowseSource.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(660, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.Padding = new Padding(1, 0, 16, 0);
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(660, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -175,7 +175,7 @@ partial class ArchiveMpcorbForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -183,22 +183,22 @@ partial class ArchiveMpcorbForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -224,14 +224,14 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
 		toolStripContainer.ContentPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Size = new Size(660, 141);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
@@ -259,147 +259,147 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripIcons);
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.Controls.Add(kryptonGroupBoxTarget);
-		kryptonPanelMain.Controls.Add(kryptonGroupBoxSource);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
-		kryptonPanelMain.Size = new Size(660, 141);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.UseKryptonScrollbars = true;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.Controls.Add(groupBoxTarget);
+		panelMain.Controls.Add(groupBoxSource);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.Size = new Size(660, 141);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.UseKryptonScrollbars = true;
 		// 
-		// kryptonGroupBoxTarget
+		// groupBoxTarget
 		// 
-		kryptonGroupBoxTarget.AccessibleDescription = "Groups the target";
-		kryptonGroupBoxTarget.AccessibleName = "Group the target";
-		kryptonGroupBoxTarget.AccessibleRole = AccessibleRole.Grouping;
-		kryptonGroupBoxTarget.Location = new Point(12, 69);
-		kryptonGroupBoxTarget.Enter += Control_Enter;
-		kryptonGroupBoxTarget.Leave += Control_Leave;
-		kryptonGroupBoxTarget.MouseEnter += Control_Enter;
-		kryptonGroupBoxTarget.MouseLeave += Control_Leave;
+		groupBoxTarget.AccessibleDescription = "Groups the target";
+		groupBoxTarget.AccessibleName = "Group the target";
+		groupBoxTarget.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxTarget.Location = new Point(12, 69);
+		groupBoxTarget.Enter += Control_Enter;
+		groupBoxTarget.Leave += Control_Leave;
+		groupBoxTarget.MouseEnter += Control_Enter;
+		groupBoxTarget.MouseLeave += Control_Leave;
 		// 
-		// kryptonGroupBoxTarget.Panel
+		// groupBoxTarget.Panel
 		// 
-		kryptonGroupBoxTarget.Panel.Controls.Add(kryptonLabelTarget);
-		kryptonGroupBoxTarget.Panel.Controls.Add(kryptonButtonBrowseTarget);
-		kryptonGroupBoxTarget.Panel.Controls.Add(kryptonTextBoxTarget);
-		kryptonGroupBoxTarget.Size = new Size(634, 60);
-		kryptonGroupBoxTarget.TabIndex = 1;
-		kryptonGroupBoxTarget.Tag = new Point(12, 69);
-		kryptonGroupBoxTarget.ToolTipValues.Description = "Groups the target";
-		kryptonGroupBoxTarget.ToolTipValues.EnableToolTips = true;
-		kryptonGroupBoxTarget.ToolTipValues.Heading = "Target";
-		kryptonGroupBoxTarget.UseKryptonScrollbars = true;
-		kryptonGroupBoxTarget.Values.Heading = "&Target";
+		groupBoxTarget.Panel.Controls.Add(labelTarget);
+		groupBoxTarget.Panel.Controls.Add(buttonBrowseTarget);
+		groupBoxTarget.Panel.Controls.Add(textBoxTarget);
+		groupBoxTarget.Size = new Size(634, 60);
+		groupBoxTarget.TabIndex = 1;
+		groupBoxTarget.Tag = new Point(12, 69);
+		groupBoxTarget.ToolTipValues.Description = "Groups the target";
+		groupBoxTarget.ToolTipValues.EnableToolTips = true;
+		groupBoxTarget.ToolTipValues.Heading = "Target";
+		groupBoxTarget.UseKryptonScrollbars = true;
+		groupBoxTarget.Values.Heading = "&Target";
 		// 
-		// kryptonLabelTarget
+		// labelTarget
 		// 
-		kryptonLabelTarget.AccessibleDescription = "Shows the full path name of the MPCORB.DAT file as target";
-		kryptonLabelTarget.AccessibleName = "MPCORB.DAT";
-		kryptonLabelTarget.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTarget.Location = new Point(3, 3);
-		kryptonLabelTarget.Name = "kryptonLabelTarget";
-		kryptonLabelTarget.Size = new Size(88, 20);
-		kryptonLabelTarget.TabIndex = 0;
-		kryptonLabelTarget.Tag = new Point(3, 3);
-		kryptonLabelTarget.ToolTipValues.Description = "Shows the full path name of the MPCORB.DAT file as target";
-		kryptonLabelTarget.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTarget.ToolTipValues.Heading = "MPCORB.DAT";
-		kryptonLabelTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTarget.Values.Text = "MPCORB.DAT:";
+		labelTarget.AccessibleDescription = "Shows the full path name of the MPCORB.DAT file as target";
+		labelTarget.AccessibleName = "MPCORB.DAT";
+		labelTarget.AccessibleRole = AccessibleRole.StaticText;
+		labelTarget.Location = new Point(3, 3);
+		labelTarget.Name = "labelTarget";
+		labelTarget.Size = new Size(88, 20);
+		labelTarget.TabIndex = 0;
+		labelTarget.Tag = new Point(3, 3);
+		labelTarget.ToolTipValues.Description = "Shows the full path name of the MPCORB.DAT file as target";
+		labelTarget.ToolTipValues.EnableToolTips = true;
+		labelTarget.ToolTipValues.Heading = "MPCORB.DAT";
+		labelTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTarget.Values.Text = "MPCORB.DAT:";
 		// 
-		// kryptonButtonBrowseTarget
+		// buttonBrowseTarget
 		// 
-		kryptonButtonBrowseTarget.AccessibleDescription = "Browses the full path name of the MPCORB.DAT file as target";
-		kryptonButtonBrowseTarget.AccessibleName = "Browse the MPCORB full path";
-		kryptonButtonBrowseTarget.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonBrowseTarget.Location = new Point(530, 3);
-		kryptonButtonBrowseTarget.Name = "kryptonButtonBrowseTarget";
-		kryptonButtonBrowseTarget.Size = new Size(89, 23);
-		kryptonButtonBrowseTarget.TabIndex = 2;
-		kryptonButtonBrowseTarget.Tag = new Point(530, 3);
-		kryptonButtonBrowseTarget.ToolTipValues.Description = "Browses the full path name of the MPCORB.DAT file as target";
-		kryptonButtonBrowseTarget.ToolTipValues.EnableToolTips = true;
-		kryptonButtonBrowseTarget.ToolTipValues.Heading = "Browse the MPCORB full path";
-		kryptonButtonBrowseTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonBrowseTarget.Values.Image = FatcowIcons16px.fatcow_folder_16px;
-		kryptonButtonBrowseTarget.Values.Text = "Browse (&2)";
-		kryptonButtonBrowseTarget.Click += KryptonButtonBrowseTarget_Click;
-		kryptonButtonBrowseTarget.Enter += Control_Enter;
-		kryptonButtonBrowseTarget.Leave += Control_Leave;
-		kryptonButtonBrowseTarget.MouseEnter += Control_Enter;
-		kryptonButtonBrowseTarget.MouseLeave += Control_Leave;
+		buttonBrowseTarget.AccessibleDescription = "Browses the full path name of the MPCORB.DAT file as target";
+		buttonBrowseTarget.AccessibleName = "Browse the MPCORB full path";
+		buttonBrowseTarget.AccessibleRole = AccessibleRole.PushButton;
+		buttonBrowseTarget.Location = new Point(530, 3);
+		buttonBrowseTarget.Name = "buttonBrowseTarget";
+		buttonBrowseTarget.Size = new Size(89, 23);
+		buttonBrowseTarget.TabIndex = 2;
+		buttonBrowseTarget.Tag = new Point(530, 3);
+		buttonBrowseTarget.ToolTipValues.Description = "Browses the full path name of the MPCORB.DAT file as target";
+		buttonBrowseTarget.ToolTipValues.EnableToolTips = true;
+		buttonBrowseTarget.ToolTipValues.Heading = "Browse the MPCORB full path";
+		buttonBrowseTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		buttonBrowseTarget.Values.Image = FatcowIcons16px.fatcow_folder_16px;
+		buttonBrowseTarget.Values.Text = "Browse (&2)";
+		buttonBrowseTarget.Click += ButtonBrowseTarget_Click;
+		buttonBrowseTarget.Enter += Control_Enter;
+		buttonBrowseTarget.Leave += Control_Leave;
+		buttonBrowseTarget.MouseEnter += Control_Enter;
+		buttonBrowseTarget.MouseLeave += Control_Leave;
 		// 
-		// kryptonTextBoxTarget
+		// textBoxTarget
 		// 
-		kryptonTextBoxTarget.AccessibleDescription = "Inputs the full path name of the MPCORB.DAT file as target";
-		kryptonTextBoxTarget.AccessibleName = "MPCORB full path";
-		kryptonTextBoxTarget.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxTarget.Location = new Point(90, 3);
-		kryptonTextBoxTarget.Name = "kryptonTextBoxTarget";
-		kryptonTextBoxTarget.Size = new Size(432, 23);
-		kryptonTextBoxTarget.TabIndex = 1;
-		kryptonTextBoxTarget.Tag = new Point(90, 3);
-		kryptonTextBoxTarget.ToolTipValues.Description = "Inputs the full path name of the MPCORB.DAT file as target";
-		kryptonTextBoxTarget.ToolTipValues.EnableToolTips = true;
-		kryptonTextBoxTarget.ToolTipValues.Heading = "MPCORB full path";
-		kryptonTextBoxTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTextBoxTarget.Enter += Control_Enter;
-		kryptonTextBoxTarget.Leave += Control_Leave;
-		kryptonTextBoxTarget.MouseEnter += Control_Enter;
-		kryptonTextBoxTarget.MouseLeave += Control_Leave;
+		textBoxTarget.AccessibleDescription = "Inputs the full path name of the MPCORB.DAT file as target";
+		textBoxTarget.AccessibleName = "MPCORB full path";
+		textBoxTarget.AccessibleRole = AccessibleRole.Text;
+		textBoxTarget.Location = new Point(90, 3);
+		textBoxTarget.Name = "textBoxTarget";
+		textBoxTarget.Size = new Size(432, 23);
+		textBoxTarget.TabIndex = 1;
+		textBoxTarget.Tag = new Point(90, 3);
+		textBoxTarget.ToolTipValues.Description = "Inputs the full path name of the MPCORB.DAT file as target";
+		textBoxTarget.ToolTipValues.EnableToolTips = true;
+		textBoxTarget.ToolTipValues.Heading = "MPCORB full path";
+		textBoxTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxTarget.Enter += Control_Enter;
+		textBoxTarget.Leave += Control_Leave;
+		textBoxTarget.MouseEnter += Control_Enter;
+		textBoxTarget.MouseLeave += Control_Leave;
 		// 
-		// kryptonGroupBoxSource
+		// groupBoxSource
 		// 
-		kryptonGroupBoxSource.AccessibleDescription = "Groups the source";
-		kryptonGroupBoxSource.AccessibleName = "Group the source";
-		kryptonGroupBoxSource.AccessibleRole = AccessibleRole.Grouping;
-		kryptonGroupBoxSource.Location = new Point(12, 3);
-		kryptonGroupBoxSource.Enter += Control_Enter;
-		kryptonGroupBoxSource.Leave += Control_Leave;
-		kryptonGroupBoxSource.MouseEnter += Control_Enter;
-		kryptonGroupBoxSource.MouseLeave += Control_Leave;
+		groupBoxSource.AccessibleDescription = "Groups the source";
+		groupBoxSource.AccessibleName = "Group the source";
+		groupBoxSource.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxSource.Location = new Point(12, 3);
+		groupBoxSource.Enter += Control_Enter;
+		groupBoxSource.Leave += Control_Leave;
+		groupBoxSource.MouseEnter += Control_Enter;
+		groupBoxSource.MouseLeave += Control_Leave;
 		// 
-		// kryptonGroupBoxSource.Panel
+		// groupBoxSource.Panel
 		// 
-		kryptonGroupBoxSource.Panel.Controls.Add(kryptonLabelSource);
-		kryptonGroupBoxSource.Panel.Controls.Add(kryptonButtonBrowseSource);
-		kryptonGroupBoxSource.Panel.Controls.Add(kryptonTextBoxSource);
-		kryptonGroupBoxSource.Size = new Size(634, 60);
-		kryptonGroupBoxSource.TabIndex = 0;
-		kryptonGroupBoxSource.Tag = new Point(12, 3);
-		kryptonGroupBoxSource.ToolTipValues.Description = "Groups the source";
-		kryptonGroupBoxSource.ToolTipValues.EnableToolTips = true;
-		kryptonGroupBoxSource.ToolTipValues.Heading = "Source";
-		kryptonGroupBoxSource.UseKryptonScrollbars = true;
-		kryptonGroupBoxSource.Values.Heading = "Source";
+		groupBoxSource.Panel.Controls.Add(labelSource);
+		groupBoxSource.Panel.Controls.Add(buttonBrowseSource);
+		groupBoxSource.Panel.Controls.Add(textBoxSource);
+		groupBoxSource.Size = new Size(634, 60);
+		groupBoxSource.TabIndex = 0;
+		groupBoxSource.Tag = new Point(12, 3);
+		groupBoxSource.ToolTipValues.Description = "Groups the source";
+		groupBoxSource.ToolTipValues.EnableToolTips = true;
+		groupBoxSource.ToolTipValues.Heading = "Source";
+		groupBoxSource.UseKryptonScrollbars = true;
+		groupBoxSource.Values.Heading = "Source";
 		// 
-		// kryptonLabelSource
+		// labelSource
 		// 
-		kryptonLabelSource.AccessibleDescription = "Shows the full path name of the MPCORB.DAT file as source";
-		kryptonLabelSource.AccessibleName = "MPCORB.DAT";
-		kryptonLabelSource.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelSource.Location = new Point(5, 3);
-		kryptonLabelSource.Name = "kryptonLabelSource";
-		kryptonLabelSource.Size = new Size(88, 20);
-		kryptonLabelSource.TabIndex = 0;
-		kryptonLabelSource.Tag = new Point(5, 3);
-		kryptonLabelSource.ToolTipValues.Description = "Shows the full path name of the MPCORB.DAT file as source";
-		kryptonLabelSource.ToolTipValues.EnableToolTips = true;
-		kryptonLabelSource.ToolTipValues.Heading = "MPCORB.DAT";
-		kryptonLabelSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelSource.Values.Text = "MPCORB.DAT:";
-		kryptonLabelSource.Enter += Control_Enter;
-		kryptonLabelSource.Leave += Control_Leave;
-		kryptonLabelSource.MouseEnter += Control_Enter;
-		kryptonLabelSource.MouseLeave += Control_Leave;
+		labelSource.AccessibleDescription = "Shows the full path name of the MPCORB.DAT file as source";
+		labelSource.AccessibleName = "MPCORB.DAT";
+		labelSource.AccessibleRole = AccessibleRole.StaticText;
+		labelSource.Location = new Point(5, 3);
+		labelSource.Name = "labelSource";
+		labelSource.Size = new Size(88, 20);
+		labelSource.TabIndex = 0;
+		labelSource.Tag = new Point(5, 3);
+		labelSource.ToolTipValues.Description = "Shows the full path name of the MPCORB.DAT file as source";
+		labelSource.ToolTipValues.EnableToolTips = true;
+		labelSource.ToolTipValues.Heading = "MPCORB.DAT";
+		labelSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelSource.Values.Text = "MPCORB.DAT:";
+		labelSource.Enter += Control_Enter;
+		labelSource.Leave += Control_Leave;
+		labelSource.MouseEnter += Control_Enter;
+		labelSource.MouseLeave += Control_Leave;
 		// 
 		// toolStripIcons
 		// 
@@ -410,7 +410,7 @@ partial class ArchiveMpcorbForm
 		toolStripIcons.AllowItemReorder = true;
 		toolStripIcons.Dock = DockStyle.None;
 		toolStripIcons.Font = new Font("Segoe UI", 9F);
-		toolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripButtonArchive, toolStripSeparator1, toolStripDropDownButtonFormat, toolStripDropDownButtonCompression, toolStripSeparator2, toolStripLabelProgress, kryptonProgressBarToolStripItemCompression });
+		toolStripIcons.Items.AddRange(new ToolStripItem[] { buttonArchive, separator1, dropDownButtonFormat, dropDownButtonCompression, separator2, labelProgress, progressBarCompression });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
 		toolStripIcons.Size = new Size(660, 25);
@@ -423,206 +423,206 @@ partial class ArchiveMpcorbForm
 		toolStripIcons.MouseEnter += Control_Enter;
 		toolStripIcons.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonArchive
+		// buttonArchive
 		// 
-		toolStripButtonArchive.AccessibleDescription = "Archives the file MPCORB.DAT";
-		toolStripButtonArchive.AccessibleName = "Archive";
-		toolStripButtonArchive.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonArchive.Image = FatcowIcons16px.fatcow_package_16px;
-		toolStripButtonArchive.ImageTransparentColor = Color.Magenta;
-		toolStripButtonArchive.Name = "toolStripButtonArchive";
-		toolStripButtonArchive.Size = new Size(67, 22);
-		toolStripButtonArchive.Text = "&Archive";
-		toolStripButtonArchive.Click += ToolStripButtonArchive_Click;
-		toolStripButtonArchive.MouseEnter += Control_Enter;
-		toolStripButtonArchive.MouseLeave += Control_Leave;
+		buttonArchive.AccessibleDescription = "Archives the file MPCORB.DAT";
+		buttonArchive.AccessibleName = "Archive";
+		buttonArchive.AccessibleRole = AccessibleRole.PushButton;
+		buttonArchive.Image = FatcowIcons16px.fatcow_package_16px;
+		buttonArchive.ImageTransparentColor = Color.Magenta;
+		buttonArchive.Name = "buttonArchive";
+		buttonArchive.Size = new Size(67, 22);
+		buttonArchive.Text = "&Archive";
+		buttonArchive.Click += ButtonArchive_Click;
+		buttonArchive.MouseEnter += Control_Enter;
+		buttonArchive.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator1
+		// separator1
 		// 
-		toolStripSeparator1.AccessibleDescription = "Just a separator";
-		toolStripSeparator1.AccessibleName = "Just a separator";
-		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "toolStripSeparator1";
-		toolStripSeparator1.Size = new Size(6, 25);
-		toolStripSeparator1.MouseEnter += Control_Enter;
-		toolStripSeparator1.MouseLeave += Control_Leave;
+		separator1.AccessibleDescription = "Just a separator";
+		separator1.AccessibleName = "Just a separator";
+		separator1.AccessibleRole = AccessibleRole.Separator;
+		separator1.Name = "separator1";
+		separator1.Size = new Size(6, 25);
+		separator1.MouseEnter += Control_Enter;
+		separator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripDropDownButtonFormat
+		// dropDownButtonFormat
 		// 
-		toolStripDropDownButtonFormat.AccessibleDescription = "Shows the format of the compression";
-		toolStripDropDownButtonFormat.AccessibleName = "Format";
-		toolStripDropDownButtonFormat.AccessibleRole = AccessibleRole.PushButton;
-		toolStripDropDownButtonFormat.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemFormatZip, toolStripMenuItemFormatGzip, toolStripMenuItemFormatBrotli });
-		toolStripDropDownButtonFormat.Image = FatcowIcons16px.fatcow_file_extension_zip_16px;
-		toolStripDropDownButtonFormat.ImageTransparentColor = Color.Magenta;
-		toolStripDropDownButtonFormat.Name = "toolStripDropDownButtonFormat";
-		toolStripDropDownButtonFormat.Size = new Size(74, 22);
-		toolStripDropDownButtonFormat.Text = "&Format";
-		toolStripDropDownButtonFormat.MouseEnter += Control_Enter;
-		toolStripDropDownButtonFormat.MouseLeave += Control_Leave;
+		dropDownButtonFormat.AccessibleDescription = "Shows the format of the compression";
+		dropDownButtonFormat.AccessibleName = "Format";
+		dropDownButtonFormat.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonFormat.DropDownItems.AddRange(new ToolStripItem[] { menuItemFormatZip, menuItemFormatGzip, menuItemFormatBrotli });
+		dropDownButtonFormat.Image = FatcowIcons16px.fatcow_file_extension_zip_16px;
+		dropDownButtonFormat.ImageTransparentColor = Color.Magenta;
+		dropDownButtonFormat.Name = "dropDownButtonFormat";
+		dropDownButtonFormat.Size = new Size(74, 22);
+		dropDownButtonFormat.Text = "&Format";
+		dropDownButtonFormat.MouseEnter += Control_Enter;
+		dropDownButtonFormat.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemFormatZip
+		// menuItemFormatZip
 		// 
-		toolStripMenuItemFormatZip.AccessibleDescription = "Shows the format \"Zip\" as menu item";
-		toolStripMenuItemFormatZip.AccessibleName = "Format: Zip";
-		toolStripMenuItemFormatZip.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemFormatZip.AutoToolTip = true;
-		toolStripMenuItemFormatZip.Checked = true;
-		toolStripMenuItemFormatZip.CheckOnClick = true;
-		toolStripMenuItemFormatZip.CheckState = CheckState.Checked;
-		toolStripMenuItemFormatZip.Name = "toolStripMenuItemFormatZip";
-		toolStripMenuItemFormatZip.ShortcutKeyDisplayString = "Strg+Z";
-		toolStripMenuItemFormatZip.ShortcutKeys = Keys.Control | Keys.Z;
-		toolStripMenuItemFormatZip.Size = new Size(145, 22);
-		toolStripMenuItemFormatZip.Text = "&Zip";
-		toolStripMenuItemFormatZip.Click += ToolStripMenuItemFormatZip_Click;
-		toolStripMenuItemFormatZip.MouseEnter += Control_Enter;
-		toolStripMenuItemFormatZip.MouseLeave += Control_Leave;
+		menuItemFormatZip.AccessibleDescription = "Shows the format \"Zip\" as menu item";
+		menuItemFormatZip.AccessibleName = "Format: Zip";
+		menuItemFormatZip.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemFormatZip.AutoToolTip = true;
+		menuItemFormatZip.Checked = true;
+		menuItemFormatZip.CheckOnClick = true;
+		menuItemFormatZip.CheckState = CheckState.Checked;
+		menuItemFormatZip.Name = "menuItemFormatZip";
+		menuItemFormatZip.ShortcutKeyDisplayString = "Strg+Z";
+		menuItemFormatZip.ShortcutKeys = Keys.Control | Keys.Z;
+		menuItemFormatZip.Size = new Size(145, 22);
+		menuItemFormatZip.Text = "&Zip";
+		menuItemFormatZip.Click += MenuItemFormatZip_Click;
+		menuItemFormatZip.MouseEnter += Control_Enter;
+		menuItemFormatZip.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemFormatGzip
+		// menuItemFormatGzip
 		// 
-		toolStripMenuItemFormatGzip.AccessibleDescription = "Shows the format \"GZip\" as menu item";
-		toolStripMenuItemFormatGzip.AccessibleName = "Format: GZip";
-		toolStripMenuItemFormatGzip.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemFormatGzip.AutoToolTip = true;
-		toolStripMenuItemFormatGzip.CheckOnClick = true;
-		toolStripMenuItemFormatGzip.Name = "toolStripMenuItemFormatGzip";
-		toolStripMenuItemFormatGzip.ShortcutKeyDisplayString = "Strg+G";
-		toolStripMenuItemFormatGzip.ShortcutKeys = Keys.Control | Keys.G;
-		toolStripMenuItemFormatGzip.Size = new Size(145, 22);
-		toolStripMenuItemFormatGzip.Text = "&GZip";
-		toolStripMenuItemFormatGzip.Click += ToolStripMenuItemFormatGzip_Click;
-		toolStripMenuItemFormatGzip.MouseEnter += Control_Enter;
-		toolStripMenuItemFormatGzip.MouseLeave += Control_Leave;
+		menuItemFormatGzip.AccessibleDescription = "Shows the format \"GZip\" as menu item";
+		menuItemFormatGzip.AccessibleName = "Format: GZip";
+		menuItemFormatGzip.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemFormatGzip.AutoToolTip = true;
+		menuItemFormatGzip.CheckOnClick = true;
+		menuItemFormatGzip.Name = "menuItemFormatGzip";
+		menuItemFormatGzip.ShortcutKeyDisplayString = "Strg+G";
+		menuItemFormatGzip.ShortcutKeys = Keys.Control | Keys.G;
+		menuItemFormatGzip.Size = new Size(145, 22);
+		menuItemFormatGzip.Text = "&GZip";
+		menuItemFormatGzip.Click += MenuItemFormatGzip_Click;
+		menuItemFormatGzip.MouseEnter += Control_Enter;
+		menuItemFormatGzip.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemFormatBrotli
+		// menuItemFormatBrotli
 		// 
-		toolStripMenuItemFormatBrotli.AccessibleDescription = "Shows the format \"Brotli\" as menu item";
-		toolStripMenuItemFormatBrotli.AccessibleName = "Format: Brotli";
-		toolStripMenuItemFormatBrotli.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemFormatBrotli.AutoToolTip = true;
-		toolStripMenuItemFormatBrotli.CheckOnClick = true;
-		toolStripMenuItemFormatBrotli.Name = "toolStripMenuItemFormatBrotli";
-		toolStripMenuItemFormatBrotli.ShortcutKeyDisplayString = "Strg+B";
-		toolStripMenuItemFormatBrotli.ShortcutKeys = Keys.Control | Keys.B;
-		toolStripMenuItemFormatBrotli.Size = new Size(145, 22);
-		toolStripMenuItemFormatBrotli.Text = "&Brotli";
-		toolStripMenuItemFormatBrotli.Click += ToolStripMenuItemFormatBrotli_Click;
-		toolStripMenuItemFormatBrotli.MouseEnter += Control_Enter;
-		toolStripMenuItemFormatBrotli.MouseLeave += Control_Leave;
+		menuItemFormatBrotli.AccessibleDescription = "Shows the format \"Brotli\" as menu item";
+		menuItemFormatBrotli.AccessibleName = "Format: Brotli";
+		menuItemFormatBrotli.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemFormatBrotli.AutoToolTip = true;
+		menuItemFormatBrotli.CheckOnClick = true;
+		menuItemFormatBrotli.Name = "menuItemFormatBrotli";
+		menuItemFormatBrotli.ShortcutKeyDisplayString = "Strg+B";
+		menuItemFormatBrotli.ShortcutKeys = Keys.Control | Keys.B;
+		menuItemFormatBrotli.Size = new Size(145, 22);
+		menuItemFormatBrotli.Text = "&Brotli";
+		menuItemFormatBrotli.Click += MenuItemFormatBrotli_Click;
+		menuItemFormatBrotli.MouseEnter += Control_Enter;
+		menuItemFormatBrotli.MouseLeave += Control_Leave;
 		// 
-		// toolStripDropDownButtonCompression
+		// dropDownButtonCompression
 		// 
-		toolStripDropDownButtonCompression.AccessibleDescription = "Shows the compression methods";
-		toolStripDropDownButtonCompression.AccessibleName = "Compression";
-		toolStripDropDownButtonCompression.AccessibleRole = AccessibleRole.PushButton;
-		toolStripDropDownButtonCompression.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemCompressionOptimal, toolStripMenuItemCompressionFastest, toolStripMenuItemCompressionNo, toolStripMenuItemCompressionSmallestSize });
-		toolStripDropDownButtonCompression.Image = FatcowIcons16px.fatcow_gear_in_16px;
-		toolStripDropDownButtonCompression.ImageTransparentColor = Color.Magenta;
-		toolStripDropDownButtonCompression.Name = "toolStripDropDownButtonCompression";
-		toolStripDropDownButtonCompression.Size = new Size(106, 22);
-		toolStripDropDownButtonCompression.Text = "&Compression";
-		toolStripDropDownButtonCompression.MouseEnter += Control_Enter;
-		toolStripDropDownButtonCompression.MouseLeave += Control_Leave;
+		dropDownButtonCompression.AccessibleDescription = "Shows the compression methods";
+		dropDownButtonCompression.AccessibleName = "Compression";
+		dropDownButtonCompression.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonCompression.DropDownItems.AddRange(new ToolStripItem[] { menuItemCompressionOptimal, menuItemCompressionFastest, menuItemCompressionNo, menuItemCompressionSmallestSize });
+		dropDownButtonCompression.Image = FatcowIcons16px.fatcow_gear_in_16px;
+		dropDownButtonCompression.ImageTransparentColor = Color.Magenta;
+		dropDownButtonCompression.Name = "dropDownButtonCompression";
+		dropDownButtonCompression.Size = new Size(106, 22);
+		dropDownButtonCompression.Text = "&Compression";
+		dropDownButtonCompression.MouseEnter += Control_Enter;
+		dropDownButtonCompression.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCompressionOptimal
+		// menuItemCompressionOptimal
 		// 
-		toolStripMenuItemCompressionOptimal.AccessibleDescription = "Shows the method \"Optimal\" as menu item";
-		toolStripMenuItemCompressionOptimal.AccessibleName = "Compression: optimal";
-		toolStripMenuItemCompressionOptimal.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCompressionOptimal.AutoToolTip = true;
-		toolStripMenuItemCompressionOptimal.Checked = true;
-		toolStripMenuItemCompressionOptimal.CheckOnClick = true;
-		toolStripMenuItemCompressionOptimal.CheckState = CheckState.Checked;
-		toolStripMenuItemCompressionOptimal.Name = "toolStripMenuItemCompressionOptimal";
-		toolStripMenuItemCompressionOptimal.ShortcutKeyDisplayString = "Strg+O";
-		toolStripMenuItemCompressionOptimal.ShortcutKeys = Keys.Control | Keys.O;
-		toolStripMenuItemCompressionOptimal.Size = new Size(206, 22);
-		toolStripMenuItemCompressionOptimal.Text = "&Optimal";
-		toolStripMenuItemCompressionOptimal.Click += ToolStripMenuItemCompressionOptimal_Click;
-		toolStripMenuItemCompressionOptimal.MouseEnter += Control_Enter;
-		toolStripMenuItemCompressionOptimal.MouseLeave += Control_Leave;
+		menuItemCompressionOptimal.AccessibleDescription = "Shows the method \"Optimal\" as menu item";
+		menuItemCompressionOptimal.AccessibleName = "Compression: optimal";
+		menuItemCompressionOptimal.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCompressionOptimal.AutoToolTip = true;
+		menuItemCompressionOptimal.Checked = true;
+		menuItemCompressionOptimal.CheckOnClick = true;
+		menuItemCompressionOptimal.CheckState = CheckState.Checked;
+		menuItemCompressionOptimal.Name = "menuItemCompressionOptimal";
+		menuItemCompressionOptimal.ShortcutKeyDisplayString = "Strg+O";
+		menuItemCompressionOptimal.ShortcutKeys = Keys.Control | Keys.O;
+		menuItemCompressionOptimal.Size = new Size(206, 22);
+		menuItemCompressionOptimal.Text = "&Optimal";
+		menuItemCompressionOptimal.Click += MenuItemCompressionOptimal_Click;
+		menuItemCompressionOptimal.MouseEnter += Control_Enter;
+		menuItemCompressionOptimal.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCompressionFastest
+		// menuItemCompressionFastest
 		// 
-		toolStripMenuItemCompressionFastest.AccessibleDescription = "Shows the method \"Fastest\" as menu item";
-		toolStripMenuItemCompressionFastest.AccessibleName = "Compression: fastest";
-		toolStripMenuItemCompressionFastest.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCompressionFastest.AutoToolTip = true;
-		toolStripMenuItemCompressionFastest.CheckOnClick = true;
-		toolStripMenuItemCompressionFastest.Name = "toolStripMenuItemCompressionFastest";
-		toolStripMenuItemCompressionFastest.ShortcutKeyDisplayString = "Strg+F";
-		toolStripMenuItemCompressionFastest.ShortcutKeys = Keys.Control | Keys.F;
-		toolStripMenuItemCompressionFastest.Size = new Size(206, 22);
-		toolStripMenuItemCompressionFastest.Text = "&Fastest";
-		toolStripMenuItemCompressionFastest.Click += ToolStripMenuItemCompressionFastest_Click;
-		toolStripMenuItemCompressionFastest.MouseEnter += Control_Enter;
-		toolStripMenuItemCompressionFastest.MouseLeave += Control_Leave;
+		menuItemCompressionFastest.AccessibleDescription = "Shows the method \"Fastest\" as menu item";
+		menuItemCompressionFastest.AccessibleName = "Compression: fastest";
+		menuItemCompressionFastest.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCompressionFastest.AutoToolTip = true;
+		menuItemCompressionFastest.CheckOnClick = true;
+		menuItemCompressionFastest.Name = "menuItemCompressionFastest";
+		menuItemCompressionFastest.ShortcutKeyDisplayString = "Strg+F";
+		menuItemCompressionFastest.ShortcutKeys = Keys.Control | Keys.F;
+		menuItemCompressionFastest.Size = new Size(206, 22);
+		menuItemCompressionFastest.Text = "&Fastest";
+		menuItemCompressionFastest.Click += MenuItemCompressionFastest_Click;
+		menuItemCompressionFastest.MouseEnter += Control_Enter;
+		menuItemCompressionFastest.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCompressionNo
+		// menuItemCompressionNo
 		// 
-		toolStripMenuItemCompressionNo.AccessibleDescription = "Shows the method \"No compression\" as menu item";
-		toolStripMenuItemCompressionNo.AccessibleName = "Compression: no compression";
-		toolStripMenuItemCompressionNo.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCompressionNo.AutoToolTip = true;
-		toolStripMenuItemCompressionNo.CheckOnClick = true;
-		toolStripMenuItemCompressionNo.Name = "toolStripMenuItemCompressionNo";
-		toolStripMenuItemCompressionNo.ShortcutKeyDisplayString = "Strg+N";
-		toolStripMenuItemCompressionNo.ShortcutKeys = Keys.Control | Keys.N;
-		toolStripMenuItemCompressionNo.Size = new Size(206, 22);
-		toolStripMenuItemCompressionNo.Text = "&No compression";
-		toolStripMenuItemCompressionNo.Click += ToolStripMenuItemCompressionNo_Click;
-		toolStripMenuItemCompressionNo.MouseEnter += Control_Enter;
-		toolStripMenuItemCompressionNo.MouseLeave += Control_Leave;
+		menuItemCompressionNo.AccessibleDescription = "Shows the method \"No compression\" as menu item";
+		menuItemCompressionNo.AccessibleName = "Compression: no compression";
+		menuItemCompressionNo.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCompressionNo.AutoToolTip = true;
+		menuItemCompressionNo.CheckOnClick = true;
+		menuItemCompressionNo.Name = "menuItemCompressionNo";
+		menuItemCompressionNo.ShortcutKeyDisplayString = "Strg+N";
+		menuItemCompressionNo.ShortcutKeys = Keys.Control | Keys.N;
+		menuItemCompressionNo.Size = new Size(206, 22);
+		menuItemCompressionNo.Text = "&No compression";
+		menuItemCompressionNo.Click += MenuItemCompressionNo_Click;
+		menuItemCompressionNo.MouseEnter += Control_Enter;
+		menuItemCompressionNo.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCompressionSmallestSize
+		// menuItemCompressionSmallestSize
 		// 
-		toolStripMenuItemCompressionSmallestSize.AccessibleDescription = "Shows the method \"Smallest size\" as menu item";
-		toolStripMenuItemCompressionSmallestSize.AccessibleName = "Compression: smallest size";
-		toolStripMenuItemCompressionSmallestSize.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCompressionSmallestSize.AutoToolTip = true;
-		toolStripMenuItemCompressionSmallestSize.CheckOnClick = true;
-		toolStripMenuItemCompressionSmallestSize.Name = "toolStripMenuItemCompressionSmallestSize";
-		toolStripMenuItemCompressionSmallestSize.ShortcutKeyDisplayString = "Strg+S";
-		toolStripMenuItemCompressionSmallestSize.ShortcutKeys = Keys.Control | Keys.S;
-		toolStripMenuItemCompressionSmallestSize.Size = new Size(206, 22);
-		toolStripMenuItemCompressionSmallestSize.Text = "&Smallest size";
-		toolStripMenuItemCompressionSmallestSize.Click += ToolStripMenuItemCompressionSmallestSize_Click;
-		toolStripMenuItemCompressionSmallestSize.MouseEnter += Control_Enter;
-		toolStripMenuItemCompressionSmallestSize.MouseLeave += Control_Leave;
+		menuItemCompressionSmallestSize.AccessibleDescription = "Shows the method \"Smallest size\" as menu item";
+		menuItemCompressionSmallestSize.AccessibleName = "Compression: smallest size";
+		menuItemCompressionSmallestSize.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCompressionSmallestSize.AutoToolTip = true;
+		menuItemCompressionSmallestSize.CheckOnClick = true;
+		menuItemCompressionSmallestSize.Name = "menuItemCompressionSmallestSize";
+		menuItemCompressionSmallestSize.ShortcutKeyDisplayString = "Strg+S";
+		menuItemCompressionSmallestSize.ShortcutKeys = Keys.Control | Keys.S;
+		menuItemCompressionSmallestSize.Size = new Size(206, 22);
+		menuItemCompressionSmallestSize.Text = "&Smallest size";
+		menuItemCompressionSmallestSize.Click += MenuItemCompressionSmallestSize_Click;
+		menuItemCompressionSmallestSize.MouseEnter += Control_Enter;
+		menuItemCompressionSmallestSize.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator2
+		// separator2
 		// 
-		toolStripSeparator2.AccessibleDescription = "Just a separator";
-		toolStripSeparator2.AccessibleName = "Just a separator";
-		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "toolStripSeparator2";
-		toolStripSeparator2.Size = new Size(6, 25);
-		toolStripSeparator2.MouseEnter += Control_Enter;
-		toolStripSeparator2.MouseLeave += Control_Leave;
+		separator2.AccessibleDescription = "Just a separator";
+		separator2.AccessibleName = "Just a separator";
+		separator2.AccessibleRole = AccessibleRole.Separator;
+		separator2.Name = "separator2";
+		separator2.Size = new Size(6, 25);
+		separator2.MouseEnter += Control_Enter;
+		separator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelProgress
+		// labelProgress
 		// 
-		toolStripLabelProgress.AccessibleDescription = "Shows the progress of archiving";
-		toolStripLabelProgress.AccessibleName = "Progress";
-		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "toolStripLabelProgress";
-		toolStripLabelProgress.Size = new Size(52, 22);
-		toolStripLabelProgress.Text = "&Progress";
-		toolStripLabelProgress.MouseEnter += Control_Enter;
-		toolStripLabelProgress.MouseLeave += Control_Leave;
+		labelProgress.AccessibleDescription = "Shows the progress of archiving";
+		labelProgress.AccessibleName = "Progress";
+		labelProgress.AccessibleRole = AccessibleRole.StaticText;
+		labelProgress.AutoToolTip = true;
+		labelProgress.Name = "labelProgress";
+		labelProgress.Size = new Size(52, 22);
+		labelProgress.Text = "&Progress";
+		labelProgress.MouseEnter += Control_Enter;
+		labelProgress.MouseLeave += Control_Leave;
 		// 
-		// kryptonProgressBarToolStripItemCompression
+		// progressBarCompression
 		// 
-		kryptonProgressBarToolStripItemCompression.AccessibleDescription = "Shows the state of the compression as progress";
-		kryptonProgressBarToolStripItemCompression.AccessibleName = "Compression progress";
-		kryptonProgressBarToolStripItemCompression.AccessibleRole = AccessibleRole.ProgressBar;
-		kryptonProgressBarToolStripItemCompression.AutoToolTip = true;
-		kryptonProgressBarToolStripItemCompression.Name = "kryptonProgressBarToolStripItemCompression";
-		kryptonProgressBarToolStripItemCompression.Size = new Size(300, 22);
-		kryptonProgressBarToolStripItemCompression.MouseEnter += Control_Enter;
-		kryptonProgressBarToolStripItemCompression.MouseLeave += Control_Leave;
+		progressBarCompression.AccessibleDescription = "Shows the state of the compression as progress";
+		progressBarCompression.AccessibleName = "Compression progress";
+		progressBarCompression.AccessibleRole = AccessibleRole.ProgressBar;
+		progressBarCompression.AutoToolTip = true;
+		progressBarCompression.Name = "progressBarCompression";
+		progressBarCompression.Size = new Size(300, 22);
+		progressBarCompression.MouseEnter += Control_Enter;
+		progressBarCompression.MouseLeave += Control_Leave;
 		// 
 		// ArchiveMpcorbForm
 		// 
@@ -641,8 +641,8 @@ partial class ArchiveMpcorbForm
 		Text = "Archive MPCORB.DAT";
 		FormClosing += ArchiveMpcorbForm_FormClosing;
 		Load += ArchiveMpcorbForm_Load;
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
@@ -651,51 +651,139 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
-		((ISupportInitialize)kryptonGroupBoxTarget.Panel).EndInit();
-		kryptonGroupBoxTarget.Panel.ResumeLayout(false);
-		kryptonGroupBoxTarget.Panel.PerformLayout();
-		((ISupportInitialize)kryptonGroupBoxTarget).EndInit();
-		kryptonGroupBoxTarget.ResumeLayout(false);
-		((ISupportInitialize)kryptonGroupBoxSource.Panel).EndInit();
-		kryptonGroupBoxSource.Panel.ResumeLayout(false);
-		kryptonGroupBoxSource.Panel.PerformLayout();
-		((ISupportInitialize)kryptonGroupBoxSource).EndInit();
-		kryptonGroupBoxSource.ResumeLayout(false);
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
+		((ISupportInitialize)groupBoxTarget.Panel).EndInit();
+		groupBoxTarget.Panel.ResumeLayout(false);
+		groupBoxTarget.Panel.PerformLayout();
+		((ISupportInitialize)groupBoxTarget).EndInit();
+		groupBoxTarget.ResumeLayout(false);
+		((ISupportInitialize)groupBoxSource.Panel).EndInit();
+		groupBoxSource.Panel.ResumeLayout(false);
+		groupBoxSource.Panel.PerformLayout();
+		((ISupportInitialize)groupBoxSource).EndInit();
+		groupBoxSource.ResumeLayout(false);
 		toolStripIcons.ResumeLayout(false);
 		toolStripIcons.PerformLayout();
 		ResumeLayout(false);
 	}
 
 	#endregion
-	private KryptonTextBox kryptonTextBoxSource;
-	private KryptonButton kryptonButtonBrowseSource;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private ToolStripContainer toolStripContainer;
-	private KryptonToolStrip toolStripIcons;
-	private KryptonPanel kryptonPanelMain;
-	private ToolStripButton toolStripButtonArchive;
-	private ToolStripSeparator toolStripSeparator1;
-	private ToolStripDropDownButton toolStripDropDownButtonFormat;
-	private ToolStripDropDownButton toolStripDropDownButtonCompression;
-	private ToolStripMenuItem toolStripMenuItemFormatZip;
-	private ToolStripMenuItem toolStripMenuItemFormatGzip;
-	private ToolStripMenuItem toolStripMenuItemFormatBrotli;
-	private ToolStripSeparator toolStripSeparator2;
-	private ToolStripMenuItem toolStripMenuItemCompressionOptimal;
-	private ToolStripMenuItem toolStripMenuItemCompressionFastest;
-	private ToolStripMenuItem toolStripMenuItemCompressionNo;
-	private ToolStripMenuItem toolStripMenuItemCompressionSmallestSize;
-	private KryptonProgressBarToolStripItem kryptonProgressBarToolStripItemCompression;
-	private KryptonLabel kryptonLabelSource;
-	private KryptonLabel kryptonLabelTarget;
-	private KryptonButton kryptonButtonBrowseTarget;
-	private KryptonTextBox kryptonTextBoxTarget;
-	private ToolStripLabel toolStripLabelProgress;
+
+	/// <summary>The context menu used to show controls in the status bar.</summary>
+	/// <remarks>This field is used to show controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
-	private KryptonGroupBox kryptonGroupBoxSource;
-	private KryptonGroupBox kryptonGroupBoxTarget;
+
+	/// <summary>The button used to browse for the target destination.</summary>
+	/// <remarks>This field is used to browse for the target destination.</remarks>
+	private KryptonButton buttonBrowseTarget;
+	
+	
+	/// <summary>The button that opens the source archive browser.</summary>
+	/// <remarks>This field is used to open the source archive browser.</remarks>
+	private KryptonButton buttonBrowseSource;
+
+	/// <summary>Represents the label that identifies the source.</summary>
+	/// <remarks>This field is used to identify the source.</remarks>
+	private KryptonLabel labelSource;
+
+	/// <summary>Label for the target.</summary>
+	/// <remarks>This field is used to identify the target.</remarks>
+	private KryptonLabel labelTarget;
+
+	/// <summary>Gets or sets the source group box.</summary>
+	/// <remarks>This field is used to group the source controls.</remarks>
+	private KryptonGroupBox groupBoxSource;
+
+	/// <summary>Gets or sets the group box that contains the target controls.</summary>
+	/// <remarks>This field is used to group the target controls.</remarks>
+	private KryptonGroupBox groupBoxTarget;
+
+	/// <summary>Gets or sets the main Krypton panel.</summary>
+	/// <remarks>This field is used to contain the main content.</remarks>
+	private KryptonPanel panelMain;
+
+	/// <summary>Gets or sets the progress bar displayed for compression operations.</summary>
+	/// <remarks>This field is used to display compression progress.</remarks>
+	private KryptonProgressBarToolStripItem progressBarCompression;
+
+	/// <summary>Gets or sets the status strip displayed by the archive MPCORB form.</summary>
+	/// <remarks>This field is used to display status information.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>Gets or sets the text box used to display or enter the MPCORB source.</summary>
+	/// <remarks>This field is used to input the MPCORB source path.</remarks>
+	private KryptonTextBox textBoxSource;
+
+	/// <summary>Text box used to specify the target.</summary>
+	/// <remarks>This field is used to input the target path.</remarks>
+	private KryptonTextBox textBoxTarget;
+
+	/// <summary>The tool strip containing icons.</summary>
+	/// <remarks>This field is used to contain the icon buttons.</remarks>
+	private KryptonToolStrip toolStripIcons;
+
+	/// <summary>Gets or sets the toolbar button used to archive MPCORB data.</summary>
+	/// <remarks>This field is used to trigger the archive operation.</remarks>
+	private ToolStripButton buttonArchive;
+
+	/// <summary>Represents the container that holds the tool strips for the form.</summary>
+	/// <remarks>This field is used to arrange the toolbars.</remarks>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Represents the drop-down button used to select the archive format.</summary>
+	/// <remarks>This field is used to allow the user to choose the archive format.</remarks>
+	private ToolStripDropDownButton dropDownButtonFormat;
+
+	/// <summary>Represents the drop-down button that provides compression options.</summary>
+	/// <remarks>This field is used to allow the user to choose compression settings.</remarks>
+	private ToolStripDropDownButton dropDownButtonCompression;
+
+	/// <summary>Displays the current operation progress.</summary>
+	/// <remarks>This field is used to show the progress of archiving.</remarks>
+	private ToolStripLabel labelProgress;
+
+	/// <summary>Gets or sets the menu item that controls the visibility of the information label.</summary>
+	/// <remarks>This field is used to allow the user to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the menu item used to select the ZIP archive format.</summary>
+	/// <remarks>This field is used to allow the user to choose the ZIP archive format.</remarks>
+	private ToolStripMenuItem menuItemFormatZip;
+
+	/// <summary>Gets or sets the menu item used to select gzip archive formatting.</summary>
+	/// <remarks>This field is used to allow the user to choose the gzip archive format.</remarks>
+	private ToolStripMenuItem menuItemFormatGzip;
+
+	/// <summary>Represents the menu item for Brotli archive formatting.</summary>
+	/// <remarks>This field is used to allow the user to choose the Brotli archive format.</remarks>
+	private ToolStripMenuItem menuItemFormatBrotli;
+
+	/// <summary>Gets or sets the menu item that enables optimal compression.</summary>
+	/// <remarks>This field is used to allow the user to choose the optimal compression setting.</remarks>
+	private ToolStripMenuItem menuItemCompressionOptimal;
+
+	/// <summary>Gets or sets the menu item that applies the fastest archive compression setting.</summary>
+	/// <remarks>This field is used to allow the user to choose the fastest compression setting.</remarks>
+	private ToolStripMenuItem menuItemCompressionFastest;
+
+	/// <summary>Gets or sets the menu item for selecting no compression.</summary>
+	/// <remarks>This field is used to allow the user to choose the no compression setting.</remarks>
+	private ToolStripMenuItem menuItemCompressionNo;
+
+	/// <summary>Gets or sets the menu item used to select the smallest archive compression size.</summary>
+	/// <remarks>This field is used to allow the user to choose the smallest compression size.</remarks>
+	private ToolStripMenuItem menuItemCompressionSmallestSize;
+
+	/// <summary>Displays informational status text in the application status area.</summary>
+	/// <remarks>This field is used to show some information in the status bar.</remarks>
+	private ToolStripStatusLabel labelInformation;
+
+	/// <summary>Represents the first separator in the tool strip.</summary>
+	/// <remarks>This field is used to visually separate tool strip items.</remarks>
+	private ToolStripSeparator separator1;
+
+	/// <summary>Gets or sets the second separator in the tool strip.</summary>
+	/// <remarks>This field is used to visually separate tool strip items.</remarks>
+	private ToolStripSeparator separator2;
 }
