@@ -1,7 +1,7 @@
 ﻿/*
  * File:        PreloadForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: A form that gets the file MPCORB.DAT.
  *
  * Author:      Michael Johne
@@ -15,7 +15,6 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
@@ -24,7 +23,7 @@ using System.Diagnostics;
 using System.Net.NetworkInformation;
 using System.Reflection;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>A form that gets the file MPCORB.DAT.</summary>
 /// <remarks>This form is responsible for preloading the necessary data files for the application.</remarks>

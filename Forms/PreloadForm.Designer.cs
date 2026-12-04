@@ -1,7 +1,7 @@
 ﻿/*
  * File:        PreloadForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that enables users to preload the MPCORB.DAT file by providing options to load internal demo data, download the file, or open a local file.
  * Remarks:     This file contains the Windows Forms designer-generated code for the PreloadForm. Do not modify this file manually.
  *
@@ -21,7 +21,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that enables users to preload the MPCORB.DAT file by providing options to load internal demo data, download the file, or open a local file.</summary>
 /// <remarks>The PreloadForm facilitates the initial setup required for working with minor planet data in Planetoid-DB. It includes a status bar for user feedback and organizes available actions in a user-friendly interface. Use this form to ensure the necessary data is available before proceeding with further operations.</remarks>
@@ -379,10 +379,12 @@ partial class PreloadForm
 	/// <summary>Required designer variable for the KryptonCommandLinkButton component that shows application information.</summary>
 	/// <remarks>This variable is used by the designer to manage the KryptonCommandLinkButton component that shows application information.</remarks>
 	private KryptonCommandLinkButton commandLinkButtonAppInfo;
-	
+
 	/// <summary>Gets or sets the context menu used to show controls in the status bar.</summary>
+	/// <remarks>This variable is used by the designer to manage the context menu that allows users to show or hide controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 
 	/// <summary>Menu item that controls display of the information label.</summary>
+	/// <remarks>This variable is used by the designer to manage the menu item that allows users to show or hide the information label in the status bar.</remarks>
 	private ToolStripMenuItem menuItemShowInformationLabel;
 }
