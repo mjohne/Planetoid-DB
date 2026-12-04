@@ -110,7 +110,7 @@
     <PackageVersion Include="WindowsAPICodePackShellExtensions" Version="8.0.15.2" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="ZipStorer" Version="4.2.0" />
   </ItemGroup>
 </Project>
