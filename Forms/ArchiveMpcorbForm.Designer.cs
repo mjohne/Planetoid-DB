@@ -43,8 +43,7 @@ partial class ArchiveMpcorbForm
 
 			components?.Dispose();
 		}
-
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code
@@ -63,11 +62,11 @@ partial class ArchiveMpcorbForm
 		labelInformation = new ToolStripStatusLabel();
 		toolStripContainer = new ToolStripContainer();
 		kryptonPanelMain = new KryptonPanel();
-		groupBoxTarget = new GroupBox();
+		kryptonGroupBoxTarget = new KryptonGroupBox();
 		kryptonLabelTarget = new KryptonLabel();
 		kryptonButtonBrowseTarget = new KryptonButton();
 		kryptonTextBoxTarget = new KryptonTextBox();
-		groupBoxSource = new GroupBox();
+		kryptonGroupBoxSource = new KryptonGroupBox();
 		kryptonLabelSource = new KryptonLabel();
 		toolStripIcons = new KryptonToolStrip();
 		toolStripButtonArchive = new ToolStripButton();
@@ -92,8 +91,14 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.SuspendLayout();
 		((ISupportInitialize)kryptonPanelMain).BeginInit();
 		kryptonPanelMain.SuspendLayout();
-		groupBoxTarget.SuspendLayout();
-		groupBoxSource.SuspendLayout();
+		((ISupportInitialize)kryptonGroupBoxTarget).BeginInit();
+		((ISupportInitialize)kryptonGroupBoxTarget.Panel).BeginInit();
+		kryptonGroupBoxTarget.Panel.SuspendLayout();
+		kryptonGroupBoxTarget.SuspendLayout();
+		((ISupportInitialize)kryptonGroupBoxSource).BeginInit();
+		((ISupportInitialize)kryptonGroupBoxSource.Panel).BeginInit();
+		kryptonGroupBoxSource.Panel.SuspendLayout();
+		kryptonGroupBoxSource.SuspendLayout();
 		toolStripIcons.SuspendLayout();
 		SuspendLayout();
 		// 
@@ -102,10 +107,11 @@ partial class ArchiveMpcorbForm
 		kryptonTextBoxSource.AccessibleDescription = "Inputs the full path name of the MPCORB.DAT file as source";
 		kryptonTextBoxSource.AccessibleName = "MPCORB full path";
 		kryptonTextBoxSource.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxSource.Location = new Point(94, 22);
+		kryptonTextBoxSource.Location = new Point(92, 3);
 		kryptonTextBoxSource.Name = "kryptonTextBoxSource";
 		kryptonTextBoxSource.Size = new Size(432, 23);
 		kryptonTextBoxSource.TabIndex = 1;
+		kryptonTextBoxSource.Tag = new Point(92, 3);
 		kryptonTextBoxSource.ToolTipValues.Description = "Inputs the full path name of the MPCORB.DAT file as source";
 		kryptonTextBoxSource.ToolTipValues.EnableToolTips = true;
 		kryptonTextBoxSource.ToolTipValues.Heading = "MPCORB full path";
@@ -120,10 +126,11 @@ partial class ArchiveMpcorbForm
 		kryptonButtonBrowseSource.AccessibleDescription = "Browses the full path name of the MPCORB.DAT file as source";
 		kryptonButtonBrowseSource.AccessibleName = "Browse the MPCORB full path";
 		kryptonButtonBrowseSource.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonBrowseSource.Location = new Point(534, 22);
+		kryptonButtonBrowseSource.Location = new Point(532, 3);
 		kryptonButtonBrowseSource.Name = "kryptonButtonBrowseSource";
 		kryptonButtonBrowseSource.Size = new Size(89, 23);
 		kryptonButtonBrowseSource.TabIndex = 2;
+		kryptonButtonBrowseSource.Tag = new Point(532, 3);
 		kryptonButtonBrowseSource.ToolTipValues.Description = "Browses the full path name of the MPCORB.DAT file as source";
 		kryptonButtonBrowseSource.ToolTipValues.EnableToolTips = true;
 		kryptonButtonBrowseSource.ToolTipValues.Heading = "Browse the MPCORB full path";
@@ -152,7 +159,7 @@ partial class ArchiveMpcorbForm
 		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(657, 22);
+		kryptonStatusStrip.Size = new Size(660, 22);
 		kryptonStatusStrip.TabIndex = 0;
 		kryptonStatusStrip.TabStop = true;
 		kryptonStatusStrip.Text = "Status bar";
@@ -225,7 +232,7 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
-		toolStripContainer.ContentPanel.Size = new Size(657, 141);
+		toolStripContainer.ContentPanel.Size = new Size(660, 141);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -241,7 +248,7 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(657, 188);
+		toolStripContainer.Size = new Size(660, 188);
 		toolStripContainer.TabIndex = 5;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -257,41 +264,51 @@ partial class ArchiveMpcorbForm
 		kryptonPanelMain.AccessibleDescription = "Groups the data";
 		kryptonPanelMain.AccessibleName = "Panel";
 		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(groupBoxTarget);
-		kryptonPanelMain.Controls.Add(groupBoxSource);
+		kryptonPanelMain.Controls.Add(kryptonGroupBoxTarget);
+		kryptonPanelMain.Controls.Add(kryptonGroupBoxSource);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
 		kryptonPanelMain.Name = "kryptonPanelMain";
-		kryptonPanelMain.Size = new Size(657, 141);
+		kryptonPanelMain.Size = new Size(660, 141);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
+		kryptonPanelMain.UseKryptonScrollbars = true;
 		// 
-		// groupBoxTarget
+		// kryptonGroupBoxTarget
 		// 
-		groupBoxTarget.AccessibleDescription = "Groups the target";
-		groupBoxTarget.AccessibleName = "Group the target";
-		groupBoxTarget.AccessibleRole = AccessibleRole.Grouping;
-		groupBoxTarget.BackColor = Color.Transparent;
-		groupBoxTarget.Controls.Add(kryptonLabelTarget);
-		groupBoxTarget.Controls.Add(kryptonButtonBrowseTarget);
-		groupBoxTarget.Controls.Add(kryptonTextBoxTarget);
-		groupBoxTarget.Location = new Point(12, 69);
-		groupBoxTarget.Name = "groupBoxTarget";
-		groupBoxTarget.Size = new Size(634, 60);
-		groupBoxTarget.TabIndex = 1;
-		groupBoxTarget.TabStop = false;
-		groupBoxTarget.Text = "Target";
+		kryptonGroupBoxTarget.AccessibleDescription = "Groups the target";
+		kryptonGroupBoxTarget.AccessibleName = "Group the target";
+		kryptonGroupBoxTarget.AccessibleRole = AccessibleRole.Grouping;
+		kryptonGroupBoxTarget.Location = new Point(12, 69);
+		kryptonGroupBoxTarget.Enter += Control_Enter;
+		kryptonGroupBoxTarget.Leave += Control_Leave;
+		kryptonGroupBoxTarget.MouseEnter += Control_Enter;
+		kryptonGroupBoxTarget.MouseLeave += Control_Leave;
+		// 
+		// kryptonGroupBoxTarget.Panel
+		// 
+		kryptonGroupBoxTarget.Panel.Controls.Add(kryptonLabelTarget);
+		kryptonGroupBoxTarget.Panel.Controls.Add(kryptonButtonBrowseTarget);
+		kryptonGroupBoxTarget.Panel.Controls.Add(kryptonTextBoxTarget);
+		kryptonGroupBoxTarget.Size = new Size(634, 60);
+		kryptonGroupBoxTarget.TabIndex = 1;
+		kryptonGroupBoxTarget.Tag = new Point(12, 69);
+		kryptonGroupBoxTarget.ToolTipValues.Description = "Groups the target";
+		kryptonGroupBoxTarget.ToolTipValues.EnableToolTips = true;
+		kryptonGroupBoxTarget.ToolTipValues.Heading = "Target";
+		kryptonGroupBoxTarget.UseKryptonScrollbars = true;
+		kryptonGroupBoxTarget.Values.Heading = "&Target";
 		// 
 		// kryptonLabelTarget
 		// 
 		kryptonLabelTarget.AccessibleDescription = "Shows the full path name of the MPCORB.DAT file as target";
 		kryptonLabelTarget.AccessibleName = "MPCORB.DAT";
 		kryptonLabelTarget.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTarget.Location = new Point(7, 22);
+		kryptonLabelTarget.Location = new Point(3, 3);
 		kryptonLabelTarget.Name = "kryptonLabelTarget";
 		kryptonLabelTarget.Size = new Size(88, 20);
 		kryptonLabelTarget.TabIndex = 0;
+		kryptonLabelTarget.Tag = new Point(3, 3);
 		kryptonLabelTarget.ToolTipValues.Description = "Shows the full path name of the MPCORB.DAT file as target";
 		kryptonLabelTarget.ToolTipValues.EnableToolTips = true;
 		kryptonLabelTarget.ToolTipValues.Heading = "MPCORB.DAT";
@@ -303,10 +320,11 @@ partial class ArchiveMpcorbForm
 		kryptonButtonBrowseTarget.AccessibleDescription = "Browses the full path name of the MPCORB.DAT file as target";
 		kryptonButtonBrowseTarget.AccessibleName = "Browse the MPCORB full path";
 		kryptonButtonBrowseTarget.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonBrowseTarget.Location = new Point(534, 22);
+		kryptonButtonBrowseTarget.Location = new Point(530, 3);
 		kryptonButtonBrowseTarget.Name = "kryptonButtonBrowseTarget";
 		kryptonButtonBrowseTarget.Size = new Size(89, 23);
 		kryptonButtonBrowseTarget.TabIndex = 2;
+		kryptonButtonBrowseTarget.Tag = new Point(530, 3);
 		kryptonButtonBrowseTarget.ToolTipValues.Description = "Browses the full path name of the MPCORB.DAT file as target";
 		kryptonButtonBrowseTarget.ToolTipValues.EnableToolTips = true;
 		kryptonButtonBrowseTarget.ToolTipValues.Heading = "Browse the MPCORB full path";
@@ -324,10 +342,11 @@ partial class ArchiveMpcorbForm
 		kryptonTextBoxTarget.AccessibleDescription = "Inputs the full path name of the MPCORB.DAT file as target";
 		kryptonTextBoxTarget.AccessibleName = "MPCORB full path";
 		kryptonTextBoxTarget.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxTarget.Location = new Point(94, 22);
+		kryptonTextBoxTarget.Location = new Point(90, 3);
 		kryptonTextBoxTarget.Name = "kryptonTextBoxTarget";
 		kryptonTextBoxTarget.Size = new Size(432, 23);
 		kryptonTextBoxTarget.TabIndex = 1;
+		kryptonTextBoxTarget.Tag = new Point(90, 3);
 		kryptonTextBoxTarget.ToolTipValues.Description = "Inputs the full path name of the MPCORB.DAT file as target";
 		kryptonTextBoxTarget.ToolTipValues.EnableToolTips = true;
 		kryptonTextBoxTarget.ToolTipValues.Heading = "MPCORB full path";
@@ -337,31 +356,41 @@ partial class ArchiveMpcorbForm
 		kryptonTextBoxTarget.MouseEnter += Control_Enter;
 		kryptonTextBoxTarget.MouseLeave += Control_Leave;
 		// 
-		// groupBoxSource
+		// kryptonGroupBoxSource
 		// 
-		groupBoxSource.AccessibleDescription = "Groups the source";
-		groupBoxSource.AccessibleName = "Group the source";
-		groupBoxSource.AccessibleRole = AccessibleRole.Grouping;
-		groupBoxSource.BackColor = Color.Transparent;
-		groupBoxSource.Controls.Add(kryptonLabelSource);
-		groupBoxSource.Controls.Add(kryptonButtonBrowseSource);
-		groupBoxSource.Controls.Add(kryptonTextBoxSource);
-		groupBoxSource.Location = new Point(12, 3);
-		groupBoxSource.Name = "groupBoxSource";
-		groupBoxSource.Size = new Size(634, 60);
-		groupBoxSource.TabIndex = 0;
-		groupBoxSource.TabStop = false;
-		groupBoxSource.Text = "Source";
+		kryptonGroupBoxSource.AccessibleDescription = "Groups the source";
+		kryptonGroupBoxSource.AccessibleName = "Group the source";
+		kryptonGroupBoxSource.AccessibleRole = AccessibleRole.Grouping;
+		kryptonGroupBoxSource.Location = new Point(12, 3);
+		kryptonGroupBoxSource.Enter += Control_Enter;
+		kryptonGroupBoxSource.Leave += Control_Leave;
+		kryptonGroupBoxSource.MouseEnter += Control_Enter;
+		kryptonGroupBoxSource.MouseLeave += Control_Leave;
+		// 
+		// kryptonGroupBoxSource.Panel
+		// 
+		kryptonGroupBoxSource.Panel.Controls.Add(kryptonLabelSource);
+		kryptonGroupBoxSource.Panel.Controls.Add(kryptonButtonBrowseSource);
+		kryptonGroupBoxSource.Panel.Controls.Add(kryptonTextBoxSource);
+		kryptonGroupBoxSource.Size = new Size(634, 60);
+		kryptonGroupBoxSource.TabIndex = 0;
+		kryptonGroupBoxSource.Tag = new Point(12, 3);
+		kryptonGroupBoxSource.ToolTipValues.Description = "Groups the source";
+		kryptonGroupBoxSource.ToolTipValues.EnableToolTips = true;
+		kryptonGroupBoxSource.ToolTipValues.Heading = "Source";
+		kryptonGroupBoxSource.UseKryptonScrollbars = true;
+		kryptonGroupBoxSource.Values.Heading = "Source";
 		// 
 		// kryptonLabelSource
 		// 
 		kryptonLabelSource.AccessibleDescription = "Shows the full path name of the MPCORB.DAT file as source";
 		kryptonLabelSource.AccessibleName = "MPCORB.DAT";
 		kryptonLabelSource.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelSource.Location = new Point(7, 22);
+		kryptonLabelSource.Location = new Point(5, 3);
 		kryptonLabelSource.Name = "kryptonLabelSource";
 		kryptonLabelSource.Size = new Size(88, 20);
 		kryptonLabelSource.TabIndex = 0;
+		kryptonLabelSource.Tag = new Point(5, 3);
 		kryptonLabelSource.ToolTipValues.Description = "Shows the full path name of the MPCORB.DAT file as source";
 		kryptonLabelSource.ToolTipValues.EnableToolTips = true;
 		kryptonLabelSource.ToolTipValues.Heading = "MPCORB.DAT";
@@ -384,7 +413,7 @@ partial class ArchiveMpcorbForm
 		toolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripButtonArchive, toolStripSeparator1, toolStripDropDownButtonFormat, toolStripDropDownButtonCompression, toolStripSeparator2, toolStripLabelProgress, kryptonProgressBarToolStripItemCompression });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
-		toolStripIcons.Size = new Size(657, 25);
+		toolStripIcons.Size = new Size(660, 25);
 		toolStripIcons.Stretch = true;
 		toolStripIcons.TabIndex = 0;
 		toolStripIcons.TabStop = true;
@@ -484,7 +513,7 @@ partial class ArchiveMpcorbForm
 		// 
 		// toolStripDropDownButtonCompression
 		// 
-		toolStripDropDownButtonCompression.AccessibleDescription = "Shows the compresson methods";
+		toolStripDropDownButtonCompression.AccessibleDescription = "Shows the compression methods";
 		toolStripDropDownButtonCompression.AccessibleName = "Compression";
 		toolStripDropDownButtonCompression.AccessibleRole = AccessibleRole.PushButton;
 		toolStripDropDownButtonCompression.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemCompressionOptimal, toolStripMenuItemCompressionFastest, toolStripMenuItemCompressionNo, toolStripMenuItemCompressionSmallestSize });
@@ -549,7 +578,7 @@ partial class ArchiveMpcorbForm
 		// toolStripMenuItemCompressionSmallestSize
 		// 
 		toolStripMenuItemCompressionSmallestSize.AccessibleDescription = "Shows the method \"Smallest size\" as menu item";
-		toolStripMenuItemCompressionSmallestSize.AccessibleName = "Compression: smalllest size";
+		toolStripMenuItemCompressionSmallestSize.AccessibleName = "Compression: smallest size";
 		toolStripMenuItemCompressionSmallestSize.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemCompressionSmallestSize.AutoToolTip = true;
 		toolStripMenuItemCompressionSmallestSize.CheckOnClick = true;
@@ -580,7 +609,7 @@ partial class ArchiveMpcorbForm
 		toolStripLabelProgress.AutoToolTip = true;
 		toolStripLabelProgress.Name = "toolStripLabelProgress";
 		toolStripLabelProgress.Size = new Size(52, 22);
-		toolStripLabelProgress.Text = "Progress";
+		toolStripLabelProgress.Text = "&Progress";
 		toolStripLabelProgress.MouseEnter += Control_Enter;
 		toolStripLabelProgress.MouseLeave += Control_Leave;
 		// 
@@ -602,7 +631,7 @@ partial class ArchiveMpcorbForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(657, 188);
+		ClientSize = new Size(660, 188);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
@@ -624,10 +653,16 @@ partial class ArchiveMpcorbForm
 		toolStripContainer.PerformLayout();
 		((ISupportInitialize)kryptonPanelMain).EndInit();
 		kryptonPanelMain.ResumeLayout(false);
-		groupBoxTarget.ResumeLayout(false);
-		groupBoxTarget.PerformLayout();
-		groupBoxSource.ResumeLayout(false);
-		groupBoxSource.PerformLayout();
+		((ISupportInitialize)kryptonGroupBoxTarget.Panel).EndInit();
+		kryptonGroupBoxTarget.Panel.ResumeLayout(false);
+		kryptonGroupBoxTarget.Panel.PerformLayout();
+		((ISupportInitialize)kryptonGroupBoxTarget).EndInit();
+		kryptonGroupBoxTarget.ResumeLayout(false);
+		((ISupportInitialize)kryptonGroupBoxSource.Panel).EndInit();
+		kryptonGroupBoxSource.Panel.ResumeLayout(false);
+		kryptonGroupBoxSource.Panel.PerformLayout();
+		((ISupportInitialize)kryptonGroupBoxSource).EndInit();
+		kryptonGroupBoxSource.ResumeLayout(false);
 		toolStripIcons.ResumeLayout(false);
 		toolStripIcons.PerformLayout();
 		ResumeLayout(false);
@@ -654,13 +689,13 @@ partial class ArchiveMpcorbForm
 	private ToolStripMenuItem toolStripMenuItemCompressionNo;
 	private ToolStripMenuItem toolStripMenuItemCompressionSmallestSize;
 	private KryptonProgressBarToolStripItem kryptonProgressBarToolStripItemCompression;
-	private GroupBox groupBoxSource;
 	private KryptonLabel kryptonLabelSource;
-	private GroupBox groupBoxTarget;
 	private KryptonLabel kryptonLabelTarget;
 	private KryptonButton kryptonButtonBrowseTarget;
 	private KryptonTextBox kryptonTextBoxTarget;
 	private ToolStripLabel toolStripLabelProgress;
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	private KryptonGroupBox kryptonGroupBoxSource;
+	private KryptonGroupBox kryptonGroupBoxTarget;
 }

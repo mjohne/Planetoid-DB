@@ -470,8 +470,8 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 		labelInformation.Text = "Archiving...";
 		toolStripDropDownButtonFormat.Enabled = false;
 		toolStripDropDownButtonCompression.Enabled = false;
-		groupBoxSource.Enabled = false;
-		groupBoxTarget.Enabled = false;
+		kryptonGroupBoxSource.Enabled = false;
+		kryptonGroupBoxTarget.Enabled = false;
 		// Start the archiving process in a background task to avoid blocking the UI thread
 		try
 		{
@@ -558,8 +558,8 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 			kryptonProgressBarToolStripItemCompression.ToolTipText = kryptonProgressBarToolStripItemCompression.Text;
 			toolStripDropDownButtonFormat.Enabled = true;
 			toolStripDropDownButtonCompression.Enabled = true;
-			groupBoxSource.Enabled = true;
-			groupBoxTarget.Enabled = true;
+			kryptonGroupBoxSource.Enabled = true;
+			kryptonGroupBoxTarget.Enabled = true;
 		}
 	}
 
