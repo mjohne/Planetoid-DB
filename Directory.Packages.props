@@ -5,22 +5,112 @@
     <NoWarn>$(NoWarn);NU1507</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Krypton.Docking" Version="110.26.11.334" />
+    <PackageVersion Include="Handlebars.Net" Version="2.5.0" />
+    <PackageVersion Include="HarfBuzzSharp" Version="15.0.0.100" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.Linux" Version="15.0.0.100" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.macOS" Version="15.0.0.100" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.Win32" Version="15.0.0.100" />
+    <PackageVersion Include="Krypton.Docking" Version="110.26.12.336" />
     <PackageVersion Include="Krypton.Navigator" Version="110.26.11.334" />
-    <PackageVersion Include="Krypton.Ribbon" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Ribbon" Version="110.26.12.336" />
+    <PackageVersion Include="Krypton.Standard.Toolkit" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit" Version="110.26.11.334" />
-    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Ultimate" Version="95.25.5.145" />
-    <PackageVersion Include="Krypton.Workspace" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.AdvancedDataGridView" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.BottomSheet" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Buttons" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Calendar" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Card" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.CheckSum.Tools" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Circular.ProgressBar" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.ComboBox" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Common" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Compression" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Controls" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Core" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Data.Visualisation" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.DataGridView" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Debug.Tools" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Developer.Utilities" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Dialogs" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Dock.Extender" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Drawing" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Drawing.Utilities" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Effects" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Error.Reporting" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.File.Copier" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.File.Explorer" Version="70.22.11.312" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Floating.Toolbars" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Forms" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.GanttChart" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Global.Utilities" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Guages" Version="65.22.6.152" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.InputBox" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.IO" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Language.Model" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Memory.Box" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Messagebox" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.MessageDialog" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Navi.Suite" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Navigator" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Networking" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Notifications" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Outlook.Grid" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Palette.Selectors" Version="70.22.11.312" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Panels" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.ProgressBar" Version="60.2202.33" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Resources" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Ribbon" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Security" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Settings" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Shared" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Software.Updater" Version="105.26.7.201" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Software.Updater.Core" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Specialised.Dialogs" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.TaskDialogs" Version="70.22.11.312" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Theme.Switcher" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Toast" Version="85.25.4.111" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.ToastNotification" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Toggle.Switch" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Tool.Box" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Tool.Strip.Items" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Tools" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.TreeGridView" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Ultimate" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Utilities" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.VirtualTreeColumnView" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Wizard" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Workspace" Version="110.26.12.336" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="NLog" Version="6.2.2" />
     <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
     <PackageVersion Include="OpenTK" Version="4.9.4" />
     <PackageVersion Include="OpenTK.GLControl" Version="4.0.2" />
+    <PackageVersion Include="Portable.BouncyCastle" Version="1.9.0" />
+    <PackageVersion Include="ProDotNetZip" Version="1.20.0" />
     <PackageVersion Include="ScottPlot" Version="5.1.59" />
     <PackageVersion Include="ScottPlot.WinForms" Version="5.1.59" />
+    <PackageVersion Include="Simple-MAPI.NET" Version="1.2.1" />
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.HarfBuzz" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.Views.Desktop.Common" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.Views.WindowsForms" Version="4.159.0" />
     <PackageVersion Include="System.Data.SQLite" Version="2.0.4" />
+    <PackageVersion Include="System.Management" Version="11.0.0" />
+    <PackageVersion Include="System.Speech" Version="11.0.0" />
+    <PackageVersion Include="Unofficial.Cyotek.Windows.Forms.NET" Version="2.0.2" />
+    <PackageVersion Include="Unofficial.WinFormAnimation" Version="2.0.3" />
+    <PackageVersion Include="Unofficial.WinFormAnimation-NET" Version="2.0.1" />
+    <PackageVersion Include="WindowsAPICodePack" Version="8.0.15.2" />
+    <PackageVersion Include="WindowsAPICodePackCore" Version="8.0.15.2" />
+    <PackageVersion Include="WindowsAPICodePackShell" Version="8.0.15.2" />
+    <PackageVersion Include="WindowsAPICodePackShellExtensions" Version="8.0.15.2" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="ZipStorer" Version="4.2.0" />
   </ItemGroup>
 </Project>
