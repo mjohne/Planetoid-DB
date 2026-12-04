@@ -15,7 +15,6 @@
  */
 
 using Krypton.Toolkit;
-using Krypton.Toolkit.Suite.Extended.Tool.Strip.Items;
 
 using Planetoid_DB.Resources;
 
