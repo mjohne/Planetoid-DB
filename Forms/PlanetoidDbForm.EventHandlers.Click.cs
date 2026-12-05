@@ -38,6 +38,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show an information message box.</remarks>
 	private void LabelDiskSizeUsage_Click(object sender, EventArgs e)
 	{
+		// Log the click action for the LabelDiskSizeUsage
+		logger.Info(message: "LabelDiskSizeUsage clicked");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -52,6 +54,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the archive.</remarks>
 	private void Archive_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the archive form
 		logger.Info(message: "Showing archive form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -124,6 +127,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to open the terminology form with the specified index.</remarks>
 	private void Terminology_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the terminology form with index 0
 		logger.Info(message: $"Opening terminology form with index 0");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -138,6 +142,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to a specific index in the data.</remarks>
 	private void NavigateStep10_Click(object sender, EventArgs e)
 	{
+		// Log the navigation action with the specified step
 		logger.Info(message: "Navigating to step 10");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -157,6 +162,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to a specific index in the data.</remarks>
 	private void NavigateStep100_Click(object sender, EventArgs e)
 	{
+		// Log the navigation action with the specified step
 		logger.Info(message: "Navigating to step 100");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -176,6 +182,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to a specific index in the data.</remarks>
 	private void NavigateStep1000_Click(object sender, EventArgs e)
 	{
+		// Log the navigation action with the specified step
 		logger.Info(message: "Navigating to step 1000");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -195,6 +202,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to a specific index in the data.</remarks>
 	private void NavigateStep10000_Click(object sender, EventArgs e)
 	{
+		// Log the navigation action with the specified step
 		logger.Info(message: "Navigating to step 10000");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -214,6 +222,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to a specific index in the data.</remarks>
 	private void NavigateStep100000_Click(object sender, EventArgs e)
 	{
+		// Log the navigation action with the specified step
 		logger.Info(message: "Navigating to step 100000");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -233,6 +242,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to close the application.</remarks>
 	private void Exit_Click(object sender, EventArgs e)
 	{
+		// Log the action of exiting the application
 		logger.Info(message: "Exiting application");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -247,6 +257,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to open the Minor Planet Center website.</remarks>
 	private void OpenWebsiteMPC_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the MPC website
 		logger.Info(message: $"Opening MPC website: {Settings.Default.systemWebsiteMpc}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -262,6 +273,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to open the MPCORB website.</remarks>
 	private void OpenMpcorbDatWebsite_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the MPCORB website
 		logger.Info(message: $"Opening MPCORB website: {Settings.Default.systemWebsiteMpcorb}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -277,6 +289,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the downloader form for the MPCORB.DAT database.</remarks>
 	private void DownloadMpcorbDat_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the downloader form for the MPCORB.DAT database
 		logger.Info(message: "Showing downloader form for MPCORB.DAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -291,6 +304,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the downloader form for the MPCORB.JSON database.</remarks>
 	private void DownloadMpcorbJson_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the downloader form for the MPCORB.JSON database
 		logger.Info(message: "Showing downloader form for MPCORB.JSON database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -305,6 +319,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the downloader form for the ASTORB.DAT database.</remarks>
 	private void DownloadAstorbDat_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the downloader form for the ASTORB.DAT database
 		logger.Info(message: "Showing downloader form for ASTORB.DAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -319,6 +334,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the downloader form for the ALLNUM.CAT database.</remarks>
 	private void DownloadAllnumCat_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the downloader form for the ALLNUM.CAT database
 		logger.Info(message: "Showing downloader form for ALLNUM.CAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -333,6 +349,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the downloader form for the UFITOBS.CAT database.</remarks>
 	private void DownloadUfitobsCat_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the downloader form for the UFITOBS.CAT database
 		logger.Info(message: "Showing downloader form for UFITOBS.CAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -347,6 +364,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the downloader form for the SINGOPP.CAT database.</remarks>
 	private void DownloadSingoppCat_Click(object sender, EventArgs e)
 	{
+		//	Log the action of showing the downloader form for the SINGOPP.CAT database
 		logger.Info(message: "Showing downloader form for SINGOPP.CAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -362,6 +380,7 @@ public partial class PlanetoidDbForm
 	///	This method is used to show the MPCORB.DAT data check form.</remarks>
 	private void CheckMpcorbDatUpdate_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the data check form for the MPCORB.DAT database
 		logger.Info(message: "Showing data check form for MPCORB.DAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -377,6 +396,7 @@ public partial class PlanetoidDbForm
 	///	This method is used to show the MPCORB.JSON data check form.</remarks>
 	private void CheckMpcorbJsonUpdate_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the data check form for the MPCORB.JSON database
 		logger.Info(message: "Showing data check form for MPCORB.JSON database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -391,6 +411,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the ASTORB.DAT data check form.</remarks>
 	private void CheckAstorbDatUpdate_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the data check form for the ASTORB.DAT database
 		logger.Info(message: "Showing data check form for ASTORB.DAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -405,6 +426,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the ALLNUM.CAT data check form.</remarks>
 	private void CheckAllnumCatUpdate_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the data check form for the ALLNUM.CAT database
 		logger.Info(message: "Showing data check form for ALLNUM.CAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -419,6 +441,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the UFITOBS.CAT data check form.</remarks>
 	private void CheckUfitobsCatUpdate_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the data check form for the UFITOBS.CAT database
 		logger.Info(message: "Showing data check form for UFITOBS.CAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -433,6 +456,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the SINGOPP.CAT data check form.</remarks>
 	private void CheckSingoppCatUpdate_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the data check form for the SINGOPP.CAT database
 		logger.Info(message: "Showing data check form for SINGOPP.CAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -447,6 +471,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the application information form.</remarks>
 	private void About_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the application information form
 		logger.Info(message: "Showing application information form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -461,6 +486,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to open the Planetoid Database website.</remarks>
 	private void OpenWebsitePDB_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the Planetoid Database website
 		logger.Info(message: $"Opening Planetoid Database website; {Settings.Default.systemHomepage}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -476,6 +502,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to open the table mode form.</remarks>
 	private void TableMode_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the table mode form
 		logger.Info(message: "Opening table mode form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -491,6 +518,7 @@ public partial class PlanetoidDbForm
 	///	This method is used to show the database information form.</remarks>
 	private void DatabaseInformation_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the database information form
 		logger.Info(message: "Showing database information form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -505,6 +533,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the print data sheet form.</remarks>
 	private void PrintDataSheet_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the print data sheet form
 		logger.Info(message: "Showing print data sheet form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -519,6 +548,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the search form.</remarks>
 	private void Search_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the search form
 		logger.Info(message: "Showing search form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -533,6 +563,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to load a random minor planet from the database.</remarks>
 	private void LoadRandomMinorPlanet_Click(object sender, EventArgs e)
 	{
+		// Log the action of loading a random minor planet from the database
 		logger.Info(message: "Loading a random minor planet from the database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -547,6 +578,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to the beginning of the data.</remarks>
 	private void NavigateToTheBegin_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to the beginning of the data
 		logger.Info(message: "Navigating to the beginning of the data");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -561,6 +593,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate backward by a specified step in the data.</remarks>
 	private void NavigateSomeDataBackward_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating backward by a specified step in the data
 		logger.Info(message: "Navigating backward by a specified step in the data");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -575,6 +608,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to the previous data entry.</remarks>
 	private void NavigateToThePreviousData_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to the previous data entry
 		logger.Info(message: "Navigating to the previous data entry");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -589,6 +623,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to the next data entry.</remarks>
 	private void NavigateToTheNextData_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to the next data entry
 		logger.Info(message: "Navigating to the next data entry");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -603,6 +638,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate forward by a specified step in the data.</remarks>
 	private void NavigateSomeDataForward_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating forward by a specified step in the data
 		logger.Info(message: "Navigating forward by a specified step in the data");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -617,6 +653,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to navigate to the end of the data.</remarks>
 	private void NavigateToTheEnd_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to the end of the data
 		logger.Info(message: "Navigating to the end of the data");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -631,6 +668,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the settings form.</remarks>
 	private void Settings_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the settings form
 		logger.Info(message: "Showing settings form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -645,6 +683,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the settings export form.</remarks>
 	private void ExportSettings_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the settings export form
 		logger.Info(message: "Showing settings export form.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -659,6 +698,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the settings import form.</remarks>
 	private void ImportSettings_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the settings import form
 		logger.Info(message: "Showing settings import form.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -673,6 +713,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the filter form.</remarks>
 	private void Filter_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the filter form
 		logger.Info(message: "Showing filter form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -687,6 +728,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to reset the filter and restore the original database.</remarks>
 	private void FilterReset_Click(object sender, EventArgs e)
 	{
+		// Log the action of resetting the filter and restoring the original database
 		logger.Info(message: "Resetting filter and restoring original database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -717,12 +759,13 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the derived orbit elements form.</remarks>
 	private void DerivedOrbitElements_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the derived orbit elements form
 		logger.Info(message: "Showing derived orbit elements form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowDerivedOrbitElements();
+		ShowDerivedData();
 	}
 
 	/// <summary>Handles the click event for the MenuItemRestart. Restarts the application.</summary>
@@ -731,6 +774,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to restart the application.</remarks>
 	private void Restart_Click(object sender, EventArgs e)
 	{
+		// Log the action of restarting the application
 		logger.Info(message: "Restarting application");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -745,6 +789,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to check if the form should stay on top of other windows.</remarks>
 	private void StayOnTop_Click(object sender, EventArgs e)
 	{
+		// Log the action of checking if the form should stay on top of other windows
 		logger.Info(message: "Checking if the form should stay on top of other windows");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -759,6 +804,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the index number to the clipboard.</remarks>
 	private void CopyToClipboardIndexNumber_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the index number to the clipboard
 		logger.Info(message: $"Copying index number to clipboard: {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -773,6 +819,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the readable designation to the clipboard.</remarks>
 	private void CopyToClipboardReadableDesignation_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the readable designation to the clipboard
 		logger.Info(message: $"Copying readable designation to clipboard: {labelMpcorbReadableDesignationData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -787,6 +834,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the epoch to the clipboard.</remarks>
 	private void CopyToClipboardEpoch_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the epoch to the clipboard
 		logger.Info(message: $"Copying epoch to clipboard: {labelMpcorbEpochData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -801,6 +849,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the mean anomaly to the clipboard.</remarks>
 	private void CopyToClipboardMeanAnomaly_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the mean anomaly to the clipboard
 		logger.Info(message: $"Copying mean anomaly to clipboard: {labelMpcorbMeanAnomalyAtTheEpochData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -815,6 +864,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the argument of perihelion to the clipboard.</remarks>
 	private void CopyToClipboardArgumentOfThePerihelion_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the argument of perihelion to the clipboard
 		logger.Info(message: $"Copying argument of perihelion to clipboard: {labelMpcorbArgumentOfThePerihelionData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -829,6 +879,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the longitude of the ascending node to the clipboard.</remarks>
 	private void CopyToClipboardLongitudeOfTheAscendingNode_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the longitude of the ascending node to the clipboard
 		logger.Info(message: $"Copying longitude of the ascending node to clipboard: {labelMpcorbLongitudeOfTheAscendingNodeData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -843,6 +894,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the inclination to the ecliptic data to the clipboard.</remarks>
 	private void CopyToClipboardInclinationToTheEcliptic_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the inclination to the ecliptic data to the clipboard
 		logger.Info(message: $"Copying inclination to the ecliptic to clipboard: {labelMpcorbInclinationToTheEclipticData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -857,6 +909,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the orbital eccentricity data to the clipboard.</remarks>
 	private void CopyToClipboardOrbitalEccentricity_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the orbital eccentricity data to the clipboard
 		logger.Info(message: $"Copying orbital eccentricity to clipboard: {labelMpcorbOrbitalEccentricityData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -871,6 +924,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the mean daily motion data to the clipboard.</remarks>
 	private void CopyToClipboardMeanDailyMotion_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the mean daily motion data to the clipboard
 		logger.Info(message: $"Copying mean daily motion to clipboard: {labelMpcorbMeanDailyMotionData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -885,6 +939,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the semi-major axis data to the clipboard.</remarks>
 	private void CopyToClipboardSemiMajorAxis_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the semi-major axis data to the clipboard
 		logger.Info(message: $"Copying semi-major axis to clipboard: {labelMpcorbSemiMajorAxisData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -899,6 +954,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the absolute magnitude data to the clipboard.</remarks>
 	private void CopyToClipboardAbsoluteMagnitude_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the absolute magnitude data to the clipboard
 		logger.Info(message: $"Copying absolute magnitude to clipboard: {labelMpcorbAbsoluteMagnitudeData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -913,6 +969,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the slope parameter data to the clipboard.</remarks>
 	private void CopyToClipboardSlopeParameter_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the slope parameter data to the clipboard
 		logger.Info(message: $"Copying slope parameter to clipboard: {labelMpcorbSlopeParameterData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -927,6 +984,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the reference data to the clipboard.</remarks>
 	private void CopyToClipboardReference_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the reference data to the clipboard
 		logger.Info(message: $"Copying reference to clipboard: {labelMpcorbReferenceData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -941,6 +999,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the number of oppositions data to the clipboard.</remarks>
 	private void CopyToClipboardNumberOfOppositions_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the number of oppositions data to the clipboard
 		logger.Info(message: $"Copying number of oppositions to clipboard: {labelMpcorbNumberOfOppositionsData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -955,6 +1014,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the number of observations data to the clipboard.</remarks>
 	private void CopyToClipboardNumberOfObservations_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the number of observations data to the clipboard
 		logger.Info(message: $"Copying number of observations to clipboard: {labelMpcorbNumberOfObservationsData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -969,6 +1029,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the observation span data to the clipboard.</remarks>
 	private void CopyToClipboardObservationSpan_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the observation span data to the clipboard
 		logger.Info(message: $"Copying observation span to clipboard: {labelMpcorbObservationSpanData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -983,6 +1044,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the RMS residual data to the clipboard.</remarks>
 	private void CopyToClipboardRmsResidual_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the RMS residual data to the clipboard
 		logger.Info(message: $"Copying RMS residual to clipboard: {labelMpcorbRmsResidualData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -997,6 +1059,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the computer name data to the clipboard.</remarks>
 	private void CopyToClipboardComputerName_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the computer name data to the clipboard
 		logger.Info(message: $"Copying computer name to clipboard: {labelMpcorbComputerNameData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1011,6 +1074,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the date of last observation data to the clipboard.</remarks>
 	private void CopyToClipboardDateOfLastObservation_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the date of last observation data to the clipboard
 		logger.Info(message: $"Copying date of last observation to clipboard: {labelMpcorbDateLastObservationData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1025,6 +1089,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to copy the flags data to the clipboard.</remarks>
 	private void CopyToClipboardFlags_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the flags data to the clipboard
 		logger.Info(message: $"Copying flags to clipboard: {labelMpcorbFlagsData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1039,6 +1104,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to export the data sheet.</remarks>
 	private void Export_Click(object sender, EventArgs e)
 	{
+		// Log the action of exporting the data sheet
 		logger.Info(message: "Exporting data sheet");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1053,6 +1119,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the records main form.</remarks>
 	private void Records_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the records main form
 		logger.Info(message: "Showing records main form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1067,6 +1134,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for mean anomaly at the epoch.</remarks>
 	private void RecordsMeanAnomalyAtTheEpoch_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for mean anomaly at the epoch
 		logger.Info(message: "Showing top ten records form for mean anomaly at the epoch");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1082,6 +1150,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for the argument of the perihelion.</remarks>
 	private void RecordsArgumentOfThePerihelion_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for the argument of the perihelion
 		logger.Info(message: "Showing top ten records form for argument of the perihelion");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1097,6 +1166,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for the longitude of the ascending node.</remarks>
 	private void RecordsLongitudeOfTheAscendingNode_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for the longitude of the ascending node
 		logger.Info(message: "Showing top ten records form for longitude of the ascending node");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1112,6 +1182,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for inclination.</remarks>
 	private void RecordsInclination_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for inclination
 		logger.Info(message: "Showing top ten records form for inclination");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1127,6 +1198,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for orbital eccentricity.</remarks>
 	private void RecordsOrbitalEccentricity_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for orbital eccentricity
 		logger.Info(message: "Showing top ten records form for orbital eccentricity");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1142,6 +1214,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for mean daily motion.</remarks>
 	private void RecordsMeanDailyMotion_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for mean daily motion
 		logger.Info(message: "Showing top ten records form for mean daily motion");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1157,6 +1230,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for semi-major axis.</remarks>
 	private void RecordsSemiMajorAxis_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for semi-major axis
 		logger.Info(message: "Showing top ten records form for semi-major axis");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1172,6 +1246,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for absolute magnitude.</remarks>
 	private void RecordsAbsoluteMagnitude_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for absolute magnitude
 		logger.Info(message: "Showing top ten records form for absolute magnitude");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1187,6 +1262,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for slope parameter.</remarks>
 	private void RecordsSlopeParameter_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for slope parameter
 		logger.Info(message: "Showing top ten records form for slope parameter");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1202,6 +1278,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for number of oppositions.</remarks>
 	private void RecordsNumberOfOppositions_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for number of oppositions
 		logger.Info(message: "Showing top ten records form for number of oppositions");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1217,6 +1294,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for number of observations.</remarks>
 	private void RecordsNumberOfObservations_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for number of observations
 		logger.Info(message: "Showing top ten records form for number of observations");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1232,6 +1310,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the top ten records form for RMS residual.</remarks>
 	private void RecordsRmsResidual_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the top ten records form for RMS residual
 		logger.Info(message: "Showing top ten records form for RMS residual");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1247,6 +1326,7 @@ public partial class PlanetoidDbForm
 	///	<remarks>This method is used to show the histogram form for the selected parameter.</remarks>
 	private void Distributions_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the histogram form for the selected parameter
 		logger.Info(message: "Showing histogram form for the selected parameter");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1262,6 +1342,7 @@ public partial class PlanetoidDbForm
 	///	<remarks>This method is used to show the scatter plot form for the selected parameter.</remarks>
 	private void ScatterPlots_Click(object sender, EventArgs e)
 	{
+		//	Log the action of showing the scatter plot form for the selected parameter
 		logger.Info(message: "Showing scatter plot form for the selected parameter");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1277,6 +1358,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the 3D diagram form for the selected parameter.</remarks>
 	private void AEIDiagram3D_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the 3D diagram form for the selected parameter
 		logger.Info(message: "Showing 3D diagram form for the selected parameter");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1293,6 +1375,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method shows the orrery form, passing the full planetoid database so that all objects can be visualized.</remarks>
 	private void Orrery_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the orrery form
 		logger.Info(message: "Showing orrery form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1309,6 +1392,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method shows the planetary information form.</remarks>
 	private void PlanetaryInformation_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the planetary information form
 		logger.Info(message: "Showing planetary information form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1325,6 +1409,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the Average Asteroid form that displays various types of averages for all orbital elements and astrophysical properties.</remarks>
 	private void AverageAsteroid_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the Average Asteroid form
 		logger.Info(message: "Showing Average Asteroid form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1366,6 +1451,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the world map form that displays the world map.</remarks>
 	private void WorldMap_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the world map form
 		logger.Info(message: "Showing world map form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1382,6 +1468,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the distribution form for the selected parameter.</remarks>
 	private void ListReadableDesignations_Click(object sender, EventArgs e)
 	{
+		// Log the action of listing readable designations
 		logger.Info(message: "Listing readable designations");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1396,6 +1483,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the license.</remarks>
 	private void License_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the license
 		logger.Info(message: "Showing license");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1410,6 +1498,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	private void CompareDatabases_Click(object sender, EventArgs e)
 	{
+		// Log the action of comparing database archives
 		logger.Info(message: "Comparing database archives");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1424,6 +1513,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the orbital resonances form.</remarks>
 	private void OrbitalResonances_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the orbital resonances form
 		logger.Info(message: "Showing orbital resonances form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1438,6 +1528,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the observations form.</remarks>
 	private void Observations_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the observations form
 		logger.Info(message: "Showing observations form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1452,6 +1543,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the orbit elements grouping form.</remarks>
 	private void OrbitElementsGrouping_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the orbit elements grouping form
 		logger.Info(message: "Showing orbit elements grouping form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1466,6 +1558,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the asteroid families form.</remarks>
 	private void AsteroidFamiliesDetection_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the asteroid families form
 		logger.Info(message: "Showing asteroid families form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1480,6 +1573,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the orbital resonances of all minor planets form.</remarks>
 	private void OrbitalResonancesOfAllMinorPlanets_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the orbital resonances of all minor planets form
 		logger.Info(message: "Showing orbital resonances of all minor planets form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1494,6 +1588,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the MOIDs form for the currently selected minor planet.</remarks>
 	private void Moids_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the MOIDs form
 		logger.Info(message: "Showing MOIDs form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1508,6 +1603,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the MAXOIDs form for the currently selected minor planet.</remarks>
 	private void Maxoids_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the MAXOIDs form
 		logger.Info(message: "Showing MAXOIDs form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1522,6 +1618,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the MOIDs and MAXOIDs form for the currently selected minor planet.</remarks>
 	private void MoidsAndMaxoids_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the MOIDs and MAXOIDs form
 		logger.Info(message: "Showing MOIDs and MAXOIDs form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1536,6 +1633,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the MOIDs of all minor planets form.</remarks>
 	private void MoidsOfAllMinorPlanets_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the MOIDs of all minor planets form
 		logger.Info(message: "Showing MOIDs of all minor planets form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1550,6 +1648,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the MAXOIDs of all minor planets form.</remarks>
 	private void MaxoidsOfAllMinorPlanets_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the MAXOIDs of all minor planets form
 		logger.Info(message: "Showing MAXOIDs of all minor planets form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1564,6 +1663,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the Tisserand parameters form for the currently selected minor planet.</remarks>
 	private void TisserandParameters_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the Tisserand parameters form
 		logger.Info(message: "Showing Tisserand parameters of one minor planet form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1578,6 +1678,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the Tisserand parameters of all minor planets form.</remarks>
 	private void TisserandParametersOfAllMinorPlanets_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the Tisserand parameters of all minor planets form
 		logger.Info(message: "Showing Tisserand parameters of all minor planets form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1592,6 +1693,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the encounter velocities form for the currently selected minor planet.</remarks>
 	private void EncounterVelocity_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the encounter velocities of one minor planet form
 		logger.Info(message: "Showing encounter velocities of one minor planet form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1606,6 +1708,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the encounter velocities of all minor planets form.</remarks>
 	private void EncounterVelocitiesOfAllMinorPlanets_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the encounter velocities of all minor planets form
 		logger.Info(message: "Showing encounter velocities of all minor planets form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1620,6 +1723,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the ephemerides form for the currently selected minor planet.</remarks>
 	private void Ephemerides_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the ephemerides form
 		logger.Info(message: "Showing ephemerides form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1634,6 +1738,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the bulk observations data downloader form.</remarks>
 	private void BulkObservationDataDownloader_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the bulk observations data downloader form
 		logger.Info(message: "Showing bulk observations data downloader form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1648,6 +1753,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method opens the form for calculating the MOID between two user-selected minor planets.</remarks>
 	private void MoidsRelativeToMinorPlanets_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the MOIDs relative to minor planets form
 		logger.Info(message: "Showing MOIDs relative to minor planets form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1662,6 +1768,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method opens the form for calculating the MAXOID between two user-selected minor planets.</remarks>
 	private void MaxoidsRelativeToMinorPlanets_Click(object sender, EventArgs e)
 	{
+		// Log the action of showing the MAXOIDs relative to minor planets form
 		logger.Info(message: "Showing MAXOIDs relative to minor planets form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1676,6 +1783,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method allows the user to select a custom local MPCORB.DAT file instead of using the default one.</remarks>
 	private void OpenLocalMpcorbDat_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening a local MPCORB.DAT file
 		logger.Info(message: "Opening local MPCORB.DAT file");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1690,6 +1798,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method constructs a URL to the Minor Planet Center database using the current object's identifier and opens it in the default web browser.</remarks>
 	private void OpenDataPageMpcDatabase_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the MPC Database page for the selected object
 		logger.Info(message: $"Opening MPC Database page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1705,6 +1814,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This event handler constructs a URL to the JPL Small-Body Database using the current value of the index label and opens it in the user's default web browser.</remarks>
 	private void OpenDataPageJplSmallBodyDatabase_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the JPL Small-Body Database page for the selected object
 		logger.Info(message: $"Opening JPL Small-Body Database page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1720,6 +1830,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This event handler constructs a URL for the Lowell Observatory's asteroid search page based on the current designation and opens it in the default web browser.</remarks>
 	private void OpenDataPageLowellMinorPlanetServices_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the Lowell Minor Planet Services page for the selected object
 		logger.Info(message: $"Opening Lowell Minor Planet Services page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1735,6 +1846,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This event handler constructs a URL for the selected asteroid using its readable designation and opens the associated data page in the default web browser.</remarks>
 	private void OpenDataPageAsteroidsDynamicSite_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the Asteroids Dynamic Site page for the selected object
 		logger.Info(message: $"Opening Asteroids Dynamic Site page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1750,6 +1862,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method constructs a URL for the Near-Earth Objects dynamic site using the current designation and opens it in the default web browser.</remarks>
 	private void OpenDataPageNearEarthObjectsDynamicSite_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the Near-Earth Objects Dynamic Site page for the selected object
 		logger.Info(message: $"Opening Near-Earth Objects Dynamic Site page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1765,6 +1878,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This event handler constructs a URL to the ESA Near-Earth Object Coordination Centre based on the current designation and opens it in the default web browser. Use this handler to provide quick access to detailed asteroid information from the application.</remarks>
 	private void OpenDataPageNearEarthObjectCoordinationCentre_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the Near-Earth Object Coordination Centre page for the selected object
 		logger.Info(message: $"Opening Near-Earth Object Coordination Centre page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1780,6 +1894,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method constructs a URL to the SsoCard data page based on the current designation and opens it in the default web browser. Use this handler to provide quick access to detailed asteroid information from the application.</remarks>
 	private void OpenDataPageSsoCard_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the SsoCard page for the selected object
 		logger.Info(message: $"Opening SsoCard page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1795,6 +1910,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method constructs a URL to the NeoTools OVT data page based on the current designation and opens it in the default web browser. Use this handler to provide quick access to detailed asteroid information from the application.</remarks>
 	private void OpenDataPageNeoToolsOvt_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the NeoTools OVT page for the selected object
 		logger.Info(message: $"Opening NeoTools OVT page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1810,6 +1926,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method constructs a URL to the MP3C at University of Leicester data page based on the current designation and opens it in the default web browser. Use this handler to provide quick access to detailed asteroid information from the application.</remarks>
 	private void OpenDataPageMp3CAtLe_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the MP3C at University of Leicester page for the selected object
 		logger.Info(message: $"Opening MP3C at University of Leicester page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1825,6 +1942,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method constructs a URL to the MP3C at Observatoire de la Côte d'Azur data page based on the current designation and opens it in the default web browser. Use this handler to provide quick access to detailed asteroid information from the application.</remarks>
 	private void OpenDataPageMp3CAtOca_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the MP3C at Observatoire de la Côte d'Azur page for the selected object
 		logger.Info(message: $"Opening MP3C at Observatoire de la Côte d'Azur page for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1865,6 +1983,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method decodes the MPCORB flags when the label is clicked.</remarks>
 	private void LabelFlagsData_Click(object sender, EventArgs e)
 	{
+		// Log the action of decoding MPCORB flags for the selected object
 		logger.Info(message: $"Decoding MPCORB flags for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1879,6 +1998,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method decodes the MPCORB reference when the label is clicked.</remarks>
 	private void LabelReferenceData_Click(object sender, EventArgs e)
 	{
+		// Log the action of decoding MPCORB reference for the selected object
 		logger.Info(message: $"Decoding MPCORB reference for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1893,6 +2013,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method decodes the packed epoch when the label is double-clicked.</remarks>
 	private void LabelEpochData_Click(object sender, EventArgs e)
 	{
+		// Log the action of decoding packed epoch for the selected object
 		logger.Info(message: $"Decoding packed epoch for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1907,6 +2028,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method decodes the packed readable designation when the label is double-clicked.</remarks>
 	private void LabelReadableDesignationData_Click(object sender, EventArgs e)
 	{
+		// Log the action of decoding readable designation for the selected object
 		logger.Info(message: $"Decoding readable designation for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1921,6 +2043,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method decodes the packed readable date of last observation when the label is double-clicked.</remarks>
 	private void LabelDateOfLastObservation_Click(object sender, EventArgs e)
 	{
+		// Log the action of decoding readable date of last observation for the selected object
 		logger.Info(message: $"Decoding readable date of last observation for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1935,6 +2058,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>Opens the <see cref="ObservatoryCodesForm"/> as a modal dialog to display the list of observatory codes.</remarks>
 	private void ObservatoryCodes_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the Observatory Codes form
 		logger.Info(message: "Opening Observatory Codes form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1952,6 +2076,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void Cities_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the Cities form
 		logger.Info(message: "Opening CitiesForm");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1969,6 +2094,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method displays the 2D top view of the orbit when the corresponding control is clicked.</remarks>
 	private void Orbit2DTopView_Click(object sender, EventArgs e)
 	{
+		//	Log the action of displaying the 2D top view of the orbit for the selected object
 		logger.Info(message: $"Displaying 2D top view of the orbit for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1983,6 +2109,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method displays the 2D side view of the orbit when the corresponding control is clicked.</remarks>
 	private void Orbit2DSideView_Click(object sender, EventArgs e)
 	{
+		//	Log the action of displaying the 2D side view of the orbit for the selected object
 		logger.Info(message: $"Displaying 2D side view of the orbit for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -1997,6 +2124,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method displays the 3D view of the orbit when the corresponding control is clicked.</remarks>
 	private void Orbit3DView_Click(object sender, EventArgs e)
 	{
+		//	Log the action of displaying the 3D view of the orbit for the selected object
 		logger.Info(message: $"Displaying 3D view of the orbit for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2042,6 +2170,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method toggles the visibility of the MPCORB.JSON tab and updates the user settings accordingly.</remarks>
 	private void MenuItemLoadDatabaseOnStartupMpcorbJson_Click(object sender, EventArgs e)
 	{
+		// Log the click event and the current checked state of the MPCORB.JSON menu item
 		logger.Info(message: $"Load Database on Startup for MPCORB.JSON menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupMpcorbJson.Checked}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2060,6 +2189,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method toggles the visibility of the ASTORB.DAT tab and updates the user settings accordingly.</remarks>
 	private void MenuItemLoadDatabaseOnStartupAstorbDat_Click(object sender, EventArgs e)
 	{
+		// Log the click event and the current checked state of the ASTORB.DAT menu item
 		logger.Info(message: $"Load Database on Startup for ASTORB.DAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAstorbDat.Checked}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2078,6 +2208,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method toggles the visibility of the ALLNUM.CAT tab and updates the user settings accordingly.</remarks>
 	private void MenuItemLoadDatabaseOnStartupAllnumCat_Click(object sender, EventArgs e)
 	{
+		// Log the click event and the current checked state of the ALLNUM.CAT menu item
 		logger.Info(message: $"Load Database on Startup for ALLNUM.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAllnumCat.Checked}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2096,6 +2227,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method toggles the visibility of the SINGOPP.CAT tab and updates the user settings accordingly.</remarks>
 	private void MenuItemLoadDatabaseOnStartupSingoppCat_Click(object sender, EventArgs e)
 	{
+		// Log the click event and the current checked state of the SINGOPP.CAT menu item
 		logger.Info(message: $"Load Database on Startup for SINGOPP.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupSingoppCat.Checked}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2114,6 +2246,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method toggles the visibility of the UFITOBS.CAT tab and updates the user settings accordingly.</remarks>
 	private void MenuItemLoadDatabaseOnStartupUfitobsCat_Click(object sender, EventArgs e)
 	{
+		// Log the click event and the current checked state of the UFITOBS.CAT menu item
 		logger.Info(message: $"Load Database on Startup for UFITOBS.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupUfitobsCat.Checked}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2149,6 +2282,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data associated with the click.</param>
 	private void MenuItemExecuteDoubleBuffering_Click(object sender, EventArgs e)
 	{
+		// Log the action of executing double-buffering optimization
 		logger.Info(message: "Execute double-buffering...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2164,6 +2298,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void MenuItemBuildDerivedDataContextMenuFromListView_Click(object sender, EventArgs e)
 	{
+		// Log the action of building the derived data context menu
 		logger.Info(message: "Building derived data context menu...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2179,6 +2314,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void MenuItemRegisterEnterEventHandler_Click(object sender, EventArgs e)
 	{
+		// Log the action of registering the Enter event handler
 		logger.Info(message: "Registered Enter event handler...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2195,6 +2331,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void MenuItemRegisterMouseEnterEventHandler_Click(object sender, EventArgs e)
 	{
+		// Log the action of registering the Mouse-Enter event handler
 		logger.Info(message: "Registered Mouse-Enter event handler...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2211,6 +2348,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void MenuItemRegisterLeaveEventHandler_Click(object sender, EventArgs e)
 	{
+		// Log the action of registering the Leave event handler
 		logger.Info(message: "Registered Leave event handler...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2227,6 +2365,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void MenuItemRegisterMouseLeaveEventHandler_Click(object sender, EventArgs e)
 	{
+		// Log the action of registering the Mouse-Leave event handler
 		logger.Info(message: "Registered Mouse-Leave event handler...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2243,6 +2382,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void MenuItemRegisterMouseMoveEventHandler_Click(object sender, EventArgs e)
 	{
+		// Log the action of registering the Mouse-Move event handler
 		logger.Info(message: "Registered Mouse-Move event handler...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2649,6 +2789,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method displays the content of the first column (sub-item 0) for the currently selected item in the list view.</remarks>
 	private void ListViewDerivedData_Click(object sender, EventArgs e)
 	{
+		// Log the action of clicking on the listViewDerivedData control
+		logger.Info(message: "ListViewDerivedData clicked.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -2674,6 +2816,8 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	private void CopyListViewRawLine_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the raw MPCORB.DAT line for the selected row
+		logger.Info(message: "Context menu: Copying raw MPCORB.DAT line for selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -2695,6 +2839,8 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	private void CopyListViewDesignation_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the readable designation for the selected row
+		logger.Info(message: "Context menu: Copying readable designation for selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -2717,6 +2863,8 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	private void CopyListViewDesignationFormattedOverview_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying a formatted overview for the selected row
+		logger.Info(message: "Context menu: Copying formatted overview for selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -2743,6 +2891,8 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void CopyListViewDerivedDataValue_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the derived data value for the selected row
+		logger.Info(message: "Context menu: Copying derived data value for selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -2762,6 +2912,8 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void CopyListViewDerivedDataFormattedOverview_Click(object sender, EventArgs e)
 	{
+		// Log the action of copying the formatted overview for the selected row
+		logger.Info(message: "Context menu: Copying formatted overview for selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -2786,6 +2938,7 @@ public partial class PlanetoidDbForm
 	/// <param name="e">The event data.</param>
 	private void Calculator_Click(object sender, EventArgs e)
 	{
+		// Log the action of opening the calculator
 		logger.Info(message: "Opening calculator...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -2820,7 +2973,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is used to show the acknowledgements.</remarks>
 	private void MenuItemAcknowledgements_Click(object sender, EventArgs e)
 	{
-		logger.Info(message: "Showing archive form");
+		// Log the action of clicking on MenuItemAcknowledgements
+		logger.Info(message: "Showing acknowledgements");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -2980,6 +3134,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is called when the user clicks a bookmark item in the MPCORB.DAT drop-down menu. It navigates to the record stored in the clicked bookmark item.</remarks>
 	private void BookmarkNavigateMpcorbDat_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to a bookmark in the MPCORB.DAT menu
+		logger.Info(message: "Navigating to MPCORB.DAT bookmark...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -3027,6 +3183,10 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is called when the user clicks a bookmark item in the MPCORB.JSON drop-down menu. It navigates to the record stored in the clicked bookmark item.</remarks>
 	private void BookmarkNavigateMpcorbJson_Click(object? sender, EventArgs e)
 	{
+		// Log the action of navigating to a bookmark in the MPCORB.JSON menu
+		logger.Info(message: "Navigating to MPCORB.JSON bookmark...");
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
 		// Ensure the sender is a ToolStripMenuItem with a BookmarkEntry in its Tag
 		if (sender is ToolStripMenuItem { Tag: BookmarkEntry entry })
 		{
@@ -3070,6 +3230,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is called when the user clicks a bookmark item in the ASTORB.DAT drop-down menu. It navigates to the record stored in the clicked bookmark item.</remarks>
 	private void BookmarkNavigateAstorbDat_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to a bookmark in the ASTORB.DAT menu
+		logger.Info(message: "Navigating to ASTORB.DAT bookmark...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -3113,6 +3275,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is called when the user clicks a bookmark item in the ALLNUM.CAT drop-down menu. It navigates to the record stored in the clicked bookmark item.</remarks>
 	private void BookmarkNavigateAllnumCat_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to a bookmark in the ALLNUM.CAT menu
+		logger.Info(message: "Navigating to ALLNUM.CAT bookmark...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -3156,6 +3320,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is called when the user clicks a bookmark item in the SINGOPP.CAT drop-down menu. It navigates to the record stored in the clicked bookmark item.</remarks>
 	private void BookmarkNavigateSingoppCat_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to a bookmark in the SINGOPP.CAT menu
+		logger.Info(message: "Navigating to SINGOPP.CAT bookmark...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -3199,6 +3365,8 @@ public partial class PlanetoidDbForm
 	/// <remarks>This method is called when the user clicks a bookmark item in the UFITOBS.CAT drop-down menu. It navigates to the record stored in the clicked bookmark item.</remarks>
 	private void BookmarkNavigateUfitobsCat_Click(object sender, EventArgs e)
 	{
+		// Log the action of navigating to a bookmark in the UFITOBS.CAT menu
+		logger.Info(message: "Navigating to UFITOBS.CAT bookmark...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
