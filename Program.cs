@@ -18,6 +18,7 @@ using Krypton.Toolkit;
 using NLog;
 using NLog.Config;
 
+using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
