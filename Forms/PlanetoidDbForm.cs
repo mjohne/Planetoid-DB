@@ -13,6 +13,8 @@
  * See LICENSE file in the project root for license information.
  */
 
+using Krypton.Toolkit;
+
 using NLog;
 
 using Planetoid_DB.Forms;
@@ -341,14 +343,14 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <summary>Initializes a new instance of the <see cref="PlanetoidDbForm"/> class with a specified MPCORB.DAT file path.</summary>
 	/// <param name="mpcorbDatFilePath">The file path to the MPCORB.DAT file.</param>
 	/// <remarks>This constructor initializes the form and sets the version text.</remarks>
-	public PlanetoidDbForm(string mpcorbDatFilePath)
+	public PlanetoidDbForm(string mpcorbDatFilePath) : this()
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(argument: mpcorbDatFilePath);
 		// Log the initialization with the provided MPCORB.DAT file path
 		logger.Info(message: $"Initializing PlanetoidDbForm with MPCORB.DAT file path: {mpcorbDatFilePath}");
 		// Initialize the form components
-		InitializeComponent();
-		TextExtra = AssemblyInfo.AssemblyVersion;
+		//InitializeComponent();
+		//TextExtra = AssemblyInfo.AssemblyVersion;
 		MpcOrbDatFilePath = mpcorbDatFilePath;
 		// Apply comprehensive flicker reduction for the TableLayoutPanel
 		OptimizeTableLayoutPanelForFlickerReduction();
@@ -356,19 +358,14 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 		logger.Info(message: $"PlanetoidDbForm initialized with MPCORB.DAT file path: {mpcorbDatFilePath}");
 	}
 
-	/// <summary>Registers the mouse-move handler for the specified control and all its descendants.</summary>
-	/// <param name="control">The control whose mouse-move events are registered.</param>
-	/// <remarks>This method recursively registers the MouseMove event handler for the specified control and all its child controls.</remarks>
-	private void RegisterMouseMoveRecursive(Control control)
+	/// <summary>Determines whether a control should receive focus-based <c>Enter</c>/<c>Leave</c> status bar handlers.</summary>
+	/// <param name="control">The control to evaluate.</param>
+	/// <returns><see langword="true"/> if the control is a selectable leaf control; otherwise, <see langword="false"/>.</returns>
+	/// <remarks>This method checks if the control is a leaf control that can receive focus, excluding container controls and labels.</remarks>
+	private static bool IsFocusableLeafControl(Control control)
 	{
-		ArgumentNullException.ThrowIfNull(argument: control);
-		// Register the MouseMove event handler for the current control
-		control.MouseMove += MouseCoordinates_MouseMove;
-		// Recursively register the MouseMove event handler for all child controls
-		foreach (Control child in control.Controls)
-		{
-			RegisterMouseMoveRecursive(control: child);
-		}
+		// Check if the control is a leaf control that can receive focus, excluding container controls and labels
+		return control is not (System.Windows.Forms.Form or ContainerControl or Panel or SplitterPanel or TableLayoutPanel or ToolStrip or Label or KryptonLabel);
 	}
 
 	/// <summary>Registers the enter handler for the specified control and all its descendants.</summary>
@@ -376,12 +373,26 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <remarks>This method recursively registers the Enter event handler for the specified control and all its child controls.</remarks>
 	private void RegisterEnterRecursive(Control control)
 	{
+		// Log the registration of the Enter event handler for the current control
+		logger.Info(message: $"Registering Enter event handler for control: {control.Name} ({control.GetType().Name})");
+		// Validate that the control is not null
 		ArgumentNullException.ThrowIfNull(argument: control);
-		// Register the Enter event handler for the current control
-		control.Enter += Control_Enter;
+		// Unregister any existing Enter event handler to avoid duplicate registrations
+		control.Enter -= Control_Enter;
+		// Register the Enter event handler for the current control if it is a focusable leaf control
+		if (IsFocusableLeafControl(control: control))
+		{
+			// Log the registration of the Enter event handler for the focusable leaf control
+			logger.Info(message: $"Registering Enter event handler for focusable leaf control: {control.Name} ({control.GetType().Name})");
+			// Register the Enter event handler for the focusable leaf control
+			control.Enter += Control_Enter;
+		}
 		// Recursively register the Enter event handler for all child controls
 		foreach (Control child in control.Controls)
 		{
+			// Log the inspection of the child control
+			logger.Info(message: $"Inspecting child control: {child.Name} ({child.GetType().Name})");
+			// Recursively register the Enter event handler for the child control
 			RegisterEnterRecursive(control: child);
 		}
 	}
@@ -391,12 +402,28 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <remarks>This method recursively registers the MouseEnter event handler for the specified control and all its child controls.</remarks>
 	private void RegisterMouseEnterRecursive(Control control)
 	{
+		// Log the registration of the MouseEnter event handler for the current control
+		logger.Info(message: $"Registering MouseEnter event handler for control: {control.Name} ({control.GetType().Name})");
+		// Validate that the control is not null
 		ArgumentNullException.ThrowIfNull(argument: control);
-		// Register the MouseEnter event handler for the current control
-		control.MouseEnter += Control_Enter;
+		// Log the unregistration of any existing MouseEnter event handler to avoid duplicate registrations
+		logger.Info(message: $"Unregistering any existing MouseEnter event handler for control: {control.Name} ({control.GetType().Name})");
+		// Unregister any existing MouseEnter event handler to avoid duplicate registrations
+		control.MouseEnter -= Control_Enter;
+		// Register the MouseEnter event handler for the current control if it is not a Form
+		if (control is not System.Windows.Forms.Form)
+		{
+			// Log the registration of the MouseEnter event handler for the control
+			logger.Info(message: $"Registering MouseEnter event handler for control: {control.Name} ({control.GetType().Name})");
+			// Register the MouseEnter event handler for the control
+			control.MouseEnter += Control_Enter;
+		}
 		// Recursively register the MouseEnter event handler for all child controls
 		foreach (Control child in control.Controls)
 		{
+			// Log the inspection of the child control
+			logger.Info(message: $"Inspecting child control: {child.Name} ({child.GetType().Name})");
+			// Recursively register the MouseEnter event handler for the child control
 			RegisterMouseEnterRecursive(control: child);
 		}
 	}
@@ -406,12 +433,28 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <remarks>This method recursively registers the leave event handler for the specified control and all its child controls.</remarks>
 	private void RegisterLeaveRecursive(Control control)
 	{
+		// Log the registration of the Leave event handler for the current control
+		logger.Info(message: $"Registering Leave event handler for control: {control.Name} ({control.GetType().Name})");
+		// Validate that the control is not null
 		ArgumentNullException.ThrowIfNull(argument: control);
-		// Register the Leave event handler for the current control
-		control.Leave += Control_Leave;
+		// Log the unregistration of any existing Leave event handler to avoid duplicate registrations
+		logger.Info(message: $"Unregistering any existing Leave event handler for control: {control.Name} ({control.GetType().Name})");
+		// Unregister any existing Leave event handler to avoid duplicate registrations
+		control.Leave -= Control_Leave;
+		// Register the Leave event handler for the current control if it is a focusable leaf control
+		if (IsFocusableLeafControl(control: control))
+		{
+			// Log the registration of the Leave event handler for the focusable leaf control
+			logger.Info(message: $"Registering Leave event handler for focusable leaf control: {control.Name} ({control.GetType().Name})");
+			// Register the Leave event handler for the focusable leaf control
+			control.Leave += Control_Leave;
+		}
 		// Recursively register the Leave event handler for all child controls
 		foreach (Control child in control.Controls)
 		{
+			// Log the inspection of the child control
+			logger.Info(message: $"Inspecting child control: {child.Name} ({child.GetType().Name})");
+			// Recursively register the Leave event handler for the child control
 			RegisterLeaveRecursive(control: child);
 		}
 	}
@@ -421,13 +464,133 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <remarks>This method recursively registers the MouseLeave event handler for the specified control and all its child controls.</remarks>
 	private void RegisterMouseLeaveRecursive(Control control)
 	{
+		// Log the registration of the MouseLeave event handler for the current control
+		logger.Info(message: $"Registering MouseLeave event handler for control: {control.Name} ({control.GetType().Name})");
+		// Validate that the control is not null
 		ArgumentNullException.ThrowIfNull(argument: control);
-		// Register the MouseLeave event handler for the current control
-		control.MouseLeave += Control_Leave;
+		// Log the unregistration of any existing MouseLeave event handler to avoid duplicate registrations
+		logger.Info(message: $"Unregistering any existing MouseLeave event handler for control: {control.Name} ({control.GetType().Name})");
+		// Unregister any existing MouseLeave event handler to avoid duplicate registrations
+		control.MouseLeave -= Control_Leave;
+		// Register the MouseLeave event handler for the current control if it is not a Form
+		if (control is not System.Windows.Forms.Form)
+		{
+			// Log the registration of the MouseLeave event handler for the control
+			logger.Info(message: $"Registering MouseLeave event handler for control: {control.Name} ({control.GetType().Name})");
+			// Register the MouseLeave event handler for the control
+			control.MouseLeave += Control_Leave;
+		}
 		// Recursively register the MouseLeave event handler for all child controls
 		foreach (Control child in control.Controls)
 		{
+			// Log the inspection of the child control
+			logger.Info(message: $"Inspecting child control: {child.Name} ({child.GetType().Name})");
+			// Recursively register the MouseLeave event handler for the child control
 			RegisterMouseLeaveRecursive(control: child);
+		}
+	}
+
+	/// <summary>Registers the mouse-move handler for the specified control and all its descendants.</summary>
+	/// <param name="control">The control whose mouse-move events are registered.</param>
+	/// <remarks>This method recursively registers the MouseMove event handler for the specified control and all its child controls.</remarks>
+	private void RegisterMouseMoveRecursive(Control control)
+	{
+		// Log the registration of the MouseMove event handler for the current control
+		logger.Info(message: $"Registering MouseMove event handler for control: {control.Name} ({control.GetType().Name})");
+		// Validate that the control is not null
+		ArgumentNullException.ThrowIfNull(argument: control);
+		// Log the unregistration of any existing MouseMove event handler to avoid duplicate registrations
+		logger.Info(message: $"Unregistering any existing MouseMove event handler for control: {control.Name} ({control.GetType().Name})");
+		// Unregister any existing MouseMove event handler to avoid duplicate registrations
+		control.MouseMove -= MouseCoordinates_MouseMove;
+		// Register the MouseMove event handler for the current control
+		control.MouseMove += MouseCoordinates_MouseMove;
+		// Recursively register the MouseMove event handler for all child controls
+		foreach (Control child in control.Controls)
+		{
+			// Log the inspection of the child control
+			logger.Info(message: $"Inspecting child control: {child.Name} ({child.GetType().Name})");
+			// Recursively register the MouseMove event handler for the child control
+			RegisterMouseMoveRecursive(control: child);
+		}
+	}
+
+	/// <summary>Registers status bar event handlers for all <see cref="ToolStrip"/> instances (including <see cref="MenuStrip"/> and attached <see cref="ContextMenuStrip"/> menus) within the control hierarchy.</summary>
+	/// <param name="control">The root control to inspect.</param>
+	/// <remarks>This method recursively inspects the control hierarchy, registering mouse-enter and mouse-leave event handlers for all <see cref="ToolStrip"/> instances and their items.</remarks>
+	private void RegisterToolStripsRecursive(Control control)
+	{
+		// Log the registration of ToolStrip event handlers for the current control
+		logger.Info(message: $"Registering ToolStrip event handlers for control: {control.Name} ({control.GetType().Name})");
+		// Validate that the control is not null
+		ArgumentNullException.ThrowIfNull(argument: control);
+		// If the control is a ToolStrip, register its items recursively
+		if (control is ToolStrip toolStrip)
+		{
+			// Log the registration of ToolStrip items for the current ToolStrip
+			logger.Info(message: $"Registering ToolStrip items for ToolStrip: {toolStrip.Name} ({toolStrip.GetType().Name})");
+			// Recursively register mouse and focus status bar handlers for all items and submenus in the ToolStrip
+			RegisterToolStripItemsRecursive(items: toolStrip.Items);
+		}
+		// If the control has an associated ContextMenuStrip, register its items recursively
+		if (control.ContextMenuStrip is { } contextMenu)
+		{
+			// Log the registration of ContextMenuStrip items for the current ContextMenuStrip
+			logger.Info(message: $"Registering ContextMenuStrip items for ContextMenuStrip: {contextMenu.Name} ({contextMenu.GetType().Name})");
+			// Recursively register mouse and focus status bar handlers for all items and submenus in the ContextMenuStrip
+			RegisterToolStripItemsRecursive(items: contextMenu.Items);
+		}
+		// Recursively register ToolStrip event handlers for all child controls
+		foreach (Control child in control.Controls)
+		{
+			// Log the inspection of the child control
+			logger.Info(message: $"Inspecting child control: {child.Name} ({child.GetType().Name})");
+			// Recursively register ToolStrip event handlers for the child control
+			RegisterToolStripsRecursive(control: child);
+		}
+	}
+
+	/// <summary>Recursively registers mouse and focus status bar handlers for all items and submenus in a <see cref="ToolStripItemCollection"/>.</summary>
+	/// <param name="items">The collection of tool strip items to register.</param>
+	/// <remarks>This method iterates through each item in the collection, registering mouse-enter and mouse-leave event handlers, and recursively processing any sub-items or hosted controls.</remarks>
+	private void RegisterToolStripItemsRecursive(ToolStripItemCollection items)
+	{
+		// Log the registration of ToolStripItem event handlers for the current collection
+		logger.Info(message: $"Registering ToolStripItem event handlers for ToolStripItemCollection with {items.Count} items.");
+		// Validate that the items collection is not null
+		ArgumentNullException.ThrowIfNull(argument: items);
+		// Recursively register mouse and focus status bar handlers for each item in the collection
+		foreach (ToolStripItem item in items)
+		{
+			// Log the registration of event handlers for the current ToolStripItem
+			logger.Info(message: $"Registering event handlers for ToolStripItem: {item.Name} ({item.GetType().Name})");
+			// Unregister any existing MouseEnter event handler to avoid duplicate registrations
+			item.MouseEnter -= Control_Enter;
+			item.MouseEnter += Control_Enter;
+			// Unregister any existing MouseLeave event handler to avoid duplicate registrations
+			item.MouseLeave -= Control_Leave;
+			item.MouseLeave += Control_Leave;
+			// Log the registration of event handlers for the current ToolStripItem
+			logger.Info(message: $"Registering event handlers for ToolStripItem: {item.Name} ({item.GetType().Name})");
+			// If the item is a ToolStripControlHost, register its hosted control recursively
+			if (item is ToolStripControlHost { Control: { } hostedControl })
+			{
+				// Log the registration of event handlers for the hosted control
+				logger.Info(message: $"Registering event handlers for hosted control: {hostedControl.Name} ({hostedControl.GetType().Name})");
+				// Recursively register mouse and focus status bar handlers for the hosted control
+				RegisterEnterRecursive(control: hostedControl);
+				RegisterLeaveRecursive(control: hostedControl);
+				RegisterMouseEnterRecursive(control: hostedControl);
+				RegisterMouseLeaveRecursive(control: hostedControl);
+			}
+			// If the item is a ToolStripDropDownItem with sub-items, register its sub-items recursively
+			if (item is ToolStripDropDownItem dropDownItem && dropDownItem.DropDownItems.Count > 0)
+			{
+				// Log the registration of event handlers for the drop-down items
+				logger.Info(message: $"Registering event handlers for drop-down items of ToolStripDropDownItem: {dropDownItem.Name} ({dropDownItem.GetType().Name})");
+				// Recursively register mouse and focus status bar handlers for the drop-down items
+				RegisterToolStripItemsRecursive(items: dropDownItem.DropDownItems);
+			}
 		}
 	}
 
@@ -435,6 +598,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <remarks>This method enables double buffering and optimized painting styles on the MPCORB, ASTORB, ALLNUM.CAT, SINGOPP.CAT, and UFITOBS.CAT panels and all child labels.</remarks>
 	private void OptimizeTableLayoutPanelForFlickerReduction()
 	{
+		// Log the optimization of TableLayoutPanels for flicker reduction
 		logger.Info(message: "Optimizing TableLayoutPanels for flicker reduction...");
 		// Enable double buffering for the TableLayoutPanels and their child labels to reduce flickering during updates
 		DoubleBufferingHelper.EnableDoubleBuffering(control: tableLayoutPanelMpcorbData, includeChildLabels: true);
@@ -449,12 +613,18 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <remarks>Replaces the existing menu items and assigns the menu to the derived-data copy menu item.</remarks>
 	private void BuildDerivedDataContextMenuFromListView()
 	{
+		// Log the building of the derived-data context menu
 		logger.Info(message: "Building the derived-data context menu with an item for each list-view entry to copy its value to the clipboard...");
+		// Clear existing items in the context menu to avoid duplicates
 		contextMenuCopyToClipboardDerivedData.Items.Clear();
+		// Iterate through each item in the derived-data list view to create corresponding context menu items
 		for (int i = 0; i < listViewDerivedData.Items.Count; i++)
 		{
+			// Get the text of the current list view item to use as the menu item text
 			string elementName = listViewDerivedData.Items[index: i].Text;
+			// Sanitize the element name to create a valid menu item name by removing non-alphanumeric characters
 			string sanitizedName = $"menuItemCopyToClipboardDerivedData{new string(value: [.. elementName.Where(predicate: char.IsLetterOrDigit)])}";
+			// Create a new ToolStripMenuItem for the context menu with the sanitized name and appropriate properties
 			ToolStripMenuItem item = new()
 			{
 				Name = sanitizedName,
@@ -466,21 +636,36 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 				AccessibleName = $"Copy to clipboard: {elementName}",
 				AccessibleDescription = $"Copies to clipboard: {elementName}"
 			};
+			// Assign a click event handler to copy the corresponding list view item's value to the clipboard when the menu item is clicked
 			item.Click += (s, _) =>
 			{
+				// Log the click event for the context menu item
+				logger.Info(message: $"Click event triggered for context menu item: {item.Text}");
+				// Check if the sender is a ToolStripMenuItem with a valid row index and copy the corresponding value to the clipboard
 				if (s is ToolStripMenuItem { Tag: int rowIndex } && rowIndex < listViewDerivedData.Items.Count)
 				{
+					// Log the row index and the corresponding value being copied to the clipboard
+					logger.Info(message: $"Copying value from row index {rowIndex} to clipboard.");
+					// Retrieve the value from the list view's subitem at index 2 (the third column) for the specified row index
 					string value = listViewDerivedData.Items[index: rowIndex].SubItems[index: 2].Text;
+					// Log the value being copied to the clipboard
+					logger.Info(message: $"Value to copy: {value}");
+					// Copy the value to the clipboard
 					CopyToClipboard(text: value);
 				}
+				// Validate that the event argument is not null
 				ArgumentNullException.ThrowIfNull(argument: _);
 			};
+			// Register mouse-enter, mouse-leave, and mouse-move event handlers for the menu item to update the status bar with relevant information
 			item.MouseEnter += Control_Enter;
 			item.MouseLeave += Control_Leave;
 			item.MouseMove += MouseCoordinates_MouseMove;
+			// Add the configured menu item to the context menu
 			_ = contextMenuCopyToClipboardDerivedData.Items.Add(value: item);
 		}
+		// Assign the constructed context menu to the derived-data copy menu item
 		menuItemCopyToClipboardDerivedData.DropDown = contextMenuCopyToClipboardDerivedData;
+		// Log the completion of building the derived-data context menu
 		logger.Info(message: "Built the derived-data context menu.");
 	}
 
