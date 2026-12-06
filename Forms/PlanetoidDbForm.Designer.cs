@@ -62,12 +62,16 @@ partial class PlanetoidDbForm
 		menuItemNavigateStep1000 = new ToolStripMenuItem();
 		menuItemNavigateStep10000 = new ToolStripMenuItem();
 		menuItemNavigateStep100000 = new ToolStripMenuItem();
+		menuItemNavigateSomeDataForward = new ToolStripMenuItem();
 		splitButtonStepForward = new ToolStripSplitButton();
 		splitButtonStepBackward = new ToolStripSplitButton();
 		menuItemNavigateSomeDataBackward = new ToolStripMenuItem();
-		menuItemNavigateSomeDataForward = new ToolStripMenuItem();
 		splitButtonHistoryBack = new ToolStripSplitButton();
+		contextMenuHistoryBack = new ContextMenuStrip(components);
+		menuItemHistoryBack = new ToolStripMenuItem();
 		splitButtonHistoryForward = new ToolStripSplitButton();
+		contextMenuHistoryForward = new ContextMenuStrip(components);
+		menuItemHistoryForward = new ToolStripMenuItem();
 		separatorHistory = new ToolStripSeparator();
 		tableLayoutPanelMpcorbData = new KryptonTableLayoutPanel();
 		labelMpcorbIndexData = new KryptonLabel();
@@ -127,8 +131,8 @@ partial class PlanetoidDbForm
 		menuItemRecordsNumberOfOppositions = new ToolStripMenuItem();
 		menuItemRecordsNumberOfObservations = new ToolStripMenuItem();
 		menuItemRecordsRmsResidual = new ToolStripMenuItem();
-		splitButtonTopTenRecords = new ToolStripSplitButton();
 		menuItemRecords = new ToolStripMenuItem();
+		splitButtonTopTenRecords = new ToolStripSplitButton();
 		menuItemDistributions = new ToolStripMenuItem();
 		contextMenuFullCopyToClipboardOrbitalElements = new ContextMenuStrip(components);
 		menuItemCopyToClipboardDerivedData = new ToolStripMenuItem();
@@ -153,11 +157,11 @@ partial class PlanetoidDbForm
 		menuItemCopyToClipboardComputerName = new ToolStripMenuItem();
 		menuItemCopyToClipboardFlags = new ToolStripMenuItem();
 		menuItemCopyToClipboardDateOfTheLastObservation = new ToolStripMenuItem();
+		menuItemCopyToClipboard = new ToolStripMenuItem();
 		menuItemCopySpecificValuesInDesignationListView = new ToolStripMenuItem();
 		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		menuItemCopySpecificValuesInDerivedDataListView = new ToolStripMenuItem();
-		menuItemCopyToClipboard = new ToolStripMenuItem();
-		menuStrip = new MenuStrip();
+		menuStrip = new KryptonMenuStrip();
 		contextMenuSystemTools = new ContextMenuStrip(components);
 		menuItemExecuteDoubleBuffering = new ToolStripMenuItem();
 		menuItemBuildDerivedDataContextMenuFromListView = new ToolStripMenuItem();
@@ -167,6 +171,7 @@ partial class PlanetoidDbForm
 		menuItemRegisterLeaveEventHandler = new ToolStripMenuItem();
 		menuItemRegisterMouseLeaveEventHandler = new ToolStripMenuItem();
 		menuItemRegisterMouseMoveEventHandler = new ToolStripMenuItem();
+		menuItemRegisterToolStripsRecursive = new ToolStripMenuItem();
 		separator31 = new ToolStripSeparator();
 		menuItemTestThemes = new ToolStripMenuItem();
 		menuItemTestSounds = new ToolStripMenuItem();
@@ -195,10 +200,6 @@ partial class PlanetoidDbForm
 		menuItemNavigateToTheNextData = new ToolStripMenuItem();
 		menuItemNavigateToTheEnd = new ToolStripMenuItem();
 		separator34 = new ToolStripSeparator();
-		menuItemHistoryBack = new ToolStripMenuItem();
-		contextMenuHistoryBack = new ContextMenuStrip(components);
-		menuItemHistoryForward = new ToolStripMenuItem();
-		contextMenuHistoryForward = new ContextMenuStrip(components);
 		separator11 = new ToolStripSeparator();
 		menuItemRandomMinorPlanet = new ToolStripMenuItem();
 		menuItemListReadableDesignations = new ToolStripMenuItem();
@@ -228,6 +229,7 @@ partial class PlanetoidDbForm
 		menuItemOrbit2DSideView = new ToolStripMenuItem();
 		menuItemOrbit3DView = new ToolStripMenuItem();
 		menuItemOrrery = new ToolStripMenuItem();
+		dropDownButtonOrbit = new ToolStripDropDownButton();
 		menuItemOrbitalResonances = new ToolStripMenuItem();
 		menuItemOrbitalResonancesOfOneMinorPlanet = new ToolStripMenuItem();
 		menuItemOrbitalResonancesOfAllMinorPlanets = new ToolStripMenuItem();
@@ -273,7 +275,7 @@ partial class PlanetoidDbForm
 		menuItemExternalDataPageMp3CAtLe = new ToolStripMenuItem();
 		separator24 = new ToolStripSeparator();
 		menuItemAllExternalDataPages = new ToolStripMenuItem();
-		menuItemExternalDataPages2 = new ToolStripMenuItem();
+		dropDownButtonExternalDataPages = new ToolStripDropDownButton();
 		menuItemUpdate = new ToolStripMenuItem();
 		menuItemCheckDatabaseUpdates = new ToolStripMenuItem();
 		contextMenuCheckDatabaseUpdates = new ContextMenuStrip(components);
@@ -283,7 +285,6 @@ partial class PlanetoidDbForm
 		menuItemCheckAllnumCatUpdate = new ToolStripMenuItem();
 		menuItemCheckUfitobsCatUpdate = new ToolStripMenuItem();
 		menuItemCheckSingoppCatUpdate = new ToolStripMenuItem();
-		dropDownButtonCheckUpdates = new ToolStripDropDownButton();
 		menuItemDownloadDatabases = new ToolStripMenuItem();
 		contextMenuDownloadDatabases = new ContextMenuStrip(components);
 		menuItemDownloadMpcorbDatInContext = new ToolStripMenuItem();
@@ -292,7 +293,6 @@ partial class PlanetoidDbForm
 		menuItemDownloadAllnumCatInContext = new ToolStripMenuItem();
 		menuItemDownloadUfitobsCatInContext = new ToolStripMenuItem();
 		menuItemDownloadSingoppCatInContext = new ToolStripMenuItem();
-		dropDownButtonDownloadDatabases = new ToolStripDropDownButton();
 		separator18 = new ToolStripSeparator();
 		menuItemShowMpcorbDatUpdateIsAvailable = new ToolStripMenuItem();
 		menuItemShowMpcorbJsonUpdateIsAvailable = new ToolStripMenuItem();
@@ -368,8 +368,9 @@ partial class PlanetoidDbForm
 		menuItemOpenMPCORBWebsite = new ToolStripMenuItem();
 		separator2 = new ToolStripSeparator();
 		menuItemLogViewer = new ToolStripMenuItem();
-		dropDownButtonOrbit = new ToolStripDropDownButton();
-		dropDownButtonExternalDataPages = new ToolStripDropDownButton();
+		menuItemExternalDataPages2 = new ToolStripMenuItem();
+		dropDownButtonCheckUpdates = new ToolStripDropDownButton();
+		dropDownButtonDownloadDatabases = new ToolStripDropDownButton();
 		separator10 = new ToolStripSeparator();
 		separator16 = new ToolStripSeparator();
 		separator12 = new ToolStripSeparator();
@@ -447,6 +448,7 @@ partial class PlanetoidDbForm
 		menuItemSaveAsXps = new ToolStripMenuItem();
 		menuItemSaveAsFictionBook2 = new ToolStripMenuItem();
 		menuItemSaveAsChm = new ToolStripMenuItem();
+		menuItemSaveListDerivedData = new ToolStripMenuItem();
 		separator25 = new ToolStripSeparator();
 		menuItemToggleBookmark = new ToolStripMenuItem();
 		splitContainerContentInnerMiddleRight = new SplitContainer();
@@ -461,7 +463,6 @@ partial class PlanetoidDbForm
 		menuItemCopyDerivedDataValueFormattedOverview = new ToolStripMenuItem();
 		menuItemCopyRawLine3 = new ToolStripMenuItem();
 		separator28 = new ToolStripSeparator();
-		menuItemSaveListDerivedData = new ToolStripMenuItem();
 		kryptonPageMpcorbJson = new KryptonPage();
 		tableLayoutPanelMpcorbJsonData = new KryptonTableLayoutPanel();
 		labelMpcorbJsonMpcdesDesc = new KryptonLabel();
@@ -718,6 +719,7 @@ partial class PlanetoidDbForm
 		splitContainerContentInnerMiddleRight.Panel1.SuspendLayout();
 		splitContainerContentInnerMiddleRight.SuspendLayout();
 		((ISupportInitialize)kryptonNavigatorMain).BeginInit();
+		kryptonNavigatorMain.SuspendLayout();
 		((ISupportInitialize)kryptonPageMpcorbDat).BeginInit();
 		kryptonPageMpcorbDat.SuspendLayout();
 		contextMenuListViewDerivedData.SuspendLayout();
@@ -751,7 +753,7 @@ partial class PlanetoidDbForm
 		contextMenuNavigationStep.Font = new Font("Segoe UI", 9F);
 		contextMenuNavigationStep.Items.AddRange(new ToolStripItem[] { menuItemNavigateStep10, menuItemNavigateStep100, menuItemNavigateStep1000, menuItemNavigateStep10000, menuItemNavigateStep100000 });
 		contextMenuNavigationStep.Name = "contextMenu";
-		contextMenuNavigationStep.OwnerItem = menuItemNavigateSomeDataForward;
+		contextMenuNavigationStep.OwnerItem = menuItemNavigateSomeDataBackward;
 		contextMenuNavigationStep.ShowCheckMargin = true;
 		contextMenuNavigationStep.ShowImageMargin = false;
 		contextMenuNavigationStep.Size = new Size(111, 114);
@@ -840,6 +842,22 @@ partial class PlanetoidDbForm
 		menuItemNavigateStep100000.MouseLeave += (this.Control_Leave);
 		menuItemNavigateStep100000.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
+		// menuItemNavigateSomeDataForward
+		// 
+		menuItemNavigateSomeDataForward.AccessibleDescription = "Navigates some data forward";
+		menuItemNavigateSomeDataForward.AccessibleName = "Navigates some data forward";
+		menuItemNavigateSomeDataForward.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemNavigateSomeDataForward.AutoToolTip = true;
+		menuItemNavigateSomeDataForward.DropDown = contextMenuNavigationStep;
+		menuItemNavigateSomeDataForward.Image = FatcowIcons16px.fatcow_control_fastforward_blue_16px;
+		menuItemNavigateSomeDataForward.Name = "menuItemNavigateSomeDataForward";
+		menuItemNavigateSomeDataForward.Size = new Size(233, 22);
+		menuItemNavigateSomeDataForward.Text = "Navigate some data &forward";
+		menuItemNavigateSomeDataForward.Click += (this.NavigateSomeDataForward_Click);
+		menuItemNavigateSomeDataForward.MouseEnter += (this.Control_Enter);
+		menuItemNavigateSomeDataForward.MouseLeave += (this.Control_Leave);
+		menuItemNavigateSomeDataForward.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// splitButtonStepForward
 		// 
 		splitButtonStepForward.AccessibleDescription = "Navigates some data forward";
@@ -890,22 +908,6 @@ partial class PlanetoidDbForm
 		menuItemNavigateSomeDataBackward.MouseLeave += (this.Control_Leave);
 		menuItemNavigateSomeDataBackward.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// menuItemNavigateSomeDataForward
-		// 
-		menuItemNavigateSomeDataForward.AccessibleDescription = "Navigates some data forward";
-		menuItemNavigateSomeDataForward.AccessibleName = "Navigates some data forward";
-		menuItemNavigateSomeDataForward.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemNavigateSomeDataForward.AutoToolTip = true;
-		menuItemNavigateSomeDataForward.DropDown = contextMenuNavigationStep;
-		menuItemNavigateSomeDataForward.Image = FatcowIcons16px.fatcow_control_fastforward_blue_16px;
-		menuItemNavigateSomeDataForward.Name = "menuItemNavigateSomeDataForward";
-		menuItemNavigateSomeDataForward.Size = new Size(233, 22);
-		menuItemNavigateSomeDataForward.Text = "Navigate some data &forward";
-		menuItemNavigateSomeDataForward.Click += (this.NavigateSomeDataForward_Click);
-		menuItemNavigateSomeDataForward.MouseEnter += (this.Control_Enter);
-		menuItemNavigateSomeDataForward.MouseLeave += (this.Control_Leave);
-		menuItemNavigateSomeDataForward.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// splitButtonHistoryBack
 		// 
 		splitButtonHistoryBack.AccessibleDescription = "Navigates back in the planetoid history";
@@ -925,6 +927,40 @@ partial class PlanetoidDbForm
 		splitButtonHistoryBack.MouseLeave += (this.Control_Leave);
 		splitButtonHistoryBack.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
+		// contextMenuHistoryBack
+		// 
+		contextMenuHistoryBack.AccessibleDescription = "Navigates back in the planetoid history";
+		contextMenuHistoryBack.AccessibleName = "Navigate back in history";
+		contextMenuHistoryBack.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuHistoryBack.AllowClickThrough = true;
+		contextMenuHistoryBack.Font = new Font("Segoe UI", 9F);
+		contextMenuHistoryBack.Name = "contextMenuHistoryBack";
+		contextMenuHistoryBack.OwnerItem = splitButtonHistoryBack;
+		contextMenuHistoryBack.Size = new Size(61, 4);
+		contextMenuHistoryBack.TabStop = true;
+		contextMenuHistoryBack.Text = "Navigate back in history";
+		contextMenuHistoryBack.MouseEnter += (this.Control_Enter);
+		contextMenuHistoryBack.MouseLeave += (this.Control_Leave);
+		contextMenuHistoryBack.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemHistoryBack
+		// 
+		menuItemHistoryBack.AccessibleDescription = "Navigates back in the planetoid history";
+		menuItemHistoryBack.AccessibleName = "Navigate back in history";
+		menuItemHistoryBack.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemHistoryBack.AutoToolTip = true;
+		menuItemHistoryBack.DropDown = contextMenuHistoryBack;
+		menuItemHistoryBack.Enabled = false;
+		menuItemHistoryBack.Image = FatcowIcons16px.fatcow_arrow_left_16px;
+		menuItemHistoryBack.Name = "menuItemHistoryBack";
+		menuItemHistoryBack.Size = new Size(233, 22);
+		menuItemHistoryBack.Text = "Navigate bac&k in history";
+		menuItemHistoryBack.DropDownOpening += (this.HistoryBack_DropDownOpening);
+		menuItemHistoryBack.Click += (this.HistoryBack_ButtonClick);
+		menuItemHistoryBack.MouseEnter += (this.Control_Enter);
+		menuItemHistoryBack.MouseLeave += (this.Control_Leave);
+		menuItemHistoryBack.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// splitButtonHistoryForward
 		// 
 		splitButtonHistoryForward.AccessibleDescription = "Navigates forward in the planetoid history";
@@ -943,6 +979,40 @@ partial class PlanetoidDbForm
 		splitButtonHistoryForward.MouseEnter += (this.Control_Enter);
 		splitButtonHistoryForward.MouseLeave += (this.Control_Leave);
 		splitButtonHistoryForward.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// contextMenuHistoryForward
+		// 
+		contextMenuHistoryForward.AccessibleDescription = "Navigates forward in the planetoid history";
+		contextMenuHistoryForward.AccessibleName = "Navigate forward in history";
+		contextMenuHistoryForward.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuHistoryForward.AllowClickThrough = true;
+		contextMenuHistoryForward.Font = new Font("Segoe UI", 9F);
+		contextMenuHistoryForward.Name = "contextMenuHistoryForward";
+		contextMenuHistoryForward.OwnerItem = menuItemHistoryForward;
+		contextMenuHistoryForward.Size = new Size(61, 4);
+		contextMenuHistoryForward.TabStop = true;
+		contextMenuHistoryForward.Text = "Navigate forward in history";
+		contextMenuHistoryForward.MouseEnter += (this.Control_Enter);
+		contextMenuHistoryForward.MouseLeave += (this.Control_Leave);
+		contextMenuHistoryForward.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemHistoryForward
+		// 
+		menuItemHistoryForward.AccessibleDescription = "Navigates forward in the planetoid history";
+		menuItemHistoryForward.AccessibleName = "Navigate forward in history";
+		menuItemHistoryForward.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemHistoryForward.AutoToolTip = true;
+		menuItemHistoryForward.DropDown = contextMenuHistoryForward;
+		menuItemHistoryForward.Enabled = false;
+		menuItemHistoryForward.Image = FatcowIcons16px.fatcow_arrow_right_16px;
+		menuItemHistoryForward.Name = "menuItemHistoryForward";
+		menuItemHistoryForward.Size = new Size(233, 22);
+		menuItemHistoryForward.Text = "Navigate forwar&d in history";
+		menuItemHistoryForward.DropDownOpening += (this.HistoryForward_DropDownOpening);
+		menuItemHistoryForward.Click += (this.HistoryForward_ButtonClick);
+		menuItemHistoryForward.MouseEnter += (this.Control_Enter);
+		menuItemHistoryForward.MouseLeave += (this.Control_Leave);
+		menuItemHistoryForward.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// separatorHistory
 		// 
@@ -2163,7 +2233,7 @@ partial class PlanetoidDbForm
 		contextMenuTopTenRecords.Font = new Font("Segoe UI", 9F);
 		contextMenuTopTenRecords.Items.AddRange(new ToolStripItem[] { menuItemRecordsMeanAnomalyAtTheEpoch, menuItemRecordsArgumentOfThePerihelion, menuItemRecordsLongitudeOfTheAscendingNode, menuItemRecordsInclination, menuItemRecordsOrbitalEccentricity, menuItemRecordsMeanDailyMotion, menuItemRecordsSemiMajorAxis, menuItemRecordsAbsoluteMagnitude, menuItemRecordsSlopeParameter, menuItemRecordsNumberOfOppositions, menuItemRecordsNumberOfObservations, menuItemRecordsRmsResidual });
 		contextMenuTopTenRecords.Name = "contextMenuTopTenRecords";
-		contextMenuTopTenRecords.OwnerItem = menuItemRecords;
+		contextMenuTopTenRecords.OwnerItem = splitButtonTopTenRecords;
 		contextMenuTopTenRecords.Size = new Size(250, 268);
 		contextMenuTopTenRecords.TabStop = true;
 		contextMenuTopTenRecords.Text = "Top ten records";
@@ -2353,23 +2423,6 @@ partial class PlanetoidDbForm
 		menuItemRecordsRmsResidual.MouseLeave += (this.Control_Leave);
 		menuItemRecordsRmsResidual.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// splitButtonTopTenRecords
-		// 
-		splitButtonTopTenRecords.AccessibleDescription = "Shows the top ten records";
-		splitButtonTopTenRecords.AccessibleName = "Top ten records";
-		splitButtonTopTenRecords.AccessibleRole = AccessibleRole.SplitButton;
-		splitButtonTopTenRecords.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		splitButtonTopTenRecords.DropDown = contextMenuTopTenRecords;
-		splitButtonTopTenRecords.Image = FatcowIcons16px.fatcow_text_list_numbers_16px;
-		splitButtonTopTenRecords.ImageTransparentColor = Color.Magenta;
-		splitButtonTopTenRecords.Name = "splitButtonTopTenRecords";
-		splitButtonTopTenRecords.Size = new Size(32, 22);
-		splitButtonTopTenRecords.Text = "Top ten records";
-		splitButtonTopTenRecords.ButtonClick += (this.Records_Click);
-		splitButtonTopTenRecords.MouseEnter += (this.Control_Enter);
-		splitButtonTopTenRecords.MouseLeave += (this.Control_Leave);
-		splitButtonTopTenRecords.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// menuItemRecords
 		// 
 		menuItemRecords.AccessibleDescription = "Shows some top ten records";
@@ -2386,6 +2439,23 @@ partial class PlanetoidDbForm
 		menuItemRecords.MouseEnter += (this.Control_Enter);
 		menuItemRecords.MouseLeave += (this.Control_Leave);
 		menuItemRecords.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// splitButtonTopTenRecords
+		// 
+		splitButtonTopTenRecords.AccessibleDescription = "Shows the top ten records";
+		splitButtonTopTenRecords.AccessibleName = "Top ten records";
+		splitButtonTopTenRecords.AccessibleRole = AccessibleRole.SplitButton;
+		splitButtonTopTenRecords.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		splitButtonTopTenRecords.DropDown = contextMenuTopTenRecords;
+		splitButtonTopTenRecords.Image = FatcowIcons16px.fatcow_text_list_numbers_16px;
+		splitButtonTopTenRecords.ImageTransparentColor = Color.Magenta;
+		splitButtonTopTenRecords.Name = "splitButtonTopTenRecords";
+		splitButtonTopTenRecords.Size = new Size(32, 22);
+		splitButtonTopTenRecords.Text = "Top ten records";
+		splitButtonTopTenRecords.ButtonClick += (this.Records_Click);
+		splitButtonTopTenRecords.MouseEnter += (this.Control_Enter);
+		splitButtonTopTenRecords.MouseLeave += (this.Control_Leave);
+		splitButtonTopTenRecords.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemDistributions
 		// 
@@ -2412,7 +2482,7 @@ partial class PlanetoidDbForm
 		contextMenuFullCopyToClipboardOrbitalElements.Font = new Font("Segoe UI", 9F);
 		contextMenuFullCopyToClipboardOrbitalElements.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardDerivedData, menuItemCopyToClipboardIndexNumber, menuItemCopyToClipboardReadableDesignation, menuItemCopyToClipboardEpoch, menuItemCopyToClipboardMeanAnomalyAtTheEpoch, menuItemCopyToClipboardArgumentOfThePerihelion, menuItemCopyToClipboardLongitudeOfTheAscendingNode, menuItemCopyToClipboardInclinationToTheEcliptic, menuItemCopyToClipboardOrbitalEccentricity, menuItemCopyToClipboardMeanDailyMotion, menuItemCopyToClipboardSemiMajorAxis, menuItemCopyToClipboardAbsoluteMagnitude, menuItemCopyToClipboardSlopeParameter, menuItemCopyToClipboardReference, menuItemCopyToClipboardNumberOfOppositions, menuItemCopyToClipboardNumberOfObservations, menuItemCopyToClipboardObservationSpan, menuItemCopyToClipboardRmsResidual, menuItemCopyToClipboardComputerName, menuItemCopyToClipboardFlags, menuItemCopyToClipboardDateOfTheLastObservation });
 		contextMenuFullCopyToClipboardOrbitalElements.Name = "Context menu of copying to clipboard of orbital elements";
-		contextMenuFullCopyToClipboardOrbitalElements.OwnerItem = menuItemCopyToClipboard;
+		contextMenuFullCopyToClipboardOrbitalElements.OwnerItem = menuItemCopySpecificValuesInDerivedDataListView;
 		contextMenuFullCopyToClipboardOrbitalElements.Size = new Size(309, 466);
 		contextMenuFullCopyToClipboardOrbitalElements.TabStop = true;
 		contextMenuFullCopyToClipboardOrbitalElements.Text = "Copy to clipboard";
@@ -2753,6 +2823,21 @@ partial class PlanetoidDbForm
 		menuItemCopyToClipboardDateOfTheLastObservation.MouseLeave += (this.Control_Leave);
 		menuItemCopyToClipboardDateOfTheLastObservation.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
+		// menuItemCopyToClipboard
+		// 
+		menuItemCopyToClipboard.AccessibleDescription = "Copies specific values to clipboard";
+		menuItemCopyToClipboard.AccessibleName = "Copy specific values to clipboard";
+		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboard.AutoToolTip = true;
+		menuItemCopyToClipboard.DropDown = contextMenuFullCopyToClipboardOrbitalElements;
+		menuItemCopyToClipboard.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
+		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
+		menuItemCopyToClipboard.Size = new Size(230, 22);
+		menuItemCopyToClipboard.Text = "Copy specific &values";
+		menuItemCopyToClipboard.MouseEnter += (this.Control_Enter);
+		menuItemCopyToClipboard.MouseLeave += (this.Control_Leave);
+		menuItemCopyToClipboard.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// menuItemCopySpecificValuesInDesignationListView
 		// 
 		menuItemCopySpecificValuesInDesignationListView.AccessibleDescription = "Copies specific values";
@@ -2799,21 +2884,6 @@ partial class PlanetoidDbForm
 		menuItemCopySpecificValuesInDerivedDataListView.MouseLeave += (this.Control_Leave);
 		menuItemCopySpecificValuesInDerivedDataListView.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// menuItemCopyToClipboard
-		// 
-		menuItemCopyToClipboard.AccessibleDescription = "Copies specific values to clipboard";
-		menuItemCopyToClipboard.AccessibleName = "Copy specific values to clipboard";
-		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemCopyToClipboard.AutoToolTip = true;
-		menuItemCopyToClipboard.DropDown = contextMenuFullCopyToClipboardOrbitalElements;
-		menuItemCopyToClipboard.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
-		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
-		menuItemCopyToClipboard.Size = new Size(230, 22);
-		menuItemCopyToClipboard.Text = "Copy specific &values";
-		menuItemCopyToClipboard.MouseEnter += (this.Control_Enter);
-		menuItemCopyToClipboard.MouseLeave += (this.Control_Leave);
-		menuItemCopyToClipboard.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// menuStrip
 		// 
 		menuStrip.AccessibleDescription = "Shows the menu bar";
@@ -2848,9 +2918,9 @@ partial class PlanetoidDbForm
 		contextMenuSystemTools.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuSystemTools.AllowClickThrough = true;
 		contextMenuSystemTools.Font = new Font("Segoe UI", 9F);
-		contextMenuSystemTools.Items.AddRange(new ToolStripItem[] { menuItemExecuteDoubleBuffering, menuItemBuildDerivedDataContextMenuFromListView, separator30, menuItemRegisterEnterEventHandler, menuItemRegisterMouseEnterEventHandler, menuItemRegisterLeaveEventHandler, menuItemRegisterMouseLeaveEventHandler, menuItemRegisterMouseMoveEventHandler, separator31, menuItemTestThemes, menuItemTestSounds });
+		contextMenuSystemTools.Items.AddRange(new ToolStripItem[] { menuItemExecuteDoubleBuffering, menuItemBuildDerivedDataContextMenuFromListView, separator30, menuItemRegisterEnterEventHandler, menuItemRegisterMouseEnterEventHandler, menuItemRegisterLeaveEventHandler, menuItemRegisterMouseLeaveEventHandler, menuItemRegisterMouseMoveEventHandler, menuItemRegisterToolStripsRecursive, separator31, menuItemTestThemes, menuItemTestSounds });
 		contextMenuSystemTools.Name = "contextMenuSystemTools";
-		contextMenuSystemTools.Size = new Size(266, 214);
+		contextMenuSystemTools.Size = new Size(271, 236);
 		contextMenuSystemTools.TabStop = true;
 		contextMenuSystemTools.MouseEnter += (this.Control_Enter);
 		contextMenuSystemTools.MouseLeave += (this.Control_Leave);
@@ -2864,7 +2934,7 @@ partial class PlanetoidDbForm
 		menuItemExecuteDoubleBuffering.AutoToolTip = true;
 		menuItemExecuteDoubleBuffering.Image = FatcowIcons16px.fatcow_layers_16px;
 		menuItemExecuteDoubleBuffering.Name = "menuItemExecuteDoubleBuffering";
-		menuItemExecuteDoubleBuffering.Size = new Size(265, 22);
+		menuItemExecuteDoubleBuffering.Size = new Size(270, 22);
 		menuItemExecuteDoubleBuffering.Text = "Execute double-buffering";
 		menuItemExecuteDoubleBuffering.Click += (this.MenuItemExecuteDoubleBuffering_Click);
 		menuItemExecuteDoubleBuffering.MouseEnter += (this.Control_Enter);
@@ -2879,7 +2949,7 @@ partial class PlanetoidDbForm
 		menuItemBuildDerivedDataContextMenuFromListView.AutoToolTip = true;
 		menuItemBuildDerivedDataContextMenuFromListView.Image = FatcowIcons16px.fatcow_menu_16px;
 		menuItemBuildDerivedDataContextMenuFromListView.Name = "menuItemBuildDerivedDataContextMenuFromListView";
-		menuItemBuildDerivedDataContextMenuFromListView.Size = new Size(265, 22);
+		menuItemBuildDerivedDataContextMenuFromListView.Size = new Size(270, 22);
 		menuItemBuildDerivedDataContextMenuFromListView.Text = "Build derived data context menu";
 		menuItemBuildDerivedDataContextMenuFromListView.Click += (this.MenuItemBuildDerivedDataContextMenuFromListView_Click);
 		menuItemBuildDerivedDataContextMenuFromListView.MouseEnter += (this.Control_Enter);
@@ -2892,7 +2962,7 @@ partial class PlanetoidDbForm
 		separator30.AccessibleName = "Just a separator";
 		separator30.AccessibleRole = AccessibleRole.Separator;
 		separator30.Name = "separator30";
-		separator30.Size = new Size(262, 6);
+		separator30.Size = new Size(267, 6);
 		separator30.MouseEnter += (this.Control_Enter);
 		separator30.MouseLeave += (this.Control_Leave);
 		separator30.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -2905,8 +2975,8 @@ partial class PlanetoidDbForm
 		menuItemRegisterEnterEventHandler.AutoToolTip = true;
 		menuItemRegisterEnterEventHandler.Image = FatcowIcons16px.fatcow_connect_16px;
 		menuItemRegisterEnterEventHandler.Name = "menuItemRegisterEnterEventHandler";
-		menuItemRegisterEnterEventHandler.Size = new Size(265, 22);
-		menuItemRegisterEnterEventHandler.Text = "Register enter event handler";
+		menuItemRegisterEnterEventHandler.Size = new Size(270, 22);
+		menuItemRegisterEnterEventHandler.Text = "Register enter event handlers";
 		menuItemRegisterEnterEventHandler.Click += (this.MenuItemRegisterEnterEventHandler_Click);
 		menuItemRegisterEnterEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterEnterEventHandler.MouseLeave += (this.Control_Leave);
@@ -2920,8 +2990,8 @@ partial class PlanetoidDbForm
 		menuItemRegisterMouseEnterEventHandler.AutoToolTip = true;
 		menuItemRegisterMouseEnterEventHandler.Image = FatcowIcons16px.fatcow_connect_16px;
 		menuItemRegisterMouseEnterEventHandler.Name = "menuItemRegisterMouseEnterEventHandler";
-		menuItemRegisterMouseEnterEventHandler.Size = new Size(265, 22);
-		menuItemRegisterMouseEnterEventHandler.Text = "Register mouse-enter event handler";
+		menuItemRegisterMouseEnterEventHandler.Size = new Size(270, 22);
+		menuItemRegisterMouseEnterEventHandler.Text = "Register mouse-enter event handlers";
 		menuItemRegisterMouseEnterEventHandler.Click += (this.MenuItemRegisterMouseEnterEventHandler_Click);
 		menuItemRegisterMouseEnterEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterMouseEnterEventHandler.MouseLeave += (this.Control_Leave);
@@ -2935,8 +3005,8 @@ partial class PlanetoidDbForm
 		menuItemRegisterLeaveEventHandler.AutoToolTip = true;
 		menuItemRegisterLeaveEventHandler.Image = FatcowIcons16px.fatcow_connect_16px;
 		menuItemRegisterLeaveEventHandler.Name = "menuItemRegisterLeaveEventHandler";
-		menuItemRegisterLeaveEventHandler.Size = new Size(265, 22);
-		menuItemRegisterLeaveEventHandler.Text = "Register leave event handler";
+		menuItemRegisterLeaveEventHandler.Size = new Size(270, 22);
+		menuItemRegisterLeaveEventHandler.Text = "Register leave event handlers";
 		menuItemRegisterLeaveEventHandler.Click += (this.MenuItemRegisterLeaveEventHandler_Click);
 		menuItemRegisterLeaveEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterLeaveEventHandler.MouseLeave += (this.Control_Leave);
@@ -2950,8 +3020,8 @@ partial class PlanetoidDbForm
 		menuItemRegisterMouseLeaveEventHandler.AutoToolTip = true;
 		menuItemRegisterMouseLeaveEventHandler.Image = FatcowIcons16px.fatcow_connect_16px;
 		menuItemRegisterMouseLeaveEventHandler.Name = "menuItemRegisterMouseLeaveEventHandler";
-		menuItemRegisterMouseLeaveEventHandler.Size = new Size(265, 22);
-		menuItemRegisterMouseLeaveEventHandler.Text = "Register mouse-leave event handler";
+		menuItemRegisterMouseLeaveEventHandler.Size = new Size(270, 22);
+		menuItemRegisterMouseLeaveEventHandler.Text = "Register mouse-leave event handlers";
 		menuItemRegisterMouseLeaveEventHandler.Click += (this.MenuItemRegisterMouseLeaveEventHandler_Click);
 		menuItemRegisterMouseLeaveEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterMouseLeaveEventHandler.MouseLeave += (this.Control_Leave);
@@ -2965,12 +3035,27 @@ partial class PlanetoidDbForm
 		menuItemRegisterMouseMoveEventHandler.AutoToolTip = true;
 		menuItemRegisterMouseMoveEventHandler.Image = FatcowIcons16px.fatcow_connect_16px;
 		menuItemRegisterMouseMoveEventHandler.Name = "menuItemRegisterMouseMoveEventHandler";
-		menuItemRegisterMouseMoveEventHandler.Size = new Size(265, 22);
-		menuItemRegisterMouseMoveEventHandler.Text = "Register mouse-move event handler";
+		menuItemRegisterMouseMoveEventHandler.Size = new Size(270, 22);
+		menuItemRegisterMouseMoveEventHandler.Text = "Register mouse-move event handlers";
 		menuItemRegisterMouseMoveEventHandler.Click += (this.MenuItemRegisterMouseMoveEventHandler_Click);
 		menuItemRegisterMouseMoveEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterMouseMoveEventHandler.MouseLeave += (this.Control_Leave);
 		menuItemRegisterMouseMoveEventHandler.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemRegisterToolStripsRecursive
+		// 
+		menuItemRegisterToolStripsRecursive.AccessibleDescription = "Registers status bar event handlers for all ToolStrip instances (including MenuStrip and attached ContextMenuStrip menus within the control hierarchy";
+		menuItemRegisterToolStripsRecursive.AccessibleName = "Register status bar event handlers";
+		menuItemRegisterToolStripsRecursive.AutoToolTip = true;
+		menuItemRegisterToolStripsRecursive.Name = "menuItemRegisterToolStripsRecursive";
+		menuItemRegisterToolStripsRecursive.Size = new Size(270, 22);
+		menuItemRegisterToolStripsRecursive.Text = "Register status bar event handlers";
+		menuItemRegisterToolStripsRecursive.Click += (this.MenuItemRegisterToolStripsRecursive_Click);
+		menuItemRegisterToolStripsRecursive.Image = FatcowIcons16px.fatcow_connect_16px;
+		menuItemRegisterToolStripsRecursive.MouseEnter += (this.Control_Enter);
+		menuItemRegisterToolStripsRecursive.MouseLeave += (this.Control_Leave);
+		menuItemRegisterToolStripsRecursive.MouseMove += (this.MouseCoordinates_MouseMove);
+
 		// 
 		// separator31
 		// 
@@ -2978,7 +3063,7 @@ partial class PlanetoidDbForm
 		separator31.AccessibleName = "Just a separator";
 		separator31.AccessibleRole = AccessibleRole.Separator;
 		separator31.Name = "separator31";
-		separator31.Size = new Size(262, 6);
+		separator31.Size = new Size(267, 6);
 		separator31.MouseEnter += (this.Control_Enter);
 		separator31.MouseLeave += (this.Control_Leave);
 		separator31.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -2991,7 +3076,7 @@ partial class PlanetoidDbForm
 		menuItemTestThemes.AutoToolTip = true;
 		menuItemTestThemes.Image = FatcowIcons16px.fatcow_style_16px;
 		menuItemTestThemes.Name = "menuItemTestThemes";
-		menuItemTestThemes.Size = new Size(265, 22);
+		menuItemTestThemes.Size = new Size(270, 22);
 		menuItemTestThemes.Text = "Test themes";
 		menuItemTestThemes.Click += (this.TestThemes_Click);
 		menuItemTestThemes.MouseEnter += (this.Control_Enter);
@@ -3006,7 +3091,7 @@ partial class PlanetoidDbForm
 		menuItemTestSounds.AutoToolTip = true;
 		menuItemTestSounds.Image = FatcowIcons16px.fatcow_sound_16px;
 		menuItemTestSounds.Name = "menuItemTestSounds";
-		menuItemTestSounds.Size = new Size(265, 22);
+		menuItemTestSounds.Size = new Size(270, 22);
 		menuItemTestSounds.Text = "Test sounds";
 		menuItemTestSounds.Click += (this.TestSounds_Click);
 		menuItemTestSounds.MouseEnter += (this.Control_Enter);
@@ -3366,73 +3451,6 @@ partial class PlanetoidDbForm
 		separator34.MouseLeave += (this.Control_Leave);
 		separator34.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// menuItemHistoryBack
-		// 
-		menuItemHistoryBack.AccessibleDescription = "Navigates back in the planetoid history";
-		menuItemHistoryBack.AccessibleName = "Navigate back in history";
-		menuItemHistoryBack.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemHistoryBack.AutoToolTip = true;
-		menuItemHistoryBack.DropDown = contextMenuHistoryBack;
-		menuItemHistoryBack.Enabled = false;
-		menuItemHistoryBack.Image = FatcowIcons16px.fatcow_arrow_left_16px;
-		menuItemHistoryBack.Name = "menuItemHistoryBack";
-		menuItemHistoryBack.Size = new Size(233, 22);
-		menuItemHistoryBack.Text = "Navigate bac&k in history";
-		menuItemHistoryBack.DropDownOpening += (this.HistoryBack_DropDownOpening);
-		menuItemHistoryBack.Click += (this.HistoryBack_ButtonClick);
-		menuItemHistoryBack.MouseEnter += (this.Control_Enter);
-		menuItemHistoryBack.MouseLeave += (this.Control_Leave);
-		menuItemHistoryBack.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// contextMenuHistoryBack
-		// 
-		contextMenuHistoryBack.AccessibleDescription = "Navigates back in the planetoid history";
-		contextMenuHistoryBack.AccessibleName = "Navigate back in history";
-		contextMenuHistoryBack.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuHistoryBack.AllowClickThrough = true;
-		contextMenuHistoryBack.Font = new Font("Segoe UI", 9F);
-		contextMenuHistoryBack.Name = "contextMenuHistoryBack";
-		contextMenuHistoryBack.OwnerItem = splitButtonHistoryBack;
-		contextMenuHistoryBack.Size = new Size(181, 26);
-		contextMenuHistoryBack.TabStop = true;
-		contextMenuHistoryBack.Text = "Navigate back in history";
-		contextMenuHistoryBack.MouseEnter += (this.Control_Enter);
-		contextMenuHistoryBack.MouseLeave += (this.Control_Leave);
-		contextMenuHistoryBack.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemHistoryForward
-		// 
-		menuItemHistoryForward.AccessibleDescription = "Navigates forward in the planetoid history";
-		menuItemHistoryForward.AccessibleName = "Navigate forward in history";
-		menuItemHistoryForward.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemHistoryForward.AutoToolTip = true;
-		menuItemHistoryForward.DropDown = contextMenuHistoryForward;
-		menuItemHistoryForward.Enabled = false;
-		menuItemHistoryForward.Image = FatcowIcons16px.fatcow_arrow_right_16px;
-		menuItemHistoryForward.Name = "menuItemHistoryForward";
-		menuItemHistoryForward.Size = new Size(233, 22);
-		menuItemHistoryForward.Text = "Navigate forwar&d in history";
-		menuItemHistoryForward.DropDownOpening += (this.HistoryForward_DropDownOpening);
-		menuItemHistoryForward.Click += (this.HistoryForward_ButtonClick);
-		menuItemHistoryForward.MouseEnter += (this.Control_Enter);
-		menuItemHistoryForward.MouseLeave += (this.Control_Leave);
-		menuItemHistoryForward.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// contextMenuHistoryForward
-		// 
-		contextMenuHistoryForward.AccessibleDescription = "Navigates forward in the planetoid history";
-		contextMenuHistoryForward.AccessibleName = "Navigate forward in history";
-		contextMenuHistoryForward.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuHistoryForward.AllowClickThrough = true;
-		contextMenuHistoryForward.Font = new Font("Segoe UI", 9F);
-		contextMenuHistoryForward.Name = "contextMenuHistoryForward";
-		contextMenuHistoryForward.Size = new Size(61, 4);
-		contextMenuHistoryForward.TabStop = true;
-		contextMenuHistoryForward.Text = "Navigate forward in history";
-		contextMenuHistoryForward.MouseEnter += (this.Control_Enter);
-		contextMenuHistoryForward.MouseLeave += (this.Control_Leave);
-		contextMenuHistoryForward.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// separator11
 		// 
 		separator11.AccessibleDescription = "Just a separator";
@@ -3772,7 +3790,7 @@ partial class PlanetoidDbForm
 		contextMenuOrbit.Font = new Font("Segoe UI", 9F);
 		contextMenuOrbit.Items.AddRange(new ToolStripItem[] { menuItemOrbit2DTopView, menuItemOrbit2DSideView, menuItemOrbit3DView, menuItemOrrery });
 		contextMenuOrbit.Name = "contextMenuOrbit";
-		contextMenuOrbit.OwnerItem = dropDownButtonOrbit;
+		contextMenuOrbit.OwnerItem = menuItemOrbitVisualization;
 		contextMenuOrbit.Size = new Size(140, 92);
 		contextMenuOrbit.TabStop = true;
 		contextMenuOrbit.Text = "Orbit";
@@ -3835,6 +3853,23 @@ partial class PlanetoidDbForm
 		menuItemOrrery.MouseEnter += (this.Control_Enter);
 		menuItemOrrery.MouseLeave += (this.Control_Leave);
 		menuItemOrrery.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// dropDownButtonOrbit
+		// 
+		dropDownButtonOrbit.AccessibleDescription = "Shows orbit visualization";
+		dropDownButtonOrbit.AccessibleName = "Orbit visualization";
+		dropDownButtonOrbit.AccessibleRole = AccessibleRole.DropList;
+		dropDownButtonOrbit.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonOrbit.DropDown = contextMenuOrbit;
+		dropDownButtonOrbit.Enabled = false;
+		dropDownButtonOrbit.Image = FatcowIcons16px.fatcow_orbit_16px;
+		dropDownButtonOrbit.ImageTransparentColor = Color.Magenta;
+		dropDownButtonOrbit.Name = "dropDownButtonOrbit";
+		dropDownButtonOrbit.Size = new Size(29, 22);
+		dropDownButtonOrbit.Text = "Orbit visualization";
+		dropDownButtonOrbit.MouseEnter += (this.Control_Enter);
+		dropDownButtonOrbit.MouseLeave += (this.Control_Leave);
+		dropDownButtonOrbit.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemOrbitalResonances
 		// 
@@ -4307,7 +4342,7 @@ partial class PlanetoidDbForm
 		contextMenuExternalDataPages.Font = new Font("Segoe UI", 9F);
 		contextMenuExternalDataPages.Items.AddRange(new ToolStripItem[] { menuItemExternalDataPageMpcDatabase, menuItemExternalDataPageJplSmallBodyDatabase, menuItemExternalDataPageLowellMinorPlanetServices, menuItemExternalDataPageAsteroidsDynamicSite, menuItemExternalDataPageNearEarthObjectsDynamicSite, menuItemExternalDataPageNearEarthObjectCoordinationCentre, menuItemExternalDataPageSsoCard, menuItemExternalDataPageNeotoolsOrbitVisualisationTool, menuItemExternalDataPageMp3CAtOca, menuItemExternalDataPageMp3CAtLe, separator24, menuItemAllExternalDataPages });
 		contextMenuExternalDataPages.Name = "contextMenuStripExternalDataPages";
-		contextMenuExternalDataPages.OwnerItem = dropDownButtonExternalDataPages;
+		contextMenuExternalDataPages.OwnerItem = menuItemExternalDataPages2;
 		contextMenuExternalDataPages.Size = new Size(332, 252);
 		contextMenuExternalDataPages.TabStop = true;
 		contextMenuExternalDataPages.Text = "External data pages";
@@ -4491,20 +4526,21 @@ partial class PlanetoidDbForm
 		menuItemAllExternalDataPages.MouseLeave += (this.Control_Leave);
 		menuItemAllExternalDataPages.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// menuItemExternalDataPages2
+		// dropDownButtonExternalDataPages
 		// 
-		menuItemExternalDataPages2.AccessibleDescription = "Opens external data pages in the web browser";
-		menuItemExternalDataPages2.AccessibleName = "External data pages";
-		menuItemExternalDataPages2.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemExternalDataPages2.AutoToolTip = true;
-		menuItemExternalDataPages2.DropDown = contextMenuExternalDataPages;
-		menuItemExternalDataPages2.Image = FatcowIcons16px.fatcow_external_16px;
-		menuItemExternalDataPages2.Name = "menuItemExternalDataPages2";
-		menuItemExternalDataPages2.Size = new Size(344, 22);
-		menuItemExternalDataPages2.Text = "External data &pages";
-		menuItemExternalDataPages2.MouseEnter += (this.Control_Enter);
-		menuItemExternalDataPages2.MouseLeave += (this.Control_Leave);
-		menuItemExternalDataPages2.MouseMove += (this.MouseCoordinates_MouseMove);
+		dropDownButtonExternalDataPages.AccessibleDescription = "Show the tool bar button \"External data pages\"";
+		dropDownButtonExternalDataPages.AccessibleName = "External data pages";
+		dropDownButtonExternalDataPages.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonExternalDataPages.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonExternalDataPages.DropDown = contextMenuExternalDataPages;
+		dropDownButtonExternalDataPages.Image = FatcowIcons16px.fatcow_external_16px;
+		dropDownButtonExternalDataPages.ImageTransparentColor = Color.Magenta;
+		dropDownButtonExternalDataPages.Name = "dropDownButtonExternalDataPages";
+		dropDownButtonExternalDataPages.Size = new Size(29, 22);
+		dropDownButtonExternalDataPages.Text = "External data pages";
+		dropDownButtonExternalDataPages.MouseEnter += (this.Control_Enter);
+		dropDownButtonExternalDataPages.MouseLeave += (this.Control_Leave);
+		dropDownButtonExternalDataPages.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemUpdate
 		// 
@@ -4544,7 +4580,7 @@ partial class PlanetoidDbForm
 		contextMenuCheckDatabaseUpdates.Font = new Font("Segoe UI", 9F);
 		contextMenuCheckDatabaseUpdates.Items.AddRange(new ToolStripItem[] { menuItemCheckMpcorbDatUpdate, menuItemCheckMpcorbJsonUpdate, menuItemCheckAstorbDatUpdate, menuItemCheckAllnumCatUpdate, menuItemCheckUfitobsCatUpdate, menuItemCheckSingoppCatUpdate });
 		contextMenuCheckDatabaseUpdates.Name = "contextMenuStripCheckUpdates";
-		contextMenuCheckDatabaseUpdates.OwnerItem = menuItemCheckDatabaseUpdates;
+		contextMenuCheckDatabaseUpdates.OwnerItem = dropDownButtonCheckUpdates;
 		contextMenuCheckDatabaseUpdates.Size = new Size(191, 136);
 		contextMenuCheckDatabaseUpdates.TabStop = true;
 		contextMenuCheckDatabaseUpdates.Text = "Check database updates";
@@ -4642,22 +4678,6 @@ partial class PlanetoidDbForm
 		menuItemCheckSingoppCatUpdate.MouseLeave += (this.Control_Leave);
 		menuItemCheckSingoppCatUpdate.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// dropDownButtonCheckUpdates
-		// 
-		dropDownButtonCheckUpdates.AccessibleDescription = "Checks for updates of the databases";
-		dropDownButtonCheckUpdates.AccessibleName = "Check database updates";
-		dropDownButtonCheckUpdates.AccessibleRole = AccessibleRole.DropList;
-		dropDownButtonCheckUpdates.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonCheckUpdates.DropDown = contextMenuCheckDatabaseUpdates;
-		dropDownButtonCheckUpdates.Image = FatcowIcons16px.fatcow_database_lightning_16px;
-		dropDownButtonCheckUpdates.ImageTransparentColor = Color.Magenta;
-		dropDownButtonCheckUpdates.Name = "dropDownButtonCheckUpdates";
-		dropDownButtonCheckUpdates.Size = new Size(29, 22);
-		dropDownButtonCheckUpdates.Text = "Check database updates";
-		dropDownButtonCheckUpdates.MouseEnter += (this.Control_Enter);
-		dropDownButtonCheckUpdates.MouseLeave += (this.Control_Leave);
-		dropDownButtonCheckUpdates.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// menuItemDownloadDatabases
 		// 
 		menuItemDownloadDatabases.AccessibleDescription = "Shows the database downloads";
@@ -4682,7 +4702,7 @@ partial class PlanetoidDbForm
 		contextMenuDownloadDatabases.Font = new Font("Segoe UI", 9F);
 		contextMenuDownloadDatabases.Items.AddRange(new ToolStripItem[] { menuItemDownloadMpcorbDatInContext, menuItemDownloadMpcorbJsonInContext, menuItemDownloadAstorbDatInContext, menuItemDownloadAllnumCatInContext, menuItemDownloadUfitobsCatInContext, menuItemDownloadSingoppCatInContext });
 		contextMenuDownloadDatabases.Name = "contextMenuStripDownloadDatabases";
-		contextMenuDownloadDatabases.OwnerItem = menuItemDownloadDatabases;
+		contextMenuDownloadDatabases.OwnerItem = dropDownButtonDownloadDatabases;
 		contextMenuDownloadDatabases.Size = new Size(212, 136);
 		contextMenuDownloadDatabases.TabStop = true;
 		contextMenuDownloadDatabases.Text = "Database downloads";
@@ -4779,22 +4799,6 @@ partial class PlanetoidDbForm
 		menuItemDownloadSingoppCatInContext.MouseEnter += (this.Control_Enter);
 		menuItemDownloadSingoppCatInContext.MouseLeave += (this.Control_Leave);
 		menuItemDownloadSingoppCatInContext.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// dropDownButtonDownloadDatabases
-		// 
-		dropDownButtonDownloadDatabases.AccessibleDescription = "Downloads the databases";
-		dropDownButtonDownloadDatabases.AccessibleName = "Download databases";
-		dropDownButtonDownloadDatabases.AccessibleRole = AccessibleRole.SplitButton;
-		dropDownButtonDownloadDatabases.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonDownloadDatabases.DropDown = contextMenuDownloadDatabases;
-		dropDownButtonDownloadDatabases.Image = FatcowIcons16px.fatcow_package_go_16px;
-		dropDownButtonDownloadDatabases.ImageTransparentColor = Color.Magenta;
-		dropDownButtonDownloadDatabases.Name = "dropDownButtonDownloadDatabases";
-		dropDownButtonDownloadDatabases.Size = new Size(29, 22);
-		dropDownButtonDownloadDatabases.Text = "Download databases";
-		dropDownButtonDownloadDatabases.MouseEnter += (this.Control_Enter);
-		dropDownButtonDownloadDatabases.MouseLeave += (this.Control_Leave);
-		dropDownButtonDownloadDatabases.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// separator18
 		// 
@@ -5893,38 +5897,52 @@ partial class PlanetoidDbForm
 		menuItemLogViewer.MouseLeave += (this.Control_Leave);
 		menuItemLogViewer.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// dropDownButtonOrbit
+		// menuItemExternalDataPages2
 		// 
-		dropDownButtonOrbit.AccessibleDescription = "Shows orbit visualization";
-		dropDownButtonOrbit.AccessibleName = "Orbit visualization";
-		dropDownButtonOrbit.AccessibleRole = AccessibleRole.DropList;
-		dropDownButtonOrbit.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonOrbit.DropDown = contextMenuOrbit;
-		dropDownButtonOrbit.Enabled = false;
-		dropDownButtonOrbit.Image = FatcowIcons16px.fatcow_orbit_16px;
-		dropDownButtonOrbit.ImageTransparentColor = Color.Magenta;
-		dropDownButtonOrbit.Name = "dropDownButtonOrbit";
-		dropDownButtonOrbit.Size = new Size(29, 22);
-		dropDownButtonOrbit.Text = "Orbit visualization";
-		dropDownButtonOrbit.MouseEnter += (this.Control_Enter);
-		dropDownButtonOrbit.MouseLeave += (this.Control_Leave);
-		dropDownButtonOrbit.MouseMove += (this.MouseCoordinates_MouseMove);
+		menuItemExternalDataPages2.AccessibleDescription = "Opens external data pages in the web browser";
+		menuItemExternalDataPages2.AccessibleName = "External data pages";
+		menuItemExternalDataPages2.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemExternalDataPages2.AutoToolTip = true;
+		menuItemExternalDataPages2.DropDown = contextMenuExternalDataPages;
+		menuItemExternalDataPages2.Image = FatcowIcons16px.fatcow_external_16px;
+		menuItemExternalDataPages2.Name = "menuItemExternalDataPages2";
+		menuItemExternalDataPages2.Size = new Size(344, 22);
+		menuItemExternalDataPages2.Text = "External data &pages";
+		menuItemExternalDataPages2.MouseEnter += (this.Control_Enter);
+		menuItemExternalDataPages2.MouseLeave += (this.Control_Leave);
+		menuItemExternalDataPages2.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// dropDownButtonExternalDataPages
+		// dropDownButtonCheckUpdates
 		// 
-		dropDownButtonExternalDataPages.AccessibleDescription = "Show the tool bar button \"External data pages\"";
-		dropDownButtonExternalDataPages.AccessibleName = "External data pages";
-		dropDownButtonExternalDataPages.AccessibleRole = AccessibleRole.PushButton;
-		dropDownButtonExternalDataPages.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonExternalDataPages.DropDown = contextMenuExternalDataPages;
-		dropDownButtonExternalDataPages.Image = FatcowIcons16px.fatcow_external_16px;
-		dropDownButtonExternalDataPages.ImageTransparentColor = Color.Magenta;
-		dropDownButtonExternalDataPages.Name = "dropDownButtonExternalDataPages";
-		dropDownButtonExternalDataPages.Size = new Size(29, 22);
-		dropDownButtonExternalDataPages.Text = "External data pages";
-		dropDownButtonExternalDataPages.MouseEnter += (this.Control_Enter);
-		dropDownButtonExternalDataPages.MouseLeave += (this.Control_Leave);
-		dropDownButtonExternalDataPages.MouseMove += (this.MouseCoordinates_MouseMove);
+		dropDownButtonCheckUpdates.AccessibleDescription = "Checks for updates of the databases";
+		dropDownButtonCheckUpdates.AccessibleName = "Check database updates";
+		dropDownButtonCheckUpdates.AccessibleRole = AccessibleRole.DropList;
+		dropDownButtonCheckUpdates.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonCheckUpdates.DropDown = contextMenuCheckDatabaseUpdates;
+		dropDownButtonCheckUpdates.Image = FatcowIcons16px.fatcow_database_lightning_16px;
+		dropDownButtonCheckUpdates.ImageTransparentColor = Color.Magenta;
+		dropDownButtonCheckUpdates.Name = "dropDownButtonCheckUpdates";
+		dropDownButtonCheckUpdates.Size = new Size(29, 22);
+		dropDownButtonCheckUpdates.Text = "Check database updates";
+		dropDownButtonCheckUpdates.MouseEnter += (this.Control_Enter);
+		dropDownButtonCheckUpdates.MouseLeave += (this.Control_Leave);
+		dropDownButtonCheckUpdates.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// dropDownButtonDownloadDatabases
+		// 
+		dropDownButtonDownloadDatabases.AccessibleDescription = "Downloads the databases";
+		dropDownButtonDownloadDatabases.AccessibleName = "Download databases";
+		dropDownButtonDownloadDatabases.AccessibleRole = AccessibleRole.SplitButton;
+		dropDownButtonDownloadDatabases.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonDownloadDatabases.DropDown = contextMenuDownloadDatabases;
+		dropDownButtonDownloadDatabases.Image = FatcowIcons16px.fatcow_package_go_16px;
+		dropDownButtonDownloadDatabases.ImageTransparentColor = Color.Magenta;
+		dropDownButtonDownloadDatabases.Name = "dropDownButtonDownloadDatabases";
+		dropDownButtonDownloadDatabases.Size = new Size(29, 22);
+		dropDownButtonDownloadDatabases.Text = "Download databases";
+		dropDownButtonDownloadDatabases.MouseEnter += (this.Control_Enter);
+		dropDownButtonDownloadDatabases.MouseLeave += (this.Control_Leave);
+		dropDownButtonDownloadDatabases.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// separator10
 		// 
@@ -6026,7 +6044,6 @@ partial class PlanetoidDbForm
 		statusStrip.LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow;
 		statusStrip.Location = new Point(0, 0);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(1264, 22);
@@ -6574,7 +6591,7 @@ partial class PlanetoidDbForm
 		contextMenuSaveToFile.Font = new Font("Segoe UI", 9F);
 		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { menuItemTextFiles, menuItemWriterDocuments, menuItemSpreadsheetDocuments, menuItemXmlDocuments, menuItemConfigurationFiles, menuItemDatabaseScripts, menuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
-		contextMenuSaveToFile.OwnerItem = menuItemSaveListDerivedData;
+		contextMenuSaveToFile.OwnerItem = menuItemSaveListReadableDesignations;
 		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
 		contextMenuSaveToFile.Text = "&Save list";
@@ -7143,6 +7160,21 @@ partial class PlanetoidDbForm
 		menuItemSaveAsChm.MouseEnter += (this.Control_Enter);
 		menuItemSaveAsChm.MouseLeave += (this.Control_Leave);
 		// 
+		// menuItemSaveListDerivedData
+		// 
+		menuItemSaveListDerivedData.AccessibleDescription = "Saves the list of readable designations";
+		menuItemSaveListDerivedData.AccessibleName = "Save the list of readable designations";
+		menuItemSaveListDerivedData.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveListDerivedData.AutoToolTip = true;
+		menuItemSaveListDerivedData.DropDown = contextMenuSaveToFile;
+		menuItemSaveListDerivedData.Image = FatcowIcons16px.fatcow_save_as_16px;
+		menuItemSaveListDerivedData.Name = "menuItemSaveListDerivedData";
+		menuItemSaveListDerivedData.Size = new Size(334, 22);
+		menuItemSaveListDerivedData.Text = "&Save list";
+		menuItemSaveListDerivedData.MouseEnter += (this.Control_Enter);
+		menuItemSaveListDerivedData.MouseLeave += (this.Control_Leave);
+		menuItemSaveListDerivedData.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// separator25
 		// 
 		separator25.AccessibleDescription = "Just a separator";
@@ -7222,7 +7254,6 @@ partial class PlanetoidDbForm
 		// 
 		// 
 		// 
-		kryptonNavigatorMain.Button.CloseButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorMain.Button.CloseButton.ToolTipBody = "Closes the page";
 		kryptonNavigatorMain.Button.CloseButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorMain.Button.CloseButton.ToolTipTitle = "Close";
@@ -7232,19 +7263,13 @@ partial class PlanetoidDbForm
 		// 
 		// 
 		// 
-		kryptonNavigatorMain.Button.ContextButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorMain.Button.ContextButton.ToolTipBody = "Lists the pages";
 		kryptonNavigatorMain.Button.ContextButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorMain.Button.ContextButton.ToolTipTitle = "Pages";
 		kryptonNavigatorMain.Button.ContextButton.UniqueName = "52db7c412c0f4b61a32620bad237b020";
-		kryptonNavigatorMain.Button.ContextButtonAction = ContextButtonAction.SelectPage;
-		kryptonNavigatorMain.Button.ContextButtonDisplay = ButtonDisplay.Logic;
-		kryptonNavigatorMain.Button.ContextMenuMapImage = MapKryptonPageImage.Small;
-		kryptonNavigatorMain.Button.ContextMenuMapText = MapKryptonPageText.TextTitle;
 		// 
 		// 
 		// 
-		kryptonNavigatorMain.Button.NextButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorMain.Button.NextButton.ToolTipBody = "Selects the next page";
 		kryptonNavigatorMain.Button.NextButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorMain.Button.NextButton.ToolTipTitle = "Next page";
@@ -7254,7 +7279,6 @@ partial class PlanetoidDbForm
 		// 
 		// 
 		// 
-		kryptonNavigatorMain.Button.PreviousButton.HeaderLocation = HeaderLocation.PrimaryHeader;
 		kryptonNavigatorMain.Button.PreviousButton.ToolTipBody = "Selects the previous page";
 		kryptonNavigatorMain.Button.PreviousButton.ToolTipImage = FatcowIcons16px.fatcow_information_16px;
 		kryptonNavigatorMain.Button.PreviousButton.ToolTipTitle = "Previous page";
@@ -7264,9 +7288,7 @@ partial class PlanetoidDbForm
 		kryptonNavigatorMain.ControlKryptonFormFeatures = true;
 		kryptonNavigatorMain.Dock = DockStyle.Fill;
 		kryptonNavigatorMain.Location = new Point(0, 0);
-		kryptonNavigatorMain.NavigatorMode = NavigatorMode.BarTabGroup;
 		kryptonNavigatorMain.Owner = this;
-		kryptonNavigatorMain.PageBackStyle = PaletteBackStyle.PanelClient;
 		kryptonNavigatorMain.Pages.AddRange(new KryptonPage[] { kryptonPageMpcorbDat, kryptonPageMpcorbJson, kryptonPageAstorbDat, kryptonPageAllnumCat, kryptonPageSingoppCat, kryptonPageUfitobsCat });
 		kryptonNavigatorMain.SelectedIndex = 0;
 		kryptonNavigatorMain.Size = new Size(967, 825);
@@ -7418,21 +7440,6 @@ partial class PlanetoidDbForm
 		separator28.MouseEnter += (this.Control_Enter);
 		separator28.MouseLeave += (this.Control_Leave);
 		separator28.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemSaveListDerivedData
-		// 
-		menuItemSaveListDerivedData.AccessibleDescription = "Saves the list of readable designations";
-		menuItemSaveListDerivedData.AccessibleName = "Save the list of readable designations";
-		menuItemSaveListDerivedData.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemSaveListDerivedData.AutoToolTip = true;
-		menuItemSaveListDerivedData.DropDown = contextMenuSaveToFile;
-		menuItemSaveListDerivedData.Image = FatcowIcons16px.fatcow_save_as_16px;
-		menuItemSaveListDerivedData.Name = "menuItemSaveListDerivedData";
-		menuItemSaveListDerivedData.Size = new Size(334, 22);
-		menuItemSaveListDerivedData.Text = "&Save list";
-		menuItemSaveListDerivedData.MouseEnter += (this.Control_Enter);
-		menuItemSaveListDerivedData.MouseLeave += (this.Control_Leave);
-		menuItemSaveListDerivedData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// kryptonPageMpcorbJson
 		// 
@@ -12402,8 +12409,6 @@ partial class PlanetoidDbForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// timerCheckForNewAstorbDatFile
 		// 
@@ -12487,7 +12492,6 @@ partial class PlanetoidDbForm
 		contextMenuTopTenRecords.ResumeLayout(false);
 		contextMenuFullCopyToClipboardOrbitalElements.ResumeLayout(false);
 		menuStrip.ResumeLayout(false);
-		menuStrip.PerformLayout();
 		contextMenuSystemTools.ResumeLayout(false);
 		contextMenuOrbit.ResumeLayout(false);
 		contextMenuExternalDataPages.ResumeLayout(false);
@@ -12514,6 +12518,7 @@ partial class PlanetoidDbForm
 		((ISupportInitialize)splitContainerContentInnerMiddleRight).EndInit();
 		splitContainerContentInnerMiddleRight.ResumeLayout(false);
 		((ISupportInitialize)kryptonNavigatorMain).EndInit();
+		kryptonNavigatorMain.ResumeLayout(false);
 		((ISupportInitialize)kryptonPageMpcorbDat).EndInit();
 		kryptonPageMpcorbDat.ResumeLayout(false);
 		contextMenuListViewDerivedData.ResumeLayout(false);
@@ -12554,7 +12559,7 @@ partial class PlanetoidDbForm
 	private ToolStripMenuItem menuItemNavigateStep1000;
 	private ToolStripMenuItem menuItemNavigateStep10000;
 	private ToolStripMenuItem menuItemNavigateStep100000;
-	private MenuStrip menuStrip;
+	private KryptonMenuStrip menuStrip;
 	private ToolStripMenuItem menuItemFile;
 	private ToolStripMenuItem menuItemExit;
 	private ToolStripMenuItem menuItemHelp;
@@ -13180,4 +13185,5 @@ partial class PlanetoidDbForm
 	private ToolStripMenuItem menuItemHistoryForward;
 	private ContextMenuStrip contextMenuHistoryBack;
 	private ContextMenuStrip contextMenuHistoryForward;
+	private ToolStripMenuItem menuItemRegisterToolStripsRecursive;
 }

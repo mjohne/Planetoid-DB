@@ -2288,14 +2288,18 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
+		// Apply the double-buffering optimization to the table layout panel to reduce flicker
 		OptimizeTableLayoutPanelForFlickerReduction();
-		ShowInfoMessage(message: "Executed double-buffering.");
+		// Log the completion of the double-buffering optimization and notify the user
 		logger.Info(message: "Executed double-buffering.");
+		// Show an informational message to the user indicating that the double-buffering optimization has been executed
+		ShowInfoMessage(message: "Executed double-buffering.");
 	}
 
 	/// <summary>Builds the derived data context menu from the list view and displays a confirmation message.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method constructs a derived data context menu based on the current state of the list view and provides feedback to the user upon completion.</remarks>
 	private void MenuItemBuildDerivedDataContextMenuFromListView_Click(object sender, EventArgs e)
 	{
 		// Log the action of building the derived data context menu
@@ -2304,14 +2308,18 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
+		// Build the derived data context menu from the list view
 		BuildDerivedDataContextMenuFromListView();
-		ShowInfoMessage(message: "Built derived data context menu.");
+		// Log the completion of building the derived data context menu and notify the user
 		logger.Info(message: "Built derived data context menu.");
+		// Show an informational message to the user indicating that the derived data context menu has been built
+		ShowInfoMessage(message: "Built derived data context menu.");
 	}
 
 	/// <summary>Registers Enter event handlers for the form and all descendant controls.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Enter event handlers for the form and all descendant controls, allowing for consistent behavior when controls gain focus.</remarks>
 	private void MenuItemRegisterEnterEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Enter event handler
@@ -2322,13 +2330,16 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Register the enter handler for the specified control and all its descendants
 		RegisterEnterRecursive(control: this);
-		ShowInfoMessage(message: "Registered Enter event handler.");
+		// Log the successful registration of the Enter event handler
 		logger.Info(message: "Registered Enter event handler.");
+		// Display an informational message to the user indicating that the Enter event handler has been registered
+		ShowInfoMessage(message: "Registered Enter event handler.");
 	}
 
 	/// <summary>Registers Mouse-Enter event handlers for the form and all descendant controls.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Mouse-Enter event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer enters controls.</remarks>
 	private void MenuItemRegisterMouseEnterEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Mouse-Enter event handler
@@ -2339,13 +2350,16 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Register the mouse-enter handler for the specified control and all its descendants
 		RegisterMouseEnterRecursive(control: this);
-		ShowInfoMessage(message: "Registered Mouse-Enter event handler.");
+		// Log the successful registration of the Mouse-Enter event handler
 		logger.Info(message: "Registered Mouse-Enter event handler.");
+		// Display an informational message to the user indicating that the Mouse-Enter event handler has been registered
+		ShowInfoMessage(message: "Registered Mouse-Enter event handler.");
 	}
 
 	/// <summary>Registers Leave event handlers for the form and all descendant controls.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Leave event handlers for the form and all descendant controls, allowing for consistent behavior when controls lose focus.</remarks>
 	private void MenuItemRegisterLeaveEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Leave event handler
@@ -2356,13 +2370,16 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Register the leave handler for the specified control and all its descendants
 		RegisterLeaveRecursive(control: this);
-		ShowInfoMessage(message: "Registered Leave event handler.");
+		// Log the successful registration of the Leave event handler
 		logger.Info(message: "Registered Leave event handler.");
+		// Display an informational message to the user indicating that the Leave event handler has been registered
+		ShowInfoMessage(message: "Registered Leave event handler.");
 	}
 
 	/// <summary>Registers Mouse-Leave event handlers for the form and all descendant controls.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Mouse-Leave event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer leaves controls.</remarks>
 	private void MenuItemRegisterMouseLeaveEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Mouse-Leave event handler
@@ -2373,13 +2390,16 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Register the mouse-leave handler for the specified control and all its descendants
 		RegisterMouseLeaveRecursive(control: this);
-		ShowInfoMessage(message: "Registered Mouse-Leave event handler.");
+		// Log the successful registration of the Mouse-Leave event handler
 		logger.Info(message: "Registered Mouse-Leave event handler.");
+		// Display an informational message to the user indicating that the Mouse-Leave event handler has been registered
+		ShowInfoMessage(message: "Registered Mouse-Leave event handler.");
 	}
 
 	/// <summary>Registers Mouse-Move event handlers for the form and all descendant controls.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Mouse-Move event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer moves over controls.</remarks>
 	private void MenuItemRegisterMouseMoveEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Mouse-Move event handler
@@ -2390,13 +2410,34 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Register the mouse-move handler for the specified control and all its descendants
 		RegisterMouseMoveRecursive(control: this);
-		ShowInfoMessage(message: "Registered Mouse-Move event handler.");
+		// Log the successful registration of the Mouse-Move event handler
 		logger.Info(message: "Registered Mouse-Move event handler.");
+		// Display an informational message to the user indicating that the Mouse-Move event handler has been registered
+		ShowInfoMessage(message: "Registered Mouse-Move event handler.");
+	}
+
+	/// <summary>Registers tool strips for the form and all descendant controls.</summary>
+	/// <param name="sender">The object that raised the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers tool strips for the form and all descendant controls, allowing for consistent behavior of tool strips throughout the application.</remarks>
+	private void MenuItemRegisterToolStripsRecursive_Click(object sender, EventArgs e)
+	{
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Register the tool strips for the specified control and all its descendants
+		RegisterToolStripsRecursive(control: this);
+		// Log the successful registration of the tool strips
+		logger.Info(message: "Registered ToolStrips recursively.");
+		// Display an informational message to the user indicating that the ToolStrips have been registered
+		ShowInfoMessage(message: "Registered ToolStrips recursively.");
 	}
 
 	/// <summary>Opens the theme test form as a modal dialog, matching the current form's topmost setting.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method opens the ThemeTestForm as a modal dialog, ensuring that it inherits the topmost setting of the current form for consistent window layering.</remarks>
 	private void TestThemes_Click(object sender, EventArgs e)
 	{
 		// Log the action of opening the ThemeTestForm
@@ -2416,6 +2457,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Opens the sound test form as a modal dialog, matching the current form's topmost setting.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>This method opens the SoundTestForm as a modal dialog, ensuring that it inherits the topmost setting of the current form for consistent window layering.</remarks>
 	private void TestSounds_Click(object sender, EventArgs e)
 	{
 		// Log the action of opening the SoundTestForm
