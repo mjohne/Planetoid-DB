@@ -151,7 +151,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelMercuryDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelMercuryDesc.Dock = DockStyle.Top;
 		labelMercuryDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelMercuryDesc.Location = new Point(3, 3);
+		labelMercuryDesc.Location = new Point(0, 0);
+		labelMercuryDesc.Margin = new Padding(0);
 		labelMercuryDesc.Name = "labelMercuryDesc";
 		labelMercuryDesc.Size = new Size(61, 20);
 		labelMercuryDesc.TabIndex = 0;
@@ -208,7 +209,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelVenusDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelVenusDesc.Dock = DockStyle.Top;
 		labelVenusDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelVenusDesc.Location = new Point(3, 29);
+		labelVenusDesc.Location = new Point(0, 20);
+		labelVenusDesc.Margin = new Padding(0);
 		labelVenusDesc.Name = "labelVenusDesc";
 		labelVenusDesc.Size = new Size(61, 20);
 		labelVenusDesc.TabIndex = 2;
@@ -232,7 +234,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelEarthDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelEarthDesc.Dock = DockStyle.Top;
 		labelEarthDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelEarthDesc.Location = new Point(3, 55);
+		labelEarthDesc.Location = new Point(0, 40);
+		labelEarthDesc.Margin = new Padding(0);
 		labelEarthDesc.Name = "labelEarthDesc";
 		labelEarthDesc.Size = new Size(61, 20);
 		labelEarthDesc.TabIndex = 4;
@@ -256,7 +259,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelMarsDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelMarsDesc.Dock = DockStyle.Top;
 		labelMarsDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelMarsDesc.Location = new Point(3, 81);
+		labelMarsDesc.Location = new Point(0, 60);
+		labelMarsDesc.Margin = new Padding(0);
 		labelMarsDesc.Name = "labelMarsDesc";
 		labelMarsDesc.Size = new Size(61, 20);
 		labelMarsDesc.TabIndex = 6;
@@ -280,7 +284,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelJupiterDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelJupiterDesc.Dock = DockStyle.Top;
 		labelJupiterDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelJupiterDesc.Location = new Point(3, 107);
+		labelJupiterDesc.Location = new Point(0, 80);
+		labelJupiterDesc.Margin = new Padding(0);
 		labelJupiterDesc.Name = "labelJupiterDesc";
 		labelJupiterDesc.Size = new Size(61, 20);
 		labelJupiterDesc.TabIndex = 8;
@@ -304,7 +309,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelSaturnDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelSaturnDesc.Dock = DockStyle.Top;
 		labelSaturnDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelSaturnDesc.Location = new Point(3, 133);
+		labelSaturnDesc.Location = new Point(0, 100);
+		labelSaturnDesc.Margin = new Padding(0);
 		labelSaturnDesc.Name = "labelSaturnDesc";
 		labelSaturnDesc.Size = new Size(61, 20);
 		labelSaturnDesc.TabIndex = 10;
@@ -328,7 +334,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelUranusDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelUranusDesc.Dock = DockStyle.Top;
 		labelUranusDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelUranusDesc.Location = new Point(3, 159);
+		labelUranusDesc.Location = new Point(0, 120);
+		labelUranusDesc.Margin = new Padding(0);
 		labelUranusDesc.Name = "labelUranusDesc";
 		labelUranusDesc.Size = new Size(61, 20);
 		labelUranusDesc.TabIndex = 12;
@@ -352,7 +359,8 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelNeptuneDesc.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelNeptuneDesc.Dock = DockStyle.Top;
 		labelNeptuneDesc.LabelStyle = LabelStyle.BoldPanel;
-		labelNeptuneDesc.Location = new Point(3, 185);
+		labelNeptuneDesc.Location = new Point(0, 140);
+		labelNeptuneDesc.Margin = new Padding(0);
 		labelNeptuneDesc.Name = "labelNeptuneDesc";
 		labelNeptuneDesc.Size = new Size(61, 20);
 		labelNeptuneDesc.TabIndex = 14;
@@ -375,9 +383,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelMercuryData.AccessibleRole = AccessibleRole.StaticText;
 		labelMercuryData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelMercuryData.Dock = DockStyle.Top;
-		labelMercuryData.Location = new Point(70, 3);
+		labelMercuryData.Location = new Point(61, 0);
+		labelMercuryData.Margin = new Padding(0);
 		labelMercuryData.Name = "labelMercuryData";
-		labelMercuryData.Size = new Size(211, 20);
+		labelMercuryData.Size = new Size(223, 20);
 		labelMercuryData.TabIndex = 1;
 		labelMercuryData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMercuryData.ToolTipValues.EnableToolTips = true;
@@ -398,9 +407,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelVenusData.AccessibleRole = AccessibleRole.StaticText;
 		labelVenusData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelVenusData.Dock = DockStyle.Top;
-		labelVenusData.Location = new Point(70, 29);
+		labelVenusData.Location = new Point(61, 20);
+		labelVenusData.Margin = new Padding(0);
 		labelVenusData.Name = "labelVenusData";
-		labelVenusData.Size = new Size(211, 20);
+		labelVenusData.Size = new Size(223, 20);
 		labelVenusData.TabIndex = 3;
 		labelVenusData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelVenusData.ToolTipValues.EnableToolTips = true;
@@ -421,9 +431,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelEarthData.AccessibleRole = AccessibleRole.StaticText;
 		labelEarthData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelEarthData.Dock = DockStyle.Top;
-		labelEarthData.Location = new Point(70, 55);
+		labelEarthData.Location = new Point(61, 40);
+		labelEarthData.Margin = new Padding(0);
 		labelEarthData.Name = "labelEarthData";
-		labelEarthData.Size = new Size(211, 20);
+		labelEarthData.Size = new Size(223, 20);
 		labelEarthData.TabIndex = 5;
 		labelEarthData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelEarthData.ToolTipValues.EnableToolTips = true;
@@ -444,9 +455,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelMarsData.AccessibleRole = AccessibleRole.StaticText;
 		labelMarsData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelMarsData.Dock = DockStyle.Top;
-		labelMarsData.Location = new Point(70, 81);
+		labelMarsData.Location = new Point(61, 60);
+		labelMarsData.Margin = new Padding(0);
 		labelMarsData.Name = "labelMarsData";
-		labelMarsData.Size = new Size(211, 20);
+		labelMarsData.Size = new Size(223, 20);
 		labelMarsData.TabIndex = 7;
 		labelMarsData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMarsData.ToolTipValues.EnableToolTips = true;
@@ -467,9 +479,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelJupiterData.AccessibleRole = AccessibleRole.StaticText;
 		labelJupiterData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelJupiterData.Dock = DockStyle.Top;
-		labelJupiterData.Location = new Point(70, 107);
+		labelJupiterData.Location = new Point(61, 80);
+		labelJupiterData.Margin = new Padding(0);
 		labelJupiterData.Name = "labelJupiterData";
-		labelJupiterData.Size = new Size(211, 20);
+		labelJupiterData.Size = new Size(223, 20);
 		labelJupiterData.TabIndex = 9;
 		labelJupiterData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelJupiterData.ToolTipValues.EnableToolTips = true;
@@ -490,9 +503,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelSaturnData.AccessibleRole = AccessibleRole.StaticText;
 		labelSaturnData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelSaturnData.Dock = DockStyle.Top;
-		labelSaturnData.Location = new Point(70, 133);
+		labelSaturnData.Location = new Point(61, 100);
+		labelSaturnData.Margin = new Padding(0);
 		labelSaturnData.Name = "labelSaturnData";
-		labelSaturnData.Size = new Size(211, 20);
+		labelSaturnData.Size = new Size(223, 20);
 		labelSaturnData.TabIndex = 11;
 		labelSaturnData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelSaturnData.ToolTipValues.EnableToolTips = true;
@@ -513,9 +527,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelUranusData.AccessibleRole = AccessibleRole.StaticText;
 		labelUranusData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelUranusData.Dock = DockStyle.Top;
-		labelUranusData.Location = new Point(70, 159);
+		labelUranusData.Location = new Point(61, 120);
+		labelUranusData.Margin = new Padding(0);
 		labelUranusData.Name = "labelUranusData";
-		labelUranusData.Size = new Size(211, 20);
+		labelUranusData.Size = new Size(223, 20);
 		labelUranusData.TabIndex = 13;
 		labelUranusData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelUranusData.ToolTipValues.EnableToolTips = true;
@@ -536,9 +551,10 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelNeptuneData.AccessibleRole = AccessibleRole.StaticText;
 		labelNeptuneData.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelNeptuneData.Dock = DockStyle.Top;
-		labelNeptuneData.Location = new Point(70, 185);
+		labelNeptuneData.Location = new Point(61, 140);
+		labelNeptuneData.Margin = new Padding(0);
 		labelNeptuneData.Name = "labelNeptuneData";
-		labelNeptuneData.Size = new Size(211, 20);
+		labelNeptuneData.Size = new Size(223, 20);
 		labelNeptuneData.TabIndex = 15;
 		labelNeptuneData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelNeptuneData.ToolTipValues.EnableToolTips = true;
@@ -572,7 +588,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(tableLayoutPanel);
 		toolStripContainer.ContentPanel.Margin = new Padding(4, 3, 4, 3);
-		toolStripContainer.ContentPanel.Size = new Size(284, 214);
+		toolStripContainer.ContentPanel.Size = new Size(284, 164);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -588,7 +604,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(284, 261);
+		toolStripContainer.Size = new Size(284, 211);
 		toolStripContainer.TabIndex = 0;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -603,7 +619,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -615,7 +631,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(284, 22);
@@ -679,7 +695,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.Size = new Size(284, 214);
+		tableLayoutPanel.Size = new Size(284, 164);
 		tableLayoutPanel.TabIndex = 0;
 		tableLayoutPanel.TabStop = true;
 		tableLayoutPanel.Enter += Control_Enter;
@@ -1442,12 +1458,12 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.MouseLeave += Control_Leave;
 		// 
-		// separator1
+		// toolStripSeparator1
 		// 
 		toolStripSeparator1.AccessibleDescription = "Just a separator";
 		toolStripSeparator1.AccessibleName = "Just a separator";
 		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "separator1";
+		toolStripSeparator1.Name = "toolStripSeparator1";
 		toolStripSeparator1.Size = new Size(6, 25);
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
@@ -1486,7 +1502,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// menuItemShowInformationLabel
+		// toolStripMenuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -1495,7 +1511,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -1510,7 +1526,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		AccessibleRole = AccessibleRole.WhiteSpace;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(284, 261);
+		ClientSize = new Size(284, 211);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
