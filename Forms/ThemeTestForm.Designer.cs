@@ -44,14 +44,14 @@ partial class ThemeTestForm
 		components = new System.ComponentModel.Container();
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ThemeTestForm));
 		kryptonManager = new KryptonManager(components);
-		kryptonPanelMain = new KryptonPanel();
+		panelMain = new KryptonPanel();
 		kryptonThemeListBox = new KryptonThemeListBox();
 		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
@@ -59,28 +59,26 @@ partial class ThemeTestForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(kryptonThemeListBox);
-		kryptonPanelMain.Controls.Add(statusStrip);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(212, 399);
-		kryptonPanelMain.TabIndex = 2;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Leave;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Leave;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(kryptonThemeListBox);
+		panelMain.Controls.Add(statusStrip);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(212, 399);
+		panelMain.TabIndex = 2;
+		panelMain.TabStop = true;
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
 		// kryptonThemeListBox
 		// 
@@ -111,7 +109,6 @@ partial class ThemeTestForm
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		statusStrip.Location = new Point(0, 377);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(212, 22);
@@ -176,12 +173,8 @@ partial class ThemeTestForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(212, 399);
-		ControlBox = false;
-		Controls.Add(kryptonPanelMain);
-		FormBorderStyle = FormBorderStyle.Sizable;
+		Controls.Add(panelMain);
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "ThemeTestForm";
 		StartPosition = FormStartPosition.CenterScreen;
 		Text = "ThemeTestForm";
@@ -191,9 +184,9 @@ partial class ThemeTestForm
 		Leave += Control_Enter;
 		MouseEnter += Control_Enter;
 		MouseLeave += Control_Enter;
-		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
-		kryptonPanelMain.PerformLayout();
+		((System.ComponentModel.ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
+		panelMain.PerformLayout();
 		statusStrip.ResumeLayout(false);
 		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
@@ -209,10 +202,11 @@ partial class ThemeTestForm
 	private KryptonManager kryptonManager;
 	
 	/// <summary>Gets or sets the main Krypton panel.</summary>
-	private KryptonPanel kryptonPanelMain;
+	private KryptonPanel panelMain;
 
 	/// <summary>Displays informational status text.</summary>
 	private ToolStripStatusLabel labelInformation;
+
 	/// <summary>Gets or sets the status strip used to display form status information.</summary>
 	private KryptonStatusStrip statusStrip;
 
