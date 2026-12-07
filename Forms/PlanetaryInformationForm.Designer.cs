@@ -1,7 +1,7 @@
 /*
  * File:        PlanetaryInformationForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays orbital and physical properties of the eight planets of the Solar System.
  * Remarks:     This file contains the Windows Forms designer-generated code for the PlanetaryInformationForm. Do not modify this file manually.
  *
@@ -18,7 +18,7 @@ using Krypton.Toolkit;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays orbital and physical properties of the eight planets of the Solar System.</summary>
 /// <remarks>This form provides a ListView with one column per planet and one row per property, plus a status bar for additional information.</remarks>
