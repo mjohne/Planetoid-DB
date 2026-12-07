@@ -1,7 +1,7 @@
 /*
  * File:        PlanetaryInformationForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that displays orbital and physical properties of the eight planets of the Solar System.
  *
  * Author:      Michael Johne
@@ -15,13 +15,12 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that displays orbital and physical properties of the eight planets of the Solar System.</summary>
 /// <remarks>The form provides a <see cref="ListView"/> with one column per planet and one row per property. Column headers can be clicked to toggle ascending/descending sorting, and double-clicking a cell copies its value to the Windows clipboard.</remarks>
