@@ -4,6 +4,9 @@
     <_LastSelectedProfileId>D:\Programming\Visual Studio 2026\Planetoid-DB\Properties\PublishProfiles\FolderProfile_win-x86_standalone.pubxml</_LastSelectedProfileId>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Update="Forms\AcknowledgementsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\AEIDiagram3DForm.AeiPoint.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -40,6 +43,15 @@
     <Compile Update="Forms\CheckDatabaseForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\CitiesForm.CityListEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\CitiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\CitiesForm.StateGroupNode.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\CoordinateTransformationForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -55,7 +67,7 @@
     <Compile Update="Forms\DatabaseInformationForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\DerivedOrbitElementsForm.cs">
+    <Compile Update="Forms\DerivedDataForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\AverageAsteroidForm.cs">
@@ -73,7 +85,16 @@
     <Compile Update="Forms\DistributionsForm.StepOption.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\EphemerisForm.cs">
+    <Compile Update="Forms\EncounterVelocityOfAllMinorPlanetsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\EncounterVelocityOfAllMinorPlanetsForm.TisserandRowResult.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\EncounterVelocityOfOneMinorPlanetForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\EphemeridesForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\ExportDataSheetForm.cs">
@@ -89,6 +110,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FilterForm.OrbitalElementFilter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\GeometricAlbedoAdjustedDiameterForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\LicenseForm.cs">
@@ -178,19 +202,64 @@
     <Compile Update="Forms\PlanetaryInformationForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\PlanetoidDBForm.cs">
+    <Compile Update="Forms\PlanetaryInformationForm.PlanetData.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\PlanetoidDBForm.DatabaseUpdates.cs">
+    <Compile Update="Forms\PlanetoidDbForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\PlanetoidDBForm.Decoders.cs">
+    <Compile Update="Forms\PlanetoidDbForm.DatabaseUpdates.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\PlanetoidDBForm.EventHandlers.cs">
+    <Compile Update="Forms\PlanetoidDbForm.Decoders.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\PlanetoidDBForm.Helpers.cs">
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.BackgroundWorker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.ButtonClick.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Clear.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Click.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.ColumnClick.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.DoubleClick.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.DropDown.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Key.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Mouse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.FileSystemWatcher.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Opening.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.RetrieveVirtualItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.SelectedIndexChanged.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Timer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.Helpers.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\PreloadForm.cs">
@@ -238,6 +307,12 @@
     <Compile Update="Forms\SettingsImportForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\SingleAsteroidForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\SoundTestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\SplashScreenForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -250,7 +325,7 @@
     <Compile Update="Forms\TerminologyForm.TerminologyElement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\TestForm.cs">
+    <Compile Update="Forms\ThemeTestForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\TisserandParameterOfAllMinorPlanetsForm.cs">
