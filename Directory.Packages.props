@@ -11,10 +11,15 @@
     <PackageVersion Include="HarfBuzzSharp.NativeAssets.macOS" Version="15.0.0.100" />
     <PackageVersion Include="HarfBuzzSharp.NativeAssets.Win32" Version="15.0.0.100" />
     <PackageVersion Include="Krypton.Docking" Version="110.26.12.336" />
+    <PackageVersion Include="Krypton.Docking.Nightly" Version="120.26.12.339-alpha" />
     <PackageVersion Include="Krypton.Navigator" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Navigator.Nightly" Version="120.26.12.339-alpha" />
     <PackageVersion Include="Krypton.Ribbon" Version="110.26.12.336" />
+    <PackageVersion Include="Krypton.Ribbon.Nightly" Version="120.26.12.339-alpha" />
     <PackageVersion Include="Krypton.Standard.Toolkit" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Standard.Toolkit.Nightly" Version="120.26.12.339-alpha" />
     <PackageVersion Include="Krypton.Toolkit" Version="110.26.11.334" />
+    <PackageVersion Include="Krypton.Toolkit.Nightly" Version="120.26.12.339-alpha" />
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.AdvancedDataGridView" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.BottomSheet" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Buttons" Version="110.26.11.334" />
@@ -80,6 +85,7 @@
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.VirtualTreeColumnView" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Wizard" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Workspace" Version="110.26.12.336" />
+    <PackageVersion Include="Krypton.Workspace.Nightly" Version="120.26.12.339-alpha" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="NLog" Version="6.2.2" />
@@ -98,7 +104,7 @@
     <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.159.0" />
     <PackageVersion Include="SkiaSharp.Views.Desktop.Common" Version="4.159.0" />
     <PackageVersion Include="SkiaSharp.Views.WindowsForms" Version="4.159.0" />
-    <PackageVersion Include="System.Data.SQLite" Version="2.0.4" />
+    <PackageVersion Include="System.Data.SQLite" Version="2.0.5" />
     <PackageVersion Include="System.Management" Version="11.0.0" />
     <PackageVersion Include="System.Speech" Version="11.0.0" />
     <PackageVersion Include="Unofficial.Cyotek.Windows.Forms.NET" Version="2.0.2" />
