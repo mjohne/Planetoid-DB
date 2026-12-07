@@ -13,6 +13,8 @@
  * See LICENSE file in the project root for license information.
  */
 
+using Krypton.Toolkit;
+
 using NLog;
 
 using Planetoid_DB.Helpers;
@@ -23,7 +25,7 @@ using System.Globalization;
 namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that displays orbital and physical properties of the eight planets of the Solar System.</summary>
-/// <remarks>The form provides a <see cref="ListView"/> with one column per planet and one row per property. Column headers can be clicked to toggle ascending/descending sorting, and double-clicking a cell copies its value to the Windows clipboard.</remarks>
+/// <remarks>The form provides a <see cref="KryptonListView"/> with one column per planet and one row per property. Column headers can be clicked to toggle ascending/descending sorting, and double-clicking a cell copies its value to the Windows clipboard.</remarks>
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class PlanetaryInformationForm : BaseKryptonForm
 {
@@ -31,7 +33,7 @@ internal partial class PlanetaryInformationForm : BaseKryptonForm
 
 	/// <summary>Gets the ListView control used for export operations.</summary>
 	/// <remarks>Overrides the base export source to use this form's planetary information list.</remarks>
-	protected override ListView? ExportListView => listView;
+	protected override KryptonListView? ExportKryptonListView => listView;
 
 	/// <summary>Gets the title used for exported data.</summary>
 	/// <remarks>Overrides the base export title for this form's content.</remarks>
