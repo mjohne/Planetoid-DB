@@ -1071,195 +1071,261 @@ partial class PlanetaryInformationForm
 	#endregion
 
 	/// <summary>Gets or sets the column header used to display the property name.</summary>
+	/// <remarks>This field is used to represent the column header for the property name in the list view.</remarks>
 	private ColumnHeader columnHeaderProperty;
-	
+
 	/// <summary>Represents the column header for Mercury.</summary>
+	/// <remarks>This field is used to represent the column header for Mercury in the list view.</remarks>
 	private ColumnHeader columnHeaderMercury;
 	
 	/// <summary>Represents the column header for Venus.</summary>
+	/// <remarks>This field is used to represent the column header for Venus in the list view.</remarks>
 	private ColumnHeader columnHeaderVenus;
 	
 	/// <summary>Represents the column header for Earth.</summary>
+	/// <remarks>This field is used to represent the column header for Earth in the list view.</remarks>
 	private ColumnHeader columnHeaderEarth;
 
 	/// <summary>Represents the column header for Mars.</summary>
+	/// <remarks>This field is used to represent the column header for Mars in the list view.</remarks>
 	private ColumnHeader columnHeaderMars;
 	
 	/// <summary>Column header for the Jupiter planetary information.</summary>
+	/// <remarks>This field is used to represent the column header for Jupiter in the list view.</remarks>
 	private ColumnHeader columnHeaderJupiter;
 
 	/// <summary>Gets or sets the column header for Saturn.</summary>
+	/// <remarks>This field is used to represent the column header for Saturn in the list view.</remarks>
 	private ColumnHeader columnHeaderSaturn;
 
 	/// <summary>Gets or sets the column header for Uranus.</summary>
+	/// <remarks>This field is used to represent the column header for Uranus in the list view.</remarks>
 	private ColumnHeader columnHeaderUranus;
 
 	/// <summary>Gets or sets the column header for Neptun.</summary>
+	/// <remarks>This field is used to represent the column header for Neptun in the list view.</remarks>
 	private ColumnHeader columnHeaderNeptune;
 
 	/// <summary>Gets or sets the context menu for saving the file.</summary>
+	/// <remarks>This field is used to represent the context menu that provides options for saving the list in various formats.</remarks>
 	private ContextMenuStrip contextMenuSaveToFile;
 
 	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 
 	/// <summary>The context menu for copying planet column values to the clipboard.</summary>
+	/// <remarks>This field is used to represent the context menu that provides options for copying planetary column values to the clipboard.</remarks>
 	private ContextMenuStrip contextMenuCopyToClipboardPlanetColumns;
 
 	/// <summary>Displays copy actions for planetary information.</summary>
+	/// <remarks>This field is used to represent the context menu that provides options for copying specific planetary information values to the clipboard.</remarks>
 	private ContextMenuStrip contextMenuCopyToClipboardSpecificValue;
+
 	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
 	private KryptonManager kryptonManager;
 
 	/// <summary>Represents the main panel of the form.</summary>
+	/// <remarks>This field is used to represent the main panel that contains the list view and other controls.</remarks>
 	private KryptonPanel panelMain;
 
 	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
 	private KryptonStatusStrip statusStrip;
 
 	/// <summary>The main Krypton tool strip.</summary>
+	/// <remarks>This field is used to represent the main tool strip that contains buttons and drop-downs for various actions.</remarks>
 	private KryptonToolStrip toolStripMain;
 
 	/// <summary>Gets or sets the list view used to display the data.</summary>
+	/// <remarks>This field is used to represent the list view that displays the planetary information.</remarks>
 	private ListView listView;
 
 	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
+	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
 	private ToolStripContainer toolStripContainer;
 
 	/// <summary>The drop-down button for saving lists in the toolbar.</summary>
+	/// <remarks>This field is used to represent the drop-down button that provides options for saving the list in various formats.</remarks>
 	private ToolStripDropDownButton dropDownButtonSaveList;
 
 	/// <summary>The drop-down button that provides copy-to-clipboard actions.</summary>
+	/// <remarks>This field is used to represent the drop-down button that provides options for copying planetary information to the clipboard.</remarks>
 	private ToolStripDropDownButton dropDownButtonCopyToClipboard;
 
 	/// <summary>Represents the menu item used to access text-file options.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to text files.</remarks>
 	private ToolStripMenuItem menuItemTextFiles;
 
 	/// <summary>Gets or sets the menu item used to save data in text format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in text format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsText;
 
 	/// <summary>Gets or sets the menu item used to save data in LaTeX format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in LaTeX format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsLatex;
 
 	/// <summary>Gets or sets the menu item used to save data in Markdown format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Markdown format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsMarkdown;
 
 	/// <summary>Gets or sets the menu item used to save data in Ascii format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Ascii format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsAsciiDoc;
 
 	/// <summary>Gets or sets the menu item used to save data in ReStructuredText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ReStructuredText format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsReStructuredText;
 
 	/// <summary>Gets or sets the menu item used to save data in Textile format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Textile format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsTextile;
 
 	/// <summary>Gets or sets the menu item for writer documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to writer documents.</remarks>
 	private ToolStripMenuItem menuItemWriterDocuments;
 
 	/// <summary>Gets or sets the menu item used to save data in Word format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Word format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsWord;
 	/// <summary>Gets or sets the menu item used to save data in OpenDocumentText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentText format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsOdt;
 
 	/// <summary>Gets or sets the menu item used to save data in RichTextFormat format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in RichTextFormat format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsRtf;
 
 	/// <summary>Gets or sets the menu item used to save data in Abiword format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Abiword format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsAbiword;
 
 	/// <summary>Gets or sets the menu item used to save data in WPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in WPS format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsWps;
 
 	/// <summary>The menu item for spreadsheet document actions.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to spreadsheet documents.</remarks>
 	private ToolStripMenuItem menuItemSpreadsheetDocuments;
 
 	/// <summary>Gets or sets the menu item used to save data in Excel format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Excel format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsExcel;
 
 	/// <summary>Gets or sets the menu item used to save data in OpenDocumentSpreadsheet format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentSpreadsheet format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsOds;
 
 	/// <summary>Gets or sets the menu item used to save data in CommaSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CommaSeparatedValue format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsCsv;
 
 	/// <summary>Gets or sets the menu item used to save data in TabSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in TabSeparatedValue format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsTsv;
 
 	/// <summary>Gets or sets the menu item used to save data in PipeSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PipeSeparatedValue format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsPsv;
 
 	/// <summary>Gets or sets the menu item used to save data in ET format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ET format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsEt;
 
 	/// <summary>Provides the menu item used to access XML documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to XML documents.</remarks>
 	private ToolStripMenuItem menuItemXmlDocuments;
 
 	/// <summary>Gets or sets the menu item used to save data in HTML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in HTML format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsHtml;
 
 	/// <summary>Gets or sets the menu item used to save data in XML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XML format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsXml;
 
 	/// <summary>Gets or sets the menu item used to save data in DocBook format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in DocBook format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsDocBook;
 
 	/// <summary>Gets or sets the menu item that provides access to configuration file operations.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to configuration files.</remarks>
 	private ToolStripMenuItem menuItemConfigurationFiles;
 
 	/// <summary>Gets or sets the menu item used to save data in JSON format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in JSON format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsJson;
 
 	/// <summary>Gets or sets the menu item used to save data in Yaml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Yaml format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsYaml;
 
 	/// <summary>Gets or sets the menu item used to save data in Toml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Toml format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsToml;
 
 	/// <summary>Gets or sets the menu item used to access database script commands.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access database script commands.</remarks>
 	private ToolStripMenuItem menuItemDatabaseScripts;
 
 	/// <summary>Gets or sets the menu item used to save data in SQL format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQL format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsSql;
 
 	/// <summary>Gets or sets the menu item used to save data in SQLite format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQLite format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsSqlite;
 
 	/// <summary>Represents the menu item for portable documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to portable documents.</remarks>
 	private ToolStripMenuItem menuItemPortableDocuments;
 
 	/// <summary>Gets or sets the menu item used to save data in PDF format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PDF format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsPdf;
 
 	/// <summary>Gets or sets the menu item used to save data in PostScript format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PostScript format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsPostScript;
 
 	/// <summary>Gets or sets the menu item used to save data in Epub format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Epub format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsEpub;
 
 	/// <summary>Gets or sets the menu item used to save data in Mobi format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Mobi format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsMobi;
 
 	/// <summary>Gets or sets the menu item used to save data in XPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XPS format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsXps;
 
 	/// <summary>Gets or sets the menu item used to save data in FictionBook2 format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in FictionBook2 format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsFictionBook2;
 
 	/// <summary>Gets or sets the menu item used to save data in CHM format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CHM format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsChm;
 
 	/// <summary>Gets or sets the menu item used to save data in Typst format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Typst format.</remarks>
 	private ToolStripMenuItem menuItemSaveAsTypst;
 
 	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
 	private ToolStripMenuItem menuItemShowInformationLabel;
 
 	/// <summary>The menu item used to copy planetary column values to the clipboard.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to copy the values from the planetary columns to the clipboard.</remarks>
 	private ToolStripMenuItem menuItemCopyToClipboardPlanetColums;
 	
 	/// <summary>A menu item that copies specific values to the clipboard.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to copy specific values to the clipboard.</remarks>
 	private ToolStripMenuItem menuItemCopyToClipboardSpecificValues;
 
 	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
 	private ToolStripStatusLabel labelInformation;
 }
