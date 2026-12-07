@@ -49,7 +49,7 @@ partial class PlanetaryInformationForm
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(PlanetaryInformationForm));
 		panelMain = new KryptonPanel();
-		listView = new ListView();
+		listView = new KryptonListView();
 		columnHeaderProperty = new ColumnHeader();
 		columnHeaderMercury = new ColumnHeader();
 		columnHeaderVenus = new ColumnHeader();
@@ -156,12 +156,14 @@ partial class PlanetaryInformationForm
 		listView.Dock = DockStyle.Fill;
 		listView.FullRowSelect = true;
 		listView.GridLines = true;
+		listView.HideSelection = false;
 		listView.Location = new Point(0, 0);
+		listView.MultiSelect = false;
 		listView.Name = "listView";
 		listView.ShowItemToolTips = true;
 		listView.Size = new Size(1000, 553);
 		listView.TabIndex = 0;
-		listView.UseCompatibleStateImageBehavior = false;
+		listView.UseKryptonScrollbars = true;
 		listView.View = View.Details;
 		listView.ColumnClick += ListView_ColumnClick;
 		listView.Enter += Control_Enter;
@@ -1138,7 +1140,7 @@ partial class PlanetaryInformationForm
 
 	/// <summary>Gets or sets the list view used to display the data.</summary>
 	/// <remarks>This field is used to represent the list view that displays the planetary information.</remarks>
-	private ListView listView;
+	private KryptonListView listView;
 
 	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
 	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
