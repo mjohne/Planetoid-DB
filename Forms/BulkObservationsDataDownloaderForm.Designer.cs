@@ -1,7 +1,7 @@
 /*
  * File:        BulkObservationsDataDownloaderForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form for bulk downloading observations data files for a range of minor planets.
  * Remarks:     This file contains the Windows Forms designer-generated code for the BulkObservationsDataDownloaderForm. Do not modify this file manually.
  *
@@ -21,7 +21,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form for bulk downloading observations data files for a range of minor planets.</summary>
 /// <remarks>The form provides controls for specifying the range (minimum/maximum planetoid index), starting, pausing and cancelling the download, and monitoring progress, file counts, file sizes, timing, and download errors.</remarks>

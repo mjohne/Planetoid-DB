@@ -1,7 +1,7 @@
 /*
  * File:        ObservationsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays the observation records for a minor planet retrieved from the Minor Planet Center website.
  * Remarks:     This file contains the Windows Forms designer-generated code for the ObservationsForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays the observation records for a minor planet retrieved from the Minor Planet Center website.</summary>
 /// <remarks>This form provides a ListView with 8 columns showing the parsed observation data and a status bar for additional information.</remarks>

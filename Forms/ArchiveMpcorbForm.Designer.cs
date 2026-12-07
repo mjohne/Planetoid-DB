@@ -1,7 +1,7 @@
 /*
  * File:        ArchiveMpcorbForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that enables users to archive the MPCORB.DAT file by specifying source and target paths, selecting compression formats and methods, and monitoring progress.
  * Remarks:     This file contains the Windows Forms designer-generated code for the ArchiveMpcorbForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that enables users to archive the MPCORB.DAT file by specifying source and target paths, selecting compression formats and methods, and monitoring progress.</summary>
 /// <remarks>The form provides a user interface for browsing file paths, choosing between multiple compression formats (Zip, GZip, Brotli), and selecting compression methods (Optimal, Fastest, No compression, Smallest size). Progress and status information are displayed during the archiving process. This form is intended to be used as a modal dialog within a parent application.</remarks>

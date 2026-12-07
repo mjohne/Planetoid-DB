@@ -1,7 +1,7 @@
 /*
  * File:        MoidsOfAllMinorPlanetsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that displays the Minimum Orbit Intersection Distance (MOID) of all minor planets relative to each of the eight solar system planets.
  * Remarks:     This file contains the Windows Forms designer-generated code for the MoidsOfAllMinorPlanetsForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that displays the Minimum Orbit Intersection Distance (MOID) of all minor planets relative to each of the eight solar system planets.</summary>
 /// <remarks>This form iterates over all planetoids in the database and computes their MOIDs with respect to all eight planets. Results are presented in a ListView where each row corresponds to one planetoid and the eight MOID columns correspond to Mercury through Neptune. The user can start and cancel the calculation at any time and track progress via the integrated progress bar.</remarks>

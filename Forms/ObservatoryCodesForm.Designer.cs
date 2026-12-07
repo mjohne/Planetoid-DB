@@ -1,7 +1,7 @@
 /*
  * File:        ObservatoryCodesForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays the list of observatory codes and their corresponding locations.
  * Remarks:     This file contains the Windows Forms designer-generated code for the ObservatoryCodesForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays the list of observatory codes and their corresponding locations.</summary>
 /// <remarks>This form provides a ListView with 8 columns showing observatory codes and location data, plus a status bar for additional information.</remarks>
@@ -1108,6 +1108,7 @@ partial class ObservatoryCodesForm
 
 	/// <summary>Gets or sets the menu item used to save data in Word format.</summary>
 	private ToolStripMenuItem menuItemSaveAsWord;
+
 	/// <summary>Gets or sets the menu item used to save data in OpenDocumentText format.</summary>
 	private ToolStripMenuItem menuItemSaveAsOdt;
 
@@ -1132,6 +1133,7 @@ partial class ObservatoryCodesForm
 	/// <summary>Gets or sets the menu item used to save data in CommaSeparatedValue format.</summary>
 	
 	private ToolStripMenuItem menuItemSaveAsCsv;
+
 	/// <summary>Gets or sets the menu item used to save data in TabSeparatedValue format.</summary>
 	private ToolStripMenuItem menuItemSaveAsTsv;
 

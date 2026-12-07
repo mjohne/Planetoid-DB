@@ -1,7 +1,7 @@
 ﻿/*
  * File:        ListReadableDesignationsForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form to list readable designations from the planetoids database.
  *
  * Author:      Michael Johne
@@ -15,12 +15,11 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form to list readable designations from the planetoids database.</summary>
 /// <remarks>This form is used to display a list of all readable designations from the planetoids database.</remarks>

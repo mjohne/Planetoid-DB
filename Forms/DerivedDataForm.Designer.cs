@@ -1,7 +1,7 @@
 ﻿/*
  * File:        DerivedDataForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that provides a user interface for calculating and displaying derived orbital elements and related parameters.
  * Remarks:     This file contains the Windows Forms designer-generated code for the DerivedDataForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that provides a user interface for calculating and displaying derived orbital elements and related parameters.</summary>
 /// <remarks>This form enables users to view, copy, and explore various orbital parameters such as axes, eccentricity, anomalies, distances, and gravitational constants. It is designed for use within the Planetoid-DB application and supports accessibility features, context menus for terminology lookup, and clipboard operations for orbital data. The form is not intended to be modified directly; use the Windows Forms designer for layout changes.</remarks>

@@ -1,7 +1,7 @@
 /*
  * File:        OrbitalResonancesOfAllMinorPlanetsForm.ResonanceResult.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for finding orbital resonances of all minor planets relative to the 8 known solar system planets.
  *
  * Author:      Michael Johne
@@ -17,7 +17,7 @@ using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the form for calculating and displaying orbital resonances of all minor planets relative to the 8 known solar system planets.</summary>
 /// <remarks>This class contains the logic for computing and displaying the orbital resonances of minor planets in relation to the major planets.</remarks>

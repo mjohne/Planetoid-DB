@@ -1,7 +1,7 @@
 ﻿/*
  * File:        CheckDatabaseForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Database Data Verification Form.
  * Remarks:     This file contains the Windows Forms designer-generated code for the CheckDatabaseForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Database Data Verification Form.</summary>
 /// <remarks>This form is used to verify the integrity of database data files (e.g. ASTORB.DAT or MPCORB.DAT).</remarks>
@@ -39,7 +39,7 @@ partial class CheckDatabaseForm
 		{
 			components.Dispose();
 		}
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code
@@ -114,10 +114,10 @@ partial class CheckDatabaseForm
 		toolStripIcons = new ToolStrip();
 		toolStripDropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		contextMenuFullCopyToClipboard = new ContextMenuStrip(components);
-		menuitemCopyToClipboardDatabaseLocalModifiedDate = new ToolStripMenuItem();
-		menuitemCopyToClipboardDatabaseLocalContentLength = new ToolStripMenuItem();
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate = new ToolStripMenuItem();
-		menuitemCopyToClipboardDatabaseOnlineContentLength = new ToolStripMenuItem();
+		menuItemCopyToClipboardDatabaseLocalModifiedDate = new ToolStripMenuItem();
+		menuItemCopyToClipboardDatabaseLocalContentLength = new ToolStripMenuItem();
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate = new ToolStripMenuItem();
+		menuItemCopyToClipboardDatabaseOnlineContentLength = new ToolStripMenuItem();
 		kryptonManager = new KryptonManager(components);
 		contextMenuCopyToClipboard.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
@@ -1150,7 +1150,7 @@ partial class CheckDatabaseForm
 		contextMenuFullCopyToClipboard.AccessibleName = "Context menu for copying database information to the clipboard";
 		contextMenuFullCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuFullCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuitemCopyToClipboardDatabaseLocalModifiedDate, menuitemCopyToClipboardDatabaseLocalContentLength, menuitemCopyToClipboardDatabaseOnlineModifiedDate, menuitemCopyToClipboardDatabaseOnlineContentLength });
+		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardDatabaseLocalModifiedDate, menuItemCopyToClipboardDatabaseLocalContentLength, menuItemCopyToClipboardDatabaseOnlineModifiedDate, menuItemCopyToClipboardDatabaseOnlineContentLength });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying database information to the clipboard";
 		contextMenuFullCopyToClipboard.OwnerItem = toolStripDropDownButtonCopyToClipboard;
 		contextMenuFullCopyToClipboard.Size = new Size(240, 92);
@@ -1158,61 +1158,61 @@ partial class CheckDatabaseForm
 		contextMenuFullCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuFullCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardDatabaseLocalModifiedDate
+		// menuItemCopyToClipboardDatabaseLocalModifiedDate
 		// 
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.AccessibleDescription = "Copies to clipboard: Database local modified date";
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.AccessibleName = "Copy to clipboard: Database local modified date";
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.AutoToolTip = true;
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.Image = (Image)resources.GetObject("menuitemCopyToClipboardDatabaseLocalModifiedDate.Image");
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.Name = "menuitemCopyToClipboardDatabaseLocalModifiedDate";
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.Size = new Size(239, 22);
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.Text = "Database local modified date";
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.Click += MenuItemCopyToClipboardDatabaseLocalModifiedDate_Click;
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardDatabaseLocalModifiedDate.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.AccessibleDescription = "Copies to clipboard: Database local modified date";
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.AccessibleName = "Copy to clipboard: Database local modified date";
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseLocalModifiedDate.Image");
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Name = "menuItemCopyToClipboardDatabaseLocalModifiedDate";
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Size = new Size(239, 22);
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Text = "Database local modified date";
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Click += MenuItemCopyToClipboardDatabaseLocalModifiedDate_Click;
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardDatabaseLocalContentLength
+		// menuItemCopyToClipboardDatabaseLocalContentLength
 		// 
-		menuitemCopyToClipboardDatabaseLocalContentLength.AccessibleDescription = "Copies to clipboard: Database local content length";
-		menuitemCopyToClipboardDatabaseLocalContentLength.AccessibleName = "Copy to clipboard: Database local content length";
-		menuitemCopyToClipboardDatabaseLocalContentLength.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardDatabaseLocalContentLength.AutoToolTip = true;
-		menuitemCopyToClipboardDatabaseLocalContentLength.Image = (Image)resources.GetObject("menuitemCopyToClipboardDatabaseLocalContentLength.Image");
-		menuitemCopyToClipboardDatabaseLocalContentLength.Name = "menuitemCopyToClipboardDatabaseLocalContentLength";
-		menuitemCopyToClipboardDatabaseLocalContentLength.Size = new Size(239, 22);
-		menuitemCopyToClipboardDatabaseLocalContentLength.Text = "Database local content length";
-		menuitemCopyToClipboardDatabaseLocalContentLength.Click += MenuItemCopyToClipboardDatabaseLocalContentLength_Click;
-		menuitemCopyToClipboardDatabaseLocalContentLength.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardDatabaseLocalContentLength.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardDatabaseLocalContentLength.AccessibleDescription = "Copies to clipboard: Database local content length";
+		menuItemCopyToClipboardDatabaseLocalContentLength.AccessibleName = "Copy to clipboard: Database local content length";
+		menuItemCopyToClipboardDatabaseLocalContentLength.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardDatabaseLocalContentLength.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseLocalContentLength.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseLocalContentLength.Image");
+		menuItemCopyToClipboardDatabaseLocalContentLength.Name = "menuItemCopyToClipboardDatabaseLocalContentLength";
+		menuItemCopyToClipboardDatabaseLocalContentLength.Size = new Size(239, 22);
+		menuItemCopyToClipboardDatabaseLocalContentLength.Text = "Database local content length";
+		menuItemCopyToClipboardDatabaseLocalContentLength.Click += MenuItemCopyToClipboardDatabaseLocalContentLength_Click;
+		menuItemCopyToClipboardDatabaseLocalContentLength.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardDatabaseLocalContentLength.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardDatabaseOnlineModifiedDate
+		// menuItemCopyToClipboardDatabaseOnlineModifiedDate
 		// 
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleDescription = "Copies to clipboard: Database online modified date";
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleName = "Copy to clipboard: Database online modified date";
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.AutoToolTip = true;
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.Image = (Image)resources.GetObject("menuitemCopyToClipboardDatabaseOnlineModifiedDate.Image");
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.Name = "menuitemCopyToClipboardDatabaseOnlineModifiedDate";
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.Size = new Size(239, 22);
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.Text = "Database online modified date";
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.Click += MenuItemCopyToClipboardDatabaseOnlineModifiedDate_Click;
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardDatabaseOnlineModifiedDate.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleDescription = "Copies to clipboard: Database online modified date";
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleName = "Copy to clipboard: Database online modified date";
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseOnlineModifiedDate.Image");
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Name = "menuItemCopyToClipboardDatabaseOnlineModifiedDate";
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Size = new Size(239, 22);
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Text = "Database online modified date";
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Click += MenuItemCopyToClipboardDatabaseOnlineModifiedDate_Click;
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardDatabaseOnlineContentLength
+		// menuItemCopyToClipboardDatabaseOnlineContentLength
 		// 
-		menuitemCopyToClipboardDatabaseOnlineContentLength.AccessibleDescription = "Copies to clipboard: Database online content length";
-		menuitemCopyToClipboardDatabaseOnlineContentLength.AccessibleName = "Copy to clipboard: Database online content length";
-		menuitemCopyToClipboardDatabaseOnlineContentLength.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardDatabaseOnlineContentLength.AutoToolTip = true;
-		menuitemCopyToClipboardDatabaseOnlineContentLength.Image = (Image)resources.GetObject("menuitemCopyToClipboardDatabaseOnlineContentLength.Image");
-		menuitemCopyToClipboardDatabaseOnlineContentLength.Name = "menuitemCopyToClipboardDatabaseOnlineContentLength";
-		menuitemCopyToClipboardDatabaseOnlineContentLength.Size = new Size(239, 22);
-		menuitemCopyToClipboardDatabaseOnlineContentLength.Text = "Database online content length";
-		menuitemCopyToClipboardDatabaseOnlineContentLength.Click += MenuItemCopyToClipboardDatabaseOnlineContentLength_Click;
-		menuitemCopyToClipboardDatabaseOnlineContentLength.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardDatabaseOnlineContentLength.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardDatabaseOnlineContentLength.AccessibleDescription = "Copies to clipboard: Database online content length";
+		menuItemCopyToClipboardDatabaseOnlineContentLength.AccessibleName = "Copy to clipboard: Database online content length";
+		menuItemCopyToClipboardDatabaseOnlineContentLength.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardDatabaseOnlineContentLength.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseOnlineContentLength.Image");
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Name = "menuItemCopyToClipboardDatabaseOnlineContentLength";
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Size = new Size(239, 22);
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Text = "Database online content length";
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Click += MenuItemCopyToClipboardDatabaseOnlineContentLength_Click;
+		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -1318,10 +1318,10 @@ partial class CheckDatabaseForm
 	private ToolStripMenuItem toolStripMenuItemSaveAsFictionBook2;
 	private ToolStripMenuItem toolStripMenuItemSaveAsChm;
 	private ContextMenuStrip contextMenuFullCopyToClipboard;
-	private ToolStripMenuItem menuitemCopyToClipboardDatabaseLocalModifiedDate;
-	private ToolStripMenuItem menuitemCopyToClipboardDatabaseLocalContentLength;
-	private ToolStripMenuItem menuitemCopyToClipboardDatabaseOnlineModifiedDate;
-	private ToolStripMenuItem menuitemCopyToClipboardDatabaseOnlineContentLength;
+	private ToolStripMenuItem menuItemCopyToClipboardDatabaseLocalModifiedDate;
+	private ToolStripMenuItem menuItemCopyToClipboardDatabaseLocalContentLength;
+	private ToolStripMenuItem menuItemCopyToClipboardDatabaseOnlineModifiedDate;
+	private ToolStripMenuItem menuItemCopyToClipboardDatabaseOnlineContentLength;
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
 }

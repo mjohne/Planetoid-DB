@@ -1,7 +1,7 @@
 /*
  * File:        LogViewerForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: A form that displays all NLog log events captured during the current application session.
  *
  * Author:      Michael Johne
@@ -17,13 +17,12 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>A form that displays all NLog log events captured during the current application session.</summary>
 /// <remarks>The form loads all stored log events from <see cref="LogEventStore"/> asynchronously when it opens. The <see cref="ListView"/> operates in virtual mode for performance. Users can delete selected entries or clear all entries via toolbar buttons.</remarks>

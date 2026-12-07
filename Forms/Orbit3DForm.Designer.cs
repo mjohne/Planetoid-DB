@@ -1,7 +1,7 @@
 /*
  * File:        Orbit3DForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Provides the designer-generated user interface for the 3D orbital visualization form.
  * Remarks:     This file contains the Windows Forms designer-generated code for the Orbit3DForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Provides the designer-generated user interface for the 3D orbital visualization form.</summary>
 /// <remarks>The form contains a <see cref="System.Windows.Forms.Panel"/> that hosts the OpenGL rendering surface and a <see cref="KryptonStatusStrip"/> with an informational status label below.</remarks>

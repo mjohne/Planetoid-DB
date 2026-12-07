@@ -1,7 +1,7 @@
 /*
  * File:        AsteroidFamiliesForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that provides a user interface for detecting, displaying, and managing asteroid families and their members within the Planetoid-DB application.
  * Remarks:     This file contains the Windows Forms designer-generated code for the AsteroidFamiliesForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Forms;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that provides a user interface for detecting, displaying, and managing asteroid families and their members within the Planetoid-DB application.</summary>
 /// <remarks>AsteroidFamiliesForm enables users to view asteroid families in a hierarchical tree, examine detailed member lists, perform searches, and adjust tolerance values for orbital parameters. The form includes controls for saving family lists, monitoring search progress, and customizing detection criteria. It is designed for interactive exploration and management of asteroid family data, supporting both expert and general users. The form is not intended for use in multi-threaded scenarios and should be accessed only from the UI thread.</remarks>
@@ -44,7 +44,7 @@ partial class AsteroidFamiliesForm
 			components?.Dispose();
 		}
 
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	/// <summary>Initializes all user interface components of the AsteroidFamiliesForm, configuring controls, layout, and properties required for the form to function correctly.</summary>

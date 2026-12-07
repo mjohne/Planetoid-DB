@@ -1,7 +1,7 @@
 /*
  * File:        OrbitalResonancesOfAllMinorPlanetsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that displays orbital resonances of all minor planets relative to the eight solar system planets.
  * Remarks:     This file contains the Windows Forms designer-generated code for the OrbitalResonancesOfAllMinorPlanetsForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that displays orbital resonances of all minor planets relative to the eight solar system planets.</summary>
 /// <remarks>This form allows users to select which planets to include in the resonance search and provides a progress indicator during the search process. Results are presented in a list view, and users can copy information to the clipboard via a context menu. The form is designed for modal display and does not appear in the taskbar.</remarks>
@@ -44,7 +44,7 @@ partial class OrbitalResonancesOfAllMinorPlanetsForm
 			components?.Dispose();
 		}
 
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code

@@ -1,6 +1,6 @@
 /*
  * File:        ObservatoryCodesForm.cs
- * Project:     Planetoid-DB
+ * Project:     Planetoid-DB.Forms
  * Namespace:   Planetoid_DB
  * Description: Represents a form that displays the list of MPC observatory codes and their corresponding locations.
  *
@@ -17,7 +17,6 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
@@ -25,7 +24,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Net.NetworkInformation;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that displays the list of MPC observatory codes and their corresponding locations.</summary>
 /// <remarks>This form provides an eight-column ListView with observatory codes and location data. All data is built-in and does not require an internet connection.</remarks>

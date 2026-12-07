@@ -1,7 +1,7 @@
 /*
  * File:        DatabaseDifferencesForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Provides a form for comparing two MPCORB.DAT files and viewing their differences.
  * Remarks:     This file contains the Windows Forms designer-generated code for the DatabaseDifferencesForm. Do not modify this file manually.
  *
@@ -16,11 +16,9 @@
 
 using Krypton.Toolkit;
 
-using Planetoid_DB.Forms;	
-
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Provides a form for comparing two MPCORB.DAT files and viewing their differences.</summary>
 /// <remarks>Displays comparison results and supports exporting the difference list in various formats.</remarks>
@@ -49,7 +47,7 @@ partial class DatabaseDifferencesForm
 		{
 			components.Dispose();
 		}
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	/// <summary>Initializes the components of the form.</summary>

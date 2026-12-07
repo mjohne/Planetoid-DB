@@ -1765,6 +1765,7 @@ partial class EphemeridesForm
 
 	/// <summary>Gets or sets the menu item used to save data in Word format.</summary>
 	private ToolStripMenuItem menuItemSaveAsWord;
+
 	/// <summary>Gets or sets the menu item used to save data in OpenDocumentText format.</summary>
 	private ToolStripMenuItem menuItemSaveAsOdt;
 

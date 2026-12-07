@@ -1,7 +1,7 @@
 ﻿/*
  * File:        ExportDataSheetForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for exporting data sheets with various formats.
  *
  * Author:      Michael Johne
@@ -18,12 +18,11 @@ using Krypton.Toolkit;
 using NLog;
 
 using Planetoid_DB.Export;
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form for exporting data sheets with various formats.</summary>
 /// <remarks>This form allows users to select orbital elements and export them in different formats.</remarks>

@@ -111,14 +111,14 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		toolStripIcons = new ToolStrip();
 		toolStripDropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		contextMenuFullCopyToClipboard = new ContextMenuStrip(components);
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury = new ToolStripMenuItem();
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus = new ToolStripMenuItem();
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth = new ToolStripMenuItem();
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars = new ToolStripMenuItem();
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter = new ToolStripMenuItem();
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn = new ToolStripMenuItem();
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus = new ToolStripMenuItem();
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus = new ToolStripMenuItem();
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune = new ToolStripMenuItem();
 		toolStripSeparator1 = new ToolStripSeparator();
 		toolStripButtonInfo = new ToolStripButton();
 		kryptonManager = new Krypton.Toolkit.KryptonManager(components);
@@ -1359,7 +1359,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		contextMenuFullCopyToClipboard.AccessibleName = "Context menu for copying Tisserand parameters to the clipboard";
 		contextMenuFullCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuFullCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuitemCopyToClipboardEncounterVelocityRelativeToMercury, menuitemCopyToClipboardEncounterVelocityRelativeToVenus, menuitemCopyToClipboardEncounterVelocityRelativeToEarth, menuitemCopyToClipboardEncounterVelocityRelativeToMars, menuitemCopyToClipboardEncounterVelocityRelativeToJupiter, menuitemCopyToClipboardEncounterVelocityRelativeToSaturn, menuitemCopyToClipboardEncounterVelocityRelativeToUranus, menuitemCopyToClipboardEncounterVelocityRelativeToNeptune });
+		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardEncounterVelocityRelativeToMercury, menuItemCopyToClipboardEncounterVelocityRelativeToVenus, menuItemCopyToClipboardEncounterVelocityRelativeToEarth, menuItemCopyToClipboardEncounterVelocityRelativeToMars, menuItemCopyToClipboardEncounterVelocityRelativeToJupiter, menuItemCopyToClipboardEncounterVelocityRelativeToSaturn, menuItemCopyToClipboardEncounterVelocityRelativeToUranus, menuItemCopyToClipboardEncounterVelocityRelativeToNeptune });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying Tisserand parameters to the clipboard";
 		contextMenuFullCopyToClipboard.OwnerItem = toolStripDropDownButtonCopyToClipboard;
 		contextMenuFullCopyToClipboard.Size = new Size(121, 180);
@@ -1367,117 +1367,117 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		contextMenuFullCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuFullCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToMercury
+		// menuItemCopyToClipboardEncounterVelocityRelativeToMercury
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Mercury";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleName = "Copy to clipboard: Encounter velocity relative to Mercury";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToMercury.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToMercury";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.Text = "&Mercury";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToMercury_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMercury.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Mercury";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleName = "Copy to clipboard: Encounter velocity relative to Mercury";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToMercury";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Text = "&Mercury";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToMercury_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToVenus
+		// menuItemCopyToClipboardEncounterVelocityRelativeToVenus
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Venus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleName = "Copy to clipboard: Encounter velocity relative to Venus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToVenus.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToVenus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.Text = "&Venus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToVenus_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToVenus.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Venus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleName = "Copy to clipboard: Encounter velocity relative to Venus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToVenus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Text = "&Venus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToVenus_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToEarth
+		// menuItemCopyToClipboardEncounterVelocityRelativeToEarth
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Earth";
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleName = "Copy to clipboard: Encounter velocity relative to Earth";
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToEarth.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToEarth";
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.Text = "&Earth";
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToEarth_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToEarth.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Earth";
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleName = "Copy to clipboard: Encounter velocity relative to Earth";
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToEarth";
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Text = "&Earth";
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToEarth_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToMars
+		// menuItemCopyToClipboardEncounterVelocityRelativeToMars
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Mars";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleName = "Copy to clipboard: Encounter velocity relative to Mars";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToMars.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToMars";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.Text = "M&ars";
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToMars_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToMars.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Mars";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleName = "Copy to clipboard: Encounter velocity relative to Mars";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToMars.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToMars";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Text = "M&ars";
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToMars_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToJupiter
+		// menuItemCopyToClipboardEncounterVelocityRelativeToJupiter
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Jupiter";
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleName = "Copy to clipboard: Encounter velocity relative to Jupiter";
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToJupiter";
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.Text = "&Jupiter";
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToJupiter_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToJupiter.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Jupiter";
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleName = "Copy to clipboard: Encounter velocity relative to Jupiter";
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToJupiter";
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Text = "&Jupiter";
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToJupiter_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToSaturn
+		// menuItemCopyToClipboardEncounterVelocityRelativeToSaturn
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Saturn";
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleName = "Copy to clipboard: Encounter velocity relative to Saturn";
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToSaturn";
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.Text = "&Saturn";
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToSaturn_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToSaturn.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Saturn";
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleName = "Copy to clipboard: Encounter velocity relative to Saturn";
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToSaturn";
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Text = "&Saturn";
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToSaturn_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToUranus
+		// menuItemCopyToClipboardEncounterVelocityRelativeToUranus
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Uranus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleName = "Copy to clipboard: Encounter velocity relative to Uranus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToUranus.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToUranus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.Text = "&Uranus";
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToUranus_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToUranus.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Uranus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleName = "Copy to clipboard: Encounter velocity relative to Uranus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToUranus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Text = "&Uranus";
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToUranus_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardEncounterVelocityRelativeToNeptune
+		// menuItemCopyToClipboardEncounterVelocityRelativeToNeptune
 		// 
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Neptune";
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleName = "Copy to clipboard: Encounter velocity relative to Neptune";
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.AutoToolTip = true;
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.Image = (Image)resources.GetObject("menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.Image");
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.Name = "menuitemCopyToClipboardEncounterVelocityRelativeToNeptune";
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.Size = new Size(120, 22);
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.Text = "&Neptune";
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToNeptune_Click;
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardEncounterVelocityRelativeToNeptune.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleDescription = "Copies to clipboard: Encounter velocity relative to Neptune";
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleName = "Copy to clipboard: Encounter velocity relative to Neptune";
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.AutoToolTip = true;
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToNeptune";
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Text = "&Neptune";
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToNeptune_Click;
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.MouseLeave += Control_Leave;
 		// 
 		// separator1
 		// 
@@ -1615,14 +1615,14 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 	private ContextMenuStrip contextMenuCopyToClipboard;
 	private ToolStripMenuItem toolStripMenuItemCopyToClipboard;
 	private ContextMenuStrip contextMenuFullCopyToClipboard;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToMercury;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToVenus;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToEarth;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToMars;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToJupiter;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToSaturn;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToUranus;
-	private ToolStripMenuItem menuitemCopyToClipboardEncounterVelocityRelativeToNeptune;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToMercury;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToVenus;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToEarth;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToMars;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToJupiter;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToSaturn;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToUranus;
+	private ToolStripMenuItem menuItemCopyToClipboardEncounterVelocityRelativeToNeptune;
 	private ToolStripButton toolStripButtonInfo;
 	private ToolStripSeparator toolStripSeparator1;
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;

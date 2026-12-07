@@ -1,7 +1,7 @@
 /*
  * File:        MoidsRelativeToMinorPlanetsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that calculates and displays the Minimum Orbit Intersection Distance (MOID) between two minor planets selected by the user from the loaded database.
  * Remarks:     This file contains the Windows Forms designer-generated code for the MoidsRelativeToMinorPlanetsForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that calculates and displays the Minimum Orbit Intersection Distance (MOID) between two minor planets selected by the user from the loaded database.</summary>
 /// <remarks>The form presents two drop-down combo boxes — one for each minor planet — populated with all planetoid designations from the loaded database. A random-selection button sits next to each combo box. The MOID result is shown in a label below the combo boxes and is recalculated automatically whenever the user changes the selection in either combo box. The form does not appear in the taskbar and is intended to be used as a modal dialog.</remarks>
@@ -70,7 +70,7 @@ partial class MoidsRelativeToMinorPlanetsForm
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the main controls";
 		kryptonPanelMain.AccessibleName = "Main panel";
@@ -80,7 +80,7 @@ partial class MoidsRelativeToMinorPlanetsForm
 		kryptonPanelMain.Controls.Add(kryptonStatusStrip);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
+		kryptonPanelMain.Name = "panelMain";
 		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
 		kryptonPanelMain.Size = new Size(560, 97);
 		kryptonPanelMain.TabIndex = 0;
@@ -227,7 +227,7 @@ partial class MoidsRelativeToMinorPlanetsForm
 		kryptonLabelMoidValue.MouseEnter += Control_Enter;
 		kryptonLabelMoidValue.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Status bar";
 		kryptonStatusStrip.AccessibleName = "Status bar";
@@ -238,7 +238,7 @@ partial class MoidsRelativeToMinorPlanetsForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 75);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
+		kryptonStatusStrip.Name = "statusStrip";
 		kryptonStatusStrip.ProgressBars = null;
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
@@ -278,7 +278,7 @@ partial class MoidsRelativeToMinorPlanetsForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -287,7 +287,7 @@ partial class MoidsRelativeToMinorPlanetsForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";

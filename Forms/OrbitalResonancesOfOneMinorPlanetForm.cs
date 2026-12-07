@@ -1,7 +1,7 @@
 /*
  * File:        OrbitalResonancesOfOneMinorPlanetForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for displaying orbital resonances of a planetoid relative to the 8 solar system planets.
  *
  * Author:      Michael Johne
@@ -15,13 +15,12 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form for displaying orbital resonances of a planetoid relative to the 8 solar system planets.</summary>
 /// <remarks>This form computes and presents the orbital resonance of a planetoid with each planet, including the resonance ratio, deviation, and whether a near-resonance is detected.</remarks>

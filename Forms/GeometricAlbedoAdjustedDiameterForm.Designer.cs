@@ -17,7 +17,7 @@ using Planetoid_DB.Resources;
 
 namespace Planetoid_DB.Forms;
 
-/// <summary>Represents a form that calculates an asteroid's geometric albedo-adjusted diameter from its absolute magnitude andgeometric albedo.</summary>
+/// <summary>Represents a form that calculates an asteroid's geometric albedo-adjusted diameter from its absolute magnitude and geometric albedo.</summary>
 partial class GeometricAlbedoAdjustedDiameterForm
 {
 	/// <summary>Required designer variable.</summary>

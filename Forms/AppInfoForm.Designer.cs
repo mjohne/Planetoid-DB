@@ -1,7 +1,7 @@
 ﻿/*
  * File:        AppInfoForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that displays essential application information, including the version, title, description, company, author, and copyright details, as well as information about third-party components used by the application.
  * Remarks:     This file contains the Windows Forms designer-generated code for the AppInfoForm. Do not modify this file manually.
  *
@@ -21,7 +21,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that displays essential application information, including the version, title, description, company, author, and copyright details, as well as information about third-party components used by the application.</summary>
 /// <remarks>AppInfoForm provides users with a centralized interface to view key program details and offers convenient options to copy information to the clipboard. The form is typically shown as a modal dialog and includes accessibility features for improved usability. It is not intended to be modified directly; use the designer for layout changes.</remarks>

@@ -1,7 +1,7 @@
 /*
  * File:        ObservationsForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for displaying observations of a minor planet fetched from the Minor Planet Center.
  *
  * Author:      Michael Johne
@@ -17,14 +17,13 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form for displaying observations of a minor planet fetched from the Minor Planet Center.</summary>
 /// <remarks>This form retrieves the observation data for a given minor planet from the MPC website, parses the observation records, and displays them in a ListView with 8 columns.</remarks>

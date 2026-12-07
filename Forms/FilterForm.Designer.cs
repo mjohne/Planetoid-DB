@@ -1,7 +1,7 @@
 ﻿/*
  * File:        FilterForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that enables users to filter orbital elements based on configurable criteria such as r.m.s. residual, number of observations, and various orbital parameters.
  * Remarks:     This file contains the Windows Forms designer-generated code for the FilterForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that enables users to filter orbital elements based on configurable criteria such as r.m.s. residual, number of observations, and various orbital parameters.</summary>
 /// <remarks>The FilterForm allows users to specify minimum and maximum values for multiple orbital characteristics and provides controls to reset these values individually or collectively. This form is intended to facilitate targeted data filtering in applications that manage or analyze planetoid orbital data. The form is not intended for direct instantiation outside of its parent context and is typically used as a modal dialog.</remarks>
@@ -39,7 +39,7 @@ partial class FilterForm
 		{
 			components.Dispose();
 		}
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code

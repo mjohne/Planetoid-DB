@@ -1,7 +1,7 @@
 /*
  * File:        OrbitalResonancesOfOneMinorPlanetForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays the orbital resonances of a minor planet relative to the eight planets in the solar system.
  * Remarks:     This file contains the Windows Forms designer-generated code for the OrbitalResonancesOfOneMinorPlanetForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays the orbital resonances of a minor planet relative to the eight planets in the solar system.</summary>
 /// <remarks>This form provides a user interface for visualizing and interacting with orbital resonance data, including a detailed list view and a status bar for additional information. It is intended to be used as a dialog and does not appear in the taskbar. Controls are organized to facilitate accessibility and usability for exploring resonance relationships.</remarks>
@@ -39,7 +39,7 @@ partial class OrbitalResonancesOfOneMinorPlanetForm
 		{
 			components.Dispose();
 		}
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code

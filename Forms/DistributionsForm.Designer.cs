@@ -1,7 +1,7 @@
 /*
  * File:        DistributionsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Provides a user interface for counting planetoids in orbital-element ranges and displaying the result as a histogram.
  * Remarks:     This file contains the Windows Forms designer-generated code for the DistributionsForm. Do not modify this file manually.
  *
@@ -27,7 +27,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 using ListView = System.Windows.Forms.ListView;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Provides a user interface for counting planetoids in orbital-element ranges and displaying the result as a histogram.</summary>
 /// <remarks>The form contains a ScottPlot chart, a ListView with the counted histogram bins, toolbar controls for the selected element and step size, and a progress bar for the background operation.</remarks>
