@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.helpers.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing helper methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -15,7 +15,6 @@
 
 using Krypton.Toolkit;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 using Planetoid_DB.Resources;
@@ -26,9 +25,9 @@ using System.Net.NetworkInformation;
 using System.Text;
 using System.Text.RegularExpressions;
 
-using static Planetoid_DB.TerminologyForm;
+using static Planetoid_DB.Forms.TerminologyForm;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing helper methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains utility methods, navigation logic, dialog launchers, and data processing methods used by the main form.</remarks>
@@ -1729,7 +1728,6 @@ public partial class PlanetoidDbForm
 		_ = formRecordsTop10.ShowDialog(owner: this);
 	}
 
-
 	/// <summary>Shows the MPCORB.DAT data check form.</summary>
 	/// <remarks>This method is used to check the MPCORB.DAT data for updates.</remarks>
 	private void ShowMpcorbDatUpdateCheck()
@@ -2075,7 +2073,7 @@ public partial class PlanetoidDbForm
 	private void PrintDataSheet()
 	{
 		// Create a new instance of the PrintDataSheetForm
-		using PrintDataSheetForm formPrintDataSheet = new() { TopMost = this.TopMost };
+		using PrintDataSheetForm formPrintDataSheet = new() { TopMost = TopMost };
 		// Fill the form with the complete list of orbital and derived elements
 		formPrintDataSheet.SetDatabase(db: GenerateFullOrbitalElementsList());
 		// Log the action of opening the PrintDataSheetForm with the current planetoids database
@@ -2086,96 +2084,18 @@ public partial class PlanetoidDbForm
 
 	/// <summary>Shows the derived orbit elements form.</summary>
 	/// <remarks>This method is used to show the derived orbit elements form.</remarks>
-	private void ShowDerivedOrbitElements()
+	private void ShowDerivedData()
 	{
-		// Create a new list to store the derived orbit elements
-		List<string> derivedOrbitElements = [];
-		// Create a specific culture for formatting
-		IFormatProvider provider = CultureInfo.InvariantCulture;
-		double semiMajorAxis = double.Parse(s: labelMpcorbSemiMajorAxisData.Text, provider: provider);
-		double numericalEccentricity = double.Parse(s: labelMpcorbOrbitalEccentricityData.Text, provider: provider);
-		double meanAnomaly = double.Parse(s: labelMpcorbMeanAnomalyAtTheEpochData.Text, provider: provider);
-		double longitudeAscendingNode = double.Parse(s: labelMpcorbLongitudeOfTheAscendingNodeData.Text, provider: provider);
-		double argumentPerihelion = double.Parse(s: labelMpcorbArgumentOfThePerihelionData.Text, provider: provider);
-		double inclination = double.Parse(s: labelMpcorbInclinationToTheEclipticData.Text, provider: provider);
-		double absoluteMagnitude = double.Parse(s: labelMpcorbAbsoluteMagnitudeData.Text, provider: provider);
-		double trueAnomaly = DerivedElements.CalculateTrueAnomaly(meanAnomaly: meanAnomaly, numericalEccentricity: numericalEccentricity);
-
-		derivedOrbitElements.Add(item: DerivedElements.CalculateSemiMinorAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateSemiMeanAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMajorAxis(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMinorAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMeanAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateAphelionDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculatePerihelionDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateLinearEccentricity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateSemiLatusRectum(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateLatusRectum(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateFocusDirectrixDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMeanDistanceFromFocus(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateCenterDirectrixDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateOrbitalSemiPerimeter(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateOrbitalPerimeter(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateOrbitalArea(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateSiderealOrbitalPeriod(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateSynodicOrbitalPeriod(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateEquinoctialOrbitalElementH(numericalEccentricity: numericalEccentricity, argumentPerihelion: argumentPerihelion, lengthAscendingNode: longitudeAscendingNode).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateEquinoctialOrbitalElementK(numericalEccentricity: numericalEccentricity, argumentPerihelion: argumentPerihelion, lengthAscendingNode: longitudeAscendingNode).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateEquinoctialOrbitalElementP(orbitalInclination: inclination, lengthAscendingNode: longitudeAscendingNode).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateEquinoctialOrbitalElementQ(orbitalInclination: inclination, lengthAscendingNode: longitudeAscendingNode).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateLengthOfAphelionNodeArc(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, argumentOfPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateLengthOfPerihelionNodeArc(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, argumentOfPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateAscendingNodeDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, argumentPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateDescendingNodeDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, argumentPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateAphelionDate(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis, epochJd: JulianDates.CalculateJulianDate(DecodePackedEpochDateToDate(packedEpoch: labelMpcorbEpochData.Text))).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculatePerihelionDate(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis, epochJd: JulianDates.CalculateJulianDate(DecodePackedEpochDateToDate(packedEpoch: labelMpcorbEpochData.Text))).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateTimeSincePerihelion(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateTimeToNextPerihelion(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateTimeSinceAphelion(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateTimeToNextAphelion(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateCurrentOrbitalVelocity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateRadialVelocityComponent(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateTangentialVelocityComponent(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateAphelionVelocity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculatePerihelionVelocity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMeanOrbitalVelocity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateAngularVelocity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateArealVelocity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMeanMotion(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMeanDailyMotion(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMeanDailyOrbitalMotion(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMaxEclipticDistance(semiMajorAxis: semiMajorAxis, inclination: inclination).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateRadiusOfCurvature(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateKozaiQuantity(numericalEccentricity: numericalEccentricity, orbitalInclination: inclination).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateLongitudeOfPerihelion(longitudeAscendingNode: longitudeAscendingNode, argumentPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateMeanLongitude(longitudeAscendingNode: longitudeAscendingNode, argumentPerihelion: argumentPerihelion, meanAnomaly: meanAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateTrueLongitude(longitudeAscendingNode: longitudeAscendingNode, argumentPerihelion: argumentPerihelion, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateArgumentOfLatitude(argumentPerihelion: argumentPerihelion, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateArgumentOfAphelion(argumentPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateEccentricAnomaly(meanAnomaly: meanAnomaly, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: trueAnomaly.ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateHeliocentricLatitude(argumentPerihelion: argumentPerihelion, trueAnomaly: trueAnomaly, inclination: inclination).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateHeliocentricLongitude(longitudeAscendingNode: longitudeAscendingNode, argumentPerihelion: argumentPerihelion, trueAnomaly: trueAnomaly, inclination: inclination).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateAngularOfAphelionNodeArc(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, argumentOfPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateAngularOfPerihelionNodeArc(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, argumentOfPerihelion: argumentPerihelion).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateLongitudeDescendingNode(longitudeAscendingNode: longitudeAscendingNode).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateFlightPathAngle(numericalEccentricity: numericalEccentricity, trueAnomaly: trueAnomaly).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateSpecificOrbitalEnergy(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateSpecificAngularMomentum(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.CalculateCharacteristicEnergy(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		derivedOrbitElements.Add(item: DerivedElements.IsPotentiallyHazardous(earthMoidAu: MoidCalculator.CalculateMoidBetweenPlanetoids(semiMajorAxis1: 1.00000011, eccentricity1: 0.0167102, inclinationDeg1: 5E-05, longitudeAscendingNodeDeg1: 49.5785, argumentPerihelionDeg1: 114.208, semiMajorAxis2: semiMajorAxis, eccentricity2: numericalEccentricity, inclinationDeg2: inclination, longitudeAscendingNodeDeg2: longitudeAscendingNode, argumentPerihelionDeg2: argumentPerihelion), absoluteMagnitudeH: absoluteMagnitude).ToString(provider: provider));
-		// Assume standard albedo of 0.154 for C-type asteroids if not specified
-		derivedOrbitElements.Add(item: DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: absoluteMagnitude, geometricAlbedo: 0.154).ToString(provider: provider));
-		// Create a new instance of the DerivedOrbitElementsForm
-		using DerivedOrbitElementsForm formDerivedOrbitElements = new();
+		using DerivedDataForm formDerivedData = new();
 		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formDerivedOrbitElements.TopMost = TopMost;
-		// Fill the form with the derived orbit elements
-		formDerivedOrbitElements.SetDatabase(list: [.. derivedOrbitElements.Cast<object>()]);
-		// Log the action of opening the DerivedOrbitElementsForm with the current planetoids database
-		logger.Info(message: "Opening DerivedOrbitElementsForm with the current planetoids database.");
+		formDerivedData.TopMost = TopMost;
+		// Create a deep copy of all ListViewItems and pass them to the dialog
+		List<ListViewItem> copiedItems = [.. listViewDerivedData.Items.Cast<ListViewItem>().Select(selector: static item => (ListViewItem)item.Clone())];
+		formDerivedData.SetDerivedData(items: copiedItems);
+		// Log the action of opening the DerivedDataForm with the current planetoids database
+		logger.Info(message: "Opening DerivedDataForm with the current planetoids database.");
 		// Show the derived orbit elements form as a modal dialog
-		_ = formDerivedOrbitElements.ShowDialog(owner: this);
+		_ = formDerivedData.ShowDialog(owner: this);
 	}
 
 	/// <summary>Checks if the form should stay on top of other windows.</summary>

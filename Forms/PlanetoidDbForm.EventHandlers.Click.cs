@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.Click.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing Click event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -17,15 +17,13 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Form;
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all Click event handlers.</remarks>

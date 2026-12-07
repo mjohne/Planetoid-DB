@@ -1,7 +1,7 @@
 ﻿/*
  * File:        TableModeForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that displays data in a table format.
  * Remarks:     This file contains the Windows Forms designer-generated code for the TableModeForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that displays data in a table format.</summary>
 /// <remarks>This form is used to display data from the MPCORB.DAT file in a tabular format, allowing users to specify a range and view the results.</remarks>
@@ -883,7 +883,7 @@ partial class TableModeForm
 		backgroundWorker.WorkerReportsProgress = true;
 		backgroundWorker.WorkerSupportsCancellation = true;
 		// 
-		// kryptoPanelMain
+		// panelMain
 		// 
 		kryptoPanelMain.AccessibleDescription = "Groups the data";
 		kryptoPanelMain.AccessibleName = "Panel";
@@ -892,7 +892,7 @@ partial class TableModeForm
 		kryptoPanelMain.Controls.Add(listView);
 		kryptoPanelMain.Dock = DockStyle.Fill;
 		kryptoPanelMain.Location = new Point(0, 0);
-		kryptoPanelMain.Name = "kryptoPanelMain";
+		kryptoPanelMain.Name = "panelMain";
 		kryptoPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
 		kryptoPanelMain.Size = new Size(945, 431);
 		kryptoPanelMain.TabIndex = 0;

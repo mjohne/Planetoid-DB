@@ -1,7 +1,7 @@
 /*
  * File:        SettingsExportForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog that exports program settings to CSV, INI, XML, JSON, or YAML.
  * Remarks:     This file contains the Windows Forms designer-generated code for the SettingsExportForm. Do not modify this file manually.
  *
@@ -18,7 +18,7 @@ using Krypton.Toolkit;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog that exports program settings to CSV, INI, XML, JSON, or YAML.</summary>
 /// <remarks>The form provides five equally-sized, horizontally-arranged export buttons placed on a <see cref="KryptonPanel"/>. A <see cref="KryptonStatusStrip"/> shows context help at the bottom.</remarks>

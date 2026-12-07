@@ -1,7 +1,7 @@
 /*
  * File:        WorldMapForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB.Form
+ * Namespace:   Planetoid_DB.Forms
  * Description: Designer file of the form that shows an interactive world map for selecting geographic coordinates.
  * Remarks:     This file contains the Windows Forms designer-generated code for the WorldMapForm.
  *
@@ -20,7 +20,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB.Form;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Designer part of the form that shows an interactive world map for selecting geographic coordinates.</summary>
 /// <remarks>This form hosts a toolbar, a WebView2 control and a status bar inside a ToolStripContainer.</remarks>

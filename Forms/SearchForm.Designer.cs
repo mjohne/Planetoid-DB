@@ -1,7 +1,7 @@
 /*
  * File:        SearchForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that provides a user interface for searching within the MPCORB.DAT file.
  * Remarks:     This file contains the Windows Forms designer-generated code for the SearchForm. Do not modify this file manually.
  *
@@ -16,7 +16,7 @@
 
 using Krypton.Toolkit;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that provides a user interface for searching within the MPCORB.DAT file.</summary>
 /// <remarks>The form enables users to input search criteria, select orbital elements, and view search results. It includes options for full-text search and displays results in a list format. Use this form to facilitate advanced and customizable searches of the MPCORB.DAT dataset.</remarks>

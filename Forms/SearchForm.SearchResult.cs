@@ -1,7 +1,7 @@
 /*
  * File:        SearchForm.SearchResult.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that provides advanced search functionality for planetoid records, allowing users to search, filter, and export search results in various formats.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 internal partial class SearchForm
 {

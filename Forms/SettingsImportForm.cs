@@ -1,7 +1,7 @@
 /*
  * File:        SettingsImportForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog that imports all user-scoped application settings from one of five formats: CSV, INI, XML, JSON, or YAML.
  *
  * Author:      Michael Johne
@@ -15,12 +15,11 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog that imports all user-scoped application settings from one of five formats: CSV, INI, XML, JSON, or YAML.</summary>
 /// <remarks>The form provides five equally-sized, horizontally-arranged import buttons. Settings are read from the chosen file and applied to <c>Settings.Default</c> by name, data type, and value. Application-scoped settings found in the file are silently ignored. The form also accepts drag-and-drop of a settings file: the correct import method is selected automatically based on the file extension.</remarks>

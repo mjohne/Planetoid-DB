@@ -1,7 +1,7 @@
 /*
  * File:        ScatterplotsForm.ScatterDefinition.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Displays a scatter plot of two selected orbital elements or derived properties for all planetoids in the database.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the form that displays a scatter plot of two selected orbital elements or derived properties for all planetoids in the database.</summary>
 /// <remarks>The form allows users to select which orbital elements or derived properties to plot on the X and Y axes, and it visualizes the data for all planetoids in the database.</remarks>
@@ -27,7 +27,7 @@ internal partial class ScatterplotsForm
 	/// <param name="UnitSuffix">The optional unit suffix used in formatted values.</param>
 	/// <param name="ValueSelector">The callback used to extract the numeric value from a raw MPCORB line.</param>
 	/// <returns>A new instance of the <see cref="ScatterDefinition"/> record.</returns>
-	/// <remarks>The definition centralises presentation metadata and parsing logic for one scatter-plot axis.</remarks>
+	/// <remarks>The definition centralizes presentation metadata and parsing logic for one scatter-plot axis.</remarks>
 	// You can customize the debugger display for this class by providing a property that returns a string representation of the instance, which will be shown in the debugger when you inspect an object of this class. In this case, the DebuggerDisplay property is used to return a string representation of the instance, and the DebuggerDisplay attribute is applied to the class to specify that this property should be used for the debugger display.
 	[DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 	private sealed record ScatterDefinition(string DisplayName, string AxisLabel, string UnitSuffix, Func<string, double?> ValueSelector)

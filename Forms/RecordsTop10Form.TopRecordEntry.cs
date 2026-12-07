@@ -1,7 +1,7 @@
 ﻿/*
  * File:        RecordsTop10Form.TopRecordEntry.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Main form for managing records in the Planetoid database.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the main form for managing records in the Planetoid database, specifically handling the top-ten entries of planetoids based on their numeric values.</summary>
 /// <remarks>This partial class contains the definition for the TopRecordEntry record struct used to represent individual top-ten entries.</remarks>

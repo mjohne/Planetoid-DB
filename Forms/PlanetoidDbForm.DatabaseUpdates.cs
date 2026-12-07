@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.DatabaseUpdates.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class for handling database updates in the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -19,7 +19,7 @@ using Planetoid_DB.Properties;
 using System.Net;
 using System.Net.NetworkInformation;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class for handling database updates in the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This partial class contains methods for checking for updates to various databases (MPCORB.DAT, MPCORB.JSON, ASTORB.DAT, ALLNUM.CAT, UFITOBS.CAT, SINGOPP.CAT) and displaying the corresponding downloader forms. It also includes a generic method for checking if a remote database file is newer than the local file and a method for showing the downloader workflow.</remarks>

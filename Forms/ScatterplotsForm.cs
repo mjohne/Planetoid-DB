@@ -1,7 +1,7 @@
 /*
  * File:        ScatterplotsForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Displays a scatter plot of two selected orbital elements or derived properties for all planetoids in the database.
  *
  * Author:      Michael Johne
@@ -17,7 +17,6 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using ScottPlot;
@@ -26,7 +25,7 @@ using ScottPlot.Plottables;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Displays a scatter plot of two selected orbital elements or derived properties for all planetoids in the database.</summary>
 /// <remarks>The form plots each planetoid as a point with user-selected X-axis and Y-axis orbital elements. The chart and a tabular ListView are shown side by side. Users can optionally request live updates while the background data-collection operation is running.</remarks>

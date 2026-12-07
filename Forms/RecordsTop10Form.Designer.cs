@@ -1,7 +1,7 @@
 ﻿/*
  * File:        RecordsTop10Form.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents the main form for displaying and managing the top ten records.
  * Remarks:     This file contains the Windows Forms designer-generated code for the RecordsTop10Form. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the main form for displaying and managing the top ten records.</summary>
 /// <remarks>This form provides functionality to detect records and export them in various formats such as JSON, XML, TXT, and HTML. It includes a progress bar to indicate the status of record detection and a status strip for displaying additional information.</remarks>

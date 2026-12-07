@@ -1,7 +1,7 @@
 ﻿/*
  * File:        PrintDataSheetForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that enables users to print a data sheet containing selected orbital elements.
  * Remarks:     This file contains the Windows Forms designer-generated code for the PrintDataSheetForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that enables users to print a data sheet containing selected orbital elements.</summary>
 /// <remarks>This form provides options for users to choose which orbital elements to include in the printed data sheet. It includes controls for printing, print preview, print setup, and marking or unmarking all elements. The form is intended to be used as a modal dialog and does not appear in the taskbar.</remarks>
@@ -39,7 +39,7 @@ namespace Planetoid_DB;
 			{
 				components.Dispose();
 			}
-			base.Dispose(disposing);
+			base.Dispose(disposing: disposing);
 		}
 
 	#region Windows Form Designer generated code
