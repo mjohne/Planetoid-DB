@@ -108,11 +108,11 @@ partial class PlanetaryInformationForm
 		kryptonManager = new KryptonManager(components);
 		toolStripMain = new KryptonToolStrip();
 		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
+		menuItemCopyToClipboardPlanetColums = new ToolStripMenuItem();
 		contextMenuCopyToClipboardPlanetColumns = new ContextMenuStrip(components);
+		menuItemCopyToClipboardSpecificValues = new ToolStripMenuItem();
 		contextMenuCopyToClipboardSpecificValue = new ContextMenuStrip(components);
 		toolStripContainer = new ToolStripContainer();
-		menuItemCopyToClipboardPlanetColums = new ToolStripMenuItem();
-		menuItemCopyToClipboardSpecificValues = new ToolStripMenuItem();
 		((ISupportInitialize)panelMain).BeginInit();
 		panelMain.SuspendLayout();
 		contextMenuSaveToFile.SuspendLayout();
@@ -224,6 +224,7 @@ partial class PlanetaryInformationForm
 		contextMenuSaveToFile.Font = new Font("Segoe UI", 9F);
 		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { menuItemTextFiles, menuItemWriterDocuments, menuItemSpreadsheetDocuments, menuItemXmlDocuments, menuItemConfigurationFiles, menuItemDatabaseScripts, menuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
+		contextMenuSaveToFile.OwnerItem = dropDownButtonSaveList;
 		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
 		contextMenuSaveToFile.Text = "&Save list";
@@ -819,7 +820,6 @@ partial class PlanetaryInformationForm
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		statusStrip.Location = new Point(0, 0);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(1000, 22);
@@ -879,8 +879,6 @@ partial class PlanetaryInformationForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// toolStripMain
 		// 
@@ -918,6 +916,20 @@ partial class PlanetaryInformationForm
 		dropDownButtonCopyToClipboard.MouseEnter += Control_Enter;
 		dropDownButtonCopyToClipboard.MouseLeave += Control_Leave;
 		// 
+		// menuItemCopyToClipboardPlanetColums
+		// 
+		menuItemCopyToClipboardPlanetColums.AccessibleDescription = "Copies planet columns";
+		menuItemCopyToClipboardPlanetColums.AccessibleName = "Copy planet columns";
+		menuItemCopyToClipboardPlanetColums.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardPlanetColums.AutoToolTip = true;
+		menuItemCopyToClipboardPlanetColums.DropDown = contextMenuCopyToClipboardPlanetColumns;
+		menuItemCopyToClipboardPlanetColums.Image = Resources.FatcowIcons16px.fatcow_document_copies_16px;
+		menuItemCopyToClipboardPlanetColums.Name = "menuItemCopyToClipboardPlanetColums";
+		menuItemCopyToClipboardPlanetColums.Size = new Size(187, 22);
+		menuItemCopyToClipboardPlanetColums.Text = "Copy &planet columns";
+		menuItemCopyToClipboardPlanetColums.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardPlanetColums.MouseLeave += Control_Leave;
+		// 
 		// contextMenuCopyToClipboardPlanetColumns
 		// 
 		contextMenuCopyToClipboardPlanetColumns.AccessibleDescription = "Copies the planet columns";
@@ -925,12 +937,27 @@ partial class PlanetaryInformationForm
 		contextMenuCopyToClipboardPlanetColumns.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuCopyToClipboardPlanetColumns.Font = new Font("Segoe UI", 9F);
 		contextMenuCopyToClipboardPlanetColumns.Name = "contextMenuCopyPlanetColumn";
+		contextMenuCopyToClipboardPlanetColumns.OwnerItem = menuItemCopyToClipboardPlanetColums;
 		contextMenuCopyToClipboardPlanetColumns.Size = new Size(61, 4);
 		contextMenuCopyToClipboardPlanetColumns.Text = "Copy planet columns";
 		contextMenuCopyToClipboardPlanetColumns.Enter += Control_Enter;
 		contextMenuCopyToClipboardPlanetColumns.Leave += Control_Leave;
 		contextMenuCopyToClipboardPlanetColumns.MouseEnter += Control_Enter;
 		contextMenuCopyToClipboardPlanetColumns.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyToClipboardSpecificValues
+		// 
+		menuItemCopyToClipboardSpecificValues.AccessibleDescription = "Copies the specific values";
+		menuItemCopyToClipboardSpecificValues.AccessibleName = "Copy specific values";
+		menuItemCopyToClipboardSpecificValues.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardSpecificValues.AutoToolTip = true;
+		menuItemCopyToClipboardSpecificValues.DropDown = contextMenuCopyToClipboardSpecificValue;
+		menuItemCopyToClipboardSpecificValues.Image = Resources.FatcowIcons16px.fatcow_document_copies_16px;
+		menuItemCopyToClipboardSpecificValues.Name = "menuItemCopyToClipboardSpecificValues";
+		menuItemCopyToClipboardSpecificValues.Size = new Size(187, 22);
+		menuItemCopyToClipboardSpecificValues.Text = "Copy &specific values";
+		menuItemCopyToClipboardSpecificValues.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardSpecificValues.MouseLeave += Control_Leave;
 		// 
 		// contextMenuCopyToClipboardSpecificValue
 		// 
@@ -940,6 +967,7 @@ partial class PlanetaryInformationForm
 		contextMenuCopyToClipboardSpecificValue.AllowClickThrough = true;
 		contextMenuCopyToClipboardSpecificValue.Font = new Font("Segoe UI", 9F);
 		contextMenuCopyToClipboardSpecificValue.Name = "contextMenuCopyPlanetaryInformation";
+		contextMenuCopyToClipboardSpecificValue.OwnerItem = menuItemCopyToClipboardSpecificValues;
 		contextMenuCopyToClipboardSpecificValue.Size = new Size(61, 4);
 		contextMenuCopyToClipboardSpecificValue.Text = "Copy specific values";
 		contextMenuCopyToClipboardSpecificValue.Enter += Control_Enter;
@@ -997,34 +1025,6 @@ partial class PlanetaryInformationForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// menuItemCopyToClipboardPlanetColums
-		// 
-		menuItemCopyToClipboardPlanetColums.AccessibleDescription = "Copies planet columns";
-		menuItemCopyToClipboardPlanetColums.AccessibleName = "Copy planet columns";
-		menuItemCopyToClipboardPlanetColums.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemCopyToClipboardPlanetColums.AutoToolTip = true;
-		menuItemCopyToClipboardPlanetColums.DropDown = contextMenuCopyToClipboardPlanetColumns;
-		menuItemCopyToClipboardPlanetColums.Image = Resources.FatcowIcons16px.fatcow_document_copies_16px;
-		menuItemCopyToClipboardPlanetColums.Name = "menuItemCopyToClipboardPlanetColums";
-		menuItemCopyToClipboardPlanetColums.Size = new Size(187, 22);
-		menuItemCopyToClipboardPlanetColums.Text = "Copy &planet columns";
-		menuItemCopyToClipboardPlanetColums.MouseEnter += Control_Enter;
-		menuItemCopyToClipboardPlanetColums.MouseLeave += Control_Leave;
-		// 
-		// menuItemCopyToClipboardSpecificValues
-		// 
-		menuItemCopyToClipboardSpecificValues.AccessibleDescription = "Copies the specific values";
-		menuItemCopyToClipboardSpecificValues.AccessibleName = "Copy specific values";
-		menuItemCopyToClipboardSpecificValues.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemCopyToClipboardSpecificValues.AutoToolTip = true;
-		menuItemCopyToClipboardSpecificValues.DropDown = contextMenuCopyToClipboardSpecificValue;
-		menuItemCopyToClipboardSpecificValues.Image = Resources.FatcowIcons16px.fatcow_document_copies_16px;
-		menuItemCopyToClipboardSpecificValues.Name = "menuItemCopyToClipboardSpecificValues";
-		menuItemCopyToClipboardSpecificValues.Size = new Size(187, 22);
-		menuItemCopyToClipboardSpecificValues.Text = "Copy &specific values";
-		menuItemCopyToClipboardSpecificValues.MouseEnter += Control_Enter;
-		menuItemCopyToClipboardSpecificValues.MouseLeave += Control_Leave;
-		// 
 		// PlanetaryInformationForm
 		// 
 		AccessibleDescription = "Shows orbital and physical properties of the eight planets";
@@ -1034,12 +1034,10 @@ partial class PlanetaryInformationForm
 		AutoScaleMode = AutoScaleMode.Font;
 		AutoScroll = true;
 		ClientSize = new Size(1000, 600);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
+		FormTitleAlign = PaletteRelativeAlign.Inherit;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "PlanetaryInformationForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;
