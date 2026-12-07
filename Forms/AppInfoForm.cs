@@ -17,14 +17,13 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>A form that displays application information.</summary>
 /// <remarks>This form is used to present information about the application, such as its version, description, and copyright details.</remarks>

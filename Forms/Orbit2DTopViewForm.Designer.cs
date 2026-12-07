@@ -1,7 +1,7 @@
 /*
  * File:        Orbit2DTopViewForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Provides a user interface for displaying a 2D orbital plane visualization of a selected minor planet relative to the eight solar system planets.
  * Remarks:     This file contains the Windows Forms designer-generated code for the Orbit2DTopViewForm. Do not modify this file manually.
  *
@@ -22,7 +22,7 @@ using ScottPlot.WinForms;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Provides a user interface for displaying a 2D orbital plane visualization of a selected minor planet relative to the eight solar system planets.</summary>
 /// <remarks>The form contains a single ScottPlot chart that renders all orbital ellipses with a status bar below.</remarks>

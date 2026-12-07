@@ -1,7 +1,7 @@
 /*
  * File:        OrreryForm.StateVector.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Displays an animated orrery (planetary machine) of all planetoids and the eight solar system planets around the Sun.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Displays an animated orrery of all planetoids and the eight solar system planets around the Sun.</summary>
 /// <remarks><para>The form renders the orbits of a selected range of planetoids from the MPCORB database together with all eight solar system planets and the Sun as 3D ellipses in the ecliptic coordinate frame using OpenTK/OpenGL.</para>

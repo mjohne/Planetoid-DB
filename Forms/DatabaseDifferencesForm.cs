@@ -1,7 +1,7 @@
 /*
  * File:        DatabaseDifferencesForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for comparing two MPCORB.DAT files and displaying the differences.
  *
  * Author:      Michael Johne
@@ -17,14 +17,13 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 
 using Settings = Planetoid_DB.Properties.Settings;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form for comparing two MPCORB.DAT files and displaying the differences.</summary>
 /// <remarks>This form allows users to select two MPCORB.DAT files, compare their contents, and view the differences in a user-friendly interface. The form includes functionality for saving the comparison results in various formats and navigating to specific records in the main form based on the differences identified.</remarks>

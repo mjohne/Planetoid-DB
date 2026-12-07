@@ -1,8 +1,8 @@
 /*
  * File:        AEIDiagram3DForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
- * Description: 
+ * Namespace:   Planetoid_DB.Forms
+ * Description: Displays a 3D a,e,i diagram for all known planetoids.
  * Remarks:     This file contains the Windows Forms designer-generated code for the AEIDiagram3DForm. Do not modify this file manually.
  *
  * Author:      Michael Johne
@@ -18,7 +18,7 @@ using Krypton.Toolkit;
 
 using Planetoid_DB.Helpers;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 partial class AEIDiagram3DForm
 {

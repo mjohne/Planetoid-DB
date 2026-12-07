@@ -2,7 +2,7 @@
  * File:        DownloaderForm.Designer.cs
 
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that provides a user interface for downloading files from a database and monitoring download progress.
  * Remarks:     This file contains the Windows Forms designer-generated code for the DownloaderForm. Do not modify this file manually.
 
@@ -18,7 +18,7 @@
 
 using Planetoid_DB.Resources;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that provides a user interface for downloading files from a database and monitoring download progress.</summary>
 /// <remarks>The form displays information such as download status, file size, source, date, speed, and estimated time remaining. It allows users to initiate, cancel, and track downloads, and provides options to copy relevant information to the clipboard. This form is typically used as a modal dialog within an application to facilitate file retrieval from a database.</remarks>
@@ -42,7 +42,7 @@ partial class DownloaderForm
 			components?.Dispose();
 		}
 
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	/// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
@@ -112,7 +112,7 @@ partial class DownloaderForm
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		kryptoPanelMain = new Krypton.Toolkit.KryptonPanel();
+		panelMain = new Krypton.Toolkit.KryptonPanel();
 		toolStripContainer = new ToolStripContainer();
 		kryptonToolStripIcons = new Krypton.Toolkit.KryptonToolStrip();
 		toolStripButtonDownload = new ToolStripButton();
@@ -125,8 +125,8 @@ partial class DownloaderForm
 		contextMenuCopyToClipboard.SuspendLayout();
 		kryptonStatusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)kryptoPanelMain).BeginInit();
-		kryptoPanelMain.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
@@ -763,7 +763,7 @@ partial class DownloaderForm
 		// labelSizeValue
 		// 
 		labelSizeValue.AccessibleDescription = "Shows the file size of the download";
-		labelSizeValue.AccessibleName = "Size of the dowload file";
+		labelSizeValue.AccessibleName = "Size of the download file";
 		labelSizeValue.AccessibleRole = AccessibleRole.Text;
 		labelSizeValue.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelSizeValue.Dock = DockStyle.Fill;
@@ -774,7 +774,7 @@ partial class DownloaderForm
 		labelSizeValue.TabIndex = 7;
 		labelSizeValue.ToolTipValues.Description = "Shows the file size of the download.\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelSizeValue.ToolTipValues.EnableToolTips = true;
-		labelSizeValue.ToolTipValues.Heading = "Size of the dowload file";
+		labelSizeValue.ToolTipValues.Heading = "Size of the download file";
 		labelSizeValue.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelSizeValue.Values.Text = "...";
 		labelSizeValue.DoubleClick += CopyToClipboard_DoubleClick;
@@ -1108,20 +1108,20 @@ partial class DownloaderForm
 		labelInformation.Size = new Size(144, 17);
 		labelInformation.Text = "some information here";
 		// 
-		// kryptoPanelMain
+		// panelMain
 		// 
-		kryptoPanelMain.AccessibleDescription = "Groups the data";
-		kryptoPanelMain.AccessibleName = "Panel";
-		kryptoPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptoPanelMain.AutoScroll = true;
-		kryptoPanelMain.Controls.Add(tableLayoutPanel);
-		kryptoPanelMain.Dock = DockStyle.Fill;
-		kryptoPanelMain.Location = new Point(0, 0);
-		kryptoPanelMain.Name = "kryptoPanelMain";
-		kryptoPanelMain.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormMain;
-		kryptoPanelMain.Size = new Size(581, 123);
-		kryptoPanelMain.TabIndex = 9;
-		kryptoPanelMain.TabStop = true;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(tableLayoutPanel);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(581, 123);
+		panelMain.TabIndex = 9;
+		panelMain.TabStop = true;
 		// 
 		// toolStripContainer
 		// 
@@ -1141,7 +1141,7 @@ partial class DownloaderForm
 		toolStripContainer.ContentPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.ContentPanel.Controls.Add(kryptoPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Size = new Size(581, 123);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
@@ -1261,8 +1261,8 @@ partial class DownloaderForm
 		kryptonStatusStrip.ResumeLayout(false);
 		kryptonStatusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
-		((System.ComponentModel.ISupportInitialize)kryptoPanelMain).EndInit();
-		kryptoPanelMain.ResumeLayout(false);
+		((System.ComponentModel.ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
@@ -1277,7 +1277,7 @@ partial class DownloaderForm
 	private Krypton.Toolkit.KryptonManager kryptonManager;
 	private Krypton.Toolkit.KryptonStatusStrip kryptonStatusStrip;
 	private ToolStripStatusLabel labelInformation;
-	private Krypton.Toolkit.KryptonPanel kryptoPanelMain;
+	private Krypton.Toolkit.KryptonPanel panelMain;
 	private Krypton.Toolkit.KryptonTableLayoutPanel tableLayoutPanel;
 	private Krypton.Toolkit.KryptonLabel labelStatusText;
 	private Krypton.Toolkit.KryptonLabel labelSizeValue;

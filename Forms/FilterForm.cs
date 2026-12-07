@@ -1,7 +1,7 @@
 ﻿/*
  * File:        FilterForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form for filtering data in the Planetoid database.
  *
  * Author:      Michael Johne
@@ -17,13 +17,12 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form for filtering data in the Planetoid database.</summary>
 /// <remarks>This form allows users to specify filter criteria for querying the database.</remarks>

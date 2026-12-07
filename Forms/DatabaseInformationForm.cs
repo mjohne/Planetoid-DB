@@ -1,7 +1,7 @@
 ﻿/*
  * File:        DatabaseInformationForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form to display database information.
  *
  * Author:      Michael Johne
@@ -15,14 +15,13 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form to display database information.</summary>
 /// <remarks>This form provides a user interface for displaying information about the database.</remarks>
@@ -152,7 +151,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 			// Set the file creation time in the label
 			labelDateAccessedValue.Text = fileInfo.LastAccessTime.ToString(format: "G", provider: culture);
 			// Set the file last access time in the label
-			labelDateWritedValue.Text = fileInfo.LastWriteTime.ToString(format: "G", provider: culture);
+			labelDateWrittenValue.Text = fileInfo.LastWriteTime.ToString(format: "G", provider: culture);
 			// Set the file attributes in the label
 			labelAttributesValue.Text = $"{fileInfo.Attributes}";
 		}
@@ -294,12 +293,12 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <remarks>This method is called when the copy to clipboard menu item for the database last write date is clicked.</remarks>
 	private void MenuitemCopyToClipboardLastWriteDate_Click(object sender, EventArgs e)
 	{
-		logger.Info(message: $"Copy to clipboard for database last write date clicked: {labelDateWritedValue.Text}");
+		logger.Info(message: $"Copy to clipboard for database last write date clicked: {labelDateWrittenValue.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		CopyToClipboard(text: labelDateWritedValue.Text);
+		CopyToClipboard(text: labelDateWrittenValue.Text);
 	}
 
 	/// <summary>Handles the click event of the copy to clipboard menu item for the database attributes.</summary>

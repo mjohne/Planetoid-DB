@@ -1,7 +1,7 @@
 ﻿/*
  * File:        EncounterVelocityOfAllMinorPlanetForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that displays the Encounter Velocity of all minor planets relative to each of the eight solar system planets.
  * Remarks:     This file contains the Windows Forms designer-generated code for the EncounterVelocityOfAllMinorPlanetForm. Do not modify this file manually.
  *

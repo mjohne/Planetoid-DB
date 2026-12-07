@@ -1,7 +1,7 @@
 /*
  * File:        AsteroidFamiliesForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form to detect and display potential asteroid families based on orbital elements (a, e, i). Uses a binning algorithm to group planetoids whose semi-major axis, eccentricity, and inclination fall within user-defined tolerance ranges.
  *
  * Author:      Michael Johne
@@ -17,14 +17,13 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form to detect and display potential asteroid families based on orbital elements (a, e, i). Uses a binning algorithm to group planetoids whose semi-major axis, eccentricity, and inclination fall within user-defined tolerance ranges.</summary>
 /// <remarks>This form allows users to detect potential asteroid families by analyzing the orbital elements of planetoids from the MPCORB database. The detection is performed using a binning algorithm that groups planetoids based on their semi-major axis, eccentricity, and inclination, with user-defined tolerances. The results are displayed in a tree view, and users can view the members of each family in a list view. The form also provides options to save the detected families to text files.</remarks>

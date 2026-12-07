@@ -1,7 +1,7 @@
 /*
  * File:        MoidsAndMaxoidsOfOneMinorPlanetForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays the Minimum Orbit Intersection Distance (MOID) and Maximum Orbit Intersection Distance (MAXOID) of a minor planet relative to each of the eight solar system planets (Mercury through Neptune).
  * Remarks:     This file contains the Windows Forms designer-generated code for the MoidsAndMaxoidsOfOneMinorPlanetForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays the Minimum Orbit Intersection Distance (MOID) and Maximum Orbit Intersection Distance (MAXOID) of a minor planet relative to each of the eight solar system planets (Mercury through Neptune).</summary>
 /// <remarks>The form presents data in a three-column <see cref="KryptonTableLayoutPanel"/> with one header row and eight planet rows (Mercury through Neptune). Column 1 shows the planet name, column 2 shows MOID in AU, and column 3 shows MAXOID in AU. Export to many file formats is available through the toolbar dropdown button. The form does not appear in the taskbar and is intended to be used as a modal dialog.</remarks>

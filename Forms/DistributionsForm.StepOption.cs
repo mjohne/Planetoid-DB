@@ -1,7 +1,7 @@
 /*
  * File:        DistributionsForm.StepOption.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Displays a histogram of counted planetoids for a selected orbital element or derived property.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a selectable histogram step size for the DistributionsForm.</summary>
 /// <remarks>This class is used to define the available step sizes that can be selected in the DistributionsForm.</remarks>

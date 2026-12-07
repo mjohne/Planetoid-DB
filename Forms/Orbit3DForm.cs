@@ -1,7 +1,7 @@
 /*
  * File:        Orbit3DForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Displays a 3D orbital visualization of many selected minor planets relative to the eight solar system planets.
  *
  * Author:      Michael Johne
@@ -19,7 +19,6 @@ using OpenTK.GLControl;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Windowing.Common;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
@@ -34,7 +33,7 @@ using HintTarget = OpenTK.Graphics.OpenGL.HintTarget;  // Explicit alias to reso
 using MatrixMode = OpenTK.Graphics.OpenGL.MatrixMode;  // Explicit alias to resolve ambiguity
 using PrimitiveType = OpenTK.Graphics.OpenGL.PrimitiveType;  // Explicit alias to resolve ambiguity
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Displays a 3D orbital visualization of a selected minor planet relative to the eight solar system planets.</summary>
 /// <para>Interaction: left-drag to rotate the view, right-drag to pan, scroll wheel to zoom in/out.</para>

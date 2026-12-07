@@ -1,7 +1,7 @@
 /*
  * File:        LogViewerForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents the designer-generated partial class for LogViewerForm.
  * Remarks:     This file contains the Windows Forms designer-generated code for the LogViewerForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the designer-generated partial class for <see cref="LogViewerForm"/>.</summary>
 /// <remarks>This file contains the Windows Forms designer-generated code for the form layout.</remarks>

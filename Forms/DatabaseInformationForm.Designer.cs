@@ -1,7 +1,7 @@
 ﻿/*
  * File:        DatabaseInformationForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays detailed information about a database, including its name, path, size, creation date, last access date, last write date, and attributes.
  * Remarks:     This file contains the Windows Forms designer-generated code for the DatabaseInformationForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays detailed information about a database, including its name, path, size, creation date, last access date, last write date, and attributes.</summary>
 /// <remarks>DatabaseInformationForm provides a user interface for viewing and copying database information. Users can interact with labels to copy information to the clipboard or save it to a file in various formats. The form is intended to be used as a dialog and does not appear in the taskbar. Controls are organized for accessibility and usability, supporting keyboard shortcuts and context menus for efficient data export.</remarks>
@@ -39,7 +39,7 @@ namespace Planetoid_DB;
 	  {
 		components.Dispose();
 	  }
-	  base.Dispose(disposing);
+	  base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code
@@ -55,7 +55,7 @@ namespace Planetoid_DB;
 		labelSize = new KryptonLabel();
 		labelDateCreated = new KryptonLabel();
 		labelDateAccessed = new KryptonLabel();
-		labelDateWrited = new KryptonLabel();
+		labelDateWritten = new KryptonLabel();
 		labelAttributes = new KryptonLabel();
 		labelNameValue = new KryptonLabel();
 		contextMenuCopyToClipboard = new ContextMenuStrip(components);
@@ -64,7 +64,7 @@ namespace Planetoid_DB;
 		labelSizeValue = new KryptonLabel();
 		labelDateCreatedValue = new KryptonLabel();
 		labelDateAccessedValue = new KryptonLabel();
-		labelDateWritedValue = new KryptonLabel();
+		labelDateWrittenValue = new KryptonLabel();
 		tableLayoutPanel = new KryptonTableLayoutPanel();
 		contextMenuSaveToFile = new ContextMenuStrip(components);
 		toolStripMenuItemTextFiles = new ToolStripMenuItem();
@@ -117,13 +117,13 @@ namespace Planetoid_DB;
 		kryptonToolStripIcons = new KryptonToolStrip();
 		toolStripDropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		contextMenuFullCopyToClipboard = new ContextMenuStrip(components);
-		menuitemCopyToClipboardName = new ToolStripMenuItem();
-		menuitemCopyToClipboardPath = new ToolStripMenuItem();
-		menuitemCopyToClipboardSize = new ToolStripMenuItem();
-		menuitemCopyToClipboardCreationDate = new ToolStripMenuItem();
-		menuitemCopyToClipboardLastAccessDate = new ToolStripMenuItem();
-		menuitemCopyToClipboardLastWriteDate = new ToolStripMenuItem();
-		menuitemCopyToClipboardAttributes = new ToolStripMenuItem();
+		menuItemCopyToClipboardName = new ToolStripMenuItem();
+		menuItemCopyToClipboardPath = new ToolStripMenuItem();
+		menuItemCopyToClipboardSize = new ToolStripMenuItem();
+		menuItemCopyToClipboardCreationDate = new ToolStripMenuItem();
+		menuItemCopyToClipboardLastAccessDate = new ToolStripMenuItem();
+		menuItemCopyToClipboardLastWriteDate = new ToolStripMenuItem();
+		menuItemCopyToClipboardAttributes = new ToolStripMenuItem();
 		kryptonManager = new KryptonManager(components);
 		contextMenuCopyToClipboard.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
@@ -253,28 +253,28 @@ namespace Planetoid_DB;
 		labelDateAccessed.MouseEnter += Control_Enter;
 		labelDateAccessed.MouseLeave += Control_Leave;
 		// 
-		// labelDateWrited
+		// labelDateWritten
 		// 
-		labelDateWrited.AccessibleDescription = "Shows the last write date of the database";
-		labelDateWrited.AccessibleName = "Last write date";
-		labelDateWrited.AccessibleRole = AccessibleRole.Text;
-		labelDateWrited.Dock = DockStyle.Top;
-		labelDateWrited.LabelStyle = LabelStyle.BoldPanel;
-		labelDateWrited.Location = new Point(0, 100);
-		labelDateWrited.Margin = new Padding(0);
-		labelDateWrited.Name = "labelDateWrited";
-		labelDateWrited.Size = new Size(102, 20);
-		labelDateWrited.TabIndex = 10;
-		labelDateWrited.ToolTipValues.Description = "Shows the last write date of the database.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		labelDateWrited.ToolTipValues.EnableToolTips = true;
-		labelDateWrited.ToolTipValues.Heading = "Last write date";
-		labelDateWrited.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelDateWrited.Values.Text = "Last &write date";
-		labelDateWrited.DoubleClick += CopyToClipboard_DoubleClick;
-		labelDateWrited.Enter += Control_Enter;
-		labelDateWrited.Leave += Control_Leave;
-		labelDateWrited.MouseEnter += Control_Enter;
-		labelDateWrited.MouseLeave += Control_Leave;
+		labelDateWritten.AccessibleDescription = "Shows the last write date of the database";
+		labelDateWritten.AccessibleName = "Last write date";
+		labelDateWritten.AccessibleRole = AccessibleRole.Text;
+		labelDateWritten.Dock = DockStyle.Top;
+		labelDateWritten.LabelStyle = LabelStyle.BoldPanel;
+		labelDateWritten.Location = new Point(0, 100);
+		labelDateWritten.Margin = new Padding(0);
+		labelDateWritten.Name = "labelDateWritten";
+		labelDateWritten.Size = new Size(102, 20);
+		labelDateWritten.TabIndex = 10;
+		labelDateWritten.ToolTipValues.Description = "Shows the last write date of the database.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelDateWritten.ToolTipValues.EnableToolTips = true;
+		labelDateWritten.ToolTipValues.Heading = "Last write date";
+		labelDateWritten.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelDateWritten.Values.Text = "Last &write date";
+		labelDateWritten.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDateWritten.Enter += Control_Enter;
+		labelDateWritten.Leave += Control_Leave;
+		labelDateWritten.MouseEnter += Control_Enter;
+		labelDateWritten.MouseLeave += Control_Leave;
 		// 
 		// labelAttributes
 		// 
@@ -450,29 +450,29 @@ namespace Planetoid_DB;
 		labelDateAccessedValue.MouseEnter += Control_Enter;
 		labelDateAccessedValue.MouseLeave += Control_Leave;
 		// 
-		// labelDateWritedValue
+		// labelDateWrittenValue
 		// 
-		labelDateWritedValue.AccessibleDescription = "Shows the last write date of the database";
-		labelDateWritedValue.AccessibleName = "Last write date value";
-		labelDateWritedValue.AccessibleRole = AccessibleRole.Text;
-		labelDateWritedValue.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelDateWritedValue.Dock = DockStyle.Top;
-		labelDateWritedValue.Location = new Point(102, 100);
-		labelDateWritedValue.Margin = new Padding(0);
-		labelDateWritedValue.Name = "labelDateWritedValue";
-		labelDateWritedValue.Size = new Size(306, 20);
-		labelDateWritedValue.TabIndex = 11;
-		labelDateWritedValue.ToolTipValues.Description = "Shows the last write date of the database.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		labelDateWritedValue.ToolTipValues.EnableToolTips = true;
-		labelDateWritedValue.ToolTipValues.Heading = "Last write date value";
-		labelDateWritedValue.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelDateWritedValue.Values.Text = "..........";
-		labelDateWritedValue.DoubleClick += CopyToClipboard_DoubleClick;
-		labelDateWritedValue.Enter += Control_Enter;
-		labelDateWritedValue.Leave += Control_Leave;
-		labelDateWritedValue.MouseDown += Control_MouseDown;
-		labelDateWritedValue.MouseEnter += Control_Enter;
-		labelDateWritedValue.MouseLeave += Control_Leave;
+		labelDateWrittenValue.AccessibleDescription = "Shows the last write date of the database";
+		labelDateWrittenValue.AccessibleName = "Last write date value";
+		labelDateWrittenValue.AccessibleRole = AccessibleRole.Text;
+		labelDateWrittenValue.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelDateWrittenValue.Dock = DockStyle.Top;
+		labelDateWrittenValue.Location = new Point(102, 100);
+		labelDateWrittenValue.Margin = new Padding(0);
+		labelDateWrittenValue.Name = "labelDateWrittenValue";
+		labelDateWrittenValue.Size = new Size(306, 20);
+		labelDateWrittenValue.TabIndex = 11;
+		labelDateWrittenValue.ToolTipValues.Description = "Shows the last write date of the database.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelDateWrittenValue.ToolTipValues.EnableToolTips = true;
+		labelDateWrittenValue.ToolTipValues.Heading = "Last write date value";
+		labelDateWrittenValue.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelDateWrittenValue.Values.Text = "..........";
+		labelDateWrittenValue.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDateWrittenValue.Enter += Control_Enter;
+		labelDateWrittenValue.Leave += Control_Leave;
+		labelDateWrittenValue.MouseDown += Control_MouseDown;
+		labelDateWrittenValue.MouseEnter += Control_Enter;
+		labelDateWrittenValue.MouseLeave += Control_Leave;
 		// 
 		// tableLayoutPanel
 		// 
@@ -489,14 +489,14 @@ namespace Planetoid_DB;
 		tableLayoutPanel.Controls.Add(labelSize, 0, 2);
 		tableLayoutPanel.Controls.Add(labelDateCreated, 0, 3);
 		tableLayoutPanel.Controls.Add(labelDateAccessed, 0, 4);
-		tableLayoutPanel.Controls.Add(labelDateWrited, 0, 5);
+		tableLayoutPanel.Controls.Add(labelDateWritten, 0, 5);
 		tableLayoutPanel.Controls.Add(labelAttributes, 0, 6);
 		tableLayoutPanel.Controls.Add(labelNameValue, 1, 0);
 		tableLayoutPanel.Controls.Add(labelDirectoryValue, 1, 1);
 		tableLayoutPanel.Controls.Add(labelSizeValue, 1, 2);
 		tableLayoutPanel.Controls.Add(labelDateCreatedValue, 1, 3);
 		tableLayoutPanel.Controls.Add(labelDateAccessedValue, 1, 4);
-		tableLayoutPanel.Controls.Add(labelDateWritedValue, 1, 5);
+		tableLayoutPanel.Controls.Add(labelDateWrittenValue, 1, 5);
 		tableLayoutPanel.Controls.Add(labelAttributesValue, 1, 6);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
@@ -1288,7 +1288,7 @@ namespace Planetoid_DB;
 		contextMenuFullCopyToClipboard.AccessibleName = "Context menu for copying database information to the clipboard";
 		contextMenuFullCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuFullCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuitemCopyToClipboardName, menuitemCopyToClipboardPath, menuitemCopyToClipboardSize, menuitemCopyToClipboardCreationDate, menuitemCopyToClipboardLastAccessDate, menuitemCopyToClipboardLastWriteDate, menuitemCopyToClipboardAttributes });
+		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardName, menuItemCopyToClipboardPath, menuItemCopyToClipboardSize, menuItemCopyToClipboardCreationDate, menuItemCopyToClipboardLastAccessDate, menuItemCopyToClipboardLastWriteDate, menuItemCopyToClipboardAttributes });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying database information to the clipboard";
 		contextMenuFullCopyToClipboard.OwnerItem = toolStripDropDownButtonCopyToClipboard;
 		contextMenuFullCopyToClipboard.Size = new Size(159, 158);
@@ -1296,103 +1296,103 @@ namespace Planetoid_DB;
 		contextMenuFullCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuFullCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardName
+		// menuItemCopyToClipboardName
 		// 
-		menuitemCopyToClipboardName.AccessibleDescription = "Copies to clipboard: Name";
-		menuitemCopyToClipboardName.AccessibleName = "Copy to clipboard: Name";
-		menuitemCopyToClipboardName.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardName.AutoToolTip = true;
-		menuitemCopyToClipboardName.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		menuitemCopyToClipboardName.Name = "menuitemCopyToClipboardName";
-		menuitemCopyToClipboardName.Size = new Size(158, 22);
-		menuitemCopyToClipboardName.Text = "Name";
-		menuitemCopyToClipboardName.Click += MenuitemCopyToClipboardName_Click;
-		menuitemCopyToClipboardName.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardName.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardName.AccessibleDescription = "Copies to clipboard: Name";
+		menuItemCopyToClipboardName.AccessibleName = "Copy to clipboard: Name";
+		menuItemCopyToClipboardName.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardName.AutoToolTip = true;
+		menuItemCopyToClipboardName.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardName.Name = "menuItemCopyToClipboardName";
+		menuItemCopyToClipboardName.Size = new Size(158, 22);
+		menuItemCopyToClipboardName.Text = "Name";
+		menuItemCopyToClipboardName.Click += MenuitemCopyToClipboardName_Click;
+		menuItemCopyToClipboardName.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardName.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardPath
+		// menuItemCopyToClipboardPath
 		// 
-		menuitemCopyToClipboardPath.AccessibleDescription = "Copies to clipboard: Path";
-		menuitemCopyToClipboardPath.AccessibleName = "Copy to clipboard: Path";
-		menuitemCopyToClipboardPath.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardPath.AutoToolTip = true;
-		menuitemCopyToClipboardPath.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		menuitemCopyToClipboardPath.Name = "menuitemCopyToClipboardPath";
-		menuitemCopyToClipboardPath.Size = new Size(158, 22);
-		menuitemCopyToClipboardPath.Text = "Path";
-		menuitemCopyToClipboardPath.Click += MenuitemCopyToClipboardPath_Click;
-		menuitemCopyToClipboardPath.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardPath.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardPath.AccessibleDescription = "Copies to clipboard: Path";
+		menuItemCopyToClipboardPath.AccessibleName = "Copy to clipboard: Path";
+		menuItemCopyToClipboardPath.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardPath.AutoToolTip = true;
+		menuItemCopyToClipboardPath.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardPath.Name = "menuItemCopyToClipboardPath";
+		menuItemCopyToClipboardPath.Size = new Size(158, 22);
+		menuItemCopyToClipboardPath.Text = "Path";
+		menuItemCopyToClipboardPath.Click += MenuitemCopyToClipboardPath_Click;
+		menuItemCopyToClipboardPath.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardPath.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardSize
+		// menuItemCopyToClipboardSize
 		// 
-		menuitemCopyToClipboardSize.AccessibleDescription = "Copies to clipboard: Size";
-		menuitemCopyToClipboardSize.AccessibleName = "Copy to clipboard: Size";
-		menuitemCopyToClipboardSize.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardSize.AutoToolTip = true;
-		menuitemCopyToClipboardSize.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		menuitemCopyToClipboardSize.Name = "menuitemCopyToClipboardSize";
-		menuitemCopyToClipboardSize.Size = new Size(158, 22);
-		menuitemCopyToClipboardSize.Text = "Size";
-		menuitemCopyToClipboardSize.Click += MenuitemCopyToClipboardSize_Click;
-		menuitemCopyToClipboardSize.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardSize.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardSize.AccessibleDescription = "Copies to clipboard: Size";
+		menuItemCopyToClipboardSize.AccessibleName = "Copy to clipboard: Size";
+		menuItemCopyToClipboardSize.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardSize.AutoToolTip = true;
+		menuItemCopyToClipboardSize.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardSize.Name = "menuItemCopyToClipboardSize";
+		menuItemCopyToClipboardSize.Size = new Size(158, 22);
+		menuItemCopyToClipboardSize.Text = "Size";
+		menuItemCopyToClipboardSize.Click += MenuitemCopyToClipboardSize_Click;
+		menuItemCopyToClipboardSize.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardSize.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardCreationDate
+		// menuItemCopyToClipboardCreationDate
 		// 
-		menuitemCopyToClipboardCreationDate.AccessibleDescription = "Copies to clipboard: Creation date";
-		menuitemCopyToClipboardCreationDate.AccessibleName = "Copy to clipboard: Creation date";
-		menuitemCopyToClipboardCreationDate.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardCreationDate.AutoToolTip = true;
-		menuitemCopyToClipboardCreationDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		menuitemCopyToClipboardCreationDate.Name = "menuitemCopyToClipboardCreationDate";
-		menuitemCopyToClipboardCreationDate.Size = new Size(158, 22);
-		menuitemCopyToClipboardCreationDate.Text = "Creation date";
-		menuitemCopyToClipboardCreationDate.Click += MenuitemCopyToClipboardCreationDate_Click;
-		menuitemCopyToClipboardCreationDate.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardCreationDate.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardCreationDate.AccessibleDescription = "Copies to clipboard: Creation date";
+		menuItemCopyToClipboardCreationDate.AccessibleName = "Copy to clipboard: Creation date";
+		menuItemCopyToClipboardCreationDate.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardCreationDate.AutoToolTip = true;
+		menuItemCopyToClipboardCreationDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardCreationDate.Name = "menuItemCopyToClipboardCreationDate";
+		menuItemCopyToClipboardCreationDate.Size = new Size(158, 22);
+		menuItemCopyToClipboardCreationDate.Text = "Creation date";
+		menuItemCopyToClipboardCreationDate.Click += MenuitemCopyToClipboardCreationDate_Click;
+		menuItemCopyToClipboardCreationDate.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardCreationDate.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardLastAccessDate
+		// menuItemCopyToClipboardLastAccessDate
 		// 
-		menuitemCopyToClipboardLastAccessDate.AccessibleDescription = "Copies to clipboard: Last access date";
-		menuitemCopyToClipboardLastAccessDate.AccessibleName = "Copy to clipboard: Last access date";
-		menuitemCopyToClipboardLastAccessDate.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardLastAccessDate.AutoToolTip = true;
-		menuitemCopyToClipboardLastAccessDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		menuitemCopyToClipboardLastAccessDate.Name = "menuitemCopyToClipboardLastAccessDate";
-		menuitemCopyToClipboardLastAccessDate.Size = new Size(158, 22);
-		menuitemCopyToClipboardLastAccessDate.Text = "Last access date";
-		menuitemCopyToClipboardLastAccessDate.Click += MenuitemCopyToClipboardLastAccessDate_Click;
-		menuitemCopyToClipboardLastAccessDate.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardLastAccessDate.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardLastAccessDate.AccessibleDescription = "Copies to clipboard: Last access date";
+		menuItemCopyToClipboardLastAccessDate.AccessibleName = "Copy to clipboard: Last access date";
+		menuItemCopyToClipboardLastAccessDate.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardLastAccessDate.AutoToolTip = true;
+		menuItemCopyToClipboardLastAccessDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardLastAccessDate.Name = "menuItemCopyToClipboardLastAccessDate";
+		menuItemCopyToClipboardLastAccessDate.Size = new Size(158, 22);
+		menuItemCopyToClipboardLastAccessDate.Text = "Last access date";
+		menuItemCopyToClipboardLastAccessDate.Click += MenuitemCopyToClipboardLastAccessDate_Click;
+		menuItemCopyToClipboardLastAccessDate.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardLastAccessDate.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardLastWriteDate
+		// menuItemCopyToClipboardLastWriteDate
 		// 
-		menuitemCopyToClipboardLastWriteDate.AccessibleDescription = "Copies to clipboard: Last write date";
-		menuitemCopyToClipboardLastWriteDate.AccessibleName = "Copy to clipboard: Last write date";
-		menuitemCopyToClipboardLastWriteDate.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardLastWriteDate.AutoToolTip = true;
-		menuitemCopyToClipboardLastWriteDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		menuitemCopyToClipboardLastWriteDate.Name = "menuitemCopyToClipboardLastWriteDate";
-		menuitemCopyToClipboardLastWriteDate.Size = new Size(158, 22);
-		menuitemCopyToClipboardLastWriteDate.Text = "Last write date";
-		menuitemCopyToClipboardLastWriteDate.Click += MenuitemCopyToClipboardLastWriteDate_Click;
-		menuitemCopyToClipboardLastWriteDate.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardLastWriteDate.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardLastWriteDate.AccessibleDescription = "Copies to clipboard: Last write date";
+		menuItemCopyToClipboardLastWriteDate.AccessibleName = "Copy to clipboard: Last write date";
+		menuItemCopyToClipboardLastWriteDate.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardLastWriteDate.AutoToolTip = true;
+		menuItemCopyToClipboardLastWriteDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardLastWriteDate.Name = "menuItemCopyToClipboardLastWriteDate";
+		menuItemCopyToClipboardLastWriteDate.Size = new Size(158, 22);
+		menuItemCopyToClipboardLastWriteDate.Text = "Last write date";
+		menuItemCopyToClipboardLastWriteDate.Click += MenuitemCopyToClipboardLastWriteDate_Click;
+		menuItemCopyToClipboardLastWriteDate.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardLastWriteDate.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardAttributes
+		// menuItemCopyToClipboardAttributes
 		// 
-		menuitemCopyToClipboardAttributes.AccessibleDescription = "Copies to clipboard: Attributes";
-		menuitemCopyToClipboardAttributes.AccessibleName = "Copy to clipboard: Attributes";
-		menuitemCopyToClipboardAttributes.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardAttributes.AutoToolTip = true;
-		menuitemCopyToClipboardAttributes.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		menuitemCopyToClipboardAttributes.Name = "menuitemCopyToClipboardAttributes";
-		menuitemCopyToClipboardAttributes.Size = new Size(158, 22);
-		menuitemCopyToClipboardAttributes.Text = "Attributes";
-		menuitemCopyToClipboardAttributes.Click += MenuitemCopyToClipboardAttributes_Click;
-		menuitemCopyToClipboardAttributes.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardAttributes.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardAttributes.AccessibleDescription = "Copies to clipboard: Attributes";
+		menuItemCopyToClipboardAttributes.AccessibleName = "Copy to clipboard: Attributes";
+		menuItemCopyToClipboardAttributes.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardAttributes.AutoToolTip = true;
+		menuItemCopyToClipboardAttributes.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardAttributes.Name = "menuItemCopyToClipboardAttributes";
+		menuItemCopyToClipboardAttributes.Size = new Size(158, 22);
+		menuItemCopyToClipboardAttributes.Text = "Attributes";
+		menuItemCopyToClipboardAttributes.Click += MenuitemCopyToClipboardAttributes_Click;
+		menuItemCopyToClipboardAttributes.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardAttributes.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -1443,14 +1443,14 @@ namespace Planetoid_DB;
 	private KryptonLabel labelSize;
 	private KryptonLabel labelDateCreated;
 	private KryptonLabel labelDateAccessed;
-	private KryptonLabel labelDateWrited;
+	private KryptonLabel labelDateWritten;
 	private KryptonLabel labelAttributes;
 	private KryptonLabel labelNameValue;
 	private KryptonLabel labelDirectoryValue;
 	private KryptonLabel labelSizeValue;
 	private KryptonLabel labelDateCreatedValue;
 	private KryptonLabel labelDateAccessedValue;
-	private KryptonLabel labelDateWritedValue;
+	private KryptonLabel labelDateWrittenValue;
 	private KryptonLabel labelAttributesValue;
 	private KryptonStatusStrip kryptonStatusStrip;
 	private ToolStripStatusLabel labelInformation;
@@ -1460,13 +1460,13 @@ namespace Planetoid_DB;
 	private ToolStripMenuItem toolStripMenuItemCopyToClipboard;
 	private KryptonToolStrip kryptonToolStripIcons;
 	private ContextMenuStrip contextMenuFullCopyToClipboard;
-	private ToolStripMenuItem menuitemCopyToClipboardName;
-	private ToolStripMenuItem menuitemCopyToClipboardPath;
-	private ToolStripMenuItem menuitemCopyToClipboardSize;
-	private ToolStripMenuItem menuitemCopyToClipboardCreationDate;
-	private ToolStripMenuItem menuitemCopyToClipboardLastAccessDate;
-	private ToolStripMenuItem menuitemCopyToClipboardLastWriteDate;
-	private ToolStripMenuItem menuitemCopyToClipboardAttributes;
+	private ToolStripMenuItem menuItemCopyToClipboardName;
+	private ToolStripMenuItem menuItemCopyToClipboardPath;
+	private ToolStripMenuItem menuItemCopyToClipboardSize;
+	private ToolStripMenuItem menuItemCopyToClipboardCreationDate;
+	private ToolStripMenuItem menuItemCopyToClipboardLastAccessDate;
+	private ToolStripMenuItem menuItemCopyToClipboardLastWriteDate;
+	private ToolStripMenuItem menuItemCopyToClipboardAttributes;
 	private ToolStripDropDownButton toolStripDropDownButtonSaveToFile;
 	private ContextMenuStrip contextMenuSaveToFile;
 	private ToolStripMenuItem toolStripMenuItemTextFiles;

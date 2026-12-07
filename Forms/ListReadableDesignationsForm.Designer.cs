@@ -1,7 +1,7 @@
 ﻿/*
  * File:        ListReadableDesignationsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that lists readable designations, allowing users to specify minimum and maximum values,
  view the list, and save it in various file formats.
  * Remarks:     This file contains the Windows Forms designer-generated code for the ListReadableDesignationsForm. Do not modify this file manually.
@@ -22,7 +22,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that lists readable designations, allowing users to specify minimum and maximum values, view the list, and save it in various file formats.</summary>
 /// <remarks>The form provides controls for filtering the list by minimum and maximum values, displaying the results in a list view, and saving the list in formats such as text, CSV, JSON, and more. It includes a status bar for displaying information and supports accessibility features. The form is intended to be used as a modal dialog within a parent application.</remarks>

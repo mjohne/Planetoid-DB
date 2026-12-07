@@ -1,7 +1,7 @@
 /*
  * File:        DistributionsForm.HistogramBinResult.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Displays a histogram of counted planetoids for a selected orbital element or derived property.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a single histogram bin result, containing the range boundaries and the count of planetoids within that range.</summary>
 /// <remarks>Histogram rows are sorted by their range start value before being displayed.</remarks>

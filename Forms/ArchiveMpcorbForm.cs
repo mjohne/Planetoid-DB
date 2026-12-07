@@ -1,7 +1,7 @@
 /*
  * File:        ArchiveMpcorbForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form for archiving MPCORB files.
  *
  * Author:      Michael Johne
@@ -15,7 +15,6 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 using Planetoid_DB.Resources;
@@ -24,7 +23,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO.Compression;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form for archiving MPCORB files.</summary>
 /// <remarks>This form provides functionality for archiving MPCORB files using various compression formats and levels.</remarks>

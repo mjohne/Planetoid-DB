@@ -1,7 +1,7 @@
 ﻿/*
  * File:        LicenseForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog form that displays license information and provides options to copy or save the license text.
  * Remarks:     This file contains the Windows Forms designer-generated code for the LicenseForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog form that displays license information and provides options to copy or save the license text.</summary>
 /// <remarks>Use this form to view the license associated with the application. The form allows users to copy the license text to the clipboard or save it to a file for reference. It is intended to present license details in a clear and accessible manner.</remarks>

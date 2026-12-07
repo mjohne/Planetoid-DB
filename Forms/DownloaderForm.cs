@@ -1,7 +1,7 @@
 /*
  * File:        DownloaderForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form to handle downloading updates for the application.
  *
  * Author:      Michael Johne
@@ -17,7 +17,6 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
@@ -26,7 +25,7 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Net;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form to handle downloading updates for the application.</summary>
 /// <remarks>This form provides a user interface for downloading and installing updates.</remarks>

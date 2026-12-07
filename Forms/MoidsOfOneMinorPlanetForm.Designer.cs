@@ -1,7 +1,7 @@
 /*
  * File:        MoidsOfOneMinorPlanetForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays the Minimum Orbit Intersection Distance (MOID) of a minor planet relative to each of the eight solar system planets (Mercury through Neptune).
  * Remarks:     This file contains the Windows Forms designer-generated code for the MoidsOfOneMinorPlanetForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays the Minimum Orbit Intersection Distance (MOID) of a minor planet relative to each of the eight solar system planets (Mercury through Neptune).</summary>
 /// <remarks>The form presents data in a two-column <see cref="KryptonTableLayoutPanel"/> with eight rows — one per planet. Column 1 shows the planet name; column 2 shows the corresponding MOID in AU. Export to many file formats is available through the toolbar dropdown button. The form does not appear in the taskbar and is intended to be used as a modal dialog.</remarks>
@@ -121,14 +121,14 @@ partial class MoidsOfOneMinorPlanetForm
 		toolStripIcons = new ToolStrip();
 		toolStripDropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		contextMenuFullCopyToClipboard = new ContextMenuStrip(components);
-		menuitemCopyToClipboardMoidRelativeToMercury = new ToolStripMenuItem();
-		menuitemCopyToClipboardMoidRelativeToVenus = new ToolStripMenuItem();
-		menuitemCopyToClipboardMoidRelativeToEarth = new ToolStripMenuItem();
-		menuitemCopyToClipboardMoidRelativeToMars = new ToolStripMenuItem();
-		menuitemCopyToClipboardMoidRelativeToJupiter = new ToolStripMenuItem();
-		menuitemCopyToClipboardMoidRelativeToSaturn = new ToolStripMenuItem();
-		menuitemCopyToClipboardMoidRelativeToUranus = new ToolStripMenuItem();
-		menuitemCopyToClipboardMoidRelativeToNeptune = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToMercury = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToVenus = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToEarth = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToMars = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToJupiter = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToSaturn = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToUranus = new ToolStripMenuItem();
+		menuItemCopyToClipboardMoidRelativeToNeptune = new ToolStripMenuItem();
 		kryptonManager = new KryptonManager(components);
 		contextMenuCopyToClipboard.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
@@ -1378,7 +1378,7 @@ partial class MoidsOfOneMinorPlanetForm
 		contextMenuFullCopyToClipboard.AccessibleName = "Context menu for copying MOID values to the clipboard";
 		contextMenuFullCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuFullCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuitemCopyToClipboardMoidRelativeToMercury, menuitemCopyToClipboardMoidRelativeToVenus, menuitemCopyToClipboardMoidRelativeToEarth, menuitemCopyToClipboardMoidRelativeToMars, menuitemCopyToClipboardMoidRelativeToJupiter, menuitemCopyToClipboardMoidRelativeToSaturn, menuitemCopyToClipboardMoidRelativeToUranus, menuitemCopyToClipboardMoidRelativeToNeptune });
+		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardMoidRelativeToMercury, menuItemCopyToClipboardMoidRelativeToVenus, menuItemCopyToClipboardMoidRelativeToEarth, menuItemCopyToClipboardMoidRelativeToMars, menuItemCopyToClipboardMoidRelativeToJupiter, menuItemCopyToClipboardMoidRelativeToSaturn, menuItemCopyToClipboardMoidRelativeToUranus, menuItemCopyToClipboardMoidRelativeToNeptune });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying MOID values to the clipboard";
 		contextMenuFullCopyToClipboard.OwnerItem = toolStripDropDownButtonCopyToClipboard;
 		contextMenuFullCopyToClipboard.Size = new Size(121, 180);
@@ -1388,117 +1388,117 @@ partial class MoidsOfOneMinorPlanetForm
 		contextMenuFullCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuFullCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToMercury
+		// menuItemCopyToClipboardMoidRelativeToMercury
 		// 
-		menuitemCopyToClipboardMoidRelativeToMercury.AccessibleDescription = "Copies to clipboard: MOID relative to Mercury";
-		menuitemCopyToClipboardMoidRelativeToMercury.AccessibleName = "Copy to clipboard: MOID relative to Mercury";
-		menuitemCopyToClipboardMoidRelativeToMercury.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToMercury.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToMercury.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToMercury.Image");
-		menuitemCopyToClipboardMoidRelativeToMercury.Name = "menuitemCopyToClipboardMoidRelativeToMercury";
-		menuitemCopyToClipboardMoidRelativeToMercury.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToMercury.Text = "&Mercury";
-		menuitemCopyToClipboardMoidRelativeToMercury.Click += MenuItemCopyToClipboardMoidRelativeToMercury_Click;
-		menuitemCopyToClipboardMoidRelativeToMercury.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToMercury.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToMercury.AccessibleDescription = "Copies to clipboard: MOID relative to Mercury";
+		menuItemCopyToClipboardMoidRelativeToMercury.AccessibleName = "Copy to clipboard: MOID relative to Mercury";
+		menuItemCopyToClipboardMoidRelativeToMercury.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToMercury.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToMercury.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToMercury.Image");
+		menuItemCopyToClipboardMoidRelativeToMercury.Name = "menuItemCopyToClipboardMoidRelativeToMercury";
+		menuItemCopyToClipboardMoidRelativeToMercury.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToMercury.Text = "&Mercury";
+		menuItemCopyToClipboardMoidRelativeToMercury.Click += MenuItemCopyToClipboardMoidRelativeToMercury_Click;
+		menuItemCopyToClipboardMoidRelativeToMercury.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToMercury.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToVenus
+		// menuItemCopyToClipboardMoidRelativeToVenus
 		// 
-		menuitemCopyToClipboardMoidRelativeToVenus.AccessibleDescription = "Copies to clipboard: MOID relative to Venus";
-		menuitemCopyToClipboardMoidRelativeToVenus.AccessibleName = "Copy to clipboard: MOID relative to Venus";
-		menuitemCopyToClipboardMoidRelativeToVenus.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToVenus.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToVenus.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToVenus.Image");
-		menuitemCopyToClipboardMoidRelativeToVenus.Name = "menuitemCopyToClipboardMoidRelativeToVenus";
-		menuitemCopyToClipboardMoidRelativeToVenus.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToVenus.Text = "&Venus";
-		menuitemCopyToClipboardMoidRelativeToVenus.Click += MenuItemCopyToClipboardMoidRelativeToVenus_Click;
-		menuitemCopyToClipboardMoidRelativeToVenus.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToVenus.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToVenus.AccessibleDescription = "Copies to clipboard: MOID relative to Venus";
+		menuItemCopyToClipboardMoidRelativeToVenus.AccessibleName = "Copy to clipboard: MOID relative to Venus";
+		menuItemCopyToClipboardMoidRelativeToVenus.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToVenus.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToVenus.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToVenus.Image");
+		menuItemCopyToClipboardMoidRelativeToVenus.Name = "menuItemCopyToClipboardMoidRelativeToVenus";
+		menuItemCopyToClipboardMoidRelativeToVenus.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToVenus.Text = "&Venus";
+		menuItemCopyToClipboardMoidRelativeToVenus.Click += MenuItemCopyToClipboardMoidRelativeToVenus_Click;
+		menuItemCopyToClipboardMoidRelativeToVenus.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToVenus.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToEarth
+		// menuItemCopyToClipboardMoidRelativeToEarth
 		// 
-		menuitemCopyToClipboardMoidRelativeToEarth.AccessibleDescription = "Copies to clipboard: MOID relative to Earth";
-		menuitemCopyToClipboardMoidRelativeToEarth.AccessibleName = "Copy to clipboard: MOID relative to Earth";
-		menuitemCopyToClipboardMoidRelativeToEarth.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToEarth.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToEarth.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToEarth.Image");
-		menuitemCopyToClipboardMoidRelativeToEarth.Name = "menuitemCopyToClipboardMoidRelativeToEarth";
-		menuitemCopyToClipboardMoidRelativeToEarth.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToEarth.Text = "&Earth";
-		menuitemCopyToClipboardMoidRelativeToEarth.Click += MenuItemCopyToClipboardMoidRelativeToEarth_Click;
-		menuitemCopyToClipboardMoidRelativeToEarth.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToEarth.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToEarth.AccessibleDescription = "Copies to clipboard: MOID relative to Earth";
+		menuItemCopyToClipboardMoidRelativeToEarth.AccessibleName = "Copy to clipboard: MOID relative to Earth";
+		menuItemCopyToClipboardMoidRelativeToEarth.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToEarth.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToEarth.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToEarth.Image");
+		menuItemCopyToClipboardMoidRelativeToEarth.Name = "menuItemCopyToClipboardMoidRelativeToEarth";
+		menuItemCopyToClipboardMoidRelativeToEarth.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToEarth.Text = "&Earth";
+		menuItemCopyToClipboardMoidRelativeToEarth.Click += MenuItemCopyToClipboardMoidRelativeToEarth_Click;
+		menuItemCopyToClipboardMoidRelativeToEarth.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToEarth.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToMars
+		// menuItemCopyToClipboardMoidRelativeToMars
 		// 
-		menuitemCopyToClipboardMoidRelativeToMars.AccessibleDescription = "Copies to clipboard: MOID relative to Mars";
-		menuitemCopyToClipboardMoidRelativeToMars.AccessibleName = "Copy to clipboard: MOID relative to Mars";
-		menuitemCopyToClipboardMoidRelativeToMars.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToMars.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToMars.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToMars.Image");
-		menuitemCopyToClipboardMoidRelativeToMars.Name = "menuitemCopyToClipboardMoidRelativeToMars";
-		menuitemCopyToClipboardMoidRelativeToMars.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToMars.Text = "M&ars";
-		menuitemCopyToClipboardMoidRelativeToMars.Click += MenuItemCopyToClipboardMoidRelativeToMars_Click;
-		menuitemCopyToClipboardMoidRelativeToMars.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToMars.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToMars.AccessibleDescription = "Copies to clipboard: MOID relative to Mars";
+		menuItemCopyToClipboardMoidRelativeToMars.AccessibleName = "Copy to clipboard: MOID relative to Mars";
+		menuItemCopyToClipboardMoidRelativeToMars.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToMars.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToMars.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToMars.Image");
+		menuItemCopyToClipboardMoidRelativeToMars.Name = "menuItemCopyToClipboardMoidRelativeToMars";
+		menuItemCopyToClipboardMoidRelativeToMars.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToMars.Text = "M&ars";
+		menuItemCopyToClipboardMoidRelativeToMars.Click += MenuItemCopyToClipboardMoidRelativeToMars_Click;
+		menuItemCopyToClipboardMoidRelativeToMars.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToMars.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToJupiter
+		// menuItemCopyToClipboardMoidRelativeToJupiter
 		// 
-		menuitemCopyToClipboardMoidRelativeToJupiter.AccessibleDescription = "Copies to clipboard: MOID relative to Jupiter";
-		menuitemCopyToClipboardMoidRelativeToJupiter.AccessibleName = "Copy to clipboard: MOID relative to Jupiter";
-		menuitemCopyToClipboardMoidRelativeToJupiter.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToJupiter.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToJupiter.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToJupiter.Image");
-		menuitemCopyToClipboardMoidRelativeToJupiter.Name = "menuitemCopyToClipboardMoidRelativeToJupiter";
-		menuitemCopyToClipboardMoidRelativeToJupiter.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToJupiter.Text = "&Jupiter";
-		menuitemCopyToClipboardMoidRelativeToJupiter.Click += MenuItemCopyToClipboardMoidRelativeToJupiter_Click;
-		menuitemCopyToClipboardMoidRelativeToJupiter.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToJupiter.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToJupiter.AccessibleDescription = "Copies to clipboard: MOID relative to Jupiter";
+		menuItemCopyToClipboardMoidRelativeToJupiter.AccessibleName = "Copy to clipboard: MOID relative to Jupiter";
+		menuItemCopyToClipboardMoidRelativeToJupiter.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToJupiter.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToJupiter.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToJupiter.Image");
+		menuItemCopyToClipboardMoidRelativeToJupiter.Name = "menuItemCopyToClipboardMoidRelativeToJupiter";
+		menuItemCopyToClipboardMoidRelativeToJupiter.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToJupiter.Text = "&Jupiter";
+		menuItemCopyToClipboardMoidRelativeToJupiter.Click += MenuItemCopyToClipboardMoidRelativeToJupiter_Click;
+		menuItemCopyToClipboardMoidRelativeToJupiter.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToJupiter.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToSaturn
+		// menuItemCopyToClipboardMoidRelativeToSaturn
 		// 
-		menuitemCopyToClipboardMoidRelativeToSaturn.AccessibleDescription = "Copies to clipboard: MOID relative to Saturn";
-		menuitemCopyToClipboardMoidRelativeToSaturn.AccessibleName = "Copy to clipboard: MOID relative to Saturn";
-		menuitemCopyToClipboardMoidRelativeToSaturn.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToSaturn.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToSaturn.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToSaturn.Image");
-		menuitemCopyToClipboardMoidRelativeToSaturn.Name = "menuitemCopyToClipboardMoidRelativeToSaturn";
-		menuitemCopyToClipboardMoidRelativeToSaturn.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToSaturn.Text = "&Saturn";
-		menuitemCopyToClipboardMoidRelativeToSaturn.Click += MenuItemCopyToClipboardMoidRelativeToSaturn_Click;
-		menuitemCopyToClipboardMoidRelativeToSaturn.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToSaturn.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToSaturn.AccessibleDescription = "Copies to clipboard: MOID relative to Saturn";
+		menuItemCopyToClipboardMoidRelativeToSaturn.AccessibleName = "Copy to clipboard: MOID relative to Saturn";
+		menuItemCopyToClipboardMoidRelativeToSaturn.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToSaturn.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToSaturn.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToSaturn.Image");
+		menuItemCopyToClipboardMoidRelativeToSaturn.Name = "menuItemCopyToClipboardMoidRelativeToSaturn";
+		menuItemCopyToClipboardMoidRelativeToSaturn.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToSaturn.Text = "&Saturn";
+		menuItemCopyToClipboardMoidRelativeToSaturn.Click += MenuItemCopyToClipboardMoidRelativeToSaturn_Click;
+		menuItemCopyToClipboardMoidRelativeToSaturn.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToSaturn.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToUranus
+		// menuItemCopyToClipboardMoidRelativeToUranus
 		// 
-		menuitemCopyToClipboardMoidRelativeToUranus.AccessibleDescription = "Copies to clipboard: MOID relative to Uranus";
-		menuitemCopyToClipboardMoidRelativeToUranus.AccessibleName = "Copy to clipboard: MOID relative to Uranus";
-		menuitemCopyToClipboardMoidRelativeToUranus.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToUranus.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToUranus.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToUranus.Image");
-		menuitemCopyToClipboardMoidRelativeToUranus.Name = "menuitemCopyToClipboardMoidRelativeToUranus";
-		menuitemCopyToClipboardMoidRelativeToUranus.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToUranus.Text = "&Uranus";
-		menuitemCopyToClipboardMoidRelativeToUranus.Click += MenuItemCopyToClipboardMoidRelativeToUranus_Click;
-		menuitemCopyToClipboardMoidRelativeToUranus.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToUranus.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToUranus.AccessibleDescription = "Copies to clipboard: MOID relative to Uranus";
+		menuItemCopyToClipboardMoidRelativeToUranus.AccessibleName = "Copy to clipboard: MOID relative to Uranus";
+		menuItemCopyToClipboardMoidRelativeToUranus.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToUranus.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToUranus.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToUranus.Image");
+		menuItemCopyToClipboardMoidRelativeToUranus.Name = "menuItemCopyToClipboardMoidRelativeToUranus";
+		menuItemCopyToClipboardMoidRelativeToUranus.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToUranus.Text = "&Uranus";
+		menuItemCopyToClipboardMoidRelativeToUranus.Click += MenuItemCopyToClipboardMoidRelativeToUranus_Click;
+		menuItemCopyToClipboardMoidRelativeToUranus.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToUranus.MouseLeave += Control_Leave;
 		// 
-		// menuitemCopyToClipboardMoidRelativeToNeptune
+		// menuItemCopyToClipboardMoidRelativeToNeptune
 		// 
-		menuitemCopyToClipboardMoidRelativeToNeptune.AccessibleDescription = "Copies to clipboard: MOID relative to Neptune";
-		menuitemCopyToClipboardMoidRelativeToNeptune.AccessibleName = "Copy to clipboard: MOID relative to Neptune";
-		menuitemCopyToClipboardMoidRelativeToNeptune.AccessibleRole = AccessibleRole.MenuItem;
-		menuitemCopyToClipboardMoidRelativeToNeptune.AutoToolTip = true;
-		menuitemCopyToClipboardMoidRelativeToNeptune.Image = (Image)resources.GetObject("menuitemCopyToClipboardMoidRelativeToNeptune.Image");
-		menuitemCopyToClipboardMoidRelativeToNeptune.Name = "menuitemCopyToClipboardMoidRelativeToNeptune";
-		menuitemCopyToClipboardMoidRelativeToNeptune.Size = new Size(120, 22);
-		menuitemCopyToClipboardMoidRelativeToNeptune.Text = "&Neptune";
-		menuitemCopyToClipboardMoidRelativeToNeptune.Click += MenuItemCopyToClipboardMoidRelativeToNeptune_Click;
-		menuitemCopyToClipboardMoidRelativeToNeptune.MouseEnter += Control_Enter;
-		menuitemCopyToClipboardMoidRelativeToNeptune.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardMoidRelativeToNeptune.AccessibleDescription = "Copies to clipboard: MOID relative to Neptune";
+		menuItemCopyToClipboardMoidRelativeToNeptune.AccessibleName = "Copy to clipboard: MOID relative to Neptune";
+		menuItemCopyToClipboardMoidRelativeToNeptune.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardMoidRelativeToNeptune.AutoToolTip = true;
+		menuItemCopyToClipboardMoidRelativeToNeptune.Image = (Image)resources.GetObject("menuItemCopyToClipboardMoidRelativeToNeptune.Image");
+		menuItemCopyToClipboardMoidRelativeToNeptune.Name = "menuItemCopyToClipboardMoidRelativeToNeptune";
+		menuItemCopyToClipboardMoidRelativeToNeptune.Size = new Size(120, 22);
+		menuItemCopyToClipboardMoidRelativeToNeptune.Text = "&Neptune";
+		menuItemCopyToClipboardMoidRelativeToNeptune.Click += MenuItemCopyToClipboardMoidRelativeToNeptune_Click;
+		menuItemCopyToClipboardMoidRelativeToNeptune.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardMoidRelativeToNeptune.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -1627,14 +1627,14 @@ partial class MoidsOfOneMinorPlanetForm
 
 	private ToolStripDropDownButton toolStripDropDownButtonCopyToClipboard;
 	private ContextMenuStrip contextMenuFullCopyToClipboard;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToMercury;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToVenus;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToEarth;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToMars;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToJupiter;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToSaturn;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToUranus;
-	private ToolStripMenuItem menuitemCopyToClipboardMoidRelativeToNeptune;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToMercury;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToVenus;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToEarth;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToMars;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToJupiter;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToSaturn;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToUranus;
+	private ToolStripMenuItem menuItemCopyToClipboardMoidRelativeToNeptune;
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
 }

@@ -1,7 +1,7 @@
 /*
  * File:        Orbit2DSideViewForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Displays a 2D side-view orbit visualization of a selected minor planet relative to the eight solar system planets.
  *
  * Author:      Michael Johne
@@ -15,7 +15,6 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using ScottPlot;
@@ -24,7 +23,7 @@ using ScottPlot.Plottables;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Displays a 2D side-view orbit visualization of a selected minor planet relative to the eight solar system planets.</summary>
 /// <remarks>The form renders each orbit as a straight line through the origin (Sun) where the slope of the line corresponds to the orbital inclination. The perihelion arm (length = a·(1–e)) is drawn above the ecliptic plane and the aphelion arm (length = a·(1+e)) below it. The X- and Y-axes are scaled to the extent of the planetoid's orbit; planet orbits that extend beyond this range are still rendered and can be revealed by zooming out.</remarks>

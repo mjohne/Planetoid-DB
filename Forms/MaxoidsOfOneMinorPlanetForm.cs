@@ -1,7 +1,7 @@
 /*
  * File:        MaxoidsOfOneMinorPlanetForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for displaying the Maximum Orbit Intersection Distance (MAXOID) of a minor planet relative to each of the eight solar system planets.
  *
  * Author:      Michael Johne
@@ -15,13 +15,12 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form for displaying the Maximum Orbit Intersection Distance (MAXOID) of a minor planet relative to each of the eight solar system planets.</summary>
 /// <remarks>This form computes and presents the MAXOID values for a minor planet using a fast, high-precision numerical algorithm equivalent to the approach used by the Minor Planet Center (MPC). The results are shown in a two-column table layout: planet name in the first column, MAXOID in AU in the second column.</remarks>

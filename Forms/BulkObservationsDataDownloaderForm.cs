@@ -1,7 +1,7 @@
 /*
  * File:        BulkObservationsDataDownloaderForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for bulk-downloading MPC observations data files for a range of minor planets.
  *
  * Author:      Michael Johne
@@ -17,7 +17,6 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Resources;
 
@@ -25,7 +24,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form for bulk-downloading MPC observations data files for a range of minor planets.</summary>
 /// <remarks>The form iterates over all planetoid database records from the configured minimum to the maximum index, fetches the observations HTML page for each, extracts the download link, and saves the data file to <c>%USERPROFILE%\Planetoid-DB\Observations\Data</c>. The download can be started, paused, resumed and cancelled at any time using the toolbar buttons.</remarks>

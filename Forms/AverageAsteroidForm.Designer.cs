@@ -1,7 +1,7 @@
 /*
  * File:        AverageAsteroidForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that displays the theoretical average planetoid calculated from all orbital elements and astrophysical values.
  * Remarks:     This file contains the Windows Forms designer-generated code for the AverageAsteroidForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that displays the theoretical average planetoid calculated from all orbital elements and astrophysical values.</summary>
 /// <remarks>This form provides a ListView with 12 rows and 17 columns showing property names and various types of averages, and a status bar for additional information.</remarks>
@@ -44,7 +44,7 @@ partial class AverageAsteroidForm
 			components?.Dispose();
 		}
 
-		base.Dispose(disposing);
+		base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code

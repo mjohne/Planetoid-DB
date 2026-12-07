@@ -1,7 +1,7 @@
 /*
  * File:        MaxoidsRelativeToMinorPlanetsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a Windows Form that calculates and displays the Maximum Orbit Intersection Distance (MAXOID) between two minor planets selected by the user from the loaded database.
  * Remarks:     This file contains the Windows Forms designer-generated code for the MaxoidsRelativeToMinorPlanetsForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a Windows Form that calculates and displays the Maximum Orbit Intersection Distance (MAXOID) between two minor planets selected by the user from the loaded database.</summary>
 /// <remarks>The form presents two drop-down combo boxes — one for each minor planet — populated with all planetoid designations from the loaded database. A random-selection button sits next to each combo box. The MAXOID result is shown in a label below the combo boxes and is recalculated automatically whenever the user changes the selection in either combo box. The form does not appear in the taskbar and is intended to be used as a modal dialog.</remarks>
