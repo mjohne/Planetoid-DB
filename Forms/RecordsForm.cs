@@ -1,7 +1,7 @@
 /*
  * File:        RecordsForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents the form that scans all orbital elements for maximum or minimum record values.
  *
  * Author:      Michael Johne
@@ -17,14 +17,13 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the form that scans all orbital elements for maximum or minimum record values.</summary>
 /// <remarks>This form displays the record holder (asteroid with the highest or lowest value) for each orbital element in the database. The user can choose between maximum and minimum records, start and cancel the scan at any time.</remarks>

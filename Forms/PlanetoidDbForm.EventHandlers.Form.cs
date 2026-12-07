@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.Form.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing form event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -19,7 +19,7 @@ using Planetoid_DB.Properties;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all form event handlers.</remarks>

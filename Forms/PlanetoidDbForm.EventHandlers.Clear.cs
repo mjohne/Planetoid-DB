@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.Clear.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing clear event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -13,7 +13,7 @@
  * See LICENSE file in the project root for license information.
  */
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all event handlers including form lifecycle events, Click handlers, BackgroundWorker events, Timer events, and UI interaction handlers.</remarks>

@@ -1,7 +1,7 @@
 /*
  * File:        WorldMapForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB.Form
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that shows an interactive world map and returns the selected geographic coordinates.
  *
  * Author:      Michael Johne
@@ -17,7 +17,6 @@ using Microsoft.Web.WebView2.Core;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
@@ -25,7 +24,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
-namespace Planetoid_DB.Form;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that shows an interactive world map and returns the selected geographic coordinates.</summary>
 /// <remarks>The map is rendered with Leaflet and OpenStreetMap tiles inside a WebView2 control. Clicking the map sets a marker; places can also be searched via OpenStreetMap Nominatim. After <see cref="Form.ShowDialog()"/> returns <see cref="DialogResult.OK"/>, <see cref="Latitude"/> and <see cref="Longitude"/> contain the selected position.</remarks>

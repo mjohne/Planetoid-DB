@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.Timer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing timer event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all timer event handlers.</remarks>

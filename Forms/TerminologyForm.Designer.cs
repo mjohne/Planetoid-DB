@@ -1,7 +1,7 @@
 ﻿/*
  * File:        TerminologyForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that provides a user interface for browsing terminology and viewing definitions.
  * Remarks:     This file contains the Windows Forms designer-generated code for the TerminologyForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that provides a user interface for browsing terminology and viewing definitions.</summary>
 /// <remarks>TerminologyForm integrates a list of selectable terms and a web browser panel for displaying detailed information about each term. The form is designed for easy lookup and exploration of terminology definitions, and includes accessibility features for improved usability. It is typically used as a modal dialog within the application to assist users in understanding domain-specific terms.</remarks>

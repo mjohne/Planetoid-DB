@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.ColumnClick.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing ColumnClick event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using Planetoid_DB.Helpers;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all ColumnClick event handlers.</remarks>

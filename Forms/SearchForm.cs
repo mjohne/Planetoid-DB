@@ -1,7 +1,7 @@
 /*
  * File:        SearchForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that provides advanced search functionality for planetoid records, allowing users to search, filter, and export search results in various formats.
  *
  * Author:      Michael Johne
@@ -17,14 +17,13 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 
 using System.Diagnostics;
 using System.Text;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that provides advanced search functionality for planetoid records, allowing users to search, filter, and export search results in various formats.</summary>
 /// <remarks>The SearchForm enables users to perform text-based searches across multiple orbital element fields within a planetoid database. Users can select which elements to search, view results in a virtualized list, and export results to a wide range of file formats, including text, spreadsheet, and markup formats. The form manages search progress, cancellation, and error handling, and integrates with the main application to allow navigation to specific records. Thread safety is maintained for search result access, and the form provides feedback on long-running operations.</remarks>

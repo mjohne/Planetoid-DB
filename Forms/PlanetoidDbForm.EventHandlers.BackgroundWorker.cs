@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.BackgroundWorker.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing BackgroundWorker event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -18,7 +18,7 @@ using Krypton.Toolkit;
 using System.ComponentModel;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all BackgroundWorker events event handlers.</remarks>
@@ -115,7 +115,7 @@ public partial class PlanetoidDbForm
 		// Log the completion of the database loading process
 		logger.Info(message: "Database loading completed");
 		// Set the initial value of the goto index text box
-		toolStripTextBoxGotoIndex.Text = 1.ToString(provider: CultureInfo.CurrentCulture);
+		textBoxGoToIndex.Text = 1.ToString(provider: CultureInfo.CurrentCulture);
 		// Inform the ListView in VirtualMode about the number of loaded entries
 		listViewReadableDesignations.VirtualListSize = planetoidsDatabase.Count;
 		// Set the current position to the first record

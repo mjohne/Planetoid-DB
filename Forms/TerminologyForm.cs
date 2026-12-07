@@ -1,7 +1,7 @@
 ﻿/*
  * File:        TerminologyForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that displays terminology information.
  *
  * Author:      Michael Johne
@@ -15,14 +15,13 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that displays terminology information.</summary>
 /// <remarks>This form provides a user interface for viewing and managing terminology information.</remarks>

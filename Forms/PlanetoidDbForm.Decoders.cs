@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.Decoders.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class for PlanetoidDbForm containing methods for decoding MPCORB flags and references.
  *
  * Author:      Michael Johne
@@ -19,7 +19,7 @@ using Planetoid_DB.Helpers;
 
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class for <see cref="PlanetoidDbForm"/> containing methods for decoding MPCORB flags and references.</summary>
 /// <remarks>This partial class is part of the PlanetoidDbForm and provides functionality to decode the 4-hexdigit flag and compressed reference code from MPCORB.DAT.</remarks>

@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.Opening.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing Opening event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all Opening event handlers.</remarks>

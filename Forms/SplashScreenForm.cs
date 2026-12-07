@@ -1,7 +1,7 @@
 ﻿/*
  * File:        SplashScreenForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents the splash screen form of the application.
  *
  * Author:      Michael Johne
@@ -15,13 +15,12 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the splash screen form of the application.</summary>
 /// <remarks>This form is displayed while the application is loading.</remarks>

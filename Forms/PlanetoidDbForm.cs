@@ -1,7 +1,7 @@
 ﻿/*
  * File:        PlanetoidDbForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents the main application form for browsing and managing the Planetoid-DB database.
  *
  * Author:      Michael Johne
@@ -17,7 +17,6 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 using Planetoid_DB.Properties;
 using Planetoid_DB.Resources;
@@ -26,7 +25,7 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the main application form for browsing and managing the Planetoid-DB database.</summary>
 /// <remarks>This form provides the primary UI for loading databases, navigating records, and accessing tools such as updates and downloads.</remarks>
@@ -54,7 +53,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 
 	/// <summary>Stores the current tag text of the control.</summary>
 	/// <remarks>This string is used to store the current tag text of the control for clipboard operations.</remarks>
-	private string currentTagText = string.Empty;
+	private readonly string currentTagText = string.Empty;
 
 	/// <summary>Stores the current position in the planetoids database and the step position for navigation.</summary>
 	/// <remarks>This integer is used to store the current position in the planetoids database and the step position for navigation.</remarks>
@@ -106,7 +105,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 
 	/// <summary>Stores a backup of the planetoids database.</summary>
 	/// <remarks>This list is used to store a backup of the planetoids database entries, which can be used for comparison or restoration purposes.</remarks>
-	private List<string> planetoidsDatabaseBackup = [];
+	private readonly List<string> planetoidsDatabaseBackup = [];
 
 	/// <summary>Stores the back-navigation history stack of visited planetoid positions.</summary>
 	/// <remarks>Each entry is a zero-based index into <see cref="planetoidsDatabase"/>. The top of the stack is the previous position relative to the current one.</remarks>
@@ -202,7 +201,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 
 	/// <summary>Stores the index of the currently sorted column.</summary>
 	/// <remarks>This field stores the index of the currently sorted column.</remarks>
-	private int sortColumn = -1;
+	private readonly int sortColumn = -1;
 
 	/// <summary>The value indicates how items in the currently sorted column are ordered:
 	/// <list type="bullet">
@@ -212,7 +211,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// </list>
 	/// This field is typically updated when the user clicks a column header in the list view to toggle the sort order.</summary>
 	/// <remarks>This field stores the current sort order of the list view.</remarks>
-	private SortOrder sortOrder = SortOrder.None;
+	private readonly SortOrder sortOrder = SortOrder.None;
 
 
 	/*

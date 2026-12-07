@@ -1,7 +1,7 @@
 /*
  * File:        RecordsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a form that displays and manages orbital element records, allowing users to view record values and associated designations for various orbital elements.
  * Remarks:     This file contains the Windows Forms designer-generated code for the RecordsForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a form that displays and manages orbital element records, allowing users to view record values and associated designations for various orbital elements.</summary>
 /// <remarks>The RecordsForm provides an interactive interface for viewing record values across multiple orbital elements, including controls for starting and canceling record detection scans. Progress and status information are displayed to assist users during scanning operations. The form is intended to be used as a modal dialog and is not shown in the taskbar. Accessibility features are included to support assistive technologies.</remarks>

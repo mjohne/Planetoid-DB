@@ -1,7 +1,7 @@
 /*
  * File:        SettingsExportForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a dialog that exports all application settings to one of five formats: CSV, INI, XML, JSON, or YAML.
  *
  * Author:      Michael Johne
@@ -15,12 +15,11 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents a dialog that exports all application settings to one of five formats: CSV, INI, XML, JSON, or YAML.</summary>
 /// <remarks>The form provides five equally-sized, horizontally-arranged export buttons. Settings are collected automatically from <c>Settings.settings</c> at export time and saved with their name, data type, scope (User / Application), and current value.</remarks>

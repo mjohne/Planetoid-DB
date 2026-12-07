@@ -1,7 +1,7 @@
 /*
  * File:        TableModeForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents the form for displaying planetoids data in table mode.
  *
  * Author:      Michael Johne
@@ -17,13 +17,12 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the form for displaying planetoids data in table mode.</summary>
 /// <remarks>This form provides a user interface for viewing and managing planetoids data in a tabular format.</remarks>

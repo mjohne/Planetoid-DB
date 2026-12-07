@@ -1,7 +1,7 @@
 /*
  * File:        SettingsForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents a settings dialog that enables users to configure application settings across four categories: General, Navigator, Database Update, and Appearance.
  * Remarks:     This file contains the Windows Forms designer-generated code for the SettingsForm. Do not modify this file manually.
  *
@@ -20,7 +20,7 @@ using Planetoid_DB.Resources;
 
 using System.ComponentModel;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 	/// <summary>Represents a settings dialog that enables users to configure application settings across four categories: General, Navigator, Database Update, and Appearance.</summary>
 	/// <remarks>The form provides a tabbed interface to organize settings. Tabs include General (window behavior and interaction), Navigator (start position and step size), Database Update (startup/background update options and download parameters), and Appearance (theme and icon set). Save and cancel actions are provided via a toolbar. Logic for loading from and persisting to configuration storage is intentionally stubbed with TODO comments and will be implemented in a future iteration.</remarks>

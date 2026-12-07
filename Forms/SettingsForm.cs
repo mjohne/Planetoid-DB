@@ -1,7 +1,7 @@
 ﻿/*
  * File:        SettingsForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Represents the settings form of the application, providing a tabbed user interface to configure application settings across the General, Navigator, Database Update, and Appearance categories.
  *
  * Author:      Michael Johne
@@ -15,12 +15,11 @@
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Represents the settings form of the application, providing a tabbed user interface to configure application settings across the General, Navigator, Database Update, and Appearance categories.</summary>
 /// <remarks>This form presents settings controls for window behavior, navigation preferences, database update options, and visual appearance. Logic for loading from and persisting to configuration storage is intentionally stubbed with TODO comments and will be implemented in a future iteration.</remarks>

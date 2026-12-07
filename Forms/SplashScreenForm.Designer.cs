@@ -1,7 +1,7 @@
 ﻿/*
  * File:        SplashScreenForm.Designer.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: A form that displays a splash screen during application startup.
  * Remarks:     This file contains the Windows Forms designer-generated code for the SplashScreenForm. Do not modify this file manually.
  *
@@ -19,27 +19,27 @@ using Krypton.Toolkit;
 using System.ComponentModel;
 using System.Windows.Forms;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>A form that displays a splash screen during application startup.</summary>
 /// <remarks>This form is used to show a splash screen while the application is loading data.</remarks>
 partial class SplashScreenForm
   {
-    /// <summary>Required designer variable.</summary>
+	/// <summary>Required designer variable.</summary>
 	/// <remarks>This field stores the components used by the form.</remarks>
-    private IContainer components = null;
+	private IContainer components = null;
 
-    /// <summary>Clean up any resources being used.</summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-    /// <remarks>This method disposes of the resources used by the form.</remarks>
-    protected override void Dispose(bool disposing)
-    {
-      if (disposing && (components != null))
-      {
-        components.Dispose();
-      }
-      base.Dispose(disposing);
-    }
+	/// <summary>Clean up any resources being used.</summary>
+	/// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+	/// <remarks>This method disposes of the resources used by the form.</remarks>
+	protected override void Dispose(bool disposing)
+	{
+	  if (disposing && (components != null))
+	  {
+		components.Dispose();
+	  }
+	  base.Dispose(disposing);
+	}
 
 	#region Windows Form Designer generated code
 
@@ -159,7 +159,7 @@ partial class SplashScreenForm
 	#endregion
 
 	private KryptonProgressBar progressBarSplash;
-    private Label labelVersion;
+	private Label labelVersion;
 	private ToolTip toolTip;
 	private KryptonManager kryptonManager;
 	private ContextMenuStrip contextMenuStripCopyToClipboard;

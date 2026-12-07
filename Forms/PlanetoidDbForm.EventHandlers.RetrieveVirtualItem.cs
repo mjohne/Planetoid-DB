@@ -1,7 +1,7 @@
 /*
  * File:        PlanetoidDbForm.EventHandlers.RetrieveVirtualItem.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Partial class containing RetrieveVirtualItem event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
@@ -15,7 +15,7 @@
 
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
 /// <remarks>This file contains all RetrieveVirtualItem event handlers.</remarks>
