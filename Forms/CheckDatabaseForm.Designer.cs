@@ -118,6 +118,10 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseLocalContentLength = new ToolStripMenuItem();
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate = new ToolStripMenuItem();
 		menuItemCopyToClipboardDatabaseOnlineContentLength = new ToolStripMenuItem();
+		dropDownButtonDatabaseUrl = new ToolStripDropDownButton();
+		contextMenuDatabaseUrl = new ContextMenuStrip(components);
+		menuItemCopyDatabaseUrlToClipboard = new ToolStripMenuItem();
+		menuItemOpenDatabaseUrlWithWebBrowser = new ToolStripMenuItem();
 		kryptonManager = new KryptonManager(components);
 		contextMenuCopyToClipboard.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
@@ -130,6 +134,7 @@ partial class CheckDatabaseForm
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripIcons.SuspendLayout();
 		contextMenuFullCopyToClipboard.SuspendLayout();
+		contextMenuDatabaseUrl.SuspendLayout();
 		SuspendLayout();
 		// 
 		// labelUpdateNeeded
@@ -143,7 +148,7 @@ partial class CheckDatabaseForm
 		labelUpdateNeeded.Location = new Point(0, 60);
 		labelUpdateNeeded.Margin = new Padding(0);
 		labelUpdateNeeded.Name = "labelUpdateNeeded";
-		labelUpdateNeeded.Size = new Size(350, 29);
+		labelUpdateNeeded.Size = new Size(357, 29);
 		labelUpdateNeeded.TabIndex = 8;
 		labelUpdateNeeded.ToolTipValues.Description = "Informs if an update is recommended.\r\nDouble-click to refresh the information.";
 		labelUpdateNeeded.ToolTipValues.EnableToolTips = true;
@@ -189,7 +194,7 @@ partial class CheckDatabaseForm
 		labelDatabaseFileOnline.Location = new Point(204, 0);
 		labelDatabaseFileOnline.Margin = new Padding(0);
 		labelDatabaseFileOnline.Name = "labelDatabaseFileOnline";
-		labelDatabaseFileOnline.Size = new Size(146, 20);
+		labelDatabaseFileOnline.Size = new Size(153, 20);
 		labelDatabaseFileOnline.TabIndex = 1;
 		labelDatabaseFileOnline.ToolTipValues.Description = "Information about the online database file";
 		labelDatabaseFileOnline.ToolTipValues.EnableToolTips = true;
@@ -334,7 +339,7 @@ partial class CheckDatabaseForm
 		labelContentLengthValueOnline.Location = new Point(204, 20);
 		labelContentLengthValueOnline.Margin = new Padding(0);
 		labelContentLengthValueOnline.Name = "labelContentLengthValueOnline";
-		labelContentLengthValueOnline.Size = new Size(146, 20);
+		labelContentLengthValueOnline.Size = new Size(153, 20);
 		labelContentLengthValueOnline.TabIndex = 4;
 		labelContentLengthValueOnline.ToolTipValues.Description = "Shows the online content length.\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelContentLengthValueOnline.ToolTipValues.EnableToolTips = true;
@@ -358,7 +363,7 @@ partial class CheckDatabaseForm
 		labelModifiedDateValueOnline.Location = new Point(204, 40);
 		labelModifiedDateValueOnline.Margin = new Padding(0);
 		labelModifiedDateValueOnline.Name = "labelModifiedDateValueOnline";
-		labelModifiedDateValueOnline.Size = new Size(146, 20);
+		labelModifiedDateValueOnline.Size = new Size(153, 20);
 		labelModifiedDateValueOnline.TabIndex = 7;
 		labelModifiedDateValueOnline.ToolTipValues.Description = "Shows the online modified date.\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelModifiedDateValueOnline.ToolTipValues.EnableToolTips = true;
@@ -401,7 +406,7 @@ partial class CheckDatabaseForm
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.Size = new Size(350, 92);
+		tableLayoutPanel.Size = new Size(357, 92);
 		tableLayoutPanel.TabIndex = 0;
 		// 
 		// contextMenuSaveToFile
@@ -413,7 +418,6 @@ partial class CheckDatabaseForm
 		contextMenuSaveToFile.Font = new Font("Segoe UI", 9F);
 		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { menuItemTextFiles, menuItemWriterDocuments, menuItemSpreadsheetDocuments, menuItemXmlDocuments, menuItemConfigurationFiles, menuItemDatabaseScripts, menuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
-		contextMenuSaveToFile.OwnerItem = dropDownButtonSaveToFile;
 		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
 		contextMenuSaveToFile.Text = "&Save list";
@@ -1014,7 +1018,7 @@ partial class CheckDatabaseForm
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(tableLayoutPanel);
 		toolStripContainer.ContentPanel.Margin = new Padding(4, 3, 4, 3);
-		toolStripContainer.ContentPanel.Size = new Size(350, 92);
+		toolStripContainer.ContentPanel.Size = new Size(357, 92);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -1030,7 +1034,7 @@ partial class CheckDatabaseForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(350, 139);
+		toolStripContainer.Size = new Size(357, 139);
 		toolStripContainer.TabIndex = 3;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -1056,7 +1060,7 @@ partial class CheckDatabaseForm
 		statusStrip.Name = "statusStrip";
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
-		statusStrip.Size = new Size(350, 22);
+		statusStrip.Size = new Size(357, 22);
 		statusStrip.TabIndex = 0;
 		statusStrip.TabStop = true;
 		statusStrip.Text = "Status bar";
@@ -1093,7 +1097,7 @@ partial class CheckDatabaseForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(197, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
 		menuItemShowInformationLabel.MouseEnter += Control_Enter;
 		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
@@ -1120,10 +1124,10 @@ partial class CheckDatabaseForm
 		toolStripIcons.BackColor = Color.Transparent;
 		toolStripIcons.Dock = DockStyle.None;
 		toolStripIcons.Font = new Font("Segoe UI", 9F);
-		toolStripIcons.Items.AddRange(new ToolStripItem[] { dropDownButtonSaveToFile, dropDownButtonCopyToClipboard });
+		toolStripIcons.Items.AddRange(new ToolStripItem[] { dropDownButtonSaveToFile, dropDownButtonCopyToClipboard, dropDownButtonDatabaseUrl });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
-		toolStripIcons.Size = new Size(350, 25);
+		toolStripIcons.Size = new Size(357, 25);
 		toolStripIcons.Stretch = true;
 		toolStripIcons.TabIndex = 1;
 		toolStripIcons.TabStop = true;
@@ -1153,7 +1157,6 @@ partial class CheckDatabaseForm
 		contextMenuFullCopyToClipboard.Font = new Font("Segoe UI", 9F);
 		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardDatabaseLocalModifiedDate, menuItemCopyToClipboardDatabaseLocalContentLength, menuItemCopyToClipboardDatabaseOnlineModifiedDate, menuItemCopyToClipboardDatabaseOnlineContentLength });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying database information to the clipboard";
-		contextMenuFullCopyToClipboard.OwnerItem = dropDownButtonCopyToClipboard;
 		contextMenuFullCopyToClipboard.Size = new Size(240, 92);
 		contextMenuFullCopyToClipboard.Text = "Copy to clipboard";
 		contextMenuFullCopyToClipboard.MouseEnter += Control_Enter;
@@ -1215,6 +1218,65 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseLeave += Control_Leave;
 		// 
+		// dropDownButtonDatabaseUrl
+		// 
+		dropDownButtonDatabaseUrl.AccessibleDescription = "Opens the context menu of the database url";
+		dropDownButtonDatabaseUrl.AccessibleName = "Database url";
+		dropDownButtonDatabaseUrl.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonDatabaseUrl.DropDown = contextMenuDatabaseUrl;
+		dropDownButtonDatabaseUrl.Image = FatcowIcons16px.fatcow_database_link_16px;
+		dropDownButtonDatabaseUrl.ImageTransparentColor = Color.Magenta;
+		dropDownButtonDatabaseUrl.Name = "dropDownButtonDatabaseUrl";
+		dropDownButtonDatabaseUrl.Size = new Size(101, 22);
+		dropDownButtonDatabaseUrl.Text = "&Database url";
+		dropDownButtonDatabaseUrl.MouseEnter += Control_Enter;
+		dropDownButtonDatabaseUrl.MouseLeave += Control_Leave;
+		// 
+		// contextMenuDatabaseUrl
+		// 
+		contextMenuDatabaseUrl.AccessibleDescription = "Shows the context menu of the database url";
+		contextMenuDatabaseUrl.AccessibleName = "Database url";
+		contextMenuDatabaseUrl.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuDatabaseUrl.AllowClickThrough = true;
+		contextMenuDatabaseUrl.Font = new Font("Segoe UI", 9F);
+		contextMenuDatabaseUrl.Items.AddRange(new ToolStripItem[] { menuItemCopyDatabaseUrlToClipboard, menuItemOpenDatabaseUrlWithWebBrowser });
+		contextMenuDatabaseUrl.Name = "contextMenuDatabaseUrl";
+		contextMenuDatabaseUrl.Size = new Size(250, 48);
+		contextMenuDatabaseUrl.TabStop = true;
+		contextMenuDatabaseUrl.Text = "Database url";
+		contextMenuDatabaseUrl.Enter += Control_Enter;
+		contextMenuDatabaseUrl.Leave += Control_Leave;
+		contextMenuDatabaseUrl.MouseEnter += Control_Enter;
+		contextMenuDatabaseUrl.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyDatabaseUrlToClipboard
+		// 
+		menuItemCopyDatabaseUrlToClipboard.AccessibleDescription = "Copies the database url to clipboard";
+		menuItemCopyDatabaseUrlToClipboard.AccessibleName = "Copy database url to clipboard";
+		menuItemCopyDatabaseUrlToClipboard.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyDatabaseUrlToClipboard.AutoToolTip = true;
+		menuItemCopyDatabaseUrlToClipboard.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyDatabaseUrlToClipboard.Name = "menuItemCopyDatabaseUrlToClipboard";
+		menuItemCopyDatabaseUrlToClipboard.Size = new Size(249, 22);
+		menuItemCopyDatabaseUrlToClipboard.Text = "&Copy database url to clipboard";
+		menuItemCopyDatabaseUrlToClipboard.Click += MenuItemCopyToClipboardDatabaseUrl_Click;
+		menuItemCopyDatabaseUrlToClipboard.MouseEnter += Control_Enter;
+		menuItemCopyDatabaseUrlToClipboard.MouseLeave += Control_Leave;
+		// 
+		// menuItemOpenDatabaseUrlWithWebBrowser
+		// 
+		menuItemOpenDatabaseUrlWithWebBrowser.AccessibleDescription = "Opens the database url with web browser";
+		menuItemOpenDatabaseUrlWithWebBrowser.AccessibleName = "Open database with web browser";
+		menuItemOpenDatabaseUrlWithWebBrowser.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemOpenDatabaseUrlWithWebBrowser.AutoToolTip = true;
+		menuItemOpenDatabaseUrlWithWebBrowser.Image = FatcowIcons16px.fatcow_external_16px;
+		menuItemOpenDatabaseUrlWithWebBrowser.Name = "menuItemOpenDatabaseUrlWithWebBrowser";
+		menuItemOpenDatabaseUrlWithWebBrowser.Size = new Size(249, 22);
+		menuItemOpenDatabaseUrlWithWebBrowser.Text = "&Open database with web browser";
+		menuItemOpenDatabaseUrlWithWebBrowser.Click += MenuItemOpenDatabaseUrlWithWebBrowser_Click;
+		menuItemOpenDatabaseUrlWithWebBrowser.MouseEnter += Control_Enter;
+		menuItemOpenDatabaseUrlWithWebBrowser.MouseLeave += Control_Leave;
+		// 
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
@@ -1226,7 +1288,7 @@ partial class CheckDatabaseForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(350, 139);
+		ClientSize = new Size(357, 139);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
@@ -1253,6 +1315,7 @@ partial class CheckDatabaseForm
 		toolStripIcons.ResumeLayout(false);
 		toolStripIcons.PerformLayout();
 		contextMenuFullCopyToClipboard.ResumeLayout(false);
+		contextMenuDatabaseUrl.ResumeLayout(false);
 		ResumeLayout(false);
 
 	}
@@ -1272,7 +1335,10 @@ partial class CheckDatabaseForm
 	
 	/// <summary>Provides the context menu for copying the full content to the clipboard.</summary>
 	private ContextMenuStrip contextMenuFullCopyToClipboard;
-	
+
+	/// <summary>Provides the context menu for the database URL.</summary>
+	private ContextMenuStrip contextMenuDatabaseUrl;
+
 	/// <summary>Represents the label that indicates whether an update is needed.</summary>
 	private KryptonLabel labelUpdateNeeded;
 	
@@ -1325,7 +1391,10 @@ partial class CheckDatabaseForm
 	/// <summary>The drop-down button that provides copy-to-clipboard actions.</summary>
 	/// <remarks>This field is used to represent the drop-down button that provides options for copying planetary information to the clipboard.</remarks>
 	private ToolStripDropDownButton dropDownButtonCopyToClipboard;
-	
+
+	/// <summary>Provides drop-down options for the database URL.</summary>
+	private ToolStripDropDownButton dropDownButtonDatabaseUrl;
+
 	/// <summary>The menu item that copies content to the clipboard.</summary>
 	private ToolStripMenuItem menuItemCopyToClipboard;
 
@@ -1503,6 +1572,12 @@ partial class CheckDatabaseForm
 	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
 	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
 	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Represents the menu item that copies the database URL to the clipboard.</summary>
+	private ToolStripMenuItem menuItemCopyDatabaseUrlToClipboard;
+	
+	/// <summary>Menu item that opens the database URL in the default web browser.</summary>
+	private ToolStripMenuItem menuItemOpenDatabaseUrlWithWebBrowser;
 
 	/// <summary>Gets or sets the status label that displays informational text.</summary>
 	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
