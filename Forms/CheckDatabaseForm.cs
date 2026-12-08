@@ -352,10 +352,37 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 		CopyToClipboardSafe(value: labelContentLengthValueOnline.Text, propertyName: "online content length");
 	}
 
+	/// <summary>Copies the configured database URL to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	private void MenuItemCopyToClipboardDatabaseUrl_Click(object sender, EventArgs e)
+	{
+		logger.Info(message: $"Copying database url to clipboard: {databaseUrl}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		CopyToClipboardSafe(value: databaseUrl, propertyName: "database url");
+	}
+
+	/// <summary>Opens the database URL in the default web browser, copies its address to the clipboard, and plays a send-data sound.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	private void MenuItemOpenDatabaseUrlWithWebBrowser_Click(object sender, EventArgs e)
+	{
+		logger.Info(message: $"Copying database url to clipboard: {databaseUrl}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		OpenWebsite(fileName: databaseUrl);
+		AudioPlayback.PlaySendDataSound();
+	}
+
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
