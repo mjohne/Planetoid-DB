@@ -56,6 +56,8 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 
 	#endregion
 
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used to log messages and errors for the class.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
@@ -72,11 +74,17 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <remarks>This path is used to locate the local database file for comparison with the online version.</remarks>
 	private readonly string localFilePath;
 
+	#endregion
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	#region constructor
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="CheckDatabaseForm"/> class.</summary>
 	/// <param name="url">The URL of the online database file to check.</param>
@@ -90,7 +98,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 		// Initialize the form components
 		InitializeComponent();
 		// Store the URL and local file path for later use
-		this.databaseUrl = url;
+		databaseUrl = url;
 		this.localFilePath = localFilePath;
 		// Set the form title
 		Text = $"Check {databaseName}";
@@ -114,7 +122,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -142,7 +150,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 
 	#endregion
 
-	#region task methods
+	#region Task methods
 
 	/// <summary>Retrieves the last modified date and content length of the specified URI in a single request.</summary>
 	/// <param name="uri">The URI of the resource.</param>
@@ -181,7 +189,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Event handler for loading the form.</summary>
 	/// <param name="sender">The event source.</param>
@@ -355,7 +363,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
