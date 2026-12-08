@@ -1163,9 +1163,10 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.AccessibleName = "Copy to clipboard: Database local modified date";
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Name = "menuItemCopyToClipboardDatabaseLocalModifiedDate";
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Size = new Size(239, 22);
-		menuItemCopyToClipboardDatabaseLocalModifiedDate.Text = "Database local modified date";
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Text = "Database local &modified date";
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Click += MenuItemCopyToClipboardDatabaseLocalModifiedDate_Click;
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.MouseLeave += Control_Leave;
@@ -1176,9 +1177,10 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseLocalContentLength.AccessibleName = "Copy to clipboard: Database local content length";
 		menuItemCopyToClipboardDatabaseLocalContentLength.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseLocalContentLength.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseLocalContentLength.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardDatabaseLocalContentLength.Name = "menuItemCopyToClipboardDatabaseLocalContentLength";
 		menuItemCopyToClipboardDatabaseLocalContentLength.Size = new Size(239, 22);
-		menuItemCopyToClipboardDatabaseLocalContentLength.Text = "Database local content length";
+		menuItemCopyToClipboardDatabaseLocalContentLength.Text = "Database local &content length";
 		menuItemCopyToClipboardDatabaseLocalContentLength.Click += MenuItemCopyToClipboardDatabaseLocalContentLength_Click;
 		menuItemCopyToClipboardDatabaseLocalContentLength.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseLocalContentLength.MouseLeave += Control_Leave;
@@ -1189,9 +1191,10 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleName = "Copy to clipboard: Database online modified date";
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Name = "menuItemCopyToClipboardDatabaseOnlineModifiedDate";
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Size = new Size(239, 22);
-		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Text = "Database online modified date";
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Text = "Database online modified &date";
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Click += MenuItemCopyToClipboardDatabaseOnlineModifiedDate_Click;
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.MouseLeave += Control_Leave;
@@ -1202,9 +1205,10 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseOnlineContentLength.AccessibleName = "Copy to clipboard: Database online content length";
 		menuItemCopyToClipboardDatabaseOnlineContentLength.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.AutoToolTip = true;
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Name = "menuItemCopyToClipboardDatabaseOnlineContentLength";
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Size = new Size(239, 22);
-		menuItemCopyToClipboardDatabaseOnlineContentLength.Text = "Database online content length";
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Text = "Database online content &length";
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Click += MenuItemCopyToClipboardDatabaseOnlineContentLength_Click;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseLeave += Control_Leave;
