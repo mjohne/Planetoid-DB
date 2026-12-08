@@ -140,10 +140,10 @@ partial class CheckDatabaseForm
 		tableLayoutPanel.SetColumnSpan(labelUpdateNeeded, 3);
 		labelUpdateNeeded.Dock = DockStyle.Top;
 		labelUpdateNeeded.LabelStyle = LabelStyle.TitleControl;
-		labelUpdateNeeded.Location = new Point(0, 66);
+		labelUpdateNeeded.Location = new Point(0, 60);
 		labelUpdateNeeded.Margin = new Padding(0);
 		labelUpdateNeeded.Name = "labelUpdateNeeded";
-		labelUpdateNeeded.Size = new Size(387, 29);
+		labelUpdateNeeded.Size = new Size(338, 29);
 		labelUpdateNeeded.TabIndex = 8;
 		labelUpdateNeeded.ToolTipValues.Description = "Informs if an update is recommended.\r\nDouble-click to refresh the information.";
 		labelUpdateNeeded.ToolTipValues.EnableToolTips = true;
@@ -167,7 +167,7 @@ partial class CheckDatabaseForm
 		labelDatabaseFileLocal.Location = new Point(101, 0);
 		labelDatabaseFileLocal.Margin = new Padding(0);
 		labelDatabaseFileLocal.Name = "labelDatabaseFileLocal";
-		labelDatabaseFileLocal.Size = new Size(109, 20);
+		labelDatabaseFileLocal.Size = new Size(103, 20);
 		labelDatabaseFileLocal.TabIndex = 0;
 		labelDatabaseFileLocal.ToolTipValues.Description = "Information about the local database file";
 		labelDatabaseFileLocal.ToolTipValues.EnableToolTips = true;
@@ -186,10 +186,10 @@ partial class CheckDatabaseForm
 		labelDatabaseFileOnline.AccessibleRole = AccessibleRole.Text;
 		labelDatabaseFileOnline.Dock = DockStyle.Top;
 		labelDatabaseFileOnline.LabelStyle = LabelStyle.BoldControl;
-		labelDatabaseFileOnline.Location = new Point(210, 0);
+		labelDatabaseFileOnline.Location = new Point(204, 0);
 		labelDatabaseFileOnline.Margin = new Padding(0);
 		labelDatabaseFileOnline.Name = "labelDatabaseFileOnline";
-		labelDatabaseFileOnline.Size = new Size(177, 20);
+		labelDatabaseFileOnline.Size = new Size(134, 20);
 		labelDatabaseFileOnline.TabIndex = 1;
 		labelDatabaseFileOnline.ToolTipValues.Description = "Information about the online database file";
 		labelDatabaseFileOnline.ToolTipValues.EnableToolTips = true;
@@ -230,7 +230,7 @@ partial class CheckDatabaseForm
 		labelModifiedDateText.AccessibleRole = AccessibleRole.Text;
 		labelModifiedDateText.Dock = DockStyle.Top;
 		labelModifiedDateText.LabelStyle = LabelStyle.BoldControl;
-		labelModifiedDateText.Location = new Point(0, 46);
+		labelModifiedDateText.Location = new Point(0, 40);
 		labelModifiedDateText.Margin = new Padding(0);
 		labelModifiedDateText.Name = "labelModifiedDateText";
 		labelModifiedDateText.Size = new Size(101, 20);
@@ -252,7 +252,8 @@ partial class CheckDatabaseForm
 		labelContentLengthValueLocal.AccessibleRole = AccessibleRole.Text;
 		labelContentLengthValueLocal.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelContentLengthValueLocal.Dock = DockStyle.Top;
-		labelContentLengthValueLocal.Location = new Point(104, 23);
+		labelContentLengthValueLocal.Location = new Point(101, 20);
+		labelContentLengthValueLocal.Margin = new Padding(0);
 		labelContentLengthValueLocal.Name = "labelContentLengthValueLocal";
 		labelContentLengthValueLocal.Size = new Size(103, 20);
 		labelContentLengthValueLocal.TabIndex = 3;
@@ -306,10 +307,10 @@ partial class CheckDatabaseForm
 		labelModifiedDateValueLocal.AccessibleRole = AccessibleRole.Text;
 		labelModifiedDateValueLocal.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelModifiedDateValueLocal.Dock = DockStyle.Top;
-		labelModifiedDateValueLocal.Location = new Point(101, 46);
+		labelModifiedDateValueLocal.Location = new Point(101, 40);
 		labelModifiedDateValueLocal.Margin = new Padding(0);
 		labelModifiedDateValueLocal.Name = "labelModifiedDateValueLocal";
-		labelModifiedDateValueLocal.Size = new Size(109, 20);
+		labelModifiedDateValueLocal.Size = new Size(103, 20);
 		labelModifiedDateValueLocal.TabIndex = 6;
 		labelModifiedDateValueLocal.ToolTipValues.Description = "Shows the local modified date.\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelModifiedDateValueLocal.ToolTipValues.EnableToolTips = true;
@@ -330,10 +331,10 @@ partial class CheckDatabaseForm
 		labelContentLengthValueOnline.AccessibleRole = AccessibleRole.Text;
 		labelContentLengthValueOnline.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelContentLengthValueOnline.Dock = DockStyle.Top;
-		labelContentLengthValueOnline.Location = new Point(210, 20);
+		labelContentLengthValueOnline.Location = new Point(204, 20);
 		labelContentLengthValueOnline.Margin = new Padding(0);
 		labelContentLengthValueOnline.Name = "labelContentLengthValueOnline";
-		labelContentLengthValueOnline.Size = new Size(177, 20);
+		labelContentLengthValueOnline.Size = new Size(134, 20);
 		labelContentLengthValueOnline.TabIndex = 4;
 		labelContentLengthValueOnline.ToolTipValues.Description = "Shows the online content length.\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelContentLengthValueOnline.ToolTipValues.EnableToolTips = true;
@@ -354,10 +355,10 @@ partial class CheckDatabaseForm
 		labelModifiedDateValueOnline.AccessibleRole = AccessibleRole.Text;
 		labelModifiedDateValueOnline.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelModifiedDateValueOnline.Dock = DockStyle.Top;
-		labelModifiedDateValueOnline.Location = new Point(210, 46);
+		labelModifiedDateValueOnline.Location = new Point(204, 40);
 		labelModifiedDateValueOnline.Margin = new Padding(0);
 		labelModifiedDateValueOnline.Name = "labelModifiedDateValueOnline";
-		labelModifiedDateValueOnline.Size = new Size(177, 20);
+		labelModifiedDateValueOnline.Size = new Size(134, 20);
 		labelModifiedDateValueOnline.TabIndex = 7;
 		labelModifiedDateValueOnline.ToolTipValues.Description = "Shows the online modified date.\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelModifiedDateValueOnline.ToolTipValues.EnableToolTips = true;
@@ -400,7 +401,7 @@ partial class CheckDatabaseForm
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.Size = new Size(387, 102);
+		tableLayoutPanel.Size = new Size(338, 92);
 		tableLayoutPanel.TabIndex = 0;
 		// 
 		// contextMenuSaveToFile
@@ -412,7 +413,6 @@ partial class CheckDatabaseForm
 		contextMenuSaveToFile.Font = new Font("Segoe UI", 9F);
 		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { toolStripMenuItemTextFiles, toolStripMenuItemWriterDocuments, toolStripMenuItemSpreadsheetDocuments, toolStripMenuItemXmlDocuments, toolStripMenuItemConfigurationFiles, toolStripMenuItemDatabaseScripts, toolStripMenuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
-		contextMenuSaveToFile.OwnerItem = toolStripDropDownButtonSaveToFile;
 		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
 		contextMenuSaveToFile.Text = "&Save list";
@@ -1013,7 +1013,7 @@ partial class CheckDatabaseForm
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(tableLayoutPanel);
 		toolStripContainer.ContentPanel.Margin = new Padding(4, 3, 4, 3);
-		toolStripContainer.ContentPanel.Size = new Size(387, 102);
+		toolStripContainer.ContentPanel.Size = new Size(338, 92);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -1029,7 +1029,7 @@ partial class CheckDatabaseForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(387, 149);
+		toolStripContainer.Size = new Size(338, 139);
 		toolStripContainer.TabIndex = 3;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -1040,7 +1040,7 @@ partial class CheckDatabaseForm
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripIcons);
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -1052,10 +1052,10 @@ partial class CheckDatabaseForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(387, 22);
+		kryptonStatusStrip.Size = new Size(338, 22);
 		kryptonStatusStrip.TabIndex = 0;
 		kryptonStatusStrip.TabStop = true;
 		kryptonStatusStrip.Text = "Status bar";
@@ -1079,7 +1079,7 @@ partial class CheckDatabaseForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// menuItemShowInformationLabel
+		// toolStripMenuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -1088,7 +1088,7 @@ partial class CheckDatabaseForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -1122,7 +1122,7 @@ partial class CheckDatabaseForm
 		toolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonSaveToFile, toolStripDropDownButtonCopyToClipboard });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
-		toolStripIcons.Size = new Size(387, 25);
+		toolStripIcons.Size = new Size(338, 25);
 		toolStripIcons.Stretch = true;
 		toolStripIcons.TabIndex = 1;
 		toolStripIcons.TabStop = true;
@@ -1152,7 +1152,6 @@ partial class CheckDatabaseForm
 		contextMenuFullCopyToClipboard.Font = new Font("Segoe UI", 9F);
 		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardDatabaseLocalModifiedDate, menuItemCopyToClipboardDatabaseLocalContentLength, menuItemCopyToClipboardDatabaseOnlineModifiedDate, menuItemCopyToClipboardDatabaseOnlineContentLength });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying database information to the clipboard";
-		contextMenuFullCopyToClipboard.OwnerItem = toolStripDropDownButtonCopyToClipboard;
 		contextMenuFullCopyToClipboard.Size = new Size(240, 92);
 		contextMenuFullCopyToClipboard.Text = "Copy to clipboard";
 		contextMenuFullCopyToClipboard.MouseEnter += Control_Enter;
@@ -1164,7 +1163,6 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.AccessibleName = "Copy to clipboard: Database local modified date";
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.AutoToolTip = true;
-		menuItemCopyToClipboardDatabaseLocalModifiedDate.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseLocalModifiedDate.Image");
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Name = "menuItemCopyToClipboardDatabaseLocalModifiedDate";
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Text = "Database local modified date";
@@ -1178,7 +1176,6 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseLocalContentLength.AccessibleName = "Copy to clipboard: Database local content length";
 		menuItemCopyToClipboardDatabaseLocalContentLength.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseLocalContentLength.AutoToolTip = true;
-		menuItemCopyToClipboardDatabaseLocalContentLength.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseLocalContentLength.Image");
 		menuItemCopyToClipboardDatabaseLocalContentLength.Name = "menuItemCopyToClipboardDatabaseLocalContentLength";
 		menuItemCopyToClipboardDatabaseLocalContentLength.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseLocalContentLength.Text = "Database local content length";
@@ -1192,7 +1189,6 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleName = "Copy to clipboard: Database online modified date";
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.AutoToolTip = true;
-		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseOnlineModifiedDate.Image");
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Name = "menuItemCopyToClipboardDatabaseOnlineModifiedDate";
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Text = "Database online modified date";
@@ -1206,7 +1202,6 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseOnlineContentLength.AccessibleName = "Copy to clipboard: Database online content length";
 		menuItemCopyToClipboardDatabaseOnlineContentLength.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.AutoToolTip = true;
-		menuItemCopyToClipboardDatabaseOnlineContentLength.Image = (Image)resources.GetObject("menuItemCopyToClipboardDatabaseOnlineContentLength.Image");
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Name = "menuItemCopyToClipboardDatabaseOnlineContentLength";
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Text = "Database online content length";
@@ -1225,7 +1220,7 @@ partial class CheckDatabaseForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(387, 149);
+		ClientSize = new Size(338, 139);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
