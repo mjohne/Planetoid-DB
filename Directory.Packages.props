@@ -106,7 +106,7 @@
     <PackageVersion Include="SkiaSharp.Views.WindowsForms" Version="4.159.0" />
     <PackageVersion Include="System.Data.SQLite" Version="2.0.5" />
     <PackageVersion Include="System.Management" Version="11.0.1" />
-    <PackageVersion Include="System.Speech" Version="11.0.0" />
+    <PackageVersion Include="System.Speech" Version="11.0.1" />
     <PackageVersion Include="Unofficial.Cyotek.Windows.Forms.NET" Version="2.0.2" />
     <PackageVersion Include="Unofficial.WinFormAnimation" Version="2.0.3" />
     <PackageVersion Include="Unofficial.WinFormAnimation-NET" Version="2.0.1" />
