@@ -155,7 +155,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(tableLayoutPanel);
 		toolStripContainer.ContentPanel.Margin = new Padding(4, 3, 4, 3);
-		toolStripContainer.ContentPanel.Size = new Size(284, 164);
+		toolStripContainer.ContentPanel.Size = new Size(358, 164);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -171,7 +171,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(284, 211);
+		toolStripContainer.Size = new Size(358, 211);
 		toolStripContainer.TabIndex = 1;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -186,7 +186,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -198,10 +198,10 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(284, 22);
+		kryptonStatusStrip.Size = new Size(358, 22);
 		kryptonStatusStrip.TabIndex = 0;
 		kryptonStatusStrip.TabStop = true;
 		kryptonStatusStrip.Text = "Status bar";
@@ -225,7 +225,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// menuItemShowInformationLabel
+		// toolStripMenuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -234,7 +234,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -294,7 +294,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.Size = new Size(284, 164);
+		tableLayoutPanel.Size = new Size(358, 164);
 		tableLayoutPanel.TabIndex = 0;
 		tableLayoutPanel.TabStop = true;
 		// 
@@ -952,7 +952,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelMercuryData.Location = new Point(93, 0);
 		labelMercuryData.Margin = new Padding(0);
 		labelMercuryData.Name = "labelMercuryData";
-		labelMercuryData.Size = new Size(191, 20);
+		labelMercuryData.Size = new Size(265, 20);
 		labelMercuryData.TabIndex = 1;
 		labelMercuryData.ToolTipValues.Description = "Shows the encounter velocity relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMercuryData.ToolTipValues.EnableToolTips = true;
@@ -1002,7 +1002,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelVenusData.Location = new Point(93, 20);
 		labelVenusData.Margin = new Padding(0);
 		labelVenusData.Name = "labelVenusData";
-		labelVenusData.Size = new Size(191, 20);
+		labelVenusData.Size = new Size(265, 20);
 		labelVenusData.TabIndex = 3;
 		labelVenusData.ToolTipValues.Description = "Shows the encounter velocity relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelVenusData.ToolTipValues.EnableToolTips = true;
@@ -1052,7 +1052,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelEarthData.Location = new Point(93, 40);
 		labelEarthData.Margin = new Padding(0);
 		labelEarthData.Name = "labelEarthData";
-		labelEarthData.Size = new Size(191, 20);
+		labelEarthData.Size = new Size(265, 20);
 		labelEarthData.TabIndex = 5;
 		labelEarthData.ToolTipValues.Description = "Shows the encounter velocity relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelEarthData.ToolTipValues.EnableToolTips = true;
@@ -1102,7 +1102,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelMarsData.Location = new Point(93, 60);
 		labelMarsData.Margin = new Padding(0);
 		labelMarsData.Name = "labelMarsData";
-		labelMarsData.Size = new Size(191, 20);
+		labelMarsData.Size = new Size(265, 20);
 		labelMarsData.TabIndex = 7;
 		labelMarsData.ToolTipValues.Description = "Shows the encounter velocity relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMarsData.ToolTipValues.EnableToolTips = true;
@@ -1152,7 +1152,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelJupiterData.Location = new Point(93, 80);
 		labelJupiterData.Margin = new Padding(0);
 		labelJupiterData.Name = "labelJupiterData";
-		labelJupiterData.Size = new Size(191, 20);
+		labelJupiterData.Size = new Size(265, 20);
 		labelJupiterData.TabIndex = 9;
 		labelJupiterData.ToolTipValues.Description = "Shows the encounter velocity relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelJupiterData.ToolTipValues.EnableToolTips = true;
@@ -1202,7 +1202,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelSaturnData.Location = new Point(93, 100);
 		labelSaturnData.Margin = new Padding(0);
 		labelSaturnData.Name = "labelSaturnData";
-		labelSaturnData.Size = new Size(191, 20);
+		labelSaturnData.Size = new Size(265, 20);
 		labelSaturnData.TabIndex = 11;
 		labelSaturnData.ToolTipValues.Description = "Shows the encounter velocity relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelSaturnData.ToolTipValues.EnableToolTips = true;
@@ -1252,7 +1252,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelUranusData.Location = new Point(93, 120);
 		labelUranusData.Margin = new Padding(0);
 		labelUranusData.Name = "labelUranusData";
-		labelUranusData.Size = new Size(191, 20);
+		labelUranusData.Size = new Size(265, 20);
 		labelUranusData.TabIndex = 13;
 		labelUranusData.ToolTipValues.Description = "Shows the encounter velocity relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelUranusData.ToolTipValues.EnableToolTips = true;
@@ -1302,7 +1302,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		labelNeptuneData.Location = new Point(93, 140);
 		labelNeptuneData.Margin = new Padding(0);
 		labelNeptuneData.Name = "labelNeptuneData";
-		labelNeptuneData.Size = new Size(191, 20);
+		labelNeptuneData.Size = new Size(265, 20);
 		labelNeptuneData.TabIndex = 15;
 		labelNeptuneData.ToolTipValues.Description = "Shows the Encounter velocity relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelNeptuneData.ToolTipValues.EnableToolTips = true;
@@ -1329,7 +1329,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		toolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonSaveToFile, toolStripDropDownButtonCopyToClipboard, toolStripSeparator1, toolStripButtonInfo });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
-		toolStripIcons.Size = new Size(284, 25);
+		toolStripIcons.Size = new Size(358, 25);
 		toolStripIcons.Stretch = true;
 		toolStripIcons.TabIndex = 0;
 		toolStripIcons.TabStop = true;
@@ -1362,7 +1362,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardEncounterVelocityRelativeToMercury, menuItemCopyToClipboardEncounterVelocityRelativeToVenus, menuItemCopyToClipboardEncounterVelocityRelativeToEarth, menuItemCopyToClipboardEncounterVelocityRelativeToMars, menuItemCopyToClipboardEncounterVelocityRelativeToJupiter, menuItemCopyToClipboardEncounterVelocityRelativeToSaturn, menuItemCopyToClipboardEncounterVelocityRelativeToUranus, menuItemCopyToClipboardEncounterVelocityRelativeToNeptune });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying Tisserand parameters to the clipboard";
 		contextMenuFullCopyToClipboard.OwnerItem = toolStripDropDownButtonCopyToClipboard;
-		contextMenuFullCopyToClipboard.Size = new Size(121, 180);
+		contextMenuFullCopyToClipboard.Size = new Size(181, 202);
 		contextMenuFullCopyToClipboard.Text = "Copy to clipboard";
 		contextMenuFullCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuFullCopyToClipboard.MouseLeave += Control_Leave;
@@ -1373,9 +1373,9 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleName = "Copy to clipboard: Encounter velocity relative to Mercury";
 		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToMercury";
-		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Text = "&Mercury";
 		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToMercury_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToMercury.MouseEnter += Control_Enter;
@@ -1387,9 +1387,9 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleName = "Copy to clipboard: Encounter velocity relative to Venus";
 		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToVenus";
-		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Text = "&Venus";
 		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToVenus_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToVenus.MouseEnter += Control_Enter;
@@ -1401,9 +1401,9 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleName = "Copy to clipboard: Encounter velocity relative to Earth";
 		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToEarth";
-		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Text = "&Earth";
 		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToEarth_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToEarth.MouseEnter += Control_Enter;
@@ -1415,9 +1415,9 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleName = "Copy to clipboard: Encounter velocity relative to Mars";
 		menuItemCopyToClipboardEncounterVelocityRelativeToMars.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToMars.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToMars.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToMars";
-		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Text = "M&ars";
 		menuItemCopyToClipboardEncounterVelocityRelativeToMars.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToMars_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToMars.MouseEnter += Control_Enter;
@@ -1429,9 +1429,9 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleName = "Copy to clipboard: Encounter velocity relative to Jupiter";
 		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToJupiter";
-		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Text = "&Jupiter";
 		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToJupiter_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToJupiter.MouseEnter += Control_Enter;
@@ -1443,9 +1443,9 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleName = "Copy to clipboard: Encounter velocity relative to Saturn";
 		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToSaturn";
-		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Text = "&Saturn";
 		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToSaturn_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToSaturn.MouseEnter += Control_Enter;
@@ -1457,9 +1457,9 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleName = "Copy to clipboard: Encounter velocity relative to Uranus";
 		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToUranus";
-		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Text = "&Uranus";
 		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToUranus_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToUranus.MouseEnter += Control_Enter;
@@ -1471,35 +1471,34 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleName = "Copy to clipboard: Encounter velocity relative to Neptune";
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.AutoToolTip = true;
-		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Image = (Image)resources.GetObject("menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Image");
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Name = "menuItemCopyToClipboardEncounterVelocityRelativeToNeptune";
-		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Size = new Size(120, 22);
+		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Size = new Size(180, 22);
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Text = "&Neptune";
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.Click += MenuItemCopyToClipboardEncounterVelocityRelativeToNeptune_Click;
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardEncounterVelocityRelativeToNeptune.MouseLeave += Control_Leave;
 		// 
-		// separator1
+		// toolStripSeparator1
 		// 
 		toolStripSeparator1.AccessibleDescription = "Just a separator";
 		toolStripSeparator1.AccessibleName = "Just a separator";
 		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "separator1";
+		toolStripSeparator1.Name = "toolStripSeparator1";
 		toolStripSeparator1.Size = new Size(6, 25);
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
 		// toolStripButtonInfo
 		// 
-		toolStripButtonInfo.AccessibleDescription = "Shows a message box with some infomration about the encounter velocity";
+		toolStripButtonInfo.AccessibleDescription = "Shows some information about the encounter velocity";
 		toolStripButtonInfo.AccessibleName = "Info";
 		toolStripButtonInfo.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripButtonInfo.DisplayStyle = ToolStripItemDisplayStyle.Image;
 		toolStripButtonInfo.Image = FatcowIcons16px.fatcow_information_16px;
 		toolStripButtonInfo.ImageTransparentColor = Color.Magenta;
 		toolStripButtonInfo.Name = "toolStripButtonInfo";
-		toolStripButtonInfo.Size = new Size(23, 22);
-		toolStripButtonInfo.Text = "Info";
+		toolStripButtonInfo.Size = new Size(90, 22);
+		toolStripButtonInfo.Text = "Information";
 		toolStripButtonInfo.Click += ToolStripButtonInfo_Click;
 		toolStripButtonInfo.MouseEnter += Control_Enter;
 		toolStripButtonInfo.MouseLeave += Control_Leave;
@@ -1515,7 +1514,7 @@ partial class EncounterVelocityOfOneMinorPlanetForm
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(284, 211);
+		ClientSize = new Size(358, 211);
 		Controls.Add(toolStripContainer);
 		FormBorderStyle = FormBorderStyle.FixedDialog;
 		Icon = (Icon)resources.GetObject("$this.Icon");
