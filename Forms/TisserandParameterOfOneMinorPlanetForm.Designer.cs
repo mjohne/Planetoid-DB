@@ -386,7 +386,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelMercuryData.Location = new Point(61, 0);
 		labelMercuryData.Margin = new Padding(0);
 		labelMercuryData.Name = "labelMercuryData";
-		labelMercuryData.Size = new Size(223, 20);
+		labelMercuryData.Size = new Size(297, 20);
 		labelMercuryData.TabIndex = 1;
 		labelMercuryData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMercuryData.ToolTipValues.EnableToolTips = true;
@@ -410,7 +410,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelVenusData.Location = new Point(61, 20);
 		labelVenusData.Margin = new Padding(0);
 		labelVenusData.Name = "labelVenusData";
-		labelVenusData.Size = new Size(223, 20);
+		labelVenusData.Size = new Size(297, 20);
 		labelVenusData.TabIndex = 3;
 		labelVenusData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelVenusData.ToolTipValues.EnableToolTips = true;
@@ -434,7 +434,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelEarthData.Location = new Point(61, 40);
 		labelEarthData.Margin = new Padding(0);
 		labelEarthData.Name = "labelEarthData";
-		labelEarthData.Size = new Size(223, 20);
+		labelEarthData.Size = new Size(297, 20);
 		labelEarthData.TabIndex = 5;
 		labelEarthData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelEarthData.ToolTipValues.EnableToolTips = true;
@@ -458,7 +458,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelMarsData.Location = new Point(61, 60);
 		labelMarsData.Margin = new Padding(0);
 		labelMarsData.Name = "labelMarsData";
-		labelMarsData.Size = new Size(223, 20);
+		labelMarsData.Size = new Size(297, 20);
 		labelMarsData.TabIndex = 7;
 		labelMarsData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMarsData.ToolTipValues.EnableToolTips = true;
@@ -482,7 +482,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelJupiterData.Location = new Point(61, 80);
 		labelJupiterData.Margin = new Padding(0);
 		labelJupiterData.Name = "labelJupiterData";
-		labelJupiterData.Size = new Size(223, 20);
+		labelJupiterData.Size = new Size(297, 20);
 		labelJupiterData.TabIndex = 9;
 		labelJupiterData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelJupiterData.ToolTipValues.EnableToolTips = true;
@@ -506,7 +506,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelSaturnData.Location = new Point(61, 100);
 		labelSaturnData.Margin = new Padding(0);
 		labelSaturnData.Name = "labelSaturnData";
-		labelSaturnData.Size = new Size(223, 20);
+		labelSaturnData.Size = new Size(297, 20);
 		labelSaturnData.TabIndex = 11;
 		labelSaturnData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelSaturnData.ToolTipValues.EnableToolTips = true;
@@ -530,7 +530,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelUranusData.Location = new Point(61, 120);
 		labelUranusData.Margin = new Padding(0);
 		labelUranusData.Name = "labelUranusData";
-		labelUranusData.Size = new Size(223, 20);
+		labelUranusData.Size = new Size(297, 20);
 		labelUranusData.TabIndex = 13;
 		labelUranusData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelUranusData.ToolTipValues.EnableToolTips = true;
@@ -554,7 +554,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		labelNeptuneData.Location = new Point(61, 140);
 		labelNeptuneData.Margin = new Padding(0);
 		labelNeptuneData.Name = "labelNeptuneData";
-		labelNeptuneData.Size = new Size(223, 20);
+		labelNeptuneData.Size = new Size(297, 20);
 		labelNeptuneData.TabIndex = 15;
 		labelNeptuneData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelNeptuneData.ToolTipValues.EnableToolTips = true;
@@ -588,7 +588,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(tableLayoutPanel);
 		toolStripContainer.ContentPanel.Margin = new Padding(4, 3, 4, 3);
-		toolStripContainer.ContentPanel.Size = new Size(284, 164);
+		toolStripContainer.ContentPanel.Size = new Size(358, 164);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -604,7 +604,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(284, 211);
+		toolStripContainer.Size = new Size(358, 211);
 		toolStripContainer.TabIndex = 0;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -634,7 +634,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(284, 22);
+		kryptonStatusStrip.Size = new Size(358, 22);
 		kryptonStatusStrip.TabIndex = 0;
 		kryptonStatusStrip.TabStop = true;
 		kryptonStatusStrip.Text = "Status bar";
@@ -695,7 +695,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.Size = new Size(284, 164);
+		tableLayoutPanel.Size = new Size(358, 164);
 		tableLayoutPanel.TabIndex = 0;
 		tableLayoutPanel.TabStop = true;
 		tableLayoutPanel.Enter += Control_Enter;
@@ -1308,7 +1308,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		toolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonSaveToFile, toolStripDropDownButtonCopyToClipboard, toolStripSeparator1, toolStripButtonInfo });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
-		toolStripIcons.Size = new Size(284, 25);
+		toolStripIcons.Size = new Size(358, 25);
 		toolStripIcons.Stretch = true;
 		toolStripIcons.TabIndex = 0;
 		toolStripIcons.TabStop = true;
@@ -1340,7 +1340,6 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		contextMenuFullCopyToClipboard.Font = new Font("Segoe UI", 9F);
 		contextMenuFullCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardTisserandParameterRelativeToMercury, menuItemCopyToClipboardTisserandParameterRelativeToVenus, menuItemCopyToClipboardTisserandParameterRelativeToEarth, menuItemCopyToClipboardTisserandParameterRelativeToMars, menuItemCopyToClipboardTisserandParameterRelativeToJupiter, menuItemCopyToClipboardTisserandParameterRelativeToSaturn, menuItemCopyToClipboardTisserandParameterRelativeToUranus, menuItemCopyToClipboardTisserandParameterRelativeToNeptune });
 		contextMenuFullCopyToClipboard.Name = "Context menu for copying Tisserand parameters to the clipboard";
-		contextMenuFullCopyToClipboard.OwnerItem = toolStripDropDownButtonCopyToClipboard;
 		contextMenuFullCopyToClipboard.Size = new Size(121, 180);
 		contextMenuFullCopyToClipboard.Text = "Copy to clipboard";
 		contextMenuFullCopyToClipboard.Enter += Control_Enter;
@@ -1354,7 +1353,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToMercury.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Mercury";
 		menuItemCopyToClipboardTisserandParameterRelativeToMercury.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToMercury.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToMercury.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToMercury.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToMercury.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToMercury.Name = "menuItemCopyToClipboardTisserandParameterRelativeToMercury";
 		menuItemCopyToClipboardTisserandParameterRelativeToMercury.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToMercury.Text = "&Mercury";
@@ -1368,7 +1367,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToVenus.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Venus";
 		menuItemCopyToClipboardTisserandParameterRelativeToVenus.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToVenus.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToVenus.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToVenus.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToVenus.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToVenus.Name = "menuItemCopyToClipboardTisserandParameterRelativeToVenus";
 		menuItemCopyToClipboardTisserandParameterRelativeToVenus.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToVenus.Text = "&Venus";
@@ -1382,7 +1381,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToEarth.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Earth";
 		menuItemCopyToClipboardTisserandParameterRelativeToEarth.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToEarth.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToEarth.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToEarth.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToEarth.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToEarth.Name = "menuItemCopyToClipboardTisserandParameterRelativeToEarth";
 		menuItemCopyToClipboardTisserandParameterRelativeToEarth.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToEarth.Text = "&Earth";
@@ -1396,7 +1395,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToMars.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Mars";
 		menuItemCopyToClipboardTisserandParameterRelativeToMars.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToMars.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToMars.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToMars.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToMars.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToMars.Name = "menuItemCopyToClipboardTisserandParameterRelativeToMars";
 		menuItemCopyToClipboardTisserandParameterRelativeToMars.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToMars.Text = "M&ars";
@@ -1410,7 +1409,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Jupiter";
 		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToJupiter.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.Name = "menuItemCopyToClipboardTisserandParameterRelativeToJupiter";
 		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToJupiter.Text = "&Jupiter";
@@ -1424,11 +1423,13 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Saturn";
 		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToSaturn.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.Name = "menuItemCopyToClipboardTisserandParameterRelativeToSaturn";
 		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.Text = "&Saturn";
 		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.Click += MenuItemCopyToClipboardTisserandParameterRelativeToSaturn_Click;
+		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardTisserandParameterRelativeToSaturn.MouseLeave += Control_Leave;
 		// 
 		// menuItemCopyToClipboardTisserandParameterRelativeToUranus
 		// 
@@ -1436,7 +1437,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToUranus.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Uranus";
 		menuItemCopyToClipboardTisserandParameterRelativeToUranus.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToUranus.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToUranus.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToUranus.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToUranus.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToUranus.Name = "menuItemCopyToClipboardTisserandParameterRelativeToUranus";
 		menuItemCopyToClipboardTisserandParameterRelativeToUranus.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToUranus.Text = "&Uranus";
@@ -1450,7 +1451,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.AccessibleName = "Copy to clipboard: Tisserand parameter relative to Neptune";
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.AutoToolTip = true;
-		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.Image = (Image)resources.GetObject("menuItemCopyToClipboardTisserandParameterRelativeToNeptune.Image");
+		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.Name = "menuItemCopyToClipboardTisserandParameterRelativeToNeptune";
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.Size = new Size(120, 22);
 		menuItemCopyToClipboardTisserandParameterRelativeToNeptune.Text = "&Neptune";
@@ -1470,15 +1471,14 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		// 
 		// toolStripButtonInfo
 		// 
-		toolStripButtonInfo.AccessibleDescription = "Shows a message box with some infomration about the Tisserand velocity";
+		toolStripButtonInfo.AccessibleDescription = "Shows some information about the Tisserand parameter";
 		toolStripButtonInfo.AccessibleName = "Info";
 		toolStripButtonInfo.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripButtonInfo.DisplayStyle = ToolStripItemDisplayStyle.Image;
 		toolStripButtonInfo.Image = FatcowIcons16px.fatcow_information_16px;
 		toolStripButtonInfo.ImageTransparentColor = Color.Magenta;
 		toolStripButtonInfo.Name = "toolStripButtonInfo";
-		toolStripButtonInfo.Size = new Size(23, 22);
-		toolStripButtonInfo.Text = "Info";
+		toolStripButtonInfo.Size = new Size(90, 22);
+		toolStripButtonInfo.Text = "Information";
 		toolStripButtonInfo.Click += ToolStripButtonInfo_Click;
 		toolStripButtonInfo.MouseEnter += Control_Enter;
 		toolStripButtonInfo.MouseLeave += Control_Leave;
@@ -1526,7 +1526,7 @@ partial class TisserandParameterOfOneMinorPlanetForm
 		AccessibleRole = AccessibleRole.WhiteSpace;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(284, 211);
+		ClientSize = new Size(358, 211);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
