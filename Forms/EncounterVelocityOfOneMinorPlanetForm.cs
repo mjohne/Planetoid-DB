@@ -1,7 +1,7 @@
 ﻿/*
  * File:        EncounterParameterOfOneMinorPlanetForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for displaying the encounter velocity of a minor planet relative to each of the eight solar system planets.
  *
  * Author:      Michael Johne
