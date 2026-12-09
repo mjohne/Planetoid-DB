@@ -328,12 +328,12 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	private void LinkLabelWebsiteOpenTK_LinkClick(object sender, EventArgs e)
 	{
-		logger.Info(message: $"Opening OpenTK website: {linkLabelWebsiteOpenTK.Text}");
+		logger.Info(message: $"Opening OpenTK website: {linkLabelWebsiteOpenToolkit.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenWebsite(fileName: linkLabelWebsiteOpenTK.Text);
+		OpenWebsite(fileName: linkLabelWebsiteOpenToolkit.Text);
 	}
 
 	/// <summary>Handles the LinkClicked event for the ScottPlot website link label and opens the associated website in the default browser.</summary>
