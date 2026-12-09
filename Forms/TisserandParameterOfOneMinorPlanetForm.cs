@@ -1,7 +1,7 @@
 /*
  * File:        TisserandParameterOfOneMinorPlanetForm.cs
  * Project:     Planetoid-DB
- * Namespace:   Planetoid_DB
+ * Namespace:   Planetoid_DB.Forms
  * Description: Form for displaying the Tisserand parameter of a minor planet relative to each of the eight solar system planets.
  *
  * Author:      Michael Johne
@@ -17,13 +17,12 @@ using Krypton.Toolkit;
 
 using NLog;
 
-using Planetoid_DB.Forms;
 using Planetoid_DB.Helpers;
 
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Planetoid_DB;
+namespace Planetoid_DB.Forms;
 
 /// <summary>Form for displaying the Tisserand parameter of a minor planet relative to each of the eight solar system planets.</summary>
 /// <remarks>This form computes and presents the Tisserand parameter values for a minor planet using the standard three-body formula. The results are shown in a two-column table layout: planet name in the first column, Tisserand parameter value in the second column.</remarks>
