@@ -98,13 +98,13 @@ partial class AppInfoForm
 		labelVersionScottPlot = new KryptonLabel();
 		linkLabelWebsiteScottPlot = new KryptonLinkLabel();
 		labelAuthorsScottPlot = new KryptonLabel();
-		kryptonPageComponentOpenTK = new KryptonPage();
-		textBoxLicenseOpenTK = new KryptonTextBox();
+		kryptonPageComponentOpenToolkit = new KryptonPage();
+		textBoxLicenseOpenToolkit = new KryptonTextBox();
 		labelHeadingOpenTK = new KryptonLabel();
-		labelLicenseOpenTK = new KryptonLabel();
-		labelVersionOpenTK = new KryptonLabel();
-		linkLabelWebsiteOpenTK = new KryptonLinkLabel();
-		labelAuthorsOpenTK = new KryptonLabel();
+		labelLicenseOpenToolkit = new KryptonLabel();
+		labelVersionOpenToolkit = new KryptonLabel();
+		linkLabelWebsiteOpenToolkit = new KryptonLinkLabel();
+		labelAuthorsOpenToolkit = new KryptonLabel();
 		imageListTabAbout = new ImageList(components);
 		pictureBoxBanner = new KryptonPictureBox();
 		panelMain = new KryptonPanel();
@@ -136,8 +136,8 @@ partial class AppInfoForm
 		kryptonPageComponentNLog.SuspendLayout();
 		((ISupportInitialize)kryptonPageComponentScottPlot).BeginInit();
 		kryptonPageComponentScottPlot.SuspendLayout();
-		((ISupportInitialize)kryptonPageComponentOpenTK).BeginInit();
-		kryptonPageComponentOpenTK.SuspendLayout();
+		((ISupportInitialize)kryptonPageComponentOpenToolkit).BeginInit();
+		kryptonPageComponentOpenToolkit.SuspendLayout();
 		((ISupportInitialize)pictureBoxBanner).BeginInit();
 		((ISupportInitialize)panelMain).BeginInit();
 		panelMain.SuspendLayout();
@@ -270,7 +270,8 @@ partial class AppInfoForm
 		pictureBoxGithub.AccessibleDescription = "Shows the Github";
 		pictureBoxGithub.AccessibleName = "Github";
 		pictureBoxGithub.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxGithub.Location = new Point(213, 207);
+		pictureBoxGithub.Image = (Image)resources.GetObject("pictureBoxGithub.Image");
+		pictureBoxGithub.Location = new Point(217, 198);
 		pictureBoxGithub.Name = "pictureBoxGithub";
 		pictureBoxGithub.Size = new Size(48, 48);
 		pictureBoxGithub.SizeMode = PictureBoxSizeMode.Zoom;
@@ -288,7 +289,8 @@ partial class AppInfoForm
 		pictureBoxGithubCopilot.AccessibleDescription = "Shows the Github Copilot";
 		pictureBoxGithubCopilot.AccessibleName = "Github Copilot";
 		pictureBoxGithubCopilot.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxGithubCopilot.Location = new Point(159, 207);
+		pictureBoxGithubCopilot.Image = (Image)resources.GetObject("pictureBoxGithubCopilot.Image");
+		pictureBoxGithubCopilot.Location = new Point(163, 198);
 		pictureBoxGithubCopilot.Name = "pictureBoxGithubCopilot";
 		pictureBoxGithubCopilot.Size = new Size(48, 48);
 		pictureBoxGithubCopilot.SizeMode = PictureBoxSizeMode.Zoom;
@@ -306,6 +308,7 @@ partial class AppInfoForm
 		pictureBoxLogo.AccessibleDescription = "Shows the application logo";
 		pictureBoxLogo.AccessibleName = "Application logo";
 		pictureBoxLogo.AccessibleRole = AccessibleRole.Graphic;
+		pictureBoxLogo.Image = (Image)resources.GetObject("pictureBoxLogo.Image");
 		pictureBoxLogo.Location = new Point(341, 12);
 		pictureBoxLogo.Name = "pictureBoxLogo";
 		pictureBoxLogo.Size = new Size(150, 150);
@@ -324,7 +327,8 @@ partial class AppInfoForm
 		pictureBoxVisualStudio.AccessibleDescription = "Shows the Visual Studio 2026";
 		pictureBoxVisualStudio.AccessibleName = "Visual Studio 2026";
 		pictureBoxVisualStudio.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxVisualStudio.Location = new Point(105, 207);
+		pictureBoxVisualStudio.Image = (Image)resources.GetObject("pictureBoxVisualStudio.Image");
+		pictureBoxVisualStudio.Location = new Point(109, 198);
 		pictureBoxVisualStudio.Name = "pictureBoxVisualStudio";
 		pictureBoxVisualStudio.Size = new Size(48, 48);
 		pictureBoxVisualStudio.SizeMode = PictureBoxSizeMode.Zoom;
@@ -342,7 +346,8 @@ partial class AppInfoForm
 		pictureBoxDotNet.AccessibleDescription = "Shows the DotNet logo";
 		pictureBoxDotNet.AccessibleName = "DotNet logo";
 		pictureBoxDotNet.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxDotNet.Location = new Point(0, 207);
+		pictureBoxDotNet.Image = (Image)resources.GetObject("pictureBoxDotNet.Image");
+		pictureBoxDotNet.Location = new Point(4, 198);
 		pictureBoxDotNet.Name = "pictureBoxDotNet";
 		pictureBoxDotNet.Size = new Size(48, 48);
 		pictureBoxDotNet.SizeMode = PictureBoxSizeMode.Zoom;
@@ -360,7 +365,8 @@ partial class AppInfoForm
 		pictureBoxCSharp.AccessibleDescription = "Shows the C# logo";
 		pictureBoxCSharp.AccessibleName = "C# logo";
 		pictureBoxCSharp.AccessibleRole = AccessibleRole.Graphic;
-		pictureBoxCSharp.Location = new Point(51, 207);
+		pictureBoxCSharp.Image = (Image)resources.GetObject("pictureBoxCSharp.Image");
+		pictureBoxCSharp.Location = new Point(55, 198);
 		pictureBoxCSharp.Name = "pictureBoxCSharp";
 		pictureBoxCSharp.Size = new Size(48, 48);
 		pictureBoxCSharp.SizeMode = PictureBoxSizeMode.Zoom;
@@ -513,7 +519,7 @@ partial class AppInfoForm
 		linkLabelWebsite.AccessibleRole = AccessibleRole.Link;
 		linkLabelWebsite.ContextMenuStrip = contextMenuCopyToClipboard;
 		linkLabelWebsite.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		linkLabelWebsite.Location = new Point(420, 206);
+		linkLabelWebsite.Location = new Point(426, 203);
 		linkLabelWebsite.Name = "linkLabelWebsite";
 		linkLabelWebsite.Size = new Size(72, 20);
 		linkLabelWebsite.TabIndex = 6;
@@ -537,7 +543,7 @@ partial class AppInfoForm
 		linkLabelEmail.AccessibleRole = AccessibleRole.Link;
 		linkLabelEmail.ContextMenuStrip = contextMenuCopyToClipboard;
 		linkLabelEmail.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		linkLabelEmail.Location = new Point(420, 229);
+		linkLabelEmail.Location = new Point(426, 226);
 		linkLabelEmail.Name = "linkLabelEmail";
 		linkLabelEmail.Size = new Size(62, 20);
 		linkLabelEmail.TabIndex = 7;
@@ -565,7 +571,7 @@ partial class AppInfoForm
 		kryptonPageComponents.LastVisibleSet = true;
 		kryptonPageComponents.MinimumSize = new Size(50, 50);
 		kryptonPageComponents.Name = "kryptonPageComponents";
-		kryptonPageComponents.Size = new Size(498, 256);
+		kryptonPageComponents.Size = new Size(498, 250);
 		kryptonPageComponents.Text = "&Components";
 		kryptonPageComponents.TextDescription = "Shows information about third-party components";
 		kryptonPageComponents.TextTitle = "Components";
@@ -618,9 +624,9 @@ partial class AppInfoForm
 		kryptonNavigatorComponents.Dock = DockStyle.Fill;
 		kryptonNavigatorComponents.Location = new Point(0, 0);
 		kryptonNavigatorComponents.Owner = this;
-		kryptonNavigatorComponents.Pages.AddRange(new KryptonPage[] { kryptonPageIconSetFatcow, kryptonPageComponentKryptonSuite, kryptonPageComponentNLog, kryptonPageComponentScottPlot, kryptonPageComponentOpenTK });
+		kryptonNavigatorComponents.Pages.AddRange(new KryptonPage[] { kryptonPageIconSetFatcow, kryptonPageComponentKryptonSuite, kryptonPageComponentNLog, kryptonPageComponentScottPlot, kryptonPageComponentOpenToolkit });
 		kryptonNavigatorComponents.SelectedIndex = 0;
-		kryptonNavigatorComponents.Size = new Size(498, 256);
+		kryptonNavigatorComponents.Size = new Size(498, 250);
 		kryptonNavigatorComponents.TabIndex = 0;
 		kryptonNavigatorComponents.Text = "Components";
 		kryptonNavigatorComponents.ToolTipValues.Description = "Components tab";
@@ -645,7 +651,7 @@ partial class AppInfoForm
 		kryptonPageIconSetFatcow.LastVisibleSet = true;
 		kryptonPageIconSetFatcow.MinimumSize = new Size(50, 50);
 		kryptonPageIconSetFatcow.Name = "kryptonPageIconSetFatcow";
-		kryptonPageIconSetFatcow.Size = new Size(496, 223);
+		kryptonPageIconSetFatcow.Size = new Size(496, 217);
 		kryptonPageIconSetFatcow.Text = "&FatCow Icons";
 		kryptonPageIconSetFatcow.TextDescription = "FatCow Icons";
 		kryptonPageIconSetFatcow.TextTitle = "FatCow Icons";
@@ -661,12 +667,16 @@ partial class AppInfoForm
 		textBoxLicenseFatcow.AccessibleDescription = "Shows the CC BY 3.0 license";
 		textBoxLicenseFatcow.AccessibleName = "CC BY 3.0 license";
 		textBoxLicenseFatcow.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseFatcow.InputControlStyle = InputControlStyle.PanelAlternate;
 		textBoxLicenseFatcow.Location = new Point(6, 58);
 		textBoxLicenseFatcow.Multiline = true;
 		textBoxLicenseFatcow.Name = "textBoxLicenseFatcow";
+		textBoxLicenseFatcow.ReadOnly = true;
 		textBoxLicenseFatcow.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseFatcow.Size = new Size(485, 163);
 		textBoxLicenseFatcow.TabIndex = 4;
+		textBoxLicenseFatcow.TabStop = false;
+		textBoxLicenseFatcow.Text = resources.GetString("textBoxLicenseFatcow.Text");
 		textBoxLicenseFatcow.ToolTipValues.Description = "Shows the CC BY 3.0 license";
 		textBoxLicenseFatcow.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseFatcow.ToolTipValues.Heading = "CC BY 3.0 license";
@@ -784,7 +794,7 @@ partial class AppInfoForm
 		kryptonPageComponentKryptonSuite.LastVisibleSet = true;
 		kryptonPageComponentKryptonSuite.MinimumSize = new Size(50, 50);
 		kryptonPageComponentKryptonSuite.Name = "kryptonPageComponentKryptonSuite";
-		kryptonPageComponentKryptonSuite.Size = new Size(496, 229);
+		kryptonPageComponentKryptonSuite.Size = new Size(496, 217);
 		kryptonPageComponentKryptonSuite.Text = "&Krypton Suite";
 		kryptonPageComponentKryptonSuite.TextDescription = "Krypton Suite";
 		kryptonPageComponentKryptonSuite.TextTitle = "Krypton Suite";
@@ -800,12 +810,16 @@ partial class AppInfoForm
 		textBoxLicenseKryptonSuite.AccessibleDescription = "Shows the Krypton Suite BSD 3-Clause license";
 		textBoxLicenseKryptonSuite.AccessibleName = "Krypton Suite license";
 		textBoxLicenseKryptonSuite.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseKryptonSuite.InputControlStyle = InputControlStyle.PanelAlternate;
 		textBoxLicenseKryptonSuite.Location = new Point(6, 84);
 		textBoxLicenseKryptonSuite.Multiline = true;
 		textBoxLicenseKryptonSuite.Name = "textBoxLicenseKryptonSuite";
+		textBoxLicenseKryptonSuite.ReadOnly = true;
 		textBoxLicenseKryptonSuite.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseKryptonSuite.Size = new Size(485, 137);
 		textBoxLicenseKryptonSuite.TabIndex = 5;
+		textBoxLicenseKryptonSuite.TabStop = false;
+		textBoxLicenseKryptonSuite.Text = resources.GetString("textBoxLicenseKryptonSuite.Text");
 		textBoxLicenseKryptonSuite.ToolTipValues.Description = "Shows the BSD 3-Clause license";
 		textBoxLicenseKryptonSuite.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseKryptonSuite.ToolTipValues.Heading = "BSD 3-Clause license";
@@ -944,7 +958,7 @@ partial class AppInfoForm
 		kryptonPageComponentNLog.LastVisibleSet = true;
 		kryptonPageComponentNLog.MinimumSize = new Size(50, 50);
 		kryptonPageComponentNLog.Name = "kryptonPageComponentNLog";
-		kryptonPageComponentNLog.Size = new Size(496, 229);
+		kryptonPageComponentNLog.Size = new Size(496, 217);
 		kryptonPageComponentNLog.Text = "&NLog";
 		kryptonPageComponentNLog.ToolTipTitle = "NLog";
 		kryptonPageComponentNLog.UniqueName = "kryptonPageComponentNLog";
@@ -958,12 +972,16 @@ partial class AppInfoForm
 		textBoxLicenseNlog.AccessibleDescription = "Shows the BSD 3-Clause license";
 		textBoxLicenseNlog.AccessibleName = "BSD 3-Clause license";
 		textBoxLicenseNlog.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseNlog.InputControlStyle = InputControlStyle.PanelAlternate;
 		textBoxLicenseNlog.Location = new Point(6, 84);
 		textBoxLicenseNlog.Multiline = true;
 		textBoxLicenseNlog.Name = "textBoxLicenseNlog";
+		textBoxLicenseNlog.ReadOnly = true;
 		textBoxLicenseNlog.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseNlog.Size = new Size(484, 137);
 		textBoxLicenseNlog.TabIndex = 5;
+		textBoxLicenseNlog.TabStop = false;
+		textBoxLicenseNlog.Text = resources.GetString("textBoxLicenseNlog.Text");
 		textBoxLicenseNlog.ToolTipValues.Description = "Shows the BSD 3-Clause license";
 		textBoxLicenseNlog.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseNlog.ToolTipValues.Heading = "BSD 3-Clause License";
@@ -1102,7 +1120,7 @@ partial class AppInfoForm
 		kryptonPageComponentScottPlot.LastVisibleSet = true;
 		kryptonPageComponentScottPlot.MinimumSize = new Size(150, 50);
 		kryptonPageComponentScottPlot.Name = "kryptonPageComponentScottPlot";
-		kryptonPageComponentScottPlot.Size = new Size(496, 229);
+		kryptonPageComponentScottPlot.Size = new Size(496, 217);
 		kryptonPageComponentScottPlot.Text = "Scott&Plot";
 		kryptonPageComponentScottPlot.TextDescription = "ScottPlot";
 		kryptonPageComponentScottPlot.TextTitle = "ScottPlot";
@@ -1118,12 +1136,16 @@ partial class AppInfoForm
 		textBoxLicenseScottPlot.AccessibleDescription = "Shows the MIT license";
 		textBoxLicenseScottPlot.AccessibleName = "MIT license";
 		textBoxLicenseScottPlot.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseScottPlot.InputControlStyle = InputControlStyle.PanelAlternate;
 		textBoxLicenseScottPlot.Location = new Point(6, 84);
 		textBoxLicenseScottPlot.Multiline = true;
 		textBoxLicenseScottPlot.Name = "textBoxLicenseScottPlot";
+		textBoxLicenseScottPlot.ReadOnly = true;
 		textBoxLicenseScottPlot.ScrollBars = ScrollBars.Vertical;
 		textBoxLicenseScottPlot.Size = new Size(484, 137);
 		textBoxLicenseScottPlot.TabIndex = 11;
+		textBoxLicenseScottPlot.TabStop = false;
+		textBoxLicenseScottPlot.Text = resources.GetString("textBoxLicenseScottPlot.Text");
 		textBoxLicenseScottPlot.ToolTipValues.Description = "Shows the MIT license";
 		textBoxLicenseScottPlot.ToolTipValues.EnableToolTips = true;
 		textBoxLicenseScottPlot.ToolTipValues.Heading = "MIT License";
@@ -1241,52 +1263,56 @@ partial class AppInfoForm
 		labelAuthorsScottPlot.MouseEnter += Control_Enter;
 		labelAuthorsScottPlot.MouseLeave += Control_Leave;
 		// 
-		// kryptonPageComponentOpenTK
+		// kryptonPageComponentOpenToolkit
 		// 
-		kryptonPageComponentOpenTK.AccessibleDescription = "Shows page with OpenTK information";
-		kryptonPageComponentOpenTK.AccessibleName = "OpenTK information page";
-		kryptonPageComponentOpenTK.AccessibleRole = AccessibleRole.PageTab;
-		kryptonPageComponentOpenTK.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageComponentOpenTK.Controls.Add(textBoxLicenseOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(labelHeadingOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(labelLicenseOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(labelVersionOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(linkLabelWebsiteOpenTK);
-		kryptonPageComponentOpenTK.Controls.Add(labelAuthorsOpenTK);
-		kryptonPageComponentOpenTK.Flags = 65534;
-		kryptonPageComponentOpenTK.LastVisibleSet = true;
-		kryptonPageComponentOpenTK.MinimumSize = new Size(150, 50);
-		kryptonPageComponentOpenTK.Name = "kryptonPageComponentOpenTK";
-		kryptonPageComponentOpenTK.Size = new Size(496, 229);
-		kryptonPageComponentOpenTK.Text = "&OpenTK";
-		kryptonPageComponentOpenTK.TextDescription = "OpenTK";
-		kryptonPageComponentOpenTK.TextTitle = "OpenTK";
-		kryptonPageComponentOpenTK.ToolTipTitle = "OpenTK";
-		kryptonPageComponentOpenTK.UniqueName = "549d2b682ba34d438d61c805e1182f2f";
-		kryptonPageComponentOpenTK.Enter += Control_Enter;
-		kryptonPageComponentOpenTK.Leave += Control_Leave;
-		kryptonPageComponentOpenTK.MouseEnter += Control_Enter;
-		kryptonPageComponentOpenTK.MouseLeave += Control_Leave;
+		kryptonPageComponentOpenToolkit.AccessibleDescription = "Shows page with OpenToolkit information";
+		kryptonPageComponentOpenToolkit.AccessibleName = "OpenToolkit information page";
+		kryptonPageComponentOpenToolkit.AccessibleRole = AccessibleRole.PageTab;
+		kryptonPageComponentOpenToolkit.AutoHiddenSlideSize = new Size(200, 200);
+		kryptonPageComponentOpenToolkit.Controls.Add(textBoxLicenseOpenToolkit);
+		kryptonPageComponentOpenToolkit.Controls.Add(labelHeadingOpenTK);
+		kryptonPageComponentOpenToolkit.Controls.Add(labelLicenseOpenToolkit);
+		kryptonPageComponentOpenToolkit.Controls.Add(labelVersionOpenToolkit);
+		kryptonPageComponentOpenToolkit.Controls.Add(linkLabelWebsiteOpenToolkit);
+		kryptonPageComponentOpenToolkit.Controls.Add(labelAuthorsOpenToolkit);
+		kryptonPageComponentOpenToolkit.Flags = 65534;
+		kryptonPageComponentOpenToolkit.LastVisibleSet = true;
+		kryptonPageComponentOpenToolkit.MinimumSize = new Size(150, 50);
+		kryptonPageComponentOpenToolkit.Name = "kryptonPageComponentOpenToolkit";
+		kryptonPageComponentOpenToolkit.Size = new Size(496, 217);
+		kryptonPageComponentOpenToolkit.Text = "&OpenToolkit";
+		kryptonPageComponentOpenToolkit.TextDescription = "OpenToolkit";
+		kryptonPageComponentOpenToolkit.TextTitle = "OpenToolkit";
+		kryptonPageComponentOpenToolkit.ToolTipTitle = "OpenToolkit";
+		kryptonPageComponentOpenToolkit.UniqueName = "549d2b682ba34d438d61c805e1182f2f";
+		kryptonPageComponentOpenToolkit.Enter += Control_Enter;
+		kryptonPageComponentOpenToolkit.Leave += Control_Leave;
+		kryptonPageComponentOpenToolkit.MouseEnter += Control_Enter;
+		kryptonPageComponentOpenToolkit.MouseLeave += Control_Leave;
 		// 
-		// textBoxLicenseOpenTK
+		// textBoxLicenseOpenToolkit
 		// 
-		textBoxLicenseOpenTK.AccessibleDescription = "Shows the MIT license";
-		textBoxLicenseOpenTK.AccessibleName = "MIT license";
-		textBoxLicenseOpenTK.AccessibleRole = AccessibleRole.Text;
-		textBoxLicenseOpenTK.Location = new Point(6, 84);
-		textBoxLicenseOpenTK.Multiline = true;
-		textBoxLicenseOpenTK.Name = "textBoxLicenseOpenTK";
-		textBoxLicenseOpenTK.ScrollBars = ScrollBars.Vertical;
-		textBoxLicenseOpenTK.Size = new Size(484, 137);
-		textBoxLicenseOpenTK.TabIndex = 11;
-		textBoxLicenseOpenTK.ToolTipValues.Description = "Shows the MIT license";
-		textBoxLicenseOpenTK.ToolTipValues.EnableToolTips = true;
-		textBoxLicenseOpenTK.ToolTipValues.Heading = "MIT License";
-		textBoxLicenseOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		textBoxLicenseOpenTK.Enter += Control_Enter;
-		textBoxLicenseOpenTK.Leave += Control_Leave;
-		textBoxLicenseOpenTK.MouseEnter += Control_Enter;
-		textBoxLicenseOpenTK.MouseLeave += Control_Leave;
+		textBoxLicenseOpenToolkit.AccessibleDescription = "Shows the MIT license";
+		textBoxLicenseOpenToolkit.AccessibleName = "MIT license";
+		textBoxLicenseOpenToolkit.AccessibleRole = AccessibleRole.Text;
+		textBoxLicenseOpenToolkit.InputControlStyle = InputControlStyle.PanelAlternate;
+		textBoxLicenseOpenToolkit.Location = new Point(6, 84);
+		textBoxLicenseOpenToolkit.Multiline = true;
+		textBoxLicenseOpenToolkit.Name = "textBoxLicenseOpenToolkit";
+		textBoxLicenseOpenToolkit.ReadOnly = true;
+		textBoxLicenseOpenToolkit.ScrollBars = ScrollBars.Vertical;
+		textBoxLicenseOpenToolkit.Size = new Size(484, 137);
+		textBoxLicenseOpenToolkit.TabIndex = 11;
+		textBoxLicenseOpenToolkit.TabStop = false;
+		textBoxLicenseOpenToolkit.Text = resources.GetString("textBoxLicenseOpenToolkit.Text");
+		textBoxLicenseOpenToolkit.ToolTipValues.Description = "Shows the MIT license";
+		textBoxLicenseOpenToolkit.ToolTipValues.EnableToolTips = true;
+		textBoxLicenseOpenToolkit.ToolTipValues.Heading = "MIT License";
+		textBoxLicenseOpenToolkit.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		textBoxLicenseOpenToolkit.Enter += Control_Enter;
+		textBoxLicenseOpenToolkit.Leave += Control_Leave;
+		textBoxLicenseOpenToolkit.MouseEnter += Control_Enter;
+		textBoxLicenseOpenToolkit.MouseLeave += Control_Leave;
 		// 
 		// labelHeadingOpenTK
 		// 
@@ -1310,91 +1336,91 @@ partial class AppInfoForm
 		labelHeadingOpenTK.MouseEnter += Control_Enter;
 		labelHeadingOpenTK.MouseLeave += Control_Leave;
 		// 
-		// labelLicenseOpenTK
+		// labelLicenseOpenToolkit
 		// 
-		labelLicenseOpenTK.AccessibleDescription = "Shows the OpenTK license";
-		labelLicenseOpenTK.AccessibleName = "OpenTK license";
-		labelLicenseOpenTK.AccessibleRole = AccessibleRole.StaticText;
-		labelLicenseOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelLicenseOpenTK.Location = new Point(3, 55);
-		labelLicenseOpenTK.Name = "labelLicenseOpenTK";
-		labelLicenseOpenTK.Size = new Size(117, 20);
-		labelLicenseOpenTK.TabIndex = 10;
-		labelLicenseOpenTK.ToolTipValues.Description = "Shows the OpenTK license.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		labelLicenseOpenTK.ToolTipValues.EnableToolTips = true;
-		labelLicenseOpenTK.ToolTipValues.Heading = "OpenTK license";
-		labelLicenseOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelLicenseOpenTK.Values.Text = "License: MIT license";
-		labelLicenseOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
-		labelLicenseOpenTK.Enter += Control_Enter;
-		labelLicenseOpenTK.Leave += Control_Leave;
-		labelLicenseOpenTK.MouseEnter += Control_Enter;
-		labelLicenseOpenTK.MouseLeave += Control_Leave;
+		labelLicenseOpenToolkit.AccessibleDescription = "Shows the OpenToolkit license";
+		labelLicenseOpenToolkit.AccessibleName = "OpenToolkit license";
+		labelLicenseOpenToolkit.AccessibleRole = AccessibleRole.StaticText;
+		labelLicenseOpenToolkit.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelLicenseOpenToolkit.Location = new Point(3, 55);
+		labelLicenseOpenToolkit.Name = "labelLicenseOpenToolkit";
+		labelLicenseOpenToolkit.Size = new Size(117, 20);
+		labelLicenseOpenToolkit.TabIndex = 10;
+		labelLicenseOpenToolkit.ToolTipValues.Description = "Shows the OpenToolkit license.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelLicenseOpenToolkit.ToolTipValues.EnableToolTips = true;
+		labelLicenseOpenToolkit.ToolTipValues.Heading = "OpenToolkit license";
+		labelLicenseOpenToolkit.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelLicenseOpenToolkit.Values.Text = "License: MIT license";
+		labelLicenseOpenToolkit.DoubleClick += CopyToClipboard_DoubleClick;
+		labelLicenseOpenToolkit.Enter += Control_Enter;
+		labelLicenseOpenToolkit.Leave += Control_Leave;
+		labelLicenseOpenToolkit.MouseEnter += Control_Enter;
+		labelLicenseOpenToolkit.MouseLeave += Control_Leave;
 		// 
-		// labelVersionOpenTK
+		// labelVersionOpenToolkit
 		// 
-		labelVersionOpenTK.AccessibleDescription = "Shows the OpenTK version";
-		labelVersionOpenTK.AccessibleName = "OpenTK version";
-		labelVersionOpenTK.AccessibleRole = AccessibleRole.StaticText;
-		labelVersionOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelVersionOpenTK.Location = new Point(3, 29);
-		labelVersionOpenTK.Name = "labelVersionOpenTK";
-		labelVersionOpenTK.Size = new Size(83, 20);
-		labelVersionOpenTK.TabIndex = 8;
-		labelVersionOpenTK.ToolTipValues.Description = "Shows the OpenTK version.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		labelVersionOpenTK.ToolTipValues.EnableToolTips = true;
-		labelVersionOpenTK.ToolTipValues.Heading = "OpenTK version";
-		labelVersionOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelVersionOpenTK.Values.Text = "Version: 4.9.4";
-		labelVersionOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
-		labelVersionOpenTK.Enter += Control_Enter;
-		labelVersionOpenTK.Leave += Control_Leave;
-		labelVersionOpenTK.MouseEnter += Control_Enter;
-		labelVersionOpenTK.MouseLeave += Control_Leave;
+		labelVersionOpenToolkit.AccessibleDescription = "Shows the OpenToolkit version";
+		labelVersionOpenToolkit.AccessibleName = "OpenToolkit version";
+		labelVersionOpenToolkit.AccessibleRole = AccessibleRole.StaticText;
+		labelVersionOpenToolkit.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVersionOpenToolkit.Location = new Point(3, 29);
+		labelVersionOpenToolkit.Name = "labelVersionOpenToolkit";
+		labelVersionOpenToolkit.Size = new Size(83, 20);
+		labelVersionOpenToolkit.TabIndex = 8;
+		labelVersionOpenToolkit.ToolTipValues.Description = "Shows the OpenToolkit version.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelVersionOpenToolkit.ToolTipValues.EnableToolTips = true;
+		labelVersionOpenToolkit.ToolTipValues.Heading = "OpenToolkit version";
+		labelVersionOpenToolkit.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVersionOpenToolkit.Values.Text = "Version: 4.9.4";
+		labelVersionOpenToolkit.DoubleClick += CopyToClipboard_DoubleClick;
+		labelVersionOpenToolkit.Enter += Control_Enter;
+		labelVersionOpenToolkit.Leave += Control_Leave;
+		labelVersionOpenToolkit.MouseEnter += Control_Enter;
+		labelVersionOpenToolkit.MouseLeave += Control_Leave;
 		// 
-		// linkLabelWebsiteOpenTK
+		// linkLabelWebsiteOpenToolkit
 		// 
-		linkLabelWebsiteOpenTK.AccessibleDescription = "Opens the OpenTK website";
-		linkLabelWebsiteOpenTK.AccessibleName = "OpenTK website";
-		linkLabelWebsiteOpenTK.AccessibleRole = AccessibleRole.Link;
-		linkLabelWebsiteOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
-		linkLabelWebsiteOpenTK.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
-		linkLabelWebsiteOpenTK.Location = new Point(275, 3);
-		linkLabelWebsiteOpenTK.Name = "linkLabelWebsiteOpenTK";
-		linkLabelWebsiteOpenTK.Size = new Size(216, 20);
-		linkLabelWebsiteOpenTK.TabIndex = 7;
-		linkLabelWebsiteOpenTK.ToolTipValues.Description = "Opens the OpenTK website.\r\nRight-click to copy the information to the clipboard.";
-		linkLabelWebsiteOpenTK.ToolTipValues.EnableToolTips = true;
-		linkLabelWebsiteOpenTK.ToolTipValues.Heading = "OpenTK website";
-		linkLabelWebsiteOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		linkLabelWebsiteOpenTK.Values.Image = FatcowIcons16px.fatcow_world_16px;
-		linkLabelWebsiteOpenTK.Values.Text = "https://github.com/opentk/opentk";
-		linkLabelWebsiteOpenTK.LinkClicked += LinkLabelWebsiteOpenTK_LinkClick;
-		linkLabelWebsiteOpenTK.Enter += Control_Enter;
-		linkLabelWebsiteOpenTK.Leave += Control_Leave;
-		linkLabelWebsiteOpenTK.MouseEnter += Control_Enter;
-		linkLabelWebsiteOpenTK.MouseLeave += Control_Leave;
+		linkLabelWebsiteOpenToolkit.AccessibleDescription = "Opens the OpenToolkit website";
+		linkLabelWebsiteOpenToolkit.AccessibleName = "OpenToolkit website";
+		linkLabelWebsiteOpenToolkit.AccessibleRole = AccessibleRole.Link;
+		linkLabelWebsiteOpenToolkit.ContextMenuStrip = contextMenuCopyToClipboard;
+		linkLabelWebsiteOpenToolkit.LinkBehavior = KryptonLinkBehavior.HoverUnderline;
+		linkLabelWebsiteOpenToolkit.Location = new Point(275, 3);
+		linkLabelWebsiteOpenToolkit.Name = "linkLabelWebsiteOpenToolkit";
+		linkLabelWebsiteOpenToolkit.Size = new Size(216, 20);
+		linkLabelWebsiteOpenToolkit.TabIndex = 7;
+		linkLabelWebsiteOpenToolkit.ToolTipValues.Description = "Opens the OpenToolkit website.\r\nRight-click to copy the information to the clipboard.";
+		linkLabelWebsiteOpenToolkit.ToolTipValues.EnableToolTips = true;
+		linkLabelWebsiteOpenToolkit.ToolTipValues.Heading = "OpenToolkit website";
+		linkLabelWebsiteOpenToolkit.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		linkLabelWebsiteOpenToolkit.Values.Image = FatcowIcons16px.fatcow_world_16px;
+		linkLabelWebsiteOpenToolkit.Values.Text = "https://github.com/opentk/opentk";
+		linkLabelWebsiteOpenToolkit.LinkClicked += LinkLabelWebsiteOpenTK_LinkClick;
+		linkLabelWebsiteOpenToolkit.Enter += Control_Enter;
+		linkLabelWebsiteOpenToolkit.Leave += Control_Leave;
+		linkLabelWebsiteOpenToolkit.MouseEnter += Control_Enter;
+		linkLabelWebsiteOpenToolkit.MouseLeave += Control_Leave;
 		// 
-		// labelAuthorsOpenTK
+		// labelAuthorsOpenToolkit
 		// 
-		labelAuthorsOpenTK.AccessibleDescription = "Shows the OpenTK authors";
-		labelAuthorsOpenTK.AccessibleName = "OpenTK authors";
-		labelAuthorsOpenTK.AccessibleRole = AccessibleRole.StaticText;
-		labelAuthorsOpenTK.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelAuthorsOpenTK.Location = new Point(354, 29);
-		labelAuthorsOpenTK.Name = "labelAuthorsOpenTK";
-		labelAuthorsOpenTK.Size = new Size(136, 20);
-		labelAuthorsOpenTK.TabIndex = 9;
-		labelAuthorsOpenTK.ToolTipValues.Description = "Shows the OpenTK authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
-		labelAuthorsOpenTK.ToolTipValues.EnableToolTips = true;
-		labelAuthorsOpenTK.ToolTipValues.Heading = "OpenTK authors";
-		labelAuthorsOpenTK.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelAuthorsOpenTK.Values.Text = "Authors: Team OpenTK";
-		labelAuthorsOpenTK.DoubleClick += CopyToClipboard_DoubleClick;
-		labelAuthorsOpenTK.Enter += Control_Enter;
-		labelAuthorsOpenTK.Leave += Control_Leave;
-		labelAuthorsOpenTK.MouseEnter += Control_Enter;
-		labelAuthorsOpenTK.MouseLeave += Control_Leave;
+		labelAuthorsOpenToolkit.AccessibleDescription = "Shows the OpenToolkit authors";
+		labelAuthorsOpenToolkit.AccessibleName = "OpenToolkit authors";
+		labelAuthorsOpenToolkit.AccessibleRole = AccessibleRole.StaticText;
+		labelAuthorsOpenToolkit.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAuthorsOpenToolkit.Location = new Point(327, 29);
+		labelAuthorsOpenToolkit.Name = "labelAuthorsOpenToolkit";
+		labelAuthorsOpenToolkit.Size = new Size(160, 20);
+		labelAuthorsOpenToolkit.TabIndex = 9;
+		labelAuthorsOpenToolkit.ToolTipValues.Description = "Shows the OpenToolkit authors.\r\nDouble-click or right-click to copy the information to the clipboard.";
+		labelAuthorsOpenToolkit.ToolTipValues.EnableToolTips = true;
+		labelAuthorsOpenToolkit.ToolTipValues.Heading = "OpenToolkit authors";
+		labelAuthorsOpenToolkit.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAuthorsOpenToolkit.Values.Text = "Authors: Team OpenToolkit";
+		labelAuthorsOpenToolkit.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAuthorsOpenToolkit.Enter += Control_Enter;
+		labelAuthorsOpenToolkit.Leave += Control_Leave;
+		labelAuthorsOpenToolkit.MouseEnter += Control_Enter;
+		labelAuthorsOpenToolkit.MouseLeave += Control_Leave;
 		// 
 		// imageListTabAbout
 		// 
@@ -1566,9 +1592,9 @@ partial class AppInfoForm
 		((ISupportInitialize)kryptonPageComponentScottPlot).EndInit();
 		kryptonPageComponentScottPlot.ResumeLayout(false);
 		kryptonPageComponentScottPlot.PerformLayout();
-		((ISupportInitialize)kryptonPageComponentOpenTK).EndInit();
-		kryptonPageComponentOpenTK.ResumeLayout(false);
-		kryptonPageComponentOpenTK.PerformLayout();
+		((ISupportInitialize)kryptonPageComponentOpenToolkit).EndInit();
+		kryptonPageComponentOpenToolkit.ResumeLayout(false);
+		kryptonPageComponentOpenToolkit.PerformLayout();
 		((ISupportInitialize)pictureBoxBanner).EndInit();
 		((ISupportInitialize)panelMain).EndInit();
 		panelMain.ResumeLayout(false);
@@ -1657,13 +1683,13 @@ partial class AppInfoForm
 	private KryptonLabel labelHeadingOpenTK;
 	
 	/// <summary>The label that displays the OpenTK license information.</summary>
-	private KryptonLabel labelLicenseOpenTK;
+	private KryptonLabel labelLicenseOpenToolkit;
 	
 	/// <summary>Gets or sets the label that displays the OpenTK version.</summary>
-	private KryptonLabel labelVersionOpenTK;
+	private KryptonLabel labelVersionOpenToolkit;
 	
 	/// <summary>Gets or sets the label that identifies the OpenTK authors.</summary>
-	private KryptonLabel labelAuthorsOpenTK;
+	private KryptonLabel labelAuthorsOpenToolkit;
 	
 	/// <summary>Represents the link label used to display the website.</summary>
 	private KryptonLinkLabel linkLabelWebsite;
@@ -1684,7 +1710,7 @@ partial class AppInfoForm
 	private KryptonLinkLabel linkLabelWebsiteScottPlot;
 	
 	/// <summary>Represents the link label used to open the OpenTK website.</summary>
-	private KryptonLinkLabel linkLabelWebsiteOpenTK;
+	private KryptonLinkLabel linkLabelWebsiteOpenToolkit;
 	
 	/// <summary>Manages Krypton theming and visual styles for the form.</summary>
 	private KryptonManager kryptonManager;
@@ -1714,7 +1740,7 @@ partial class AppInfoForm
 	private KryptonPage kryptonPageComponentScottPlot;
 	
 	/// <summary>Krypton page component that contains the OpenTK application information view.</summary>
-	private KryptonPage kryptonPageComponentOpenTK;
+	private KryptonPage kryptonPageComponentOpenToolkit;
 	
 	/// <summary>Gets or sets the main panel.</summary>
 	private KryptonPanel panelMain;
@@ -1728,8 +1754,7 @@ partial class AppInfoForm
 	/// <summary>The picture box that displays the .NET information.</summary>
 	private KryptonPictureBox pictureBoxDotNet;
 	
-	/// <summary>
-	/// Represents the picture box used to display Visual Studio branding.</summary>
+	/// <summary>Represents the picture box used to display Visual Studio branding.</summary>
 	private KryptonPictureBox pictureBoxVisualStudio;
 	
 	/// <summary>Gets or sets the picture box that displays the application logo.</summary>
@@ -1757,7 +1782,7 @@ partial class AppInfoForm
 	private KryptonTextBox textBoxLicenseScottPlot;
 	
 	/// <summary>The text box used to display the OpenTK license.</summary>
-	private KryptonTextBox textBoxLicenseOpenTK;
+	private KryptonTextBox textBoxLicenseOpenToolkit;
 	
 	/// <summary>Gets or sets the menu item that copies the selected content to the clipboard.</summary>
 	private ToolStripMenuItem menuItemCopyToClipboard;
