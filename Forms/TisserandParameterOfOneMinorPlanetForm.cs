@@ -13,8 +13,6 @@
  * See LICENSE file in the project root for license information.
  */
 
-using Krypton.Toolkit;
-
 using NLog;
 
 using Planetoid_DB.Helpers;
@@ -185,19 +183,13 @@ internal partial class TisserandParameterOfOneMinorPlanetForm : BaseKryptonForm
 	#endregion
 
 	#region Click event handlers
-	private void ToolStripButtonInfo_Click(object sender, EventArgs e)
+	private void ButtonInfo_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = KryptonMessageBox.Show(
-			owner: this,
-			text: $"Tisserand's parameter is a dimensionless value calculated from object's orbital elements relative to a perturbing body.\n\nIt remains approximately constant during gravitational close encounters with that planet.\n\nThe parameter is used to classify minor bodies into groups such as main-belt asteroids, Jupiter-family comets, and Halley-type comets.\n\nValues of Tisserand's parameters < 3 typically indicate a comet-like orbit capable of close planetary encounters, while Tisserand's parameter > 3 indicates an asteroid-like orbit.",
-			caption: I18nStrings.InformationCaption,
-			buttons: KryptonMessageBoxButtons.OK,
-			icon: KryptonMessageBoxIcon.Information,
-			defaultButton: KryptonMessageBoxDefaultButton.Button1);
+		ShowInfoMessage(message: $"Tisserand's parameter is a dimensionless value calculated from object's orbital elements relative to a perturbing body.\n\nIt remains approximately constant during gravitational close encounters with that planet.\n\nThe parameter is used to classify minor bodies into groups such as main-belt asteroids, Jupiter-family comets, and Halley-type comets.\n\nValues of Tisserand's parameters < 3 typically indicate a comet-like orbit capable of close planetary encounters, while Tisserand's parameter > 3 indicates an asteroid-like orbit.");
 	}
 
 	/// <summary>Handles the click event for copying the Tisserand parameter relative to Mercury to the clipboard.</summary>
@@ -315,7 +307,7 @@ internal partial class TisserandParameterOfOneMinorPlanetForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -323,7 +315,7 @@ internal partial class TisserandParameterOfOneMinorPlanetForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
