@@ -13,8 +13,6 @@
  * See LICENSE file in the project root for license information.
  */
 
-using Krypton.Toolkit;
-
 using NLog;
 
 using Planetoid_DB.Helpers;
@@ -192,15 +190,13 @@ internal partial class EncounterVelocityOfOneMinorPlanetForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method shows a message box with information about encounter velocity when the corresponding tool strip button is clicked.</remarks>
-	private void ToolStripButtonInfo_Click(object sender, EventArgs e)
+	private void ButtonInfo_Click(object sender, EventArgs e)
 	{
-		_ = KryptonMessageBox.Show(
-			owner: this,
-			text: $"Encounter velocity is the relative speed of a small body as it enters a planet's sphere of influence.\n\nIt measures the unperturbed speed of approach before the planet's gravitational pull accelerates the object.\n\nThe value is calculated using orbital elements an the Tisserand parameter.\n\nIt determines both the flyby trajectory an the minimum velocity of a potential impact.",
-			caption: I18nStrings.InformationCaption,
-			buttons: KryptonMessageBoxButtons.OK,
-			icon: KryptonMessageBoxIcon.Information,
-			defaultButton: KryptonMessageBoxDefaultButton.Button1);
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowInfoMessage(message: $"Encounter velocity is the relative speed of a small body as it enters a planet's sphere of influence.\n\nIt measures the unperturbed speed of approach before the planet's gravitational pull accelerates the object.\n\nThe value is calculated using orbital elements an the Tisserand parameter.\n\nIt determines both the flyby trajectory an the minimum velocity of a potential impact.");
 	}
 
 	/// <summary>Handles the click event for copying the encounter velocity relative to Mercury to the clipboard.</summary>
@@ -334,7 +330,7 @@ internal partial class EncounterVelocityOfOneMinorPlanetForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -342,7 +338,7 @@ internal partial class EncounterVelocityOfOneMinorPlanetForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
