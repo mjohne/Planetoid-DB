@@ -51,6 +51,8 @@ internal partial class SearchForm : BaseKryptonForm
 
 	#endregion
 
+	#region Fields
+
 	/// <summary>List to store search results found during the search operation.</summary>
 	/// <remarks>This list holds the search results as they are found during the search process. Each entry in the list represents a search result that matches the user's search criteria. The list is accessed and modified in a thread-safe manner to ensure that it can be safely updated from the background search task while being read by the UI thread for display.</remarks>
 	private readonly List<SearchResult> _searchResults = [];
@@ -81,9 +83,15 @@ internal partial class SearchForm : BaseKryptonForm
 	/// <remarks>This field stores the current sort order of the list view.</remarks>
 	private SortOrder sortOrder = SortOrder.None;
 
+	#endregion
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -102,7 +110,7 @@ internal partial class SearchForm : BaseKryptonForm
 
 	#endregion
 
-	#region helpers
+	#region Helpers
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -230,10 +238,10 @@ internal partial class SearchForm : BaseKryptonForm
 		foreach (string key in _propertyMap.Keys)
 		{
 			// Add each key from the property map to the checked list box as an item that the user can select.
-			_ = kryptonCheckedListBoxElements.Items.Add(item: key);
+			_ = checkedListBoxElements.Items.Add(item: key);
 		}
-		toolStripButtonCancel.Enabled = false;
-		toolStripButtonGoToObject.Enabled = false;
+		buttonCancel.Enabled = false;
+		buttonGoToObject.Enabled = false;
 		contextMenuSaveToFile.Enabled = false;
 	}
 
@@ -263,7 +271,7 @@ internal partial class SearchForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the Search button.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	/// <remarks>Displays progress and search results in the user interface. Disables the Search button and enables the Cancel button during the search operation. Notifies the user if required input is missing or if the database file cannot be found. Supports cancellation of the search operation.</remarks>
-	private async void KryptonButtonSearch_Click(object sender, EventArgs e)
+	private async void ButtonSearch_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Search button clicked. Starting search operation.");
 		// Ensure that an event source was supplied
@@ -271,7 +279,7 @@ internal partial class SearchForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Get the search text entered by the user in the search text box. If the search text is null, empty, or consists only of whitespace, show a warning message to the user and return without performing any search.
-		string searchText = toolStripTextBoxSearch.Text;
+		string searchText = textBoxSearch.Text;
 		if (string.IsNullOrWhiteSpace(value: searchText))
 		{
 			// Show a warning message indicating that the user needs to enter a search term in order to perform a search. This is a validation step to ensure that the search operation has the necessary input to proceed.
@@ -280,7 +288,7 @@ internal partial class SearchForm : BaseKryptonForm
 			return;
 		}
 		// Check if the user has selected at least one orbital element to search in from the checked list box. If no elements are selected, show a warning message to the user and return without performing any search.
-		if (kryptonCheckedListBoxElements.CheckedItems.Count == 0)
+		if (checkedListBoxElements.CheckedItems.Count == 0)
 		{
 			// Show a warning message indicating that the user needs to select at least one orbital element to search in. This is a validation step to ensure that the search operation has the necessary criteria to proceed.
 			_ = KryptonMessageBox.Show(owner: this, text: "Please select at least one orbital element to search in.", caption: "Search", buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Warning);
@@ -306,19 +314,19 @@ internal partial class SearchForm : BaseKryptonForm
 		_cancellationTokenSource = new CancellationTokenSource();
 		CancellationToken token = _cancellationTokenSource.Token;
 		// Get the list of selected orbital element keys from the checked list box. This will determine which properties of the planetoid records will be searched for the specified search text.
-		List<string> selectedKeys = [.. kryptonCheckedListBoxElements.CheckedItems.Cast<string>()];
-		bool fullText = toolStripButtonFullText.Checked;
+		List<string> selectedKeys = [.. checkedListBoxElements.CheckedItems.Cast<string>()];
+		bool fullText = buttonFullText.Checked;
 		// Disable the Search button and enable the Cancel button to reflect that a search operation is in progress. Reset the progress bar to 0% and clear any previous search results from the list view and the internal search results list.
-		toolStripButtonSearch.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		toolStripButtonGoToObject.Enabled = false;
-		kryptonCheckedListBoxElements.Enabled = false;
+		buttonSearch.Enabled = false;
+		buttonCancel.Enabled = true;
+		buttonGoToObject.Enabled = false;
+		checkedListBoxElements.Enabled = false;
 		contextMenuStripMark.Enabled = false;
 		contextMenuSaveToFile.Enabled = false;
-		toolStripTextBoxSearch.Enabled = false;
-		toolStripButtonFullText.Enabled = false;
-		kryptonProgressBar.Value = 0;
-		kryptonProgressBar.Values.Text = "0 %";
+		textBoxSearch.Enabled = false;
+		buttonFullText.Enabled = false;
+		progressBar.Value = 0;
+		progressBar.Values.Text = "0 %";
 		// Clear the internal search results list in a thread-safe manner to ensure that it is empty before starting the new search operation.
 		lock (_searchResults)
 		{
@@ -328,7 +336,7 @@ internal partial class SearchForm : BaseKryptonForm
 		listViewResults.VirtualListSize = 0;
 		listViewResults.Invalidate();
 		// Update the progress bar text to indicate that the search is in progress.
-		kryptonProgressBar.Text = "Searching...";
+		progressBar.Text = "Searching...";
 		// Create a list of active filters based on the selected orbital element keys. This list will contain key-value pairs where the key is the name of the orbital element and the value is a function that retrieves the corresponding property from a PlanetoidRecord. This allows the search operation to dynamically access the relevant properties of the records based on user selection.
 		List<KeyValuePair<string, Func<PlanetoidRecord, string>>> activeFilters = [.. _propertyMap.Where(predicate: kv => selectedKeys.Contains(item: kv.Key))];
 		// Start a background task to perform the search operation, passing the cancellation token to allow for cancellation. The search will read through the database file line by line, parse each line into a PlanetoidRecord, and check if any of the selected properties match the search text. Progress will be reported periodically to update the progress bar and the list view with found results.
@@ -435,8 +443,8 @@ internal partial class SearchForm : BaseKryptonForm
 										return;
 									}
 									// Update the progress bar value to the calculated percentage and set the text to display the percentage. This gives the user a visual indication of how much of the search operation has been completed.
-									kryptonProgressBar.Value = pct;
-									kryptonProgressBar.Values.Text = $"{pct} %";
+									progressBar.Value = pct;
+									progressBar.Values.Text = $"{pct} %";
 									// Update the taskbar progress indicator to reflect the current progress of the search operation. This provides additional feedback to the user through the taskbar, especially if the form is minimized.
 									TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)pct, progressMax: 100);
 									// Update the virtual list size of the list view to reflect the number of search results found so far. This allows the list view to display the new results as they are added to the _searchResults list.
@@ -462,16 +470,16 @@ internal partial class SearchForm : BaseKryptonForm
 				}
 			}, cancellationToken: token).ConfigureAwait(continueOnCapturedContext: true);
 			// After the search operation is completed, update the progress bar text to indicate whether the search was cancelled or completed successfully, and display the number of entries found. Set the progress bar value to 100% to indicate that the search operation has finished.
-			kryptonProgressBar.Text = token.IsCancellationRequested ? "Search cancelled." : $"Search completed. Found {_searchResults.Count} entries.";
-			kryptonProgressBar.Value = 100;
-			kryptonProgressBar.Values.Text = "100 %";
+			progressBar.Text = token.IsCancellationRequested ? "Search cancelled." : $"Search completed. Found {_searchResults.Count} entries.";
+			progressBar.Value = 100;
+			progressBar.Values.Text = "100 %";
 		}
 		// Catch any exceptions that may occur during the search operation and display an error message to the user. This ensures that any unexpected issues during the search are communicated to the user without crashing the application.
 		catch (Exception ex)
 		{
 			// Log the error using NLog to provide information about what went wrong during the search operation. This can help with debugging and understanding the circumstances of the error.
 			logger.Error(exception: ex, message: "An error occurred during the search operation.");
-			kryptonProgressBar.Text = "Error during search.";
+			progressBar.Text = "Error during search.";
 			// Show a message box to the user with the error message, allowing them to understand that an error occurred and what the error message is. This provides feedback to the user about the failure of the search operation.
 			ShowErrorMessage(message: $"Search failed: {ex.Message}");
 		}
@@ -479,12 +487,12 @@ internal partial class SearchForm : BaseKryptonForm
 		finally
 		{
 			// Re-enable the Search button and disable the Cancel button to reflect that the search operation has ended, allowing the user to start a new search if desired.
-			toolStripButtonSearch.Enabled = true;
-			toolStripButtonCancel.Enabled = false;
-			kryptonCheckedListBoxElements.Enabled = true;
+			buttonSearch.Enabled = true;
+			buttonCancel.Enabled = false;
+			checkedListBoxElements.Enabled = true;
 			contextMenuStripMark.Enabled = true;
-			toolStripTextBoxSearch.Enabled = true;
-			toolStripButtonFullText.Enabled = true;
+			textBoxSearch.Enabled = true;
+			buttonFullText.Enabled = true;
 			int searchResultCount;
 			// Update the virtual list size of the list view to reflect the final number of search results found, and invalidate the list view to refresh its display with the new results.
 			lock (_searchResults)
@@ -493,7 +501,7 @@ internal partial class SearchForm : BaseKryptonForm
 				listViewResults.VirtualListSize = searchResultCount;
 			}
 			contextMenuSaveToFile.Enabled = searchResultCount > 0;
-			toolStripButtonGoToObject.Enabled = listViewResults.SelectedIndices.Count > 0;
+			buttonGoToObject.Enabled = listViewResults.SelectedIndices.Count > 0;
 			// Invalidate the list view to force it to redraw and display the new search results. This is necessary because the virtual list view relies on the VirtualListSize property to determine how many items to display, and we have just updated that property.
 			listViewResults.Invalidate();
 			// Dispose of the cancellation token source to free resources, and set it to null to indicate that there is no active search operation. This is important for cleaning up resources and allowing a new search to be started in the future.
@@ -507,7 +515,7 @@ internal partial class SearchForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the Cancel button.</param>
 	/// <param name="e">The event data associated with the click event.</param>
 	/// <remarks>If a search operation is currently in progress (indicated by an active cancellation token source), this method will signal the cancellation token to request that the search operation stop. If no search operation is active, this method does nothing.</remarks>
-	private void KryptonButtonCancel_Click(object sender, EventArgs e)
+	private void ButtonCancel_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -521,11 +529,11 @@ internal partial class SearchForm : BaseKryptonForm
 		}
 	}
 
-	/// <summary>Handles the Click event to mark all orbital elements in the checked list box. Checks all items in the kryptonCheckedListBoxElements.</summary>
+	/// <summary>Handles the Click event to mark all orbital elements in the checked list box. Checks all items in the checkedListBoxElements.</summary>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">The event data associated with the click event.</param>
-	/// <remarks>When the user clicks the "Mark All" menu item, this event handler is triggered. It iterates through all items in the kryptonCheckedListBoxElements and sets their checked state to true, effectively marking all orbital elements for inclusion in the search or export operations.</remarks>
-	private void ToolStripMenuItemMarkAll_Click(object sender, EventArgs e)
+	/// <remarks>When the user clicks the "Mark All" menu item, this event handler is triggered. It iterates through all items in the checkedListBoxElements and sets their checked state to true, effectively marking all orbital elements for inclusion in the search or export operations.</remarks>
+	private void MenuItemMarkAll_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Mark All clicked. Marking all items in the checked list box.");
 		// Ensure that an event source was supplied
@@ -533,29 +541,29 @@ internal partial class SearchForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If there are no items in the checked list box, there is nothing to mark, so return without doing anything.
-		if (kryptonCheckedListBoxElements.Items.Count == 0)
+		if (checkedListBoxElements.Items.Count == 0)
 		{
 			logger.Warn(message: "Mark All clicked with no items in the checked list box. No action will be taken.");
 			return;
 		}
 		// If all items in the checked list box are already checked, there is no need to mark them again, so return without doing anything.
-		if (kryptonCheckedListBoxElements.Items.Count == kryptonCheckedListBoxElements.CheckedItems.Count)
+		if (checkedListBoxElements.Items.Count == checkedListBoxElements.CheckedItems.Count)
 		{
 			logger.Warn(message: "Mark All clicked but all items are already checked. No action will be taken.");
 			return;
 		}
 		// Iterate through all items in the checked list box and set their checked state to true
-		for (int i = 0; i < kryptonCheckedListBoxElements.Items.Count; i++)
+		for (int i = 0; i < checkedListBoxElements.Items.Count; i++)
 		{
-			kryptonCheckedListBoxElements.SetItemChecked(index: i, value: true);
+			checkedListBoxElements.SetItemChecked(index: i, value: true);
 		}
 	}
 
-	/// <summary>Handles the Click event to unmark all orbital elements in the checked list box. Unchecks all items in the kryptonCheckedListBoxElements.</summary>
+	/// <summary>Handles the Click event to unmark all orbital elements in the checked list box. Unchecks all items in the checkedListBoxElements.</summary>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">The event data associated with the click event.</param>
-	/// <remarks>When the user clicks the "Unmark All" menu item, this event handler is triggered. It iterates through all items in the kryptonCheckedListBoxElements and sets their checked state to false, effectively unmarking all orbital elements for exclusion from the search or export operations.</remarks>
-	private void ToolStripMenuItemUnmarkAll_Click(object sender, EventArgs e)
+	/// <remarks>When the user clicks the "Unmark All" menu item, this event handler is triggered. It iterates through all items in the checkedListBoxElements and sets their checked state to false, effectively unmarking all orbital elements for exclusion from the search or export operations.</remarks>
+	private void MenuItemUnmarkAll_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Unmark All clicked. Unchecking all items in the checked list box.");
 		// Ensure that an event source was supplied
@@ -563,21 +571,21 @@ internal partial class SearchForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If there are no items in the checked list box, there is nothing to unmark, so return without doing anything.
-		if (kryptonCheckedListBoxElements.Items.Count == 0)
+		if (checkedListBoxElements.Items.Count == 0)
 		{
 			logger.Warn(message: "Unmark All clicked with no items in the checked list box. No action will be taken.");
 			return;
 		}
 		// If all items in the checked list box are already unchecked, there is no need to unmark them again, so return without doing anything.
-		if (kryptonCheckedListBoxElements.CheckedItems.Count == 0)
+		if (checkedListBoxElements.CheckedItems.Count == 0)
 		{
 			logger.Warn(message: "Unmark All clicked but all items are already unchecked. No action will be taken.");
 			return;
 		}
 		// Iterate through all items in the checked list box and set their checked state to false
-		for (int i = 0; i < kryptonCheckedListBoxElements.Items.Count; i++)
+		for (int i = 0; i < checkedListBoxElements.Items.Count; i++)
 		{
-			kryptonCheckedListBoxElements.SetItemChecked(index: i, value: false);
+			checkedListBoxElements.SetItemChecked(index: i, value: false);
 		}
 	}
 
@@ -585,7 +593,7 @@ internal partial class SearchForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>When the user clicks the "Go To Object" toolbar button, this event handler is triggered. It calls the GoToObject method with the parameter closeAfterNavigation set to true, which navigates to the selected object in the main application form and then closes the search form.</remarks>
-	private void ToolStripButtonGoToObject_Click(object sender, EventArgs e)
+	private void ButtonGoToObject_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Go To Object button clicked. Navigating to selected object and closing the search form.");
 		// Ensure that an event source was supplied
@@ -598,7 +606,7 @@ internal partial class SearchForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -606,7 +614,7 @@ internal partial class SearchForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
@@ -736,8 +744,10 @@ internal partial class SearchForm : BaseKryptonForm
 	/// <remarks>Enables or disables the Go To Object toolbar button based on whether an item is currently selected in the list view.</remarks>
 	private void ListViewResults_SelectedIndexChanged(object? sender, EventArgs e)
 	{
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(e);
 		logger.Info(message: "ListView selection changed. Updating Go To Object button enabled state.");
-		toolStripButtonGoToObject.Enabled = listViewResults.SelectedIndices.Count > 0;
+		buttonGoToObject.Enabled = listViewResults.SelectedIndices.Count > 0;
 	}
 
 	#endregion
