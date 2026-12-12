@@ -811,7 +811,7 @@ namespace Planetoid_DB.Forms;
 		radioButtonIconsFugue.Enter += Control_Enter;
 		radioButtonIconsFugue.Leave += Control_Leave;
 		// 
-		// kryptonToolStripIcons
+		// toolStripIcons
 		// 
 		kryptonToolStripIcons.AccessibleDescription = "Toolbar of main functions";
 		kryptonToolStripIcons.AccessibleName = "Toolbar of main functions";
@@ -823,7 +823,7 @@ namespace Planetoid_DB.Forms;
 		kryptonToolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripButtonSave, toolStripButtonCancel, toolStripSeparator1, toolStripButtonLoadDefaultSettings });
 		kryptonToolStripIcons.LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow;
 		kryptonToolStripIcons.Location = new Point(0, 0);
-		kryptonToolStripIcons.Name = "kryptonToolStripIcons";
+		kryptonToolStripIcons.Name = "toolStripIcons";
 		kryptonToolStripIcons.Size = new Size(620, 25);
 		kryptonToolStripIcons.Stretch = true;
 		kryptonToolStripIcons.TabIndex = 0;
@@ -846,7 +846,7 @@ namespace Planetoid_DB.Forms;
 		toolStripButtonSave.MouseEnter += Control_Enter;
 		toolStripButtonSave.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonCancel
+		// buttonCancel
 		// 
 		toolStripButtonCancel.AccessibleDescription = "Discards any changes and closes the dialog";
 		toolStripButtonCancel.AccessibleName = "Cancel";
@@ -854,7 +854,7 @@ namespace Planetoid_DB.Forms;
 		toolStripButtonCancel.DoubleClickEnabled = true;
 		toolStripButtonCancel.Image = FatcowIcons16px.fatcow_cancel_16px;
 		toolStripButtonCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancel.Name = "toolStripButtonCancel";
+		toolStripButtonCancel.Name = "buttonCancel";
 		toolStripButtonCancel.Size = new Size(63, 22);
 		toolStripButtonCancel.Text = "Cancel";
 		toolStripButtonCancel.ToolTipText = "Cancel the settings";

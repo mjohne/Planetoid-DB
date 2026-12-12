@@ -387,13 +387,13 @@ partial class DistributionsForm
 		toolStripLabelProgress.MouseEnter += Control_Enter;
 		toolStripLabelProgress.MouseLeave += Control_Leave;
 		// 
-		// kryptonProgressBar
+		// progressBar
 		// 
 		kryptonProgressBar.AccessibleDescription = "Shows the progress of the histogram creation";
 		kryptonProgressBar.AccessibleName = "Progress bar";
 		kryptonProgressBar.AutoSize = false;
 		kryptonProgressBar.Margin = new Padding(5, 2, 1, 2);
-		kryptonProgressBar.Name = "kryptonProgressBar";
+		kryptonProgressBar.Name = "progressBar";
 		kryptonProgressBar.Size = new Size(700, 19);
 		kryptonProgressBar.Text = "0%";
 		kryptonProgressBar.ToolTipText = "Shows the progress of the histogram creation";
@@ -499,12 +499,12 @@ partial class DistributionsForm
 		toolStripButtonLogScale.MouseEnter += Control_Enter;
 		toolStripButtonLogScale.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator3
+		// separator3
 		// 
 		toolStripSeparator3.AccessibleDescription = "Just a separator";
 		toolStripSeparator3.AccessibleName = "Just a separator";
 		toolStripSeparator3.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator3.Name = "toolStripSeparator3";
+		toolStripSeparator3.Name = "separator3";
 		toolStripSeparator3.Size = new Size(6, 25);
 		toolStripSeparator3.MouseEnter += Control_Enter;
 		toolStripSeparator3.MouseLeave += Control_Leave;

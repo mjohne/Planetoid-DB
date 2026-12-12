@@ -140,7 +140,7 @@ partial class FilterForm
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
 		// 
-		// tableLayoutPanel
+		// tableLayoutPanelEncounterVelocity
 		// 
 		tableLayoutPanel.AccessibleDescription = "Groups the data";
 		tableLayoutPanel.AccessibleName = "pane";
@@ -205,7 +205,7 @@ partial class FilterForm
 		tableLayoutPanel.Controls.Add(labelHeaderElement, 0, 0);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
-		tableLayoutPanel.Name = "tableLayoutPanel";
+		tableLayoutPanel.Name = "tableLayoutPanelEncounterVelocity";
 		tableLayoutPanel.PanelBackStyle = PaletteBackStyle.FormMain;
 		tableLayoutPanel.RowCount = 14;
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
@@ -1553,14 +1553,14 @@ partial class FilterForm
 		toolStripButtonApply.MouseEnter += Control_Enter;
 		toolStripButtonApply.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonCancel
+		// buttonCancel
 		// 
 		toolStripButtonCancel.AccessibleDescription = "Cancels the filter settings";
 		toolStripButtonCancel.AccessibleName = "Cancel the filter settings";
 		toolStripButtonCancel.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonCancel.Image = FatcowIcons16px.fatcow_cancel_16px;
 		toolStripButtonCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancel.Name = "toolStripButtonCancel";
+		toolStripButtonCancel.Name = "buttonCancel";
 		toolStripButtonCancel.Size = new Size(63, 22);
 		toolStripButtonCancel.Text = "&Cancel";
 		toolStripButtonCancel.Click += ButtonCancel_Click;

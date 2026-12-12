@@ -110,7 +110,7 @@ partial class AsteroidFamiliesForm
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
-		// toolStripButtonGoToObject
+		// buttonGoToObject
 		// 
 		toolStripButtonGoToObject.AccessibleDescription = "Navigates to the selected planetoid in the main form and closes this window";
 		toolStripButtonGoToObject.AccessibleName = "Go to object";
@@ -118,7 +118,7 @@ partial class AsteroidFamiliesForm
 		toolStripButtonGoToObject.Enabled = false;
 		toolStripButtonGoToObject.Image = Resources.FatcowIcons16px.fatcow_application_go_16px;
 		toolStripButtonGoToObject.ImageTransparentColor = Color.Magenta;
-		toolStripButtonGoToObject.Name = "toolStripButtonGoToObject";
+		toolStripButtonGoToObject.Name = "buttonGoToObject";
 		toolStripButtonGoToObject.Size = new Size(92, 23);
 		toolStripButtonGoToObject.Text = "&Go to object";
 		toolStripButtonGoToObject.Click += ToolStripButtonGoToObject_Click;
@@ -388,7 +388,7 @@ partial class AsteroidFamiliesForm
 		toolStripButtonStartSearch.MouseEnter += Control_Enter;
 		toolStripButtonStartSearch.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonCancel
+		// buttonCancel
 		// 
 		toolStripButtonCancel.AccessibleDescription = "Cancels the asteroid families detection";
 		toolStripButtonCancel.AccessibleName = "Cancel";
@@ -396,7 +396,7 @@ partial class AsteroidFamiliesForm
 		toolStripButtonCancel.Enabled = false;
 		toolStripButtonCancel.Image = Resources.FatcowIcons16px.fatcow_cancel_16px;
 		toolStripButtonCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancel.Name = "toolStripButtonCancel";
+		toolStripButtonCancel.Name = "buttonCancel";
 		toolStripButtonCancel.Size = new Size(63, 23);
 		toolStripButtonCancel.Text = "&Cancel";
 		toolStripButtonCancel.Click += ToolStripButtonCancel_Click;
@@ -528,12 +528,12 @@ partial class AsteroidFamiliesForm
 		toolStripNumericUpDownToleranceValueSemiMajorAxis.Enter += Control_Enter;
 		toolStripNumericUpDownToleranceValueSemiMajorAxis.Leave += Control_Leave;
 		// 
-		// toolStripSeparator3
+		// separator3
 		// 
 		toolStripSeparator3.AccessibleDescription = "Just a separator";
 		toolStripSeparator3.AccessibleName = "Just a separator";
 		toolStripSeparator3.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator3.Name = "toolStripSeparator3";
+		toolStripSeparator3.Name = "separator3";
 		toolStripSeparator3.Size = new Size(6, 26);
 		toolStripSeparator3.MouseEnter += Control_Enter;
 		toolStripSeparator3.MouseLeave += Control_Leave;

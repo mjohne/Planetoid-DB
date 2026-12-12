@@ -454,7 +454,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 			{
 				toolStripProgressBarPrinting.Value = progress;
 				toolStripProgressBarPrinting.Text = $"{progress}%";
-				//kryptonProgressBar.Refresh(); // Sofortiges Neuzeichnen erzwingen
+				//progressBar.Refresh(); // Sofortiges Neuzeichnen erzwingen
 			}));
 		}
 	}
