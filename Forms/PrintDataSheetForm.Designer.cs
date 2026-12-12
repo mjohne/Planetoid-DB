@@ -249,7 +249,7 @@ namespace Planetoid_DB.Forms;
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStripIcons);
 		// 
-		// kryptonToolStripIcons
+		// toolStripIcons
 		// 
 		kryptonToolStripIcons.AccessibleDescription = "Toolbar of printing values of orbital elements";
 		kryptonToolStripIcons.AccessibleName = "Toolbar of printing values of orbital elements";
@@ -260,7 +260,7 @@ namespace Planetoid_DB.Forms;
 		kryptonToolStripIcons.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripButtonPrint, toolStripButtonCancelPrint, toolStripSeparator1, toolStripButtonPrintPreview, toolStripButtonPrintSetup, toolStripSeparator2, toolStripButtonMarkAll, toolStripButtonUnmarkAll });
 		kryptonToolStripIcons.Location = new Point(0, 0);
-		kryptonToolStripIcons.Name = "kryptonToolStripIcons";
+		kryptonToolStripIcons.Name = "toolStripIcons";
 		kryptonToolStripIcons.Size = new Size(313, 25);
 		kryptonToolStripIcons.Stretch = true;
 		kryptonToolStripIcons.TabIndex = 0;

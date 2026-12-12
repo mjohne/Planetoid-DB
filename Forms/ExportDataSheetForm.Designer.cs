@@ -268,7 +268,7 @@ partial class ExportDataSheetForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStripIcons
+		// toolStripIcons
 		// 
 		kryptonToolStripIcons.AccessibleDescription = "Toolbar of exporting orbital elements to file";
 		kryptonToolStripIcons.AccessibleName = "Toolbar of exporting orbital elements to file";
@@ -279,7 +279,7 @@ partial class ExportDataSheetForm
 		kryptonToolStripIcons.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonExport, toolStripSeparator1, toolStripButtonMarkAll, toolStripButtonUnmarkAll });
 		kryptonToolStripIcons.Location = new Point(0, 0);
-		kryptonToolStripIcons.Name = "kryptonToolStripIcons";
+		kryptonToolStripIcons.Name = "toolStripIcons";
 		kryptonToolStripIcons.Size = new Size(284, 25);
 		kryptonToolStripIcons.Stretch = true;
 		kryptonToolStripIcons.TabIndex = 0;
