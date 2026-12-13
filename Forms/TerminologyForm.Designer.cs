@@ -53,7 +53,7 @@ partial class TerminologyForm
 		toolStripContainer = new ToolStripContainer();
 		statusStrip = new KryptonStatusStrip();
 		labelInformation = new ToolStripStatusLabel();
-		splitContainer = new KryptonSplitContainer();
+		splitContainer = new SplitContainer();
 		listBox = new KryptonListBox();
 		webBrowser = new KryptonWebBrowser();
 		kryptonManager = new KryptonManager(components);
@@ -64,9 +64,7 @@ partial class TerminologyForm
 		toolStripContainer.SuspendLayout();
 		statusStrip.SuspendLayout();
 		((ISupportInitialize)splitContainer).BeginInit();
-		(splitContainer.Panel1).BeginInit();
 		splitContainer.Panel1.SuspendLayout();
-		(splitContainer.Panel2).BeginInit();
 		splitContainer.Panel2.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
@@ -154,13 +152,12 @@ partial class TerminologyForm
 		splitContainer.AccessibleDescription = "Splits the pane in half with the list of terms you can look up and in the other half with the web browser";
 		splitContainer.AccessibleName = "Terminology pane";
 		splitContainer.AccessibleRole = AccessibleRole.Grouping;
-		splitContainer.ContainerBackStyle = PaletteBackStyle.FormMain;
 		splitContainer.Dock = DockStyle.Fill;
 		splitContainer.Location = new Point(0, 0);
 		// 
 		// 
 		// 
-		splitContainer.Panel1.AccessibleDescription = "Shows the webbrowser with terminology documents";
+		splitContainer.Panel1.AccessibleDescription = "Shows the web browser with terminology documents";
 		splitContainer.Panel1.AccessibleName = "Webbrowser";
 		splitContainer.Panel1.AccessibleRole = AccessibleRole.Pane;
 		splitContainer.Panel1.AutoScroll = true;
@@ -181,7 +178,6 @@ partial class TerminologyForm
 		splitContainer.Panel2.Leave += Control_Leave;
 		splitContainer.Panel2.MouseEnter += Control_Enter;
 		splitContainer.Panel2.MouseLeave += Control_Leave;
-		splitContainer.SeparatorStyle = SeparatorStyle.HighProfile;
 		splitContainer.Size = new Size(820, 337);
 		splitContainer.SplitterDistance = 279;
 		splitContainer.TabIndex = 8;
@@ -289,9 +285,7 @@ partial class TerminologyForm
 		toolStripContainer.PerformLayout();
 		statusStrip.ResumeLayout(false);
 		statusStrip.PerformLayout();
-		(splitContainer.Panel1).EndInit();
 		splitContainer.Panel1.ResumeLayout(false);
-		(splitContainer.Panel2).EndInit();
 		splitContainer.Panel2.ResumeLayout(false);
 		((ISupportInitialize)splitContainer).EndInit();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
@@ -303,7 +297,7 @@ partial class TerminologyForm
 	private KryptonStatusStrip statusStrip;
 	private ToolStripStatusLabel labelInformation;
 	private ToolStripContainer toolStripContainer;
-	private KryptonSplitContainer splitContainer;
+	private SplitContainer splitContainer;
 	private KryptonListBox listBox;
 	private KryptonWebBrowser webBrowser;
 	private KryptonManager kryptonManager;
