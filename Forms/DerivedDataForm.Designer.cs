@@ -53,21 +53,22 @@ partial class DerivedDataForm
 		contextMenuOpenTerminology = new ContextMenuStrip(components);
 		menuItemOpenTerminology = new ToolStripMenuItem();
 		contextMenuCopyToClipboard = new ContextMenuStrip(components);
+		menuItemCopyDerivedDataValue = new ToolStripMenuItem();
+		menuItemCopyDerivedDataValueFormattedOverview = new ToolStripMenuItem();
+		menuItemCopySpecificValuesInDerivedDataListView = new ToolStripMenuItem();
+		contextMenuCopyToClipboardDerivedData = new ContextMenuStrip(components);
+		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		menuItemCopyToClipboard = new ToolStripMenuItem();
 		toolStripContainer = new ToolStripContainer();
 		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		listView = new ListView();
+		listView = new KryptonListView();
 		columnHeaderDerivedDataElement = new ColumnHeader();
 		columnHeaderDerivedDataUnit = new ColumnHeader();
 		columnHeaderDerivedDataValue = new ColumnHeader();
 		contextMenuListViewDerivedData = new ContextMenuStrip(components);
-		menuItemCopyDerivedDataValue = new ToolStripMenuItem();
-		menuItemCopyDerivedDataValueFormattedOverview = new ToolStripMenuItem();
-		menuItemCopySpecificValuesInDerivedDataListView = new ToolStripMenuItem();
-		separator28 = new ToolStripSeparator();
 		menuItemSaveListDerivedData = new ToolStripMenuItem();
 		contextMenuSaveToFile = new ContextMenuStrip(components);
 		menuItemTextFiles = new ToolStripMenuItem();
@@ -112,8 +113,6 @@ partial class DerivedDataForm
 		menuItemSaveAsChm = new ToolStripMenuItem();
 		toolStripIcons = new ToolStrip();
 		dropDownButtonSaveToFile = new ToolStripDropDownButton();
-		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
-		contextMenuCopyToClipboardDerivedData = new ContextMenuStrip(components);
 		kryptonManager = new KryptonManager(components);
 		contextMenuOpenTerminology.SuspendLayout();
 		contextMenuCopyToClipboard.SuspendLayout();
@@ -168,9 +167,10 @@ partial class DerivedDataForm
 		contextMenuCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuCopyToClipboard.AllowClickThrough = true;
 		contextMenuCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboard });
+		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyDerivedDataValue, menuItemCopyDerivedDataValueFormattedOverview, menuItemCopySpecificValuesInDerivedDataListView });
 		contextMenuCopyToClipboard.Name = "contextMenuStrip";
-		contextMenuCopyToClipboard.Size = new Size(214, 26);
+		contextMenuCopyToClipboard.OwnerItem = menuItemCopyToClipboard;
+		contextMenuCopyToClipboard.Size = new Size(335, 70);
 		contextMenuCopyToClipboard.TabStop = true;
 		contextMenuCopyToClipboard.Text = "Copy to clipboard";
 		contextMenuCopyToClipboard.Enter += Control_Enter;
@@ -178,19 +178,88 @@ partial class DerivedDataForm
 		contextMenuCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuCopyToClipboard.MouseLeave += Control_Leave;
 		// 
+		// menuItemCopyDerivedDataValue
+		// 
+		menuItemCopyDerivedDataValue.AccessibleDescription = "Copies derived data value";
+		menuItemCopyDerivedDataValue.AccessibleName = "Copy derived data value";
+		menuItemCopyDerivedDataValue.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyDerivedDataValue.AutoToolTip = true;
+		menuItemCopyDerivedDataValue.Image = FatcowIcons16px.fatcow_style_16px;
+		menuItemCopyDerivedDataValue.Name = "menuItemCopyDerivedDataValue";
+		menuItemCopyDerivedDataValue.Size = new Size(334, 22);
+		menuItemCopyDerivedDataValue.Text = "Copy derived &data value";
+		menuItemCopyDerivedDataValue.Click += CopyListViewDerivedDataValue_Click;
+		menuItemCopyDerivedDataValue.MouseEnter += Control_Enter;
+		menuItemCopyDerivedDataValue.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyDerivedDataValueFormattedOverview
+		// 
+		menuItemCopyDerivedDataValueFormattedOverview.AccessibleDescription = "Copies formatted overview of derived data value";
+		menuItemCopyDerivedDataValueFormattedOverview.AccessibleName = "Copy formatted overview of derived data value (Element / Unit / Value)";
+		menuItemCopyDerivedDataValueFormattedOverview.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyDerivedDataValueFormattedOverview.AutoToolTip = true;
+		menuItemCopyDerivedDataValueFormattedOverview.Image = FatcowIcons16px.fatcow_table_row_insert_16px;
+		menuItemCopyDerivedDataValueFormattedOverview.Name = "menuItemCopyDerivedDataValueFormattedOverview";
+		menuItemCopyDerivedDataValueFormattedOverview.Size = new Size(334, 22);
+		menuItemCopyDerivedDataValueFormattedOverview.Text = "Copy formatted &overview (Element / Unit / Value)";
+		menuItemCopyDerivedDataValueFormattedOverview.Click += CopyListViewDerivedDataFormattedOverview_Click;
+		menuItemCopyDerivedDataValueFormattedOverview.MouseEnter += Control_Enter;
+		menuItemCopyDerivedDataValueFormattedOverview.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopySpecificValuesInDerivedDataListView
+		// 
+		menuItemCopySpecificValuesInDerivedDataListView.AccessibleDescription = "Copies specific values";
+		menuItemCopySpecificValuesInDerivedDataListView.AccessibleName = "Copy specific values";
+		menuItemCopySpecificValuesInDerivedDataListView.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopySpecificValuesInDerivedDataListView.AutoToolTip = true;
+		menuItemCopySpecificValuesInDerivedDataListView.DropDown = contextMenuCopyToClipboardDerivedData;
+		menuItemCopySpecificValuesInDerivedDataListView.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
+		menuItemCopySpecificValuesInDerivedDataListView.Name = "menuItemCopySpecificValuesInDerivedDataListView";
+		menuItemCopySpecificValuesInDerivedDataListView.Size = new Size(334, 22);
+		menuItemCopySpecificValuesInDerivedDataListView.Text = "Copy specific &values";
+		menuItemCopySpecificValuesInDerivedDataListView.MouseEnter += Control_Enter;
+		menuItemCopySpecificValuesInDerivedDataListView.MouseLeave += Control_Leave;
+		// 
+		// contextMenuCopyToClipboardDerivedData
+		// 
+		contextMenuCopyToClipboardDerivedData.AccessibleDescription = "Copies specific derived data values";
+		contextMenuCopyToClipboardDerivedData.AccessibleName = "Copy specific derived data values";
+		contextMenuCopyToClipboardDerivedData.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuCopyToClipboardDerivedData.AllowClickThrough = true;
+		contextMenuCopyToClipboardDerivedData.Font = new Font("Segoe UI", 9F);
+		contextMenuCopyToClipboardDerivedData.Name = "menuItemCopyToClipboardDerivedData";
+		contextMenuCopyToClipboardDerivedData.OwnerItem = menuItemCopySpecificValuesInDerivedDataListView;
+		contextMenuCopyToClipboardDerivedData.Size = new Size(61, 4);
+		contextMenuCopyToClipboardDerivedData.TabStop = true;
+		contextMenuCopyToClipboardDerivedData.Text = "Copy specific derived data values";
+		contextMenuCopyToClipboardDerivedData.MouseEnter += Control_Enter;
+		contextMenuCopyToClipboardDerivedData.MouseLeave += Control_Leave;
+		// 
+		// dropDownButtonCopyToClipboard
+		// 
+		dropDownButtonCopyToClipboard.AccessibleDescription = "Copies to clipboard";
+		dropDownButtonCopyToClipboard.AccessibleName = "Copy to clipboard";
+		dropDownButtonCopyToClipboard.AccessibleRole = AccessibleRole.DropList;
+		dropDownButtonCopyToClipboard.DropDown = contextMenuCopyToClipboard;
+		dropDownButtonCopyToClipboard.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		dropDownButtonCopyToClipboard.ImageTransparentColor = Color.Magenta;
+		dropDownButtonCopyToClipboard.Name = "dropDownButtonCopyToClipboard";
+		dropDownButtonCopyToClipboard.Size = new Size(131, 22);
+		dropDownButtonCopyToClipboard.Text = "Copy to clipboard";
+		dropDownButtonCopyToClipboard.MouseEnter += Control_Enter;
+		dropDownButtonCopyToClipboard.MouseLeave += Control_Leave;
+		// 
 		// menuItemCopyToClipboard
 		// 
-		menuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
+		menuItemCopyToClipboard.AccessibleDescription = "Copies to clipboard";
 		menuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
 		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemCopyToClipboard.AutoToolTip = true;
+		menuItemCopyToClipboard.DropDown = contextMenuCopyToClipboard;
 		menuItemCopyToClipboard.Image = FatcowIcons16px.fatcow_page_copy_16px;
 		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
-		menuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
-		menuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
-		menuItemCopyToClipboard.Size = new Size(213, 22);
-		menuItemCopyToClipboard.Text = "&Copy to clipboard";
-		menuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
+		menuItemCopyToClipboard.Size = new Size(169, 22);
+		menuItemCopyToClipboard.Text = "Copy to clipboard";
 		menuItemCopyToClipboard.MouseEnter += Control_Enter;
 		menuItemCopyToClipboard.MouseLeave += Control_Leave;
 		// 
@@ -240,6 +309,8 @@ partial class DerivedDataForm
 		toolStripContainer.TopToolStripPanel.AccessibleName = "Top panel";
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripIcons);
+		toolStripContainer.Enter += Control_Enter;
+		toolStripContainer.Leave += Control_Leave;
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
@@ -331,8 +402,14 @@ partial class DerivedDataForm
 		listView.ShowItemToolTips = true;
 		listView.Size = new Size(631, 641);
 		listView.TabIndex = 13;
-		listView.UseCompatibleStateImageBehavior = false;
 		listView.View = View.Details;
+		listView.ColumnClick += ListView_ColumnClick;
+		listView.Click += ListView_Click;
+		listView.Enter += Control_Enter;
+		listView.Leave += Control_Leave;
+		listView.MouseDoubleClick += ListView_MouseDoubleClick;
+		listView.MouseEnter += Control_Enter;
+		listView.MouseLeave += Control_Leave;
 		// 
 		// columnHeaderDerivedDataElement
 		// 
@@ -356,52 +433,13 @@ partial class DerivedDataForm
 		contextMenuListViewDerivedData.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuListViewDerivedData.AllowClickThrough = true;
 		contextMenuListViewDerivedData.Font = new Font("Segoe UI", 9F);
-		contextMenuListViewDerivedData.Items.AddRange(new ToolStripItem[] { menuItemCopyDerivedDataValue, menuItemCopyDerivedDataValueFormattedOverview, menuItemCopySpecificValuesInDerivedDataListView, separator28, menuItemSaveListDerivedData });
+		contextMenuListViewDerivedData.Items.AddRange(new ToolStripItem[] { menuItemSaveListDerivedData, menuItemCopyToClipboard });
 		contextMenuListViewDerivedData.Name = "contextMenuStripListViewReadableDesignations";
-		contextMenuListViewDerivedData.Size = new Size(335, 98);
+		contextMenuListViewDerivedData.Size = new Size(170, 48);
 		contextMenuListViewDerivedData.TabStop = true;
 		contextMenuListViewDerivedData.Text = "Context menu of derived data";
-		// 
-		// menuItemCopyDerivedDataValue
-		// 
-		menuItemCopyDerivedDataValue.AccessibleDescription = "Copies derived data value";
-		menuItemCopyDerivedDataValue.AccessibleName = "Copy derived data value";
-		menuItemCopyDerivedDataValue.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemCopyDerivedDataValue.AutoToolTip = true;
-		menuItemCopyDerivedDataValue.Image = FatcowIcons16px.fatcow_style_16px;
-		menuItemCopyDerivedDataValue.Name = "menuItemCopyDerivedDataValue";
-		menuItemCopyDerivedDataValue.Size = new Size(334, 22);
-		menuItemCopyDerivedDataValue.Text = "Copy derived &data value";
-		// 
-		// menuItemCopyDerivedDataValueFormattedOverview
-		// 
-		menuItemCopyDerivedDataValueFormattedOverview.AccessibleDescription = "Copies formatted overview of derived data value";
-		menuItemCopyDerivedDataValueFormattedOverview.AccessibleName = "Copy formatted overview of derived data value (Element / Unit / Value)";
-		menuItemCopyDerivedDataValueFormattedOverview.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemCopyDerivedDataValueFormattedOverview.AutoToolTip = true;
-		menuItemCopyDerivedDataValueFormattedOverview.Image = FatcowIcons16px.fatcow_table_row_insert_16px;
-		menuItemCopyDerivedDataValueFormattedOverview.Name = "menuItemCopyDerivedDataValueFormattedOverview";
-		menuItemCopyDerivedDataValueFormattedOverview.Size = new Size(334, 22);
-		menuItemCopyDerivedDataValueFormattedOverview.Text = "Copy formatted &overview (Element / Unit / Value)";
-		// 
-		// menuItemCopySpecificValuesInDerivedDataListView
-		// 
-		menuItemCopySpecificValuesInDerivedDataListView.AccessibleDescription = "Copies specific values";
-		menuItemCopySpecificValuesInDerivedDataListView.AccessibleName = "Copy specific values";
-		menuItemCopySpecificValuesInDerivedDataListView.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemCopySpecificValuesInDerivedDataListView.AutoToolTip = true;
-		menuItemCopySpecificValuesInDerivedDataListView.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
-		menuItemCopySpecificValuesInDerivedDataListView.Name = "menuItemCopySpecificValuesInDerivedDataListView";
-		menuItemCopySpecificValuesInDerivedDataListView.Size = new Size(334, 22);
-		menuItemCopySpecificValuesInDerivedDataListView.Text = "Copy specific &values";
-		// 
-		// separator28
-		// 
-		separator28.AccessibleDescription = "Just a separator";
-		separator28.AccessibleName = "Just a separator";
-		separator28.AccessibleRole = AccessibleRole.Separator;
-		separator28.Name = "separator28";
-		separator28.Size = new Size(331, 6);
+		contextMenuListViewDerivedData.MouseEnter += Control_Enter;
+		contextMenuListViewDerivedData.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveListDerivedData
 		// 
@@ -412,8 +450,10 @@ partial class DerivedDataForm
 		menuItemSaveListDerivedData.DropDown = contextMenuSaveToFile;
 		menuItemSaveListDerivedData.Image = FatcowIcons16px.fatcow_save_as_16px;
 		menuItemSaveListDerivedData.Name = "menuItemSaveListDerivedData";
-		menuItemSaveListDerivedData.Size = new Size(334, 22);
+		menuItemSaveListDerivedData.Size = new Size(169, 22);
 		menuItemSaveListDerivedData.Text = "&Save list";
+		menuItemSaveListDerivedData.MouseEnter += Control_Enter;
+		menuItemSaveListDerivedData.MouseLeave += Control_Leave;
 		// 
 		// contextMenuSaveToFile
 		// 
@@ -1028,32 +1068,6 @@ partial class DerivedDataForm
 		dropDownButtonSaveToFile.MouseEnter += Control_Enter;
 		dropDownButtonSaveToFile.MouseLeave += Control_Leave;
 		// 
-		// dropDownButtonCopyToClipboard
-		// 
-		dropDownButtonCopyToClipboard.AccessibleDescription = "Copies to clipboard";
-		dropDownButtonCopyToClipboard.AccessibleName = "Copy to clipboard";
-		dropDownButtonCopyToClipboard.AccessibleRole = AccessibleRole.DropList;
-		dropDownButtonCopyToClipboard.DisplayStyle = ToolStripItemDisplayStyle.Text;
-		dropDownButtonCopyToClipboard.DropDown = contextMenuCopyToClipboardDerivedData;
-		dropDownButtonCopyToClipboard.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
-		dropDownButtonCopyToClipboard.ImageTransparentColor = Color.Magenta;
-		dropDownButtonCopyToClipboard.Name = "dropDownButtonCopyToClipboard";
-		dropDownButtonCopyToClipboard.Size = new Size(115, 22);
-		dropDownButtonCopyToClipboard.Text = "Copy to clipboard";
-		// 
-		// contextMenuCopyToClipboardDerivedData
-		// 
-		contextMenuCopyToClipboardDerivedData.AccessibleDescription = "Copies specific derived data values";
-		contextMenuCopyToClipboardDerivedData.AccessibleName = "Copy specific derived data values";
-		contextMenuCopyToClipboardDerivedData.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuCopyToClipboardDerivedData.AllowClickThrough = true;
-		contextMenuCopyToClipboardDerivedData.Font = new Font("Segoe UI", 9F);
-		contextMenuCopyToClipboardDerivedData.Name = "menuItemCopyToClipboardDerivedData";
-		contextMenuCopyToClipboardDerivedData.OwnerItem = dropDownButtonCopyToClipboard;
-		contextMenuCopyToClipboardDerivedData.Size = new Size(61, 4);
-		contextMenuCopyToClipboardDerivedData.TabStop = true;
-		contextMenuCopyToClipboardDerivedData.Text = "Copy specific derived data values";
-		// 
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
@@ -1075,6 +1089,10 @@ partial class DerivedDataForm
 		Text = "Derived data";
 		FormClosing += DerivedDataForm_FormClosing;
 		Load += DerivedDataForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		contextMenuOpenTerminology.ResumeLayout(false);
 		contextMenuCopyToClipboard.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
@@ -1097,72 +1115,241 @@ partial class DerivedDataForm
 
 	#endregion
 
-	/// <summary>Provides the form's status strip.</summary>
+	/// <summary>Represents the column header for the derived data element.</summary>
+	private ColumnHeader columnHeaderDerivedDataElement;
+
+	/// <summary>Represents the column header for derived data units.</summary>
+	private ColumnHeader columnHeaderDerivedDataUnit;
+
+	/// <summary>The column header for the derived data value.</summary>
+	private ColumnHeader columnHeaderDerivedDataValue;
+
+	/// <summary>Provides the context menu used to copy values to the clipboard.</summary>
+	private ContextMenuStrip contextMenuCopyToClipboard;
+
+	/// <summary>Context menu used to open terminology-related content.</summary>
+	private ContextMenuStrip contextMenuOpenTerminology;
+
+	/// <summary>Gets or sets the context menu for saving the file.</summary>
+	/// <remarks>This field is used to represent the context menu that provides options for saving the list in various formats.</remarks>
+	private ContextMenuStrip contextMenuSaveToFile;
+
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
+	private ContextMenuStrip contextMenuShowControlsInStatusBar;
+
+	/// <summary>Provides the context menu for copying derived data to the clipboard.</summary>
+	private ContextMenuStrip contextMenuCopyToClipboardDerivedData;
+
+	/// <summary>The context menu for the derived data list view.</summary>
+	private ContextMenuStrip contextMenuListViewDerivedData;
+
+	/// <summary>Represents the list view control used to display derived data.</summary>
+	private KryptonListView listView;
+
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
+	private KryptonManager kryptonManager;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
 	private KryptonStatusStrip statusStrip;
 
-	/// <summary>Displays informational text in the status strip.</summary>
-	private ToolStripStatusLabel labelInformation;
-	private ToolStripContainer toolStripContainer;
-	private KryptonManager kryptonManager;
-	private ContextMenuStrip contextMenuCopyToClipboard;
-	private ToolStripMenuItem menuItemCopyToClipboard;
-	private ContextMenuStrip contextMenuOpenTerminology;
-	private ToolStripMenuItem menuItemOpenTerminology;
+	/// <summary>Gets or sets the tool strip that contains the application icons.</summary>
 	private ToolStrip toolStripIcons;
+
+	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
+	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Provides the menu button for saving derived data to a file.</summary>
 	private ToolStripDropDownButton dropDownButtonSaveToFile;
-	private ContextMenuStrip contextMenuSaveToFile;
-	private ToolStripMenuItem menuItemTextFiles;
-	private ToolStripMenuItem menuItemSaveAsText;
-	private ToolStripMenuItem menuItemSaveAsLatex;
-	private ToolStripMenuItem menuItemSaveAsMarkdown;
-	private ToolStripMenuItem menuItemSaveAsAsciiDoc;
-	private ToolStripMenuItem menuItemSaveAsReStructuredText;
-	private ToolStripMenuItem menuItemSaveAsTextile;
-	private ToolStripMenuItem menuItemSaveAsTypst;
-	private ToolStripMenuItem menuItemWriterDocuments;
-	private ToolStripMenuItem menuItemSaveAsWord;
-	private ToolStripMenuItem menuItemSaveAsOdt;
-	private ToolStripMenuItem menuItemSaveAsRtf;
-	private ToolStripMenuItem menuItemSaveAsAbiword;
-	private ToolStripMenuItem menuItemSaveAsWps;
-	private ToolStripMenuItem menuItemSpreadsheetDocuments;
-	private ToolStripMenuItem menuItemSaveAsExcel;
-	private ToolStripMenuItem menuItemSaveAsOds;
-	private ToolStripMenuItem menuItemSaveAsCsv;
-	private ToolStripMenuItem menuItemSaveAsTsv;
-	private ToolStripMenuItem menuItemSaveAsPsv;
-	private ToolStripMenuItem menuItemSaveAsEt;
-	private ToolStripMenuItem menuItemXmlDocuments;
-	private ToolStripMenuItem menuItemSaveAsHtml;
-	private ToolStripMenuItem menuItemSaveAsXml;
-	private ToolStripMenuItem menuItemSaveAsDocBook;
-	private ToolStripMenuItem menuItemConfigurationFiles;
-	private ToolStripMenuItem menuItemSaveAsJson;
-	private ToolStripMenuItem menuItemSaveAsYaml;
-	private ToolStripMenuItem menuItemSaveAsToml;
-	private ToolStripMenuItem menuItemDatabaseScripts;
-	private ToolStripMenuItem menuItemSaveAsSql;
-	private ToolStripMenuItem menuItemSaveAsSqlite;
-	private ToolStripMenuItem menuItemPortableDocuments;
-	private ToolStripMenuItem menuItemSaveAsPdf;
-	private ToolStripMenuItem menuItemSaveAsPostScript;
-	private ToolStripMenuItem menuItemSaveAsEpub;
-	private ToolStripMenuItem menuItemSaveAsMobi;
-	private ToolStripMenuItem menuItemSaveAsXps;
-	private ToolStripMenuItem menuItemSaveAsFictionBook2;
-	private ToolStripMenuItem menuItemSaveAsChm;
-	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem menuItemShowInformationLabel;
-	private ListView listView;
-	private ColumnHeader columnHeaderDerivedDataElement;
-	private ColumnHeader columnHeaderDerivedDataUnit;
-	private ColumnHeader columnHeaderDerivedDataValue;
-	private ContextMenuStrip contextMenuCopyToClipboardDerivedData;
-	private ContextMenuStrip contextMenuListViewDerivedData;
-	private ToolStripMenuItem menuItemCopyDerivedDataValue;
-	private ToolStripMenuItem menuItemCopyDerivedDataValueFormattedOverview;
-	private ToolStripMenuItem menuItemCopySpecificValuesInDerivedDataListView;
-	private ToolStripSeparator separator28;
-	private ToolStripMenuItem menuItemSaveListDerivedData;
+
+	/// <summary>Provides a drop-down menu button for copying derived data to the clipboard.</summary>
 	private ToolStripDropDownButton dropDownButtonCopyToClipboard;
+
+	/// <summary>Represents the menu item that opens the terminology feature.</summary>
+	private ToolStripMenuItem menuItemOpenTerminology;
+
+	/// <summary>Represents the menu item used to access text-file options.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to text files.</remarks>
+	private ToolStripMenuItem menuItemTextFiles;
+
+	/// <summary>Gets or sets the menu item used to save data in text format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in text format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsText;
+
+	/// <summary>Gets or sets the menu item used to save data in LaTeX format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in LaTeX format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsLatex;
+
+	/// <summary>Gets or sets the menu item used to save data in Markdown format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Markdown format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsMarkdown;
+
+	/// <summary>Gets or sets the menu item used to save data in Ascii format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Ascii format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsAsciiDoc;
+
+	/// <summary>Gets or sets the menu item used to save data in ReStructuredText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ReStructuredText format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsReStructuredText;
+
+	/// <summary>Gets or sets the menu item used to save data in Textile format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Textile format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTextile;
+
+	/// <summary>Gets or sets the menu item for writer documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to writer documents.</remarks>
+	private ToolStripMenuItem menuItemWriterDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in Word format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Word format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsWord;
+	/// <summary>Gets or sets the menu item used to save data in OpenDocumentText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentText format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsOdt;
+
+	/// <summary>Gets or sets the menu item used to save data in RichTextFormat format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in RichTextFormat format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsRtf;
+
+	/// <summary>Gets or sets the menu item used to save data in Abiword format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Abiword format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsAbiword;
+
+	/// <summary>Gets or sets the menu item used to save data in WPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in WPS format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsWps;
+
+	/// <summary>The menu item for spreadsheet document actions.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to spreadsheet documents.</remarks>
+	private ToolStripMenuItem menuItemSpreadsheetDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in Excel format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Excel format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsExcel;
+
+	/// <summary>Gets or sets the menu item used to save data in OpenDocumentSpreadsheet format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentSpreadsheet format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsOds;
+
+	/// <summary>Gets or sets the menu item used to save data in CommaSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CommaSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsCsv;
+
+	/// <summary>Gets or sets the menu item used to save data in TabSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in TabSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTsv;
+
+	/// <summary>Gets or sets the menu item used to save data in PipeSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PipeSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPsv;
+
+	/// <summary>Gets or sets the menu item used to save data in ET format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ET format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsEt;
+
+	/// <summary>Provides the menu item used to access XML documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to XML documents.</remarks>
+	private ToolStripMenuItem menuItemXmlDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in HTML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in HTML format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsHtml;
+
+	/// <summary>Gets or sets the menu item used to save data in XML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XML format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsXml;
+
+	/// <summary>Gets or sets the menu item used to save data in DocBook format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in DocBook format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsDocBook;
+
+	/// <summary>Gets or sets the menu item that provides access to configuration file operations.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to configuration files.</remarks>
+	private ToolStripMenuItem menuItemConfigurationFiles;
+
+	/// <summary>Gets or sets the menu item used to save data in JSON format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in JSON format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsJson;
+
+	/// <summary>Gets or sets the menu item used to save data in Yaml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Yaml format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsYaml;
+
+	/// <summary>Gets or sets the menu item used to save data in Toml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Toml format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsToml;
+
+	/// <summary>Gets or sets the menu item used to access database script commands.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access database script commands.</remarks>
+	private ToolStripMenuItem menuItemDatabaseScripts;
+
+	/// <summary>Gets or sets the menu item used to save data in SQL format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQL format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsSql;
+
+	/// <summary>Gets or sets the menu item used to save data in SQLite format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQLite format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsSqlite;
+
+	/// <summary>Represents the menu item for portable documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to portable documents.</remarks>
+	private ToolStripMenuItem menuItemPortableDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in PDF format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PDF format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPdf;
+
+	/// <summary>Gets or sets the menu item used to save data in PostScript format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PostScript format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPostScript;
+
+	/// <summary>Gets or sets the menu item used to save data in Epub format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Epub format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsEpub;
+
+	/// <summary>Gets or sets the menu item used to save data in Mobi format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Mobi format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsMobi;
+
+	/// <summary>Gets or sets the menu item used to save data in XPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XPS format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsXps;
+
+	/// <summary>Gets or sets the menu item used to save data in FictionBook2 format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in FictionBook2 format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsFictionBook2;
+
+	/// <summary>Gets or sets the menu item used to save data in CHM format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CHM format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsChm;
+
+	/// <summary>Gets or sets the menu item used to save data in Typst format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Typst format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTypst;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the menu item used to copy a derived data value.</summary>
+	private ToolStripMenuItem menuItemCopyDerivedDataValue;
+
+	/// <summary>The menu item for copying derived data as a formatted overview.</summary>
+	private ToolStripMenuItem menuItemCopyDerivedDataValueFormattedOverview;
+
+	/// <summary>Gets or sets the menu item that copies specific values from the derived data list view.</summary>
+	private ToolStripMenuItem menuItemCopySpecificValuesInDerivedDataListView;
+
+	/// <summary>Gets or sets the menu item used to save the derived data list.</summary>
+	private ToolStripMenuItem menuItemSaveListDerivedData;
+
+	/// <summary>Gets or sets the menu item used to copy content to the clipboard.</summary>
+	private ToolStripMenuItem menuItemCopyToClipboard;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
 }
