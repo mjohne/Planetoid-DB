@@ -69,6 +69,8 @@ partial class AsteroidFamiliesForm
 		columnHeaderLongitudeOfTheAscendingNode = new ColumnHeader();
 		toolStripContainer = new ToolStripContainer();
 		kryptonStatusStrip = new KryptonStatusStrip();
+		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
+		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		toolStripIcons = new ToolStrip();
 		toolStripButtonStartSearch = new ToolStripButton();
@@ -91,24 +93,23 @@ partial class AsteroidFamiliesForm
 		toolStripSeparator5 = new ToolStripSeparator();
 		toolStripLabelMinimumMembers = new ToolStripLabel();
 		toolStripNumericUpDownToleranceValueMinimumMembers = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		((ISupportInitialize)kryptonPanelMain).BeginInit();
 		kryptonPanelMain.SuspendLayout();
 		((ISupportInitialize)splitContainer).BeginInit();
 		splitContainer.Panel1.SuspendLayout();
 		splitContainer.Panel2.SuspendLayout();
+		splitContainer.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
 		kryptonStatusStrip.SuspendLayout();
+		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripIcons.SuspendLayout();
 		toolStripToleranceValues.SuspendLayout();
-		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
-		// buttonGoToObject
+		// toolStripButtonGoToObject
 		// 
 		toolStripButtonGoToObject.AccessibleDescription = "Navigates to the selected planetoid in the main form and closes this window";
 		toolStripButtonGoToObject.AccessibleName = "Go to object";
@@ -116,7 +117,7 @@ partial class AsteroidFamiliesForm
 		toolStripButtonGoToObject.Enabled = false;
 		toolStripButtonGoToObject.Image = Resources.FatcowIcons16px.fatcow_application_go_16px;
 		toolStripButtonGoToObject.ImageTransparentColor = Color.Magenta;
-		toolStripButtonGoToObject.Name = "buttonGoToObject";
+		toolStripButtonGoToObject.Name = "toolStripButtonGoToObject";
 		toolStripButtonGoToObject.Size = new Size(92, 23);
 		toolStripButtonGoToObject.Text = "&Go to object";
 		toolStripButtonGoToObject.Click += ToolStripButtonGoToObject_Click;
@@ -133,7 +134,7 @@ partial class AsteroidFamiliesForm
 		toolStripSeparator6.MouseEnter += Control_Enter;
 		toolStripSeparator6.MouseLeave += Control_Leave;
 		// 
-		// panelMain
+		// kryptonPanelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the data";
 		kryptonPanelMain.AccessibleName = "Panel";
@@ -142,7 +143,7 @@ partial class AsteroidFamiliesForm
 		kryptonPanelMain.Controls.Add(splitContainer);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
+		kryptonPanelMain.Name = "kryptonPanelMain";
 		kryptonPanelMain.Size = new Size(933, 425);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
@@ -158,12 +159,13 @@ partial class AsteroidFamiliesForm
 		splitContainer.AccessibleRole = AccessibleRole.Pane;
 		splitContainer.Dock = DockStyle.Fill;
 		splitContainer.Location = new Point(0, 0);
+		splitContainer.Name = "splitContainer";
 		// 
-		// 
+		// splitContainer.Panel1
 		// 
 		splitContainer.Panel1.Controls.Add(treeViewFamilies);
 		// 
-		// 
+		// splitContainer.Panel2
 		// 
 		splitContainer.Panel2.Controls.Add(listViewMembers);
 		splitContainer.Size = new Size(933, 425);
@@ -204,7 +206,7 @@ partial class AsteroidFamiliesForm
 		listViewMembers.MultiSelect = false;
 		listViewMembers.Name = "listViewMembers";
 		listViewMembers.ShowItemToolTips = true;
-		listViewMembers.Size = new Size(696, 425);
+		listViewMembers.Size = new Size(697, 425);
 		listViewMembers.TabIndex = 0;
 		listViewMembers.UseCompatibleStateImageBehavior = false;
 		listViewMembers.View = View.Details;
@@ -309,7 +311,7 @@ partial class AsteroidFamiliesForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information";
 		kryptonStatusStrip.AccessibleName = "Status bar with some information";
@@ -321,8 +323,7 @@ partial class AsteroidFamiliesForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.ProgressBars = null;
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
 		kryptonStatusStrip.Size = new Size(933, 22);
@@ -333,6 +334,38 @@ partial class AsteroidFamiliesForm
 		kryptonStatusStrip.Leave += Control_Leave;
 		kryptonStatusStrip.MouseEnter += Control_Enter;
 		kryptonStatusStrip.MouseLeave += Control_Leave;
+		// 
+		// contextMenuShowControlsInStatusBar
+		// 
+		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
+		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
+		contextMenuShowControlsInStatusBar.TabStop = true;
+		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
+		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
+		// 
+		// toolStripMenuItemShowInformationLabel
+		// 
+		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
+		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
+		toolStripMenuItemShowInformationLabel.Checked = true;
+		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
+		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
+		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
+		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
+		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
+		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -384,7 +417,7 @@ partial class AsteroidFamiliesForm
 		toolStripButtonStartSearch.MouseEnter += Control_Enter;
 		toolStripButtonStartSearch.MouseLeave += Control_Leave;
 		// 
-		// buttonCancel
+		// toolStripButtonCancel
 		// 
 		toolStripButtonCancel.AccessibleDescription = "Cancels the asteroid families detection";
 		toolStripButtonCancel.AccessibleName = "Cancel";
@@ -392,19 +425,19 @@ partial class AsteroidFamiliesForm
 		toolStripButtonCancel.Enabled = false;
 		toolStripButtonCancel.Image = Resources.FatcowIcons16px.fatcow_cancel_16px;
 		toolStripButtonCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancel.Name = "buttonCancel";
+		toolStripButtonCancel.Name = "toolStripButtonCancel";
 		toolStripButtonCancel.Size = new Size(63, 23);
 		toolStripButtonCancel.Text = "&Cancel";
 		toolStripButtonCancel.Click += ToolStripButtonCancel_Click;
 		toolStripButtonCancel.MouseEnter += Control_Enter;
 		toolStripButtonCancel.MouseLeave += Control_Leave;
 		// 
-		// separator1
+		// toolStripSeparator1
 		// 
 		toolStripSeparator1.AccessibleDescription = "Just a separator";
 		toolStripSeparator1.AccessibleName = "Just a separator";
 		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "separator1";
+		toolStripSeparator1.Name = "toolStripSeparator1";
 		toolStripSeparator1.Size = new Size(6, 26);
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
@@ -439,23 +472,23 @@ partial class AsteroidFamiliesForm
 		toolStripButtonSaveListAllFamilies.MouseEnter += Control_Enter;
 		toolStripButtonSaveListAllFamilies.MouseLeave += Control_Leave;
 		// 
-		// separator2
+		// toolStripSeparator2
 		// 
 		toolStripSeparator2.AccessibleDescription = "Just a separator";
 		toolStripSeparator2.AccessibleName = "Just a separator";
 		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "separator2";
+		toolStripSeparator2.Name = "toolStripSeparator2";
 		toolStripSeparator2.Size = new Size(6, 26);
 		toolStripSeparator2.MouseEnter += Control_Enter;
 		toolStripSeparator2.MouseLeave += Control_Leave;
 		// 
-		// labelProgress
+		// toolStripLabelProgress
 		// 
 		toolStripLabelProgress.AccessibleDescription = "Shows the description of the progress bar";
 		toolStripLabelProgress.AccessibleName = "Description of the progress bar";
 		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
 		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "labelProgress";
+		toolStripLabelProgress.Name = "toolStripLabelProgress";
 		toolStripLabelProgress.Size = new Size(52, 23);
 		toolStripLabelProgress.Text = "&Progress";
 		toolStripLabelProgress.MouseEnter += Control_Enter;
@@ -469,10 +502,6 @@ partial class AsteroidFamiliesForm
 		kryptonProgressBarToolStripItem.AutoToolTip = true;
 		kryptonProgressBarToolStripItem.Name = "kryptonProgressBarToolStripItem";
 		kryptonProgressBarToolStripItem.Size = new Size(400, 23);
-		kryptonProgressBarToolStripItem.StateCommon.Back.Color1 = Color.Green;
-		kryptonProgressBarToolStripItem.StateDisabled.Back.ColorStyle = PaletteColorStyle.OneNote;
-		kryptonProgressBarToolStripItem.StateNormal.Back.ColorStyle = PaletteColorStyle.OneNote;
-		kryptonProgressBarToolStripItem.Values.Text = "";
 		kryptonProgressBarToolStripItem.MouseEnter += Control_Enter;
 		kryptonProgressBarToolStripItem.MouseLeave += Control_Leave;
 		// 
@@ -524,12 +553,12 @@ partial class AsteroidFamiliesForm
 		toolStripNumericUpDownToleranceValueSemiMajorAxis.Enter += Control_Enter;
 		toolStripNumericUpDownToleranceValueSemiMajorAxis.Leave += Control_Leave;
 		// 
-		// separator3
+		// toolStripSeparator3
 		// 
 		toolStripSeparator3.AccessibleDescription = "Just a separator";
 		toolStripSeparator3.AccessibleName = "Just a separator";
 		toolStripSeparator3.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator3.Name = "separator3";
+		toolStripSeparator3.Name = "toolStripSeparator3";
 		toolStripSeparator3.Size = new Size(6, 26);
 		toolStripSeparator3.MouseEnter += Control_Enter;
 		toolStripSeparator3.MouseLeave += Control_Leave;
@@ -645,38 +674,6 @@ partial class AsteroidFamiliesForm
 		toolStripNumericUpDownToleranceValueMinimumMembers.Enter += Control_Enter;
 		toolStripNumericUpDownToleranceValueMinimumMembers.Leave += Control_Leave;
 		// 
-		// contextMenuShowControlsInStatusBar
-		// 
-		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
-		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
-		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
-		contextMenuShowControlsInStatusBar.TabStop = true;
-		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
-		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
-		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
-		// 
-		// menuItemShowInformationLabel
-		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
-		// 
 		// AsteroidFamiliesForm
 		// 
 		AccessibleDescription = "Shows asteroid family detection";
@@ -685,13 +682,8 @@ partial class AsteroidFamiliesForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(933, 499);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
-		MaximizeBox = false;
-		MinimizeBox = false;
-		MinimumSize = new Size(800, 500);
 		Name = "AsteroidFamiliesForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;
@@ -703,6 +695,7 @@ partial class AsteroidFamiliesForm
 		splitContainer.Panel1.ResumeLayout(false);
 		splitContainer.Panel2.ResumeLayout(false);
 		((ISupportInitialize)splitContainer).EndInit();
+		splitContainer.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
@@ -712,11 +705,11 @@ partial class AsteroidFamiliesForm
 		toolStripContainer.PerformLayout();
 		kryptonStatusStrip.ResumeLayout(false);
 		kryptonStatusStrip.PerformLayout();
+		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		toolStripIcons.ResumeLayout(false);
 		toolStripIcons.PerformLayout();
 		toolStripToleranceValues.ResumeLayout(false);
 		toolStripToleranceValues.PerformLayout();
-		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
