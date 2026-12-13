@@ -37,9 +37,9 @@ partial class AsteroidFamiliesForm
 	{
 		if (disposing)
 		{
-			_cancellationTokenSource?.Cancel();
-			_cancellationTokenSource?.Dispose();
-			_cancellationTokenSource = null;
+			cancellationTokenSource?.Cancel();
+			cancellationTokenSource?.Dispose();
+			cancellationTokenSource = null;
 
 			components?.Dispose();
 		}
@@ -53,9 +53,9 @@ partial class AsteroidFamiliesForm
 	{
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(AsteroidFamiliesForm));
-		toolStripButtonGoToObject = new ToolStripButton();
-		toolStripSeparator6 = new ToolStripSeparator();
-		kryptonPanelMain = new KryptonPanel();
+		buttonGoToObject = new ToolStripButton();
+		stripSeparator6 = new ToolStripSeparator();
+		panelMain = new KryptonPanel();
 		splitContainer = new SplitContainer();
 		treeViewFamilies = new TreeView();
 		listViewMembers = new ListView();
@@ -68,33 +68,34 @@ partial class AsteroidFamiliesForm
 		columnHeaderArgumentOfThePerihel = new ColumnHeader();
 		columnHeaderLongitudeOfTheAscendingNode = new ColumnHeader();
 		toolStripContainer = new ToolStripContainer();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		toolStripIcons = new ToolStrip();
-		toolStripButtonStartSearch = new ToolStripButton();
-		toolStripButtonCancel = new ToolStripButton();
-		toolStripSeparator1 = new ToolStripSeparator();
-		toolStripButtonSaveListSelectedFamily = new ToolStripButton();
-		toolStripButtonSaveListAllFamilies = new ToolStripButton();
-		toolStripSeparator2 = new ToolStripSeparator();
-		toolStripLabelProgress = new ToolStripLabel();
+		buttonStartSearch = new ToolStripButton();
+		buttonCancel = new ToolStripButton();
+		stripSeparator1 = new ToolStripSeparator();
+		buttonSaveListSelectedFamily = new ToolStripButton();
+		buttonSaveListAllFamilies = new ToolStripButton();
+		stripSeparator2 = new ToolStripSeparator();
+		labelProgress = new ToolStripLabel();
 		kryptonProgressBarToolStripItem = new KryptonProgressBarToolStripItem();
 		toolStripToleranceValues = new ToolStrip();
-		toolStripLabelToleranceValueSemiMajorAxis = new ToolStripLabel();
-		toolStripNumericUpDownToleranceValueSemiMajorAxis = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		toolStripSeparator3 = new ToolStripSeparator();
-		toolStripLabelToleranceValueNumericEccentricity = new ToolStripLabel();
-		toolStripNumericUpDownToleranceValueNumericEccentricity = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		toolStripSeparator4 = new ToolStripSeparator();
-		toolStripLabelToleranceValueInclination = new ToolStripLabel();
-		toolStripNumericUpDownToleranceValueInclination = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		toolStripSeparator5 = new ToolStripSeparator();
-		toolStripLabelMinimumMembers = new ToolStripLabel();
-		toolStripNumericUpDownToleranceValueMinimumMembers = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		labelToleranceValueSemiMajorAxis = new ToolStripLabel();
+		numericUpDownToleranceValueSemiMajorAxis = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
+		stripSeparator3 = new ToolStripSeparator();
+		labelToleranceValueNumericEccentricity = new ToolStripLabel();
+		numericUpDownToleranceValueNumericEccentricity = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
+		stripSeparator4 = new ToolStripSeparator();
+		labelToleranceValueInclination = new ToolStripLabel();
+		numericUpDownToleranceValueInclination = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
+		stripSeparator5 = new ToolStripSeparator();
+		labelMinimumMembers = new ToolStripLabel();
+		numericUpDownToleranceValueMinimumMembers = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
+		kryptonManager = new KryptonManager(components);
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		((ISupportInitialize)splitContainer).BeginInit();
 		splitContainer.Panel1.SuspendLayout();
 		splitContainer.Panel2.SuspendLayout();
@@ -103,54 +104,54 @@ partial class AsteroidFamiliesForm
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripIcons.SuspendLayout();
 		toolStripToleranceValues.SuspendLayout();
 		SuspendLayout();
 		// 
-		// toolStripButtonGoToObject
+		// buttonGoToObject
 		// 
-		toolStripButtonGoToObject.AccessibleDescription = "Navigates to the selected planetoid in the main form and closes this window";
-		toolStripButtonGoToObject.AccessibleName = "Go to object";
-		toolStripButtonGoToObject.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonGoToObject.Enabled = false;
-		toolStripButtonGoToObject.Image = Resources.FatcowIcons16px.fatcow_application_go_16px;
-		toolStripButtonGoToObject.ImageTransparentColor = Color.Magenta;
-		toolStripButtonGoToObject.Name = "toolStripButtonGoToObject";
-		toolStripButtonGoToObject.Size = new Size(92, 23);
-		toolStripButtonGoToObject.Text = "&Go to object";
-		toolStripButtonGoToObject.Click += ToolStripButtonGoToObject_Click;
-		toolStripButtonGoToObject.MouseEnter += Control_Enter;
-		toolStripButtonGoToObject.MouseLeave += Control_Leave;
+		buttonGoToObject.AccessibleDescription = "Navigates to the selected planetoid in the main form and closes this window";
+		buttonGoToObject.AccessibleName = "Go to object";
+		buttonGoToObject.AccessibleRole = AccessibleRole.PushButton;
+		buttonGoToObject.Enabled = false;
+		buttonGoToObject.Image = Resources.FatcowIcons16px.fatcow_application_go_16px;
+		buttonGoToObject.ImageTransparentColor = Color.Magenta;
+		buttonGoToObject.Name = "buttonGoToObject";
+		buttonGoToObject.Size = new Size(92, 23);
+		buttonGoToObject.Text = "&Go to object";
+		buttonGoToObject.Click += ButtonGoToObject_Click;
+		buttonGoToObject.MouseEnter += Control_Enter;
+		buttonGoToObject.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator6
+		// stripSeparator6
 		// 
-		toolStripSeparator6.AccessibleDescription = "Just a separator";
-		toolStripSeparator6.AccessibleName = "Just a separator";
-		toolStripSeparator6.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator6.Name = "toolStripSeparator6";
-		toolStripSeparator6.Size = new Size(6, 26);
-		toolStripSeparator6.MouseEnter += Control_Enter;
-		toolStripSeparator6.MouseLeave += Control_Leave;
+		stripSeparator6.AccessibleDescription = "Just a separator";
+		stripSeparator6.AccessibleName = "Just a separator";
+		stripSeparator6.AccessibleRole = AccessibleRole.Separator;
+		stripSeparator6.Name = "stripSeparator6";
+		stripSeparator6.Size = new Size(6, 26);
+		stripSeparator6.MouseEnter += Control_Enter;
+		stripSeparator6.MouseLeave += Control_Leave;
 		// 
-		// kryptonPanelMain
+		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(splitContainer);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "kryptonPanelMain";
-		kryptonPanelMain.Size = new Size(933, 425);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Leave;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Leave;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(splitContainer);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.Size = new Size(933, 425);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
 		// splitContainer
 		// 
@@ -270,14 +271,14 @@ partial class AsteroidFamiliesForm
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
 		toolStripContainer.ContentPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Margin = new Padding(4, 3, 4, 3);
 		toolStripContainer.ContentPanel.Size = new Size(933, 425);
 		toolStripContainer.Dock = DockStyle.Fill;
@@ -311,29 +312,29 @@ partial class AsteroidFamiliesForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(933, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(933, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -342,7 +343,7 @@ partial class AsteroidFamiliesForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -350,22 +351,22 @@ partial class AsteroidFamiliesForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -390,7 +391,7 @@ partial class AsteroidFamiliesForm
 		toolStripIcons.BackColor = Color.Transparent;
 		toolStripIcons.Dock = DockStyle.None;
 		toolStripIcons.Font = new Font("Segoe UI", 9F);
-		toolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripButtonStartSearch, toolStripButtonCancel, toolStripSeparator1, toolStripButtonSaveListSelectedFamily, toolStripButtonSaveListAllFamilies, toolStripSeparator6, toolStripButtonGoToObject, toolStripSeparator2, toolStripLabelProgress, kryptonProgressBarToolStripItem });
+		toolStripIcons.Items.AddRange(new ToolStripItem[] { buttonStartSearch, buttonCancel, stripSeparator1, buttonSaveListSelectedFamily, buttonSaveListAllFamilies, stripSeparator6, buttonGoToObject, stripSeparator2, labelProgress, kryptonProgressBarToolStripItem });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
 		toolStripIcons.Size = new Size(933, 26);
@@ -403,96 +404,96 @@ partial class AsteroidFamiliesForm
 		toolStripIcons.MouseEnter += Control_Enter;
 		toolStripIcons.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonStartSearch
+		// buttonStartSearch
 		// 
-		toolStripButtonStartSearch.AccessibleDescription = "Starts the asteroid families detection";
-		toolStripButtonStartSearch.AccessibleName = "Start detection";
-		toolStripButtonStartSearch.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonStartSearch.Image = Resources.FatcowIcons16px.fatcow_bullet_go_16px;
-		toolStripButtonStartSearch.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStartSearch.Name = "toolStripButtonStartSearch";
-		toolStripButtonStartSearch.Size = new Size(104, 23);
-		toolStripButtonStartSearch.Text = "S&tart detection";
-		toolStripButtonStartSearch.Click += ToolStripButtonStartSearch_Click;
-		toolStripButtonStartSearch.MouseEnter += Control_Enter;
-		toolStripButtonStartSearch.MouseLeave += Control_Leave;
+		buttonStartSearch.AccessibleDescription = "Starts the asteroid families detection";
+		buttonStartSearch.AccessibleName = "Start detection";
+		buttonStartSearch.AccessibleRole = AccessibleRole.PushButton;
+		buttonStartSearch.Image = Resources.FatcowIcons16px.fatcow_bullet_go_16px;
+		buttonStartSearch.ImageTransparentColor = Color.Magenta;
+		buttonStartSearch.Name = "buttonStartSearch";
+		buttonStartSearch.Size = new Size(104, 23);
+		buttonStartSearch.Text = "S&tart detection";
+		buttonStartSearch.Click += ButtonStartSearch_Click;
+		buttonStartSearch.MouseEnter += Control_Enter;
+		buttonStartSearch.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonCancel
+		// buttonCancel
 		// 
-		toolStripButtonCancel.AccessibleDescription = "Cancels the asteroid families detection";
-		toolStripButtonCancel.AccessibleName = "Cancel";
-		toolStripButtonCancel.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonCancel.Enabled = false;
-		toolStripButtonCancel.Image = Resources.FatcowIcons16px.fatcow_cancel_16px;
-		toolStripButtonCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancel.Name = "toolStripButtonCancel";
-		toolStripButtonCancel.Size = new Size(63, 23);
-		toolStripButtonCancel.Text = "&Cancel";
-		toolStripButtonCancel.Click += ToolStripButtonCancel_Click;
-		toolStripButtonCancel.MouseEnter += Control_Enter;
-		toolStripButtonCancel.MouseLeave += Control_Leave;
+		buttonCancel.AccessibleDescription = "Cancels the asteroid families detection";
+		buttonCancel.AccessibleName = "Cancel";
+		buttonCancel.AccessibleRole = AccessibleRole.PushButton;
+		buttonCancel.Enabled = false;
+		buttonCancel.Image = Resources.FatcowIcons16px.fatcow_cancel_16px;
+		buttonCancel.ImageTransparentColor = Color.Magenta;
+		buttonCancel.Name = "buttonCancel";
+		buttonCancel.Size = new Size(63, 23);
+		buttonCancel.Text = "&Cancel";
+		buttonCancel.Click += ButtonCancel_Click;
+		buttonCancel.MouseEnter += Control_Enter;
+		buttonCancel.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator1
+		// stripSeparator1
 		// 
-		toolStripSeparator1.AccessibleDescription = "Just a separator";
-		toolStripSeparator1.AccessibleName = "Just a separator";
-		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "toolStripSeparator1";
-		toolStripSeparator1.Size = new Size(6, 26);
-		toolStripSeparator1.MouseEnter += Control_Enter;
-		toolStripSeparator1.MouseLeave += Control_Leave;
+		stripSeparator1.AccessibleDescription = "Just a separator";
+		stripSeparator1.AccessibleName = "Just a separator";
+		stripSeparator1.AccessibleRole = AccessibleRole.Separator;
+		stripSeparator1.Name = "stripSeparator1";
+		stripSeparator1.Size = new Size(6, 26);
+		stripSeparator1.MouseEnter += Control_Enter;
+		stripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonSaveListSelectedFamily
+		// buttonSaveListSelectedFamily
 		// 
-		toolStripButtonSaveListSelectedFamily.AccessibleDescription = "Saves the members of a potential asteroid family into a text file";
-		toolStripButtonSaveListSelectedFamily.AccessibleName = "Save the family members into a text file";
-		toolStripButtonSaveListSelectedFamily.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonSaveListSelectedFamily.Enabled = false;
-		toolStripButtonSaveListSelectedFamily.Image = Resources.FatcowIcons16px.fatcow_diskette_16px;
-		toolStripButtonSaveListSelectedFamily.ImageTransparentColor = Color.Magenta;
-		toolStripButtonSaveListSelectedFamily.Name = "toolStripButtonSaveListSelectedFamily";
-		toolStripButtonSaveListSelectedFamily.Size = new Size(97, 23);
-		toolStripButtonSaveListSelectedFamily.Text = "Save &selected";
-		toolStripButtonSaveListSelectedFamily.Click += ToolStripButtonSaveSelected_Click;
-		toolStripButtonSaveListSelectedFamily.MouseEnter += Control_Enter;
-		toolStripButtonSaveListSelectedFamily.MouseLeave += Control_Leave;
+		buttonSaveListSelectedFamily.AccessibleDescription = "Saves the members of a potential asteroid family into a text file";
+		buttonSaveListSelectedFamily.AccessibleName = "Save the family members into a text file";
+		buttonSaveListSelectedFamily.AccessibleRole = AccessibleRole.PushButton;
+		buttonSaveListSelectedFamily.Enabled = false;
+		buttonSaveListSelectedFamily.Image = Resources.FatcowIcons16px.fatcow_diskette_16px;
+		buttonSaveListSelectedFamily.ImageTransparentColor = Color.Magenta;
+		buttonSaveListSelectedFamily.Name = "buttonSaveListSelectedFamily";
+		buttonSaveListSelectedFamily.Size = new Size(97, 23);
+		buttonSaveListSelectedFamily.Text = "Save &selected";
+		buttonSaveListSelectedFamily.Click += ButtonSaveSelected_Click;
+		buttonSaveListSelectedFamily.MouseEnter += Control_Enter;
+		buttonSaveListSelectedFamily.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonSaveListAllFamilies
+		// buttonSaveListAllFamilies
 		// 
-		toolStripButtonSaveListAllFamilies.AccessibleDescription = "Saves all potential asteroid families into a text file";
-		toolStripButtonSaveListAllFamilies.AccessibleName = "Save all into a text file";
-		toolStripButtonSaveListAllFamilies.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonSaveListAllFamilies.Enabled = false;
-		toolStripButtonSaveListAllFamilies.Image = Resources.FatcowIcons16px.fatcow_disk_multiple_16px;
-		toolStripButtonSaveListAllFamilies.ImageTransparentColor = Color.Magenta;
-		toolStripButtonSaveListAllFamilies.Name = "toolStripButtonSaveListAllFamilies";
-		toolStripButtonSaveListAllFamilies.Size = new Size(66, 23);
-		toolStripButtonSaveListAllFamilies.Text = "Save &all";
-		toolStripButtonSaveListAllFamilies.Click += ToolStripButtonSaveAll_Click;
-		toolStripButtonSaveListAllFamilies.MouseEnter += Control_Enter;
-		toolStripButtonSaveListAllFamilies.MouseLeave += Control_Leave;
+		buttonSaveListAllFamilies.AccessibleDescription = "Saves all potential asteroid families into a text file";
+		buttonSaveListAllFamilies.AccessibleName = "Save all into a text file";
+		buttonSaveListAllFamilies.AccessibleRole = AccessibleRole.PushButton;
+		buttonSaveListAllFamilies.Enabled = false;
+		buttonSaveListAllFamilies.Image = Resources.FatcowIcons16px.fatcow_disk_multiple_16px;
+		buttonSaveListAllFamilies.ImageTransparentColor = Color.Magenta;
+		buttonSaveListAllFamilies.Name = "buttonSaveListAllFamilies";
+		buttonSaveListAllFamilies.Size = new Size(66, 23);
+		buttonSaveListAllFamilies.Text = "Save &all";
+		buttonSaveListAllFamilies.Click += ButtonSaveAll_Click;
+		buttonSaveListAllFamilies.MouseEnter += Control_Enter;
+		buttonSaveListAllFamilies.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator2
+		// stripSeparator2
 		// 
-		toolStripSeparator2.AccessibleDescription = "Just a separator";
-		toolStripSeparator2.AccessibleName = "Just a separator";
-		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "toolStripSeparator2";
-		toolStripSeparator2.Size = new Size(6, 26);
-		toolStripSeparator2.MouseEnter += Control_Enter;
-		toolStripSeparator2.MouseLeave += Control_Leave;
+		stripSeparator2.AccessibleDescription = "Just a separator";
+		stripSeparator2.AccessibleName = "Just a separator";
+		stripSeparator2.AccessibleRole = AccessibleRole.Separator;
+		stripSeparator2.Name = "stripSeparator2";
+		stripSeparator2.Size = new Size(6, 26);
+		stripSeparator2.MouseEnter += Control_Enter;
+		stripSeparator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelProgress
+		// labelProgress
 		// 
-		toolStripLabelProgress.AccessibleDescription = "Shows the description of the progress bar";
-		toolStripLabelProgress.AccessibleName = "Description of the progress bar";
-		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "toolStripLabelProgress";
-		toolStripLabelProgress.Size = new Size(52, 23);
-		toolStripLabelProgress.Text = "&Progress";
-		toolStripLabelProgress.MouseEnter += Control_Enter;
-		toolStripLabelProgress.MouseLeave += Control_Leave;
+		labelProgress.AccessibleDescription = "Shows the description of the progress bar";
+		labelProgress.AccessibleName = "Description of the progress bar";
+		labelProgress.AccessibleRole = AccessibleRole.StaticText;
+		labelProgress.AutoToolTip = true;
+		labelProgress.Name = "labelProgress";
+		labelProgress.Size = new Size(52, 23);
+		labelProgress.Text = "&Progress";
+		labelProgress.MouseEnter += Control_Enter;
+		labelProgress.MouseLeave += Control_Leave;
 		// 
 		// kryptonProgressBarToolStripItem
 		// 
@@ -514,7 +515,7 @@ partial class AsteroidFamiliesForm
 		toolStripToleranceValues.AllowItemReorder = true;
 		toolStripToleranceValues.Dock = DockStyle.None;
 		toolStripToleranceValues.Font = new Font("Segoe UI", 9F);
-		toolStripToleranceValues.Items.AddRange(new ToolStripItem[] { toolStripLabelToleranceValueSemiMajorAxis, toolStripNumericUpDownToleranceValueSemiMajorAxis, toolStripSeparator3, toolStripLabelToleranceValueNumericEccentricity, toolStripNumericUpDownToleranceValueNumericEccentricity, toolStripSeparator4, toolStripLabelToleranceValueInclination, toolStripNumericUpDownToleranceValueInclination, toolStripSeparator5, toolStripLabelMinimumMembers, toolStripNumericUpDownToleranceValueMinimumMembers });
+		toolStripToleranceValues.Items.AddRange(new ToolStripItem[] { labelToleranceValueSemiMajorAxis, numericUpDownToleranceValueSemiMajorAxis, stripSeparator3, labelToleranceValueNumericEccentricity, numericUpDownToleranceValueNumericEccentricity, stripSeparator4, labelToleranceValueInclination, numericUpDownToleranceValueInclination, stripSeparator5, labelMinimumMembers, numericUpDownToleranceValueMinimumMembers });
 		toolStripToleranceValues.Location = new Point(0, 26);
 		toolStripToleranceValues.Name = "toolStripToleranceValues";
 		toolStripToleranceValues.Size = new Size(933, 26);
@@ -522,157 +523,161 @@ partial class AsteroidFamiliesForm
 		toolStripToleranceValues.TabIndex = 1;
 		toolStripToleranceValues.TabStop = true;
 		// 
-		// toolStripLabelToleranceValueSemiMajorAxis
+		// labelToleranceValueSemiMajorAxis
 		// 
-		toolStripLabelToleranceValueSemiMajorAxis.AccessibleDescription = "Shows the tolerance value of the semi-major axis";
-		toolStripLabelToleranceValueSemiMajorAxis.AccessibleName = "Tolerance value of the semi-major axis";
-		toolStripLabelToleranceValueSemiMajorAxis.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelToleranceValueSemiMajorAxis.AutoToolTip = true;
-		toolStripLabelToleranceValueSemiMajorAxis.Name = "toolStripLabelToleranceValueSemiMajorAxis";
-		toolStripLabelToleranceValueSemiMajorAxis.Size = new Size(106, 23);
-		toolStripLabelToleranceValueSemiMajorAxis.Text = "± Semi-ma&jor axis:";
-		toolStripLabelToleranceValueSemiMajorAxis.MouseEnter += Control_Enter;
-		toolStripLabelToleranceValueSemiMajorAxis.MouseLeave += Control_Leave;
+		labelToleranceValueSemiMajorAxis.AccessibleDescription = "Shows the tolerance value of the semi-major axis";
+		labelToleranceValueSemiMajorAxis.AccessibleName = "Tolerance value of the semi-major axis";
+		labelToleranceValueSemiMajorAxis.AccessibleRole = AccessibleRole.StaticText;
+		labelToleranceValueSemiMajorAxis.AutoToolTip = true;
+		labelToleranceValueSemiMajorAxis.Name = "labelToleranceValueSemiMajorAxis";
+		labelToleranceValueSemiMajorAxis.Size = new Size(106, 23);
+		labelToleranceValueSemiMajorAxis.Text = "± Semi-ma&jor axis:";
+		labelToleranceValueSemiMajorAxis.MouseEnter += Control_Enter;
+		labelToleranceValueSemiMajorAxis.MouseLeave += Control_Leave;
 		// 
-		// toolStripNumericUpDownToleranceValueSemiMajorAxis
+		// numericUpDownToleranceValueSemiMajorAxis
 		// 
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.AccessibleDescription = "Shows the tolerance value of the semi-major axis";
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.AccessibleName = "Tolerance value of the semi-major axis";
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.AccessibleRole = AccessibleRole.SpinButton;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.AutoSize = true;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.AutoToolTip = true;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.DecimalPlaces = 8;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.Increment = new decimal(new int[] { 1, 0, 0, 196608 });
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.Name = "toolStripNumericUpDownToleranceValueSemiMajorAxis";
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.Size = new Size(92, 23);
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.Text = "0,00500000";
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.TextAlign = HorizontalAlignment.Center;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.Value = new decimal(new int[] { 500000, 0, 0, 524288 });
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.MouseEnter += Control_Enter;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.MouseLeave += Control_Leave;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.Enter += Control_Enter;
-		toolStripNumericUpDownToleranceValueSemiMajorAxis.Leave += Control_Leave;
+		numericUpDownToleranceValueSemiMajorAxis.AccessibleDescription = "Shows the tolerance value of the semi-major axis";
+		numericUpDownToleranceValueSemiMajorAxis.AccessibleName = "Tolerance value of the semi-major axis";
+		numericUpDownToleranceValueSemiMajorAxis.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownToleranceValueSemiMajorAxis.AutoSize = true;
+		numericUpDownToleranceValueSemiMajorAxis.AutoToolTip = true;
+		numericUpDownToleranceValueSemiMajorAxis.DecimalPlaces = 8;
+		numericUpDownToleranceValueSemiMajorAxis.Increment = new decimal(new int[] { 1, 0, 0, 196608 });
+		numericUpDownToleranceValueSemiMajorAxis.Name = "numericUpDownToleranceValueSemiMajorAxis";
+		numericUpDownToleranceValueSemiMajorAxis.Size = new Size(92, 23);
+		numericUpDownToleranceValueSemiMajorAxis.Text = "0,00500000";
+		numericUpDownToleranceValueSemiMajorAxis.TextAlign = HorizontalAlignment.Center;
+		numericUpDownToleranceValueSemiMajorAxis.Value = new decimal(new int[] { 500000, 0, 0, 524288 });
+		numericUpDownToleranceValueSemiMajorAxis.MouseEnter += Control_Enter;
+		numericUpDownToleranceValueSemiMajorAxis.MouseLeave += Control_Leave;
+		numericUpDownToleranceValueSemiMajorAxis.Enter += Control_Enter;
+		numericUpDownToleranceValueSemiMajorAxis.Leave += Control_Leave;
 		// 
-		// toolStripSeparator3
+		// stripSeparator3
 		// 
-		toolStripSeparator3.AccessibleDescription = "Just a separator";
-		toolStripSeparator3.AccessibleName = "Just a separator";
-		toolStripSeparator3.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator3.Name = "toolStripSeparator3";
-		toolStripSeparator3.Size = new Size(6, 26);
-		toolStripSeparator3.MouseEnter += Control_Enter;
-		toolStripSeparator3.MouseLeave += Control_Leave;
+		stripSeparator3.AccessibleDescription = "Just a separator";
+		stripSeparator3.AccessibleName = "Just a separator";
+		stripSeparator3.AccessibleRole = AccessibleRole.Separator;
+		stripSeparator3.Name = "stripSeparator3";
+		stripSeparator3.Size = new Size(6, 26);
+		stripSeparator3.MouseEnter += Control_Enter;
+		stripSeparator3.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelToleranceValueNumericEccentricity
+		// labelToleranceValueNumericEccentricity
 		// 
-		toolStripLabelToleranceValueNumericEccentricity.AccessibleDescription = "Shows the tolerance value of the numeric eccentricity";
-		toolStripLabelToleranceValueNumericEccentricity.AccessibleName = "Tolerance value of the numeric eccentricity";
-		toolStripLabelToleranceValueNumericEccentricity.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelToleranceValueNumericEccentricity.AutoToolTip = true;
-		toolStripLabelToleranceValueNumericEccentricity.Name = "toolStripLabelToleranceValueNumericEccentricity";
-		toolStripLabelToleranceValueNumericEccentricity.Size = new Size(131, 23);
-		toolStripLabelToleranceValueNumericEccentricity.Text = "± Numeric &eccentricity:";
-		toolStripLabelToleranceValueNumericEccentricity.MouseEnter += Control_Enter;
-		toolStripLabelToleranceValueNumericEccentricity.MouseLeave += Control_Leave;
+		labelToleranceValueNumericEccentricity.AccessibleDescription = "Shows the tolerance value of the numeric eccentricity";
+		labelToleranceValueNumericEccentricity.AccessibleName = "Tolerance value of the numeric eccentricity";
+		labelToleranceValueNumericEccentricity.AccessibleRole = AccessibleRole.StaticText;
+		labelToleranceValueNumericEccentricity.AutoToolTip = true;
+		labelToleranceValueNumericEccentricity.Name = "labelToleranceValueNumericEccentricity";
+		labelToleranceValueNumericEccentricity.Size = new Size(131, 23);
+		labelToleranceValueNumericEccentricity.Text = "± Numeric &eccentricity:";
+		labelToleranceValueNumericEccentricity.MouseEnter += Control_Enter;
+		labelToleranceValueNumericEccentricity.MouseLeave += Control_Leave;
 		// 
-		// toolStripNumericUpDownToleranceValueNumericEccentricity
+		// numericUpDownToleranceValueNumericEccentricity
 		// 
-		toolStripNumericUpDownToleranceValueNumericEccentricity.AccessibleDescription = "Shows the tolerance value of the numeric eccentricity";
-		toolStripNumericUpDownToleranceValueNumericEccentricity.AccessibleName = "Tolerance value of the numeric eccentricity";
-		toolStripNumericUpDownToleranceValueNumericEccentricity.AccessibleRole = AccessibleRole.SpinButton;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.AutoSize = true;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.AutoToolTip = true;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.DecimalPlaces = 8;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.Increment = new decimal(new int[] { 1, 0, 0, 196608 });
-		toolStripNumericUpDownToleranceValueNumericEccentricity.Name = "toolStripNumericUpDownToleranceValueNumericEccentricity";
-		toolStripNumericUpDownToleranceValueNumericEccentricity.Size = new Size(92, 23);
-		toolStripNumericUpDownToleranceValueNumericEccentricity.Text = "0,00200000";
-		toolStripNumericUpDownToleranceValueNumericEccentricity.TextAlign = HorizontalAlignment.Center;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.Value = new decimal(new int[] { 200000, 0, 0, 524288 });
-		toolStripNumericUpDownToleranceValueNumericEccentricity.MouseEnter += Control_Enter;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.MouseLeave += Control_Leave;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.Enter += Control_Enter;
-		toolStripNumericUpDownToleranceValueNumericEccentricity.Leave += Control_Leave;
+		numericUpDownToleranceValueNumericEccentricity.AccessibleDescription = "Shows the tolerance value of the numeric eccentricity";
+		numericUpDownToleranceValueNumericEccentricity.AccessibleName = "Tolerance value of the numeric eccentricity";
+		numericUpDownToleranceValueNumericEccentricity.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownToleranceValueNumericEccentricity.AutoSize = true;
+		numericUpDownToleranceValueNumericEccentricity.AutoToolTip = true;
+		numericUpDownToleranceValueNumericEccentricity.DecimalPlaces = 8;
+		numericUpDownToleranceValueNumericEccentricity.Increment = new decimal(new int[] { 1, 0, 0, 196608 });
+		numericUpDownToleranceValueNumericEccentricity.Name = "numericUpDownToleranceValueNumericEccentricity";
+		numericUpDownToleranceValueNumericEccentricity.Size = new Size(92, 23);
+		numericUpDownToleranceValueNumericEccentricity.Text = "0,00200000";
+		numericUpDownToleranceValueNumericEccentricity.TextAlign = HorizontalAlignment.Center;
+		numericUpDownToleranceValueNumericEccentricity.Value = new decimal(new int[] { 200000, 0, 0, 524288 });
+		numericUpDownToleranceValueNumericEccentricity.MouseEnter += Control_Enter;
+		numericUpDownToleranceValueNumericEccentricity.MouseLeave += Control_Leave;
+		numericUpDownToleranceValueNumericEccentricity.Enter += Control_Enter;
+		numericUpDownToleranceValueNumericEccentricity.Leave += Control_Leave;
 		// 
-		// toolStripSeparator4
+		// stripSeparator4
 		// 
-		toolStripSeparator4.AccessibleDescription = "Just a separator";
-		toolStripSeparator4.AccessibleName = "Just a separator";
-		toolStripSeparator4.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator4.Name = "toolStripSeparator4";
-		toolStripSeparator4.Size = new Size(6, 26);
-		toolStripSeparator4.MouseEnter += Control_Enter;
-		toolStripSeparator4.MouseLeave += Control_Leave;
+		stripSeparator4.AccessibleDescription = "Just a separator";
+		stripSeparator4.AccessibleName = "Just a separator";
+		stripSeparator4.AccessibleRole = AccessibleRole.Separator;
+		stripSeparator4.Name = "stripSeparator4";
+		stripSeparator4.Size = new Size(6, 26);
+		stripSeparator4.MouseEnter += Control_Enter;
+		stripSeparator4.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelToleranceValueInclination
+		// labelToleranceValueInclination
 		// 
-		toolStripLabelToleranceValueInclination.AccessibleDescription = "Shows the tolerance value of the orbital inclination";
-		toolStripLabelToleranceValueInclination.AccessibleName = "Tolerance value of the orbital inclination";
-		toolStripLabelToleranceValueInclination.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelToleranceValueInclination.AutoToolTip = true;
-		toolStripLabelToleranceValueInclination.Name = "toolStripLabelToleranceValueInclination";
-		toolStripLabelToleranceValueInclination.Size = new Size(77, 23);
-		toolStripLabelToleranceValueInclination.Text = "± &Inclination:";
-		toolStripLabelToleranceValueInclination.MouseEnter += Control_Enter;
-		toolStripLabelToleranceValueInclination.MouseLeave += Control_Leave;
+		labelToleranceValueInclination.AccessibleDescription = "Shows the tolerance value of the orbital inclination";
+		labelToleranceValueInclination.AccessibleName = "Tolerance value of the orbital inclination";
+		labelToleranceValueInclination.AccessibleRole = AccessibleRole.StaticText;
+		labelToleranceValueInclination.AutoToolTip = true;
+		labelToleranceValueInclination.Name = "labelToleranceValueInclination";
+		labelToleranceValueInclination.Size = new Size(77, 23);
+		labelToleranceValueInclination.Text = "± &Inclination:";
+		labelToleranceValueInclination.MouseEnter += Control_Enter;
+		labelToleranceValueInclination.MouseLeave += Control_Leave;
 		// 
-		// toolStripNumericUpDownToleranceValueInclination
+		// numericUpDownToleranceValueInclination
 		// 
-		toolStripNumericUpDownToleranceValueInclination.AccessibleDescription = "Shows the tolerance value of the orbital inclination";
-		toolStripNumericUpDownToleranceValueInclination.AccessibleName = "Tolerance value of the orbital inclination";
-		toolStripNumericUpDownToleranceValueInclination.AccessibleRole = AccessibleRole.SpinButton;
-		toolStripNumericUpDownToleranceValueInclination.AutoSize = true;
-		toolStripNumericUpDownToleranceValueInclination.AutoToolTip = true;
-		toolStripNumericUpDownToleranceValueInclination.DecimalPlaces = 8;
-		toolStripNumericUpDownToleranceValueInclination.Increment = new decimal(new int[] { 1, 0, 0, 196608 });
-		toolStripNumericUpDownToleranceValueInclination.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
-		toolStripNumericUpDownToleranceValueInclination.Name = "toolStripNumericUpDownToleranceValueInclination";
-		toolStripNumericUpDownToleranceValueInclination.Size = new Size(92, 23);
-		toolStripNumericUpDownToleranceValueInclination.Text = "1,00000000";
-		toolStripNumericUpDownToleranceValueInclination.TextAlign = HorizontalAlignment.Center;
-		toolStripNumericUpDownToleranceValueInclination.Value = new decimal(new int[] { 100000000, 0, 0, 524288 });
-		toolStripNumericUpDownToleranceValueInclination.MouseEnter += Control_Enter;
-		toolStripNumericUpDownToleranceValueInclination.MouseLeave += Control_Leave;
-		toolStripNumericUpDownToleranceValueInclination.Enter += Control_Enter;
-		toolStripNumericUpDownToleranceValueInclination.Leave += Control_Leave;
+		numericUpDownToleranceValueInclination.AccessibleDescription = "Shows the tolerance value of the orbital inclination";
+		numericUpDownToleranceValueInclination.AccessibleName = "Tolerance value of the orbital inclination";
+		numericUpDownToleranceValueInclination.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownToleranceValueInclination.AutoSize = true;
+		numericUpDownToleranceValueInclination.AutoToolTip = true;
+		numericUpDownToleranceValueInclination.DecimalPlaces = 8;
+		numericUpDownToleranceValueInclination.Increment = new decimal(new int[] { 1, 0, 0, 196608 });
+		numericUpDownToleranceValueInclination.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
+		numericUpDownToleranceValueInclination.Name = "numericUpDownToleranceValueInclination";
+		numericUpDownToleranceValueInclination.Size = new Size(92, 23);
+		numericUpDownToleranceValueInclination.Text = "1,00000000";
+		numericUpDownToleranceValueInclination.TextAlign = HorizontalAlignment.Center;
+		numericUpDownToleranceValueInclination.Value = new decimal(new int[] { 100000000, 0, 0, 524288 });
+		numericUpDownToleranceValueInclination.MouseEnter += Control_Enter;
+		numericUpDownToleranceValueInclination.MouseLeave += Control_Leave;
+		numericUpDownToleranceValueInclination.Enter += Control_Enter;
+		numericUpDownToleranceValueInclination.Leave += Control_Leave;
 		// 
-		// toolStripSeparator5
+		// stripSeparator5
 		// 
-		toolStripSeparator5.AccessibleDescription = "Just a separator";
-		toolStripSeparator5.AccessibleName = "Just a separator";
-		toolStripSeparator5.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator5.Name = "toolStripSeparator5";
-		toolStripSeparator5.Size = new Size(6, 26);
-		toolStripSeparator5.MouseEnter += Control_Enter;
-		toolStripSeparator5.MouseLeave += Control_Leave;
+		stripSeparator5.AccessibleDescription = "Just a separator";
+		stripSeparator5.AccessibleName = "Just a separator";
+		stripSeparator5.AccessibleRole = AccessibleRole.Separator;
+		stripSeparator5.Name = "stripSeparator5";
+		stripSeparator5.Size = new Size(6, 26);
+		stripSeparator5.MouseEnter += Control_Enter;
+		stripSeparator5.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelMinimumMembers
+		// labelMinimumMembers
 		// 
-		toolStripLabelMinimumMembers.AccessibleDescription = "Shows the minimum number of family members required for detection";
-		toolStripLabelMinimumMembers.AccessibleName = "Minimum of members";
-		toolStripLabelMinimumMembers.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelMinimumMembers.AutoToolTip = true;
-		toolStripLabelMinimumMembers.Name = "toolStripLabelMinimumMembers";
-		toolStripLabelMinimumMembers.Size = new Size(130, 23);
-		toolStripLabelMinimumMembers.Text = "Minimum of &members:";
-		toolStripLabelMinimumMembers.MouseEnter += Control_Enter;
-		toolStripLabelMinimumMembers.MouseLeave += Control_Leave;
+		labelMinimumMembers.AccessibleDescription = "Shows the minimum number of family members required for detection";
+		labelMinimumMembers.AccessibleName = "Minimum of members";
+		labelMinimumMembers.AccessibleRole = AccessibleRole.StaticText;
+		labelMinimumMembers.AutoToolTip = true;
+		labelMinimumMembers.Name = "labelMinimumMembers";
+		labelMinimumMembers.Size = new Size(130, 23);
+		labelMinimumMembers.Text = "Minimum of &members:";
+		labelMinimumMembers.MouseEnter += Control_Enter;
+		labelMinimumMembers.MouseLeave += Control_Leave;
 		// 
-		// toolStripNumericUpDownToleranceValueMinimumMembers
+		// numericUpDownToleranceValueMinimumMembers
 		// 
-		toolStripNumericUpDownToleranceValueMinimumMembers.AccessibleRole = AccessibleRole.SpinButton;
-		toolStripNumericUpDownToleranceValueMinimumMembers.AutoSize = true;
-		toolStripNumericUpDownToleranceValueMinimumMembers.AutoToolTip = true;
-		toolStripNumericUpDownToleranceValueMinimumMembers.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
-		toolStripNumericUpDownToleranceValueMinimumMembers.Name = "toolStripNumericUpDownToleranceValueMinimumMembers";
-		toolStripNumericUpDownToleranceValueMinimumMembers.Size = new Size(59, 23);
-		toolStripNumericUpDownToleranceValueMinimumMembers.Text = "3";
-		toolStripNumericUpDownToleranceValueMinimumMembers.TextAlign = HorizontalAlignment.Center;
-		toolStripNumericUpDownToleranceValueMinimumMembers.Value = new decimal(new int[] { 3, 0, 0, 0 });
-		toolStripNumericUpDownToleranceValueMinimumMembers.MouseEnter += Control_Enter;
-		toolStripNumericUpDownToleranceValueMinimumMembers.MouseLeave += Control_Leave;
-		toolStripNumericUpDownToleranceValueMinimumMembers.Enter += Control_Enter;
-		toolStripNumericUpDownToleranceValueMinimumMembers.Leave += Control_Leave;
+		numericUpDownToleranceValueMinimumMembers.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownToleranceValueMinimumMembers.AutoSize = true;
+		numericUpDownToleranceValueMinimumMembers.AutoToolTip = true;
+		numericUpDownToleranceValueMinimumMembers.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
+		numericUpDownToleranceValueMinimumMembers.Name = "numericUpDownToleranceValueMinimumMembers";
+		numericUpDownToleranceValueMinimumMembers.Size = new Size(59, 23);
+		numericUpDownToleranceValueMinimumMembers.Text = "3";
+		numericUpDownToleranceValueMinimumMembers.TextAlign = HorizontalAlignment.Center;
+		numericUpDownToleranceValueMinimumMembers.Value = new decimal(new int[] { 3, 0, 0, 0 });
+		numericUpDownToleranceValueMinimumMembers.MouseEnter += Control_Enter;
+		numericUpDownToleranceValueMinimumMembers.MouseLeave += Control_Leave;
+		numericUpDownToleranceValueMinimumMembers.Enter += Control_Enter;
+		numericUpDownToleranceValueMinimumMembers.Leave += Control_Leave;
+		// 
+		// kryptonManager
+		// 
+		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
 		// 
 		// AsteroidFamiliesForm
 		// 
@@ -681,8 +686,13 @@ partial class AsteroidFamiliesForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(933, 499);
 		Controls.Add(toolStripContainer);
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Name = "AsteroidFamiliesForm";
 		SizeGripStyle = SizeGripStyle.Hide;
@@ -690,8 +700,8 @@ partial class AsteroidFamiliesForm
 		Text = "Asteroid Families Detection";
 		FormClosing += AsteroidFamiliesForm_FormClosing;
 		Load += AsteroidFamiliesForm_Load;
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
 		splitContainer.Panel1.ResumeLayout(false);
 		splitContainer.Panel2.ResumeLayout(false);
 		((ISupportInitialize)splitContainer).EndInit();
@@ -703,8 +713,8 @@ partial class AsteroidFamiliesForm
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		toolStripIcons.ResumeLayout(false);
 		toolStripIcons.PerformLayout();
@@ -713,44 +723,167 @@ partial class AsteroidFamiliesForm
 		ResumeLayout(false);
 	}
 
-	private KryptonPanel kryptonPanelMain;
-	private SplitContainer splitContainer;
-	private TreeView treeViewFamilies;
-	private ListView listViewMembers;
+	/// <summary>Defines the numeric input control used to specify the tolerance value for the semi-major axis.</summary>
+	/// <remarks>This control is hosted in <see cref="toolStripToleranceValues"/> and determines the bin width in astronomical units (AU) for grouping planetoids by semi-major axis.</remarks>
+	private Helpers.ToolStripNumericUpDown numericUpDownToleranceValueSemiMajorAxis;
+
+	/// <summary>Defines the numeric input control used to specify the tolerance value for numerical eccentricity.</summary>
+	/// <remarks>This control is hosted in <see cref="toolStripToleranceValues"/> and determines the dimensionless bin width for grouping planetoids by orbital eccentricity.</remarks>
+	private Helpers.ToolStripNumericUpDown numericUpDownToleranceValueNumericEccentricity;
+
+	/// <summary>Defines the numeric input control used to specify the tolerance value for orbital inclination.</summary>
+	/// <remarks>This control is hosted in <see cref="toolStripToleranceValues"/> and determines the bin width in degrees for grouping planetoids by orbital inclination.</remarks>
+	private Helpers.ToolStripNumericUpDown numericUpDownToleranceValueInclination;
+
+	/// <summary>Defines the numeric input control used to specify the minimum number of members required for a family.</summary>
+	/// <remarks>This control is hosted in <see cref="toolStripToleranceValues"/> and filters out orbital element bins that contain fewer planetoids than the configured threshold.</remarks>
+	private Helpers.ToolStripNumericUpDown numericUpDownToleranceValueMinimumMembers;
+
+	/// <summary>Represents the column header for the planetoid index column in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the catalog index or packed designation identifier of each asteroid family member.</remarks>
 	private ColumnHeader columnHeaderIndex;
+
+	/// <summary>Represents the column header for readable asteroid designations in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the human-readable name or provisional designation of each asteroid family member.</remarks>
 	private ColumnHeader columnHeaderReadableDesignation;
+
+	/// <summary>Represents the column header for the semi-major axis column in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the semi-major axis of each asteroid family member in astronomical units (AU).</remarks>
 	private ColumnHeader columnHeaderSemiMajorAxis;
+
+	/// <summary>Represents the column header for the orbital eccentricity column in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the dimensionless orbital eccentricity of each asteroid family member.</remarks>
 	private ColumnHeader columnHeaderOrbitalEccentricity;
+
+	/// <summary>Represents the column header for the orbital inclination column in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the orbital inclination of each asteroid family member in degrees.</remarks>
 	private ColumnHeader columnHeaderInclination;
+
+	/// <summary>Represents the column header for the mean anomaly column in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the mean anomaly at the epoch of each asteroid family member in degrees.</remarks>
 	private ColumnHeader columnHeaderMeanAnomaly;
+
+	/// <summary>Represents the column header for the argument of perihelion column in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the argument of perihelion of each asteroid family member in degrees.</remarks>
 	private ColumnHeader columnHeaderArgumentOfThePerihel;
+
+	/// <summary>Represents the column header for the longitude of the ascending node column in <see cref="listViewMembers"/>.</summary>
+	/// <remarks>Displays the longitude of the ascending node of each asteroid family member in degrees.</remarks>
 	private ColumnHeader columnHeaderLongitudeOfTheAscendingNode;
-	private ToolStripContainer toolStripContainer;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private ToolStrip toolStripIcons;
-	private ToolStripButton toolStripButtonStartSearch;
-	private ToolStripButton toolStripButtonCancel;
-	private ToolStripSeparator toolStripSeparator1;
-	private ToolStripButton toolStripButtonSaveListSelectedFamily;
-	private ToolStripButton toolStripButtonSaveListAllFamilies;
-	private ToolStripSeparator toolStripSeparator2;
-	private ToolStripSeparator toolStripSeparator6;
-	private ToolStripButton toolStripButtonGoToObject;
-	private ToolStripLabel toolStripLabelProgress;
-	private KryptonProgressBarToolStripItem kryptonProgressBarToolStripItem;
-	private ToolStrip toolStripToleranceValues;
-	private ToolStripLabel toolStripLabelToleranceValueSemiMajorAxis;
-	private Helpers.ToolStripNumericUpDown toolStripNumericUpDownToleranceValueSemiMajorAxis;
-	private ToolStripSeparator toolStripSeparator3;
-	private ToolStripLabel toolStripLabelToleranceValueNumericEccentricity;
-	private Helpers.ToolStripNumericUpDown toolStripNumericUpDownToleranceValueNumericEccentricity;
-	private ToolStripSeparator toolStripSeparator4;
-	private ToolStripLabel toolStripLabelToleranceValueInclination;
-	private Helpers.ToolStripNumericUpDown toolStripNumericUpDownToleranceValueInclination;
-	private ToolStripSeparator toolStripSeparator5;
-	private ToolStripLabel toolStripLabelMinimumMembers;
-	private Helpers.ToolStripNumericUpDown toolStripNumericUpDownToleranceValueMinimumMembers;
+
+	/// <summary>Represents the context menu used to toggle the visibility of items in the status bar.</summary>
+	/// <remarks>Assigned to <see cref="statusStrip"/> to allow users to show or hide individual status bar labels at runtime.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+
+	/// <summary>Manages the global Krypton visual theme and palette settings for the form.</summary>
+	/// <remarks>Synchronizes the appearance of Krypton controls on this form with the application's global palette mode.</remarks>
+	private KryptonManager kryptonManager;
+
+	/// <summary>Represents the main container panel that hosts the primary workspace of the form.</summary>
+	/// <remarks>Docked inside the content panel of <see cref="toolStripContainer"/> and contains <see cref="splitContainer"/>.</remarks>
+	private KryptonPanel panelMain;
+
+	/// <summary>Displays the progress of asteroid family detection or file export operations inside <see cref="toolStripIcons"/>.</summary>
+	/// <remarks>Updated asynchronously during detection and export tasks to provide visual percentage feedback to the user.</remarks>
+	private KryptonProgressBarToolStripItem kryptonProgressBarToolStripItem;
+
+	/// <summary>Represents the status bar at the bottom of the form.</summary>
+	/// <remarks>Hosted in the bottom panel of <see cref="toolStripContainer"/> and displays contextual help or status messages via <see cref="labelInformation"/>.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>Displays the member planetoids and orbital parameters of the currently selected asteroid family.</summary>
+	/// <remarks>Operates in virtual mode (<see cref="ListView.VirtualMode"/>) to efficiently render large member lists and supports alphanumeric column sorting.</remarks>
+	private ListView listViewMembers;
+
+	/// <summary>Divides the main client area horizontally between the asteroid family tree and the member list.</summary>
+	/// <remarks>Hosts <see cref="treeViewFamilies"/> in <see cref="SplitContainer.Panel1"/> and <see cref="listViewMembers"/> in <see cref="SplitContainer.Panel2"/>.</remarks>
+	private SplitContainer splitContainer;
+
+	/// <summary>Displays the hierarchical list of detected potential asteroid families.</summary>
+	/// <remarks>Selecting a node updates <see cref="listViewMembers"/> with the members of the corresponding family.</remarks>
+	private TreeView treeViewFamilies;
+
+	/// <summary>Represents the primary toolbar containing action buttons and the progress indicator.</summary>
+	/// <remarks>Hosted in the top panel of <see cref="toolStripContainer"/> and provides controls for starting, cancelling, exporting, and navigating detection results.</remarks>
+	private ToolStrip toolStripIcons;
+
+	/// <summary>Represents the secondary toolbar containing orbital tolerance and minimum member controls.</summary>
+	/// <remarks>Hosted in the top panel of <see cref="toolStripContainer"/> directly below <see cref="toolStripIcons"/>.</remarks>
+	private ToolStrip toolStripToleranceValues;
+
+	/// <summary>Represents the toolbar button that initiates the asteroid family detection process.</summary>
+	/// <remarks>Disabled while a detection run is active and re-enabled once detection completes or is cancelled.</remarks>
+	private ToolStripButton buttonStartSearch;
+
+	/// <summary>Represents the toolbar button that cancels an ongoing asteroid family detection run.</summary>
+	/// <remarks>Enabled only while an asynchronous detection task is in progress.</remarks>
+	private ToolStripButton buttonCancel;
+
+	/// <summary>Represents the toolbar button that exports the currently selected asteroid family to a text file.</summary>
+	/// <remarks>Enabled only when at least one family has been detected and a family node is selected in <see cref="treeViewFamilies"/>.</remarks>
+	private ToolStripButton buttonSaveListSelectedFamily;
+
+	/// <summary>Represents the toolbar button that exports all detected asteroid families to a single text file.</summary>
+	/// <remarks>Enabled only after a detection run produces one or more asteroid families.</remarks>
+	private ToolStripButton buttonSaveListAllFamilies;
+
+	/// <summary>Represents the toolbar button that navigates to the selected planetoid in the main form and closes this dialog.</summary>
+	/// <remarks>Enabled when asteroid families are available and triggers navigation to the selected record in <see cref="PlanetoidDbForm"/>.</remarks>
+	private ToolStripButton buttonGoToObject;
+
+	/// <summary>Provides docking panels around the form's main content area for toolbars and the status bar.</summary>
+	/// <remarks>Manages the layout of <see cref="toolStripIcons"/>, <see cref="toolStripToleranceValues"/>, <see cref="panelMain"/>, and <see cref="statusStrip"/>.</remarks>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Displays the descriptive text label preceding the progress bar in <see cref="toolStripIcons"/>.</summary>
+	/// <remarks>Provides an accessible label and mnemonic shortcut for <see cref="kryptonProgressBarToolStripItem"/>.</remarks>
+	private ToolStripLabel labelProgress;
+
+	/// <summary>Displays the descriptive label for the semi-major axis tolerance input control.</summary>
+	/// <remarks>Precedes <see cref="numericUpDownToleranceValueSemiMajorAxis"/> inside <see cref="toolStripToleranceValues"/>.</remarks>
+	private ToolStripLabel labelToleranceValueSemiMajorAxis;
+
+	/// <summary>Displays the descriptive label for the numerical eccentricity tolerance input control.</summary>
+	/// <remarks>Precedes <see cref="numericUpDownToleranceValueNumericEccentricity"/> inside <see cref="toolStripToleranceValues"/>.</remarks>
+	private ToolStripLabel labelToleranceValueNumericEccentricity;
+
+	/// <summary>Displays the descriptive label for the orbital inclination tolerance input control.</summary>
+	/// <remarks>Precedes <see cref="numericUpDownToleranceValueInclination"/> inside <see cref="toolStripToleranceValues"/>.</remarks>
+	private ToolStripLabel labelToleranceValueInclination;
+
+	/// <summary>Displays the descriptive label for the minimum family member count input control.</summary>
+	/// <remarks>Precedes <see cref="numericUpDownToleranceValueMinimumMembers"/> inside <see cref="toolStripToleranceValues"/>.</remarks>
+	private ToolStripLabel labelMinimumMembers;
+
+	/// <summary>Represents the context menu item that toggles the visibility of <see cref="labelInformation"/>.</summary>
+	/// <remarks>Checked by default; clicking it updates <see cref="ToolStripItem.Visible"/> on <see cref="labelInformation"/>.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Separates the detection control buttons from the file export buttons in <see cref="toolStripIcons"/>.</summary>
+	/// <remarks>Provides visual grouping between search execution actions and save actions.</remarks>
+	private ToolStripSeparator stripSeparator1;
+
+	/// <summary>Separates the navigation button from the progress indicator controls in <see cref="toolStripIcons"/>.</summary>
+	/// <remarks>Provides visual grouping between action buttons and <see cref="labelProgress"/>.</remarks>
+	private ToolStripSeparator stripSeparator2;
+
+	/// <summary>Separates the semi-major axis tolerance controls from the eccentricity tolerance controls in <see cref="toolStripToleranceValues"/>.</summary>
+	/// <remarks>Provides visual grouping between orbital element tolerance pairs.</remarks>
+	private ToolStripSeparator stripSeparator3;
+
+	/// <summary>Separates the eccentricity tolerance controls from the inclination tolerance controls in <see cref="toolStripToleranceValues"/>.</summary>
+	/// <remarks>Provides visual grouping between orbital element tolerance pairs.</remarks>
+	private ToolStripSeparator stripSeparator4;
+
+	/// <summary>Separates the inclination tolerance controls from the minimum member count controls in <see cref="toolStripToleranceValues"/>.</summary>
+	/// <remarks>Provides visual grouping between orbital element tolerances and the member threshold.</remarks>
+	private ToolStripSeparator stripSeparator5;
+
+	/// <summary>Separates the export buttons from the object navigation button in <see cref="toolStripIcons"/>.</summary>
+	/// <remarks>Provides visual grouping between file export actions and <see cref="buttonGoToObject"/>.</remarks>
+	private ToolStripSeparator stripSeparator6;
+
+	/// <summary>Represents the status label used to display contextual descriptions and informational text.</summary>
+	/// <remarks>Hosted in <see cref="statusStrip"/> and exposed to the base form via the overridden <c>StatusLabel</c> property.</remarks>
+	private ToolStripStatusLabel labelInformation;
 }

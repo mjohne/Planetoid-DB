@@ -1125,12 +1125,12 @@ partial class TableModeForm
 		toolStripButtonGoToObject.MouseEnter += Control_Enter;
 		toolStripButtonGoToObject.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator4
+		// stripSeparator4
 		// 
 		toolStripSeparator4.AccessibleDescription = "Just a separator";
 		toolStripSeparator4.AccessibleName = "Just a separator";
 		toolStripSeparator4.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator4.Name = "toolStripSeparator4";
+		toolStripSeparator4.Name = "stripSeparator4";
 		toolStripSeparator4.Size = new Size(6, 26);
 		toolStripSeparator4.MouseEnter += Control_Enter;
 		toolStripSeparator4.MouseLeave += Control_Leave;

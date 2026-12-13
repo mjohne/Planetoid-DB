@@ -106,7 +106,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 			_originalColumnHeaders[i] = listView.Columns[index: i].Text;
 		}
 		// Log that the form has been initialized successfully
-		logger.Info(message: "MoidsOfAllMinorPlanetsForm with {_planetoids.Count} planetoids initialized.");
+		logger.Info(message: "MoidsOfAllMinorPlanetsForm with {planetoids.Count} planetoids initialized.");
 	}
 
 	#endregion
