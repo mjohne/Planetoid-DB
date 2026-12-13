@@ -413,6 +413,47 @@ public class BaseKryptonForm : KryptonForm
 		CopyToClipboard(text: textToCopy);
 	}
 
+	/// <summary>Handles double-click events on ListView controls and copies the text of the clicked cell to the clipboard.</summary>
+	/// <param name="sender">Event source, expected to be a <see cref="ListView"/>.</param>
+	/// <param name="e">The mouse event data containing the clicked position.</param>
+	/// <remarks>Uses the event source to support any KryptonListView hosted by a form derived from <see cref="BaseKryptonForm"/>.</remarks>
+	protected void KryptonListView_MouseDoubleClick(object? sender, MouseEventArgs e)
+	{
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Ensure that the event was raised by a ListView
+		if (sender is not KryptonListView listView)
+		{
+			// Log the unsupported event source
+			logger.Warn(message: "Mouse double-click event ignored because the sender is not a ListView.");
+			return;
+		}
+		// Determine the cell at the clicked position
+		ListViewHitTestInfo hit = listView.HitTest(point: e.Location);
+		// Do not copy when no cell was clicked
+		if (hit.Item is null || hit.SubItem is null)
+		{
+			// Log the missing ListView cell
+			logger.Warn(message: $"Mouse double-click event ignored because no ListView cell was found at ({e.X}, {e.Y}).");
+			return;
+		}
+		// Get the text from the clicked cell
+		string textToCopy = hit.SubItem.Text;
+		// Do not copy empty cell values
+		if (string.IsNullOrEmpty(value: textToCopy))
+		{
+			// Log the empty cell value
+			logger.Warn(message: "Mouse double-click event ignored because the clicked ListView cell has no text to copy.");
+			return;
+		}
+		// Log the copy operation
+		logger.Info(message: $"Mouse double-click event on ListView cell at ({e.X}, {e.Y}) with text '{textToCopy}' will be copied to the clipboard.");
+		// Copy the clicked cell value
+		CopyToClipboard(text: textToCopy);
+	}
+
 	#region Export virtual properties
 
 	/// <summary>Gets the <see cref="ListView"/> control used as the export source.</summary>
