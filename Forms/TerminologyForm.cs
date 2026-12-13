@@ -29,11 +29,23 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class TerminologyForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-	#region constructor
+	#endregion
+
+	#region Pritected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="TerminologyForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components. </remarks>
@@ -49,16 +61,12 @@ internal partial class TerminologyForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
 	/// <remarks>This method is used to provide a visual representation of the object in the debugger.</remarks>
 	private string DebuggerDisplay => ToString() ?? string.Empty;
-
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>Updates the content displayed in the web browser control.</summary>
 	/// <remarks>This method is used to update the web browser content based on the selected terminology element.</remarks>
@@ -101,7 +109,7 @@ internal partial class TerminologyForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Fired when the form has finished loading. Initializes the displayed content (sets the active terminology element) and clears the status bar.</summary>
 	/// <param name="sender">The event source (the form).</param>
@@ -169,7 +177,7 @@ internal partial class TerminologyForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -177,7 +185,7 @@ internal partial class TerminologyForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
