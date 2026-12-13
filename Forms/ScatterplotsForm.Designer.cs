@@ -529,12 +529,12 @@ partial class ScatterplotsForm
 		toolStripComboBoxYAxis.MouseEnter += Control_Enter;
 		toolStripComboBoxYAxis.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator4
+		// stripSeparator4
 		// 
 		toolStripSeparator4.AccessibleDescription = "Just a separator";
 		toolStripSeparator4.AccessibleName = "Just a separator";
 		toolStripSeparator4.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator4.Name = "toolStripSeparator4";
+		toolStripSeparator4.Name = "stripSeparator4";
 		toolStripSeparator4.Size = new Size(6, 25);
 		toolStripSeparator4.MouseEnter += Control_Enter;
 		toolStripSeparator4.MouseLeave += Control_Leave;
@@ -554,12 +554,12 @@ partial class ScatterplotsForm
 		toolStripButtonLogScaleX.MouseEnter += Control_Enter;
 		toolStripButtonLogScaleX.MouseLeave += Control_Leave;
 		// 
-		// toolStripSeparator5
+		// stripSeparator5
 		// 
 		toolStripSeparator5.AccessibleDescription = "Just a separator";
 		toolStripSeparator5.AccessibleName = "Just a separator";
 		toolStripSeparator5.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator5.Name = "toolStripSeparator5";
+		toolStripSeparator5.Name = "stripSeparator5";
 		toolStripSeparator5.Size = new Size(6, 25);
 		toolStripSeparator5.MouseEnter += Control_Enter;
 		toolStripSeparator5.MouseLeave += Control_Leave;

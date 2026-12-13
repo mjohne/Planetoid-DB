@@ -31,37 +31,45 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class AsteroidFamiliesForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>Gets the list of raw planetoid data lines from the MPCORB database.</summary>
+	/// <remarks>This list is used as the source data for detecting asteroid families.</remarks>
+	private readonly IReadOnlyList<string> planetoids;
+
+	/// <summary>Gets or sets the cancellation token source used to cancel the ongoing detection.</summary>
+	/// <remarks>This token source is used to signal cancellation requests to the detection task.</remarks>
+	private CancellationTokenSource? cancellationTokenSource;
+
+	/// <summary>Gets the list of detected asteroid families.</summary>
+	/// <remarks>This list is used to store the results of the asteroid family detection process.</remarks>
+	private List<AsteroidFamily> families = [];
+
+	/// <summary>Gets or sets the currently selected asteroid family.</summary>
+	/// <remarks>This property is used to track the user's selection in the UI.</remarks>
+	private AsteroidFamily? selectedFamily;
+
+	/// <summary>Stores the index of the currently sorted column in the member ListView.</summary>
+	/// <remarks>A value of <c>-1</c> means no column is currently sorted.</remarks>
+	private int sortColumn = -1;
+
+	/// <summary>Stores the sort order for the currently sorted column in the member ListView.</summary>
+	/// <remarks>This field is updated when the user clicks a column header in the member list view to toggle the sort order.</remarks>
+	private SortOrder sortOrder = SortOrder.None;
+
+	#endregion
+
+	#region Protected override properties
 
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	/// <summary>Gets the list of raw planetoid data lines from the MPCORB database.</summary>
-	/// <remarks>This list is used as the source data for detecting asteroid families.</remarks>
-	private readonly IReadOnlyList<string> _planetoids;
-
-	/// <summary>Gets or sets the cancellation token source used to cancel the ongoing detection.</summary>
-	/// <remarks>This token source is used to signal cancellation requests to the detection task.</remarks>
-	private CancellationTokenSource? _cancellationTokenSource;
-
-	/// <summary>Gets the list of detected asteroid families.</summary>
-	/// <remarks>This list is used to store the results of the asteroid family detection process.</remarks>
-	private List<AsteroidFamily> _families = [];
-
-	/// <summary>Gets or sets the currently selected asteroid family.</summary>
-	/// <remarks>This property is used to track the user's selection in the UI.</remarks>
-	private AsteroidFamily? _selectedFamily;
-
-	/// <summary>Stores the index of the currently sorted column in the member ListView.</summary>
-	/// <remarks>A value of <c>-1</c> means no column is currently sorted.</remarks>
-	private int _sortColumn = -1;
-
-	/// <summary>Stores the sort order for the currently sorted column in the member ListView.</summary>
-	/// <remarks>This field is updated when the user clicks a column header in the member list view to toggle the sort order.</remarks>
-	private SortOrder _sortOrder = SortOrder.None;
+	#endregion
 
 	#region Constructor
 
@@ -73,7 +81,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		logger.Info(message: "Initializing AsteroidFamiliesForm...");
 		// Initialize the form components
 		InitializeComponent();
-		_planetoids = planetoids;
+		this.planetoids = planetoids;
 		// Log that the form has been successfully initialized
 		logger.Info(message: "AsteroidFamiliesForm initialized.");
 	}
@@ -86,6 +94,21 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
 	/// <remarks>This property is used to provide a visual representation of the object in the debugger.</remarks>
 	private string DebuggerDisplay => ToString() ?? string.Empty;
+
+	/// <summary>Compares two strings alphanumerically: numerically when both parse as integers, otherwise as strings.</summary>
+	/// <param name="a">The first string to compare.</param>
+	/// <param name="b">The second string to compare.</param>
+	/// <returns>A signed integer that indicates the relative order of <paramref name="a"/> and <paramref name="b"/>.</returns>
+	private static int CompareAlphanumeric(string a, string b)
+	{
+		ArgumentException.ThrowIfNullOrEmpty(argument: a);
+		ArgumentException.ThrowIfNullOrEmpty(argument: b);
+		bool hasNumericA = int.TryParse(s: a, result: out int numA);
+		bool hasNumericB = int.TryParse(s: b, result: out int numB);
+		return hasNumericA && hasNumericB
+			? numA.CompareTo(value: numB)
+			: string.Compare(strA: a, strB: b, comparisonType: StringComparison.OrdinalIgnoreCase);
+	}
 
 	/// <summary>Opens a save dialog and writes the specified families to a text file asynchronously.</summary>
 	/// <param name="families">The families to export.</param>
@@ -219,15 +242,15 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		{
 			// Phase 1: Parse planetoid orbital elements (progress 0–40 %)
 			// We read the raw data lines and extract the relevant orbital parameters (a, e, i, M, ω, Ω) for each planetoid.
-			List<PlanetoidEntry> parsedData = [with(capacity: _planetoids.Count)];
-			int total = _planetoids.Count;
+			List<PlanetoidEntry> parsedData = [with(capacity: planetoids.Count)];
+			int total = planetoids.Count;
 			// We loop through each line of the planetoid data, parsing the necessary fields and creating PlanetoidEntry objects. Progress is reported every 5000 entries to keep the user informed.
 			for (int i = 0; i < total; i++)
 			{
 				// Check for cancellation at regular intervals to allow the user to stop the process if needed.
 				cancellationToken.ThrowIfCancellationRequested();
 				// Each line in the MPCORB database has a fixed-width format. We extract the necessary fields based on their positions.
-				string line = _planetoids[index: i];
+				string line = planetoids[index: i];
 				// We check if the line has enough length to contain the required fields before attempting to parse them.
 				if (line.Length >= 103)
 				{
@@ -307,12 +330,12 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 			// After filtering and building the family list, we check for cancellation one last time before updating the UI with the results and report that we have reached 100% progress.
 			cancellationToken.ThrowIfCancellationRequested();
 			progress.Report(value: 100);
-			// We use InvokeAsync to marshal the update back to the UI thread, where we set the _families field to the detected families, populate the tree view with the new data, and enable the save buttons if any families were detected.
+			// We use InvokeAsync to marshal the update back to the UI thread, where we set the families field to the detected families, populate the tree view with the new data, and enable the save buttons if any families were detected.
 			await InvokeAsync(callback: () =>
 			{
-				_families = families;
+				this.families = families;
 				PopulateTreeView();
-				toolStripButtonSaveListAllFamilies.Enabled = toolStripButtonSaveListSelectedFamily.Enabled = toolStripButtonGoToObject.Enabled = _families.Count > 0;
+				buttonSaveListAllFamilies.Enabled = buttonSaveListSelectedFamily.Enabled = buttonGoToObject.Enabled = this.families.Count > 0;
 			}, cancellationToken: cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 		}
 		// We catch OperationCanceledException to handle the case where the detection was cancelled by the user. In this case, we simply ignore the exception since cancellation is an expected outcome.
@@ -331,28 +354,28 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		finally
 		{
 			// We dispose of the cancellation token source to release resources and set it to null.
-			_cancellationTokenSource?.Dispose();
-			_cancellationTokenSource = null;
+			cancellationTokenSource?.Dispose();
+			cancellationTokenSource = null;
 			// We use InvokeAsync to marshal the update back to the UI thread, where we re-enable the Start button and disable the Cancel button to allow the user to start a new detection if desired.
 			await InvokeAsync(callback: () =>
 			{
-				toolStripButtonStartSearch.Enabled = true;
-				toolStripButtonCancel.Enabled = false;
+				buttonStartSearch.Enabled = true;
+				buttonCancel.Enabled = false;
 			}, cancellationToken: CancellationToken.None).ConfigureAwait(continueOnCapturedContext: true);
 		}
 	}
 
 	/// <summary>Populates the tree view with the detected asteroid families.</summary>
-	/// <remarks>This method clears the existing nodes in the tree view and adds new nodes for each detected family. Each node's Tag property is set to the index of the corresponding family in the _families list.</remarks>
+	/// <remarks>This method clears the existing nodes in the tree view and adds new nodes for each detected family. Each node's Tag property is set to the index of the corresponding family in the families list.</remarks>
 	private void PopulateTreeView()
 	{
 		// We call BeginUpdate to prevent the tree view from repainting until we have finished adding all nodes, which improves performance and prevents flickering.
 		treeViewFamilies.BeginUpdate();
 		treeViewFamilies.Nodes.Clear();
-		// We loop through the list of detected families and create a new TreeNode for each family. The text of the node is set to the family's name, and the Tag property is set to the index of the family in the _families list. This allows us to easily retrieve the corresponding family when a node is selected.
-		for (int i = 0; i < _families.Count; i++)
+		// We loop through the list of detected families and create a new TreeNode for each family. The text of the node is set to the family's name, and the Tag property is set to the index of the family in the families list. This allows us to easily retrieve the corresponding family when a node is selected.
+		for (int i = 0; i < families.Count; i++)
 		{
-			TreeNode node = new(text: _families[index: i].Name) { Tag = i };
+			TreeNode node = new(text: families[index: i].Name) { Tag = i };
 			_ = treeViewFamilies.Nodes.Add(node: node);
 		}
 		// After adding all nodes, we call EndUpdate to allow the tree view to repaint with the new nodes.
@@ -365,20 +388,20 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	private void NavigateToSelectedMember(bool closeAfterNavigation)
 	{
 		// We check if a family is currently selected and if there is at least one selected item in the member ListView. If either condition is not met, we simply return without doing anything.
-		if (_selectedFamily == null || listViewMembers.SelectedIndices.Count == 0)
+		if (selectedFamily == null || listViewMembers.SelectedIndices.Count == 0)
 		{
 			logger.Warn(message: "No family selected or no member selected. Navigation aborted.");
 			return;
 		}
 		// We retrieve the index of the first selected item in the member ListView. We then check if this index is valid (i.e., within the bounds of the selected family's member list). If the index is invalid, we return without doing anything.
 		int idx = listViewMembers.SelectedIndices[index: 0];
-		if (idx < 0 || idx >= _selectedFamily.Members.Count)
+		if (idx < 0 || idx >= selectedFamily.Members.Count)
 		{
 			logger.Warn(message: "Invalid member index {0}. Navigation aborted.", idx);
 			return;
 		}
 		// We retrieve the PlanetoidEntry corresponding to the selected index from the selected family's member list. If the owner of this form is a PlanetoidDbForm, we call its JumpToRecord method to navigate to the planetoid's record using its index and designation (name). If closeAfterNavigation is true, we close this form after navigation.
-		PlanetoidEntry member = _selectedFamily.Members[index: idx];
+		PlanetoidEntry member = selectedFamily.Members[index: idx];
 		if (Owner is PlanetoidDbForm planetoidDbForm)
 		{
 			logger.Info(message: "Navigating to planetoid {0} (Index: {1}) in PlanetoidDbForm.", member.Name, member.Index);
@@ -427,10 +450,10 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		// Play the close sound in the background to indicate that the form is closing
 		AudioPlayback.PlayCloseSound();
 		// If a cancellation token source exists, signal cancellation and dispose of it to release resources.
-		if (_cancellationTokenSource != null)
+		if (cancellationTokenSource != null)
 		{
-			_cancellationTokenSource.Cancel();
-			_cancellationTokenSource.Dispose();
+			cancellationTokenSource.Cancel();
+			cancellationTokenSource.Dispose();
 		}
 	}
 
@@ -449,14 +472,14 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// We check if a family is currently selected and if the requested item index is within the bounds of the selected family's member list. If not, we return a placeholder item with a "?" text. Otherwise, we create a new ListViewItem with the planetoid's index and add subitems for the name, semi-major axis, eccentricity, inclination, mean anomaly, argument of perihelion, and longitude of ascending node, all formatted appropriately.
-		if (_selectedFamily == null || e.ItemIndex >= _selectedFamily.Members.Count)
+		if (selectedFamily == null || e.ItemIndex >= selectedFamily.Members.Count)
 		{
 			logger.Warn("RetrieveVirtualItem called with invalid index {0} or no family selected.", e.ItemIndex);
 			e.Item = new ListViewItem(text: "?");
 			return;
 		}
 		// We retrieve the PlanetoidEntry for the requested item index from the selected family's member list. We then create a new ListViewItem with the planetoid's index as the main text and add subitems for the name, semi-major axis, eccentricity, inclination, mean anomaly, argument of perihelion, and longitude of ascending node. Each numerical value is formatted to four decimal places using invariant culture to ensure consistent formatting regardless of the user's locale.
-		PlanetoidEntry p = _selectedFamily.Members[index: e.ItemIndex];
+		PlanetoidEntry p = selectedFamily.Members[index: e.ItemIndex];
 		ListViewItem item = new(text: p.Index);
 		_ = item.SubItems.Add(text: p.Name);
 		_ = item.SubItems.Add(text: p.SemiMajorAxis.ToString(format: "F4", provider: CultureInfo.CurrentCulture));
@@ -476,42 +499,42 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method is called when the Start button is clicked to initiate the asteroid family detection process.</remarks>
-	private async void ToolStripButtonStartSearch_Click(object? sender, EventArgs e)
+	private async void ButtonStartSearch_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User initiated asteroid family detection.");
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If there are no planetoid data lines available, show an informational message and return.
-		if (_planetoids.Count == 0)
+		if (planetoids.Count == 0)
 		{
 			logger.Warn(message: "No planetoid data available for family detection.");
 			_ = KryptonMessageBox.Show(owner: this, text: "No planetoid data available.", caption: "Information", buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
 			return;
 		}
 		// Disable the Start button and enable the Cancel button while detection is in progress. Also disable save buttons until results are available.
-		toolStripButtonStartSearch.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		toolStripButtonSaveListSelectedFamily.Enabled = false;
-		toolStripButtonSaveListAllFamilies.Enabled = false;
+		buttonStartSearch.Enabled = false;
+		buttonCancel.Enabled = true;
+		buttonSaveListSelectedFamily.Enabled = false;
+		buttonSaveListAllFamilies.Enabled = false;
 		// Clear previous results and reset progress indicators.
 		treeViewFamilies.Nodes.Clear();
 		listViewMembers.VirtualListSize = 0;
-		_families.Clear();
-		_selectedFamily = null;
+		families.Clear();
+		selectedFamily = null;
 		kryptonProgressBarToolStripItem.Value = 0;
 		kryptonProgressBarToolStripItem.Text = "0%";
 		// Read tolerance values and minimum members from the UI controls.
-		double tolA = (double)toolStripNumericUpDownToleranceValueSemiMajorAxis.Value;
-		double tolE = (double)toolStripNumericUpDownToleranceValueNumericEccentricity.Value;
-		double tolI = (double)toolStripNumericUpDownToleranceValueInclination.Value;
-		int minMembers = (int)toolStripNumericUpDownToleranceValueMinimumMembers.Value;
+		double tolA = (double)numericUpDownToleranceValueSemiMajorAxis.Value;
+		double tolE = (double)numericUpDownToleranceValueNumericEccentricity.Value;
+		double tolI = (double)numericUpDownToleranceValueInclination.Value;
+		int minMembers = (int)numericUpDownToleranceValueMinimumMembers.Value;
 		// Create a new cancellation token source for this detection run (prevent overlapping runs).
-		if (_cancellationTokenSource != null)
+		if (cancellationTokenSource != null)
 		{
 			logger.Warn(message: "Detection is already in progress. Please wait for it to complete or cancel it before starting a new detection.");
 			return;
 		}
-		_cancellationTokenSource = new CancellationTokenSource();
+		cancellationTokenSource = new CancellationTokenSource();
 		// Create a progress reporter to update the progress bar and label on the UI thread.
 		Progress<int> progress = new(handler: percent =>
 		{
@@ -520,24 +543,24 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 			TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)percent, progressMax: 100);
 		});
 		// Start the detection process on a background thread to keep the UI responsive.
-		await Task.Run(function: () => PerformDetectionAsync(tolA: tolA, tolE: tolE, tolI: tolI, minMembers: minMembers, progress: progress, cancellationToken: _cancellationTokenSource.Token)).ConfigureAwait(continueOnCapturedContext: true);
+		await Task.Run(function: () => PerformDetectionAsync(tolA: tolA, tolE: tolE, tolI: tolI, minMembers: minMembers, progress: progress, cancellationToken: cancellationTokenSource.Token)).ConfigureAwait(continueOnCapturedContext: true);
 	}
 
 	/// <summary>Cancels the ongoing detection when the Cancel button is clicked.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method is called when the Cancel button is clicked to stop the ongoing detection process.</remarks>
-	private void ToolStripButtonCancel_Click(object? sender, EventArgs e)
+	private void ButtonCancel_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User requested cancellation of the asteroid family detection.");
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If a cancellation token source exists, signal cancellation to stop the detection process. Also disable the Cancel button and re-enable the Start button to allow the user to start a new detection if desired.
-		if (_cancellationTokenSource != null)
+		if (cancellationTokenSource != null)
 		{
-			_cancellationTokenSource.Cancel();
-			toolStripButtonCancel.Enabled = false;
-			toolStripButtonStartSearch.Enabled = true;
+			cancellationTokenSource.Cancel();
+			buttonCancel.Enabled = false;
+			buttonStartSearch.Enabled = true;
 		}
 	}
 
@@ -545,44 +568,44 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">An EventArgs that contains the event data.</param>
 	/// <remarks>This method saves the currently selected family to a text file.</remarks>
-	private async void ToolStripButtonSaveSelected_Click(object? sender, EventArgs e)
+	private async void ButtonSaveSelected_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User requested to save the currently selected family to a text file.");
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// We check if a family is currently selected. If not, we simply return without doing anything. If a family is selected, we call the SaveFamiliesToFile method with a list containing just the selected family to save it to a text file.
-		if (_selectedFamily == null)
+		if (selectedFamily == null)
 		{
 			logger.Warn(message: "No family selected for saving. Please select a family from the tree view before attempting to save.");
 			return;
 		}
-		await SaveFamiliesToFileAsync(families: [_selectedFamily]).ConfigureAwait(continueOnCapturedContext: true);
+		await SaveFamiliesToFileAsync(families: [selectedFamily]).ConfigureAwait(continueOnCapturedContext: true);
 	}
 
 	/// <summary>Saves all detected families to a single text file.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">An EventArgs that contains the event data.</param>
 	/// <remarks>This method saves all detected families to a single text file.</remarks>
-	private async void ToolStripButtonSaveAll_Click(object? sender, EventArgs e)
+	private async void ButtonSaveAll_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User requested to save all detected families to a single text file.");
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		// We check if there are any detected families in the _families list. If the list is empty, we simply return without doing anything. If there are families detected, we call the SaveFamiliesToFile method with the entire list of families to save them all to a single text file.
-		if (_families.Count == 0)
+		// We check if there are any detected families in the families list. If the list is empty, we simply return without doing anything. If there are families detected, we call the SaveFamiliesToFile method with the entire list of families to save them all to a single text file.
+		if (families.Count == 0)
 		{
 			logger.Warn(message: "No families detected to save. Please run the detection process before attempting to save.");
 			return;
 		}
 		// We call the SaveFamiliesToFile method with the entire list of detected families to save them all to a single text file.
-		await SaveFamiliesToFileAsync(families: _families).ConfigureAwait(continueOnCapturedContext: true);
+		await SaveFamiliesToFileAsync(families: families).ConfigureAwait(continueOnCapturedContext: true);
 	}
 
 	/// <summary>Handles the Click event of the 'Go to object' toolbar button.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>When clicked, the corresponding planetoid is displayed in the <see cref="PlanetoidDbForm"/> and this form is closed.</remarks>
-	private void ToolStripButtonGoToObject_Click(object? sender, EventArgs e)
+	private void ButtonGoToObject_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User clicked 'Go to object' button. Navigating to selected member and closing the form.");
 		// Ensure that the event data was supplied
@@ -593,7 +616,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -601,7 +624,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
@@ -621,22 +644,22 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Nothing to sort if no family is selected or the list is empty
-		if (_selectedFamily == null || _selectedFamily.Members.Count == 0)
+		if (selectedFamily == null || selectedFamily.Members.Count == 0)
 		{
 			logger.Warn(message: "Column click ignored because no family is selected or the member list is empty.");
 			return;
 		}
 		// Determine the new sort order based on the clicked column
-		if (e.Column == _sortColumn)
+		if (e.Column == sortColumn)
 		{
 			// Toggle sort order if the same column is clicked again
-			_sortOrder = _sortOrder == SortOrder.Ascending ? SortOrder.Descending : SortOrder.Ascending;
+			sortOrder = sortOrder == SortOrder.Ascending ? SortOrder.Descending : SortOrder.Ascending;
 		}
 		else
 		{
 			// New column: start with ascending order
-			_sortColumn = e.Column;
-			_sortOrder = SortOrder.Ascending;
+			sortColumn = e.Column;
+			sortOrder = SortOrder.Ascending;
 		}
 		// Update column headers with sort indicators
 		for (int i = 0; i < listViewMembers.Columns.Count; i++)
@@ -648,9 +671,9 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 				headerText = headerText[2..];
 			}
 			// Add the new sort indicator to the currently sorted column only
-			if (i == _sortColumn)
+			if (i == sortColumn)
 			{
-				string indicator = _sortOrder == SortOrder.Ascending ? "▲" : "▼";
+				string indicator = sortOrder == SortOrder.Ascending ? "▲" : "▼";
 				listViewMembers.Columns[index: i].Text = $"{indicator} {headerText}";
 			}
 			else
@@ -662,9 +685,9 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		// Column mapping:
 		//   0 = Index, 1 = Name, 2 = SemiMajorAxis, 3 = Eccentricity,
 		//   4 = Inclination, 5 = MeanAnomaly, 6 = ArgPeri, 7 = LongAscNode
-		_selectedFamily.Members.Sort(comparison: (x, y) =>
+		selectedFamily.Members.Sort(comparison: (x, y) =>
 		{
-			int result = _sortColumn switch
+			int result = sortColumn switch
 			{
 				0 => CompareAlphanumeric(a: x.Index, b: y.Index),
 				1 => string.Compare(strA: x.Name, strB: y.Name, comparisonType: StringComparison.OrdinalIgnoreCase),
@@ -676,27 +699,12 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 				7 => x.LongAscNode.CompareTo(value: y.LongAscNode),
 				_ => 0
 			};
-			return _sortOrder == SortOrder.Descending ? -result : result;
+			return sortOrder == SortOrder.Descending ? -result : result;
 		});
 		// Refresh the virtual list view after sorting
 		listViewMembers.SelectedIndices.Clear();
-		listViewMembers.VirtualListSize = _selectedFamily.Members.Count;
+		listViewMembers.VirtualListSize = selectedFamily.Members.Count;
 		listViewMembers.Invalidate();
-	}
-
-	/// <summary>Compares two strings alphanumerically: numerically when both parse as integers, otherwise as strings.</summary>
-	/// <param name="a">The first string to compare.</param>
-	/// <param name="b">The second string to compare.</param>
-	/// <returns>A signed integer that indicates the relative order of <paramref name="a"/> and <paramref name="b"/>.</returns>
-	private static int CompareAlphanumeric(string a, string b)
-	{
-		ArgumentException.ThrowIfNullOrEmpty(argument: a);
-		ArgumentException.ThrowIfNullOrEmpty(argument: b);
-		bool hasNumericA = int.TryParse(s: a, result: out int numA);
-		bool hasNumericB = int.TryParse(s: b, result: out int numB);
-		return hasNumericA && hasNumericB
-			? numA.CompareTo(value: numB)
-			: string.Compare(strA: a, strB: b, comparisonType: StringComparison.OrdinalIgnoreCase);
 	}
 
 	#endregion
@@ -731,13 +739,13 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		// We check if the selected node's Tag property is an integer index that corresponds to a family in the _families list. If it is, we set the _selectedFamily field to the corresponding family, update the VirtualListSize of the member ListView to match the number of members in the selected family, and enable the Save Selected button.
-		if (e.Node?.Tag is int idx && idx >= 0 && idx < _families.Count)
+		// We check if the selected node's Tag property is an integer index that corresponds to a family in the families list. If it is, we set the selectedFamily field to the corresponding family, update the VirtualListSize of the member ListView to match the number of members in the selected family, and enable the Save Selected button.
+		if (e.Node?.Tag is int idx && idx >= 0 && idx < families.Count)
 		{
-			_selectedFamily = _families[index: idx];
+			selectedFamily = families[index: idx];
 			// Reset sort state when a different family is selected
-			_sortColumn = -1;
-			_sortOrder = SortOrder.None;
+			sortColumn = -1;
+			sortOrder = SortOrder.None;
 			// Remove any existing sort indicators from all column headers
 			for (int i = 0; i < listViewMembers.Columns.Count; i++)
 			{
@@ -747,9 +755,9 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 					listViewMembers.Columns[index: i].Text = headerText[2..];
 				}
 			}
-			listViewMembers.VirtualListSize = _selectedFamily.Members.Count;
+			listViewMembers.VirtualListSize = selectedFamily.Members.Count;
 			listViewMembers.Invalidate();
-			toolStripButtonSaveListSelectedFamily.Enabled = true;
+			buttonSaveListSelectedFamily.Enabled = true;
 		}
 	}
 
