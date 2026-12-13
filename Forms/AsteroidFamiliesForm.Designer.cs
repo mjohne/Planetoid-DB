@@ -56,7 +56,7 @@ partial class AsteroidFamiliesForm
 		toolStripButtonGoToObject = new ToolStripButton();
 		toolStripSeparator6 = new ToolStripSeparator();
 		kryptonPanelMain = new KryptonPanel();
-		splitContainer = new KryptonSplitContainer();
+		splitContainer = new SplitContainer();
 		treeViewFamilies = new TreeView();
 		listViewMembers = new ListView();
 		columnHeaderIndex = new ColumnHeader();
@@ -96,9 +96,7 @@ partial class AsteroidFamiliesForm
 		((ISupportInitialize)kryptonPanelMain).BeginInit();
 		kryptonPanelMain.SuspendLayout();
 		((ISupportInitialize)splitContainer).BeginInit();
-		(splitContainer.Panel1).BeginInit();
 		splitContainer.Panel1.SuspendLayout();
-		(splitContainer.Panel2).BeginInit();
 		splitContainer.Panel2.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
@@ -171,8 +169,6 @@ partial class AsteroidFamiliesForm
 		splitContainer.Size = new Size(933, 425);
 		splitContainer.SplitterDistance = 232;
 		splitContainer.TabIndex = 0;
-		splitContainer.ToolTipValues.Description = "Splits the view between the asteroid families tree and the member list";
-		splitContainer.ToolTipValues.Heading = "Asteroid families split view";
 		splitContainer.Enter += Control_Enter;
 		splitContainer.Leave += Control_Leave;
 		splitContainer.MouseEnter += Control_Enter;
@@ -704,9 +700,7 @@ partial class AsteroidFamiliesForm
 		Load += AsteroidFamiliesForm_Load;
 		((ISupportInitialize)kryptonPanelMain).EndInit();
 		kryptonPanelMain.ResumeLayout(false);
-		(splitContainer.Panel1).EndInit();
 		splitContainer.Panel1.ResumeLayout(false);
-		(splitContainer.Panel2).EndInit();
 		splitContainer.Panel2.ResumeLayout(false);
 		((ISupportInitialize)splitContainer).EndInit();
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
@@ -727,7 +721,7 @@ partial class AsteroidFamiliesForm
 	}
 
 	private KryptonPanel kryptonPanelMain;
-	private KryptonSplitContainer splitContainer;
+	private SplitContainer splitContainer;
 	private TreeView treeViewFamilies;
 	private ListView listViewMembers;
 	private ColumnHeader columnHeaderIndex;
