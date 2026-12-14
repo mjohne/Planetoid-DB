@@ -316,9 +316,9 @@ internal partial class DerivedDataForm : BaseKryptonForm
 	}
 
 	/// <summary>Copies the derived data value from the selected list view row to the clipboard.</summary>
-	/// <remarks>If no row is selected, the operation has no effect.</remarks>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>If no row is selected, the operation has no effect.</remarks>
 	private void CopyListViewDerivedDataValue_Click(object sender, EventArgs e)
 	{
 		// Log the action of copying the derived data value for the selected row
@@ -337,9 +337,9 @@ internal partial class DerivedDataForm : BaseKryptonForm
 	}
 
 	/// <summary>Copies the formatted overview of the first selected derived-data row to the clipboard.</summary>
-	/// <remarks>Copies the element, unit, and value columns separated by tab characters when a row is selected.</remarks>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>Copies the element, unit, and value columns separated by tab characters when a row is selected.</remarks>
 	private void CopyListViewDerivedDataFormattedOverview_Click(object sender, EventArgs e)
 	{
 		// Log the action of copying the formatted overview for the selected row
