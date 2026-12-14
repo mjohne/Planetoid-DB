@@ -342,7 +342,7 @@ internal partial class DerivedDataForm : BaseKryptonForm
 	/// <remarks>Copies the element, unit, and value columns separated by tab characters when a row is selected.</remarks>
 	private void CopyListViewDerivedDataFormattedOverview_Click(object sender, EventArgs e)
 	{
-		// Log the action of copying the formatted overview for the selected row
+		// Log the action of copying the formatted overview from the selected row
 		logger.Info(message: "Context menu: Copying formatted overview from selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -357,7 +357,7 @@ internal partial class DerivedDataForm : BaseKryptonForm
 			// Get the third cell of the selected row; value
 			string thirdCellText = listView.SelectedItems[index: 0].SubItems[index: 2].Text;
 			string formattedText = $"{firstCellText}\t{secondCellText}\t{thirdCellText}";
-			logger.Info(message: $"Context menu: Copied formatted row overview for index {formattedText}.");
+			logger.Info(message: $"Context menu: Copied formatted row overview for index \"{formattedText}\".");
 			CopyToClipboard(text: formattedText);
 		}
 	}
