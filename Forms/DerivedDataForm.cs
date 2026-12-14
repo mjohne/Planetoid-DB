@@ -315,14 +315,14 @@ internal partial class DerivedDataForm : BaseKryptonForm
 		}
 	}
 
-	/// <summary>Copies the derived data value for the selected list view row to the clipboard.</summary>
+	/// <summary>Copies the derived data value from the selected list view row to the clipboard.</summary>
 	/// <remarks>If no row is selected, the operation has no effect.</remarks>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	private void CopyListViewDerivedDataValue_Click(object sender, EventArgs e)
 	{
 		// Log the action of copying the derived data value for the selected row
-		logger.Info(message: "Context menu: Copying derived data value for selected row...");
+		logger.Info(message: "Context menu: Copying derived data value from selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -343,7 +343,7 @@ internal partial class DerivedDataForm : BaseKryptonForm
 	private void CopyListViewDerivedDataFormattedOverview_Click(object sender, EventArgs e)
 	{
 		// Log the action of copying the formatted overview for the selected row
-		logger.Info(message: "Context menu: Copying formatted overview for selected row...");
+		logger.Info(message: "Context menu: Copying formatted overview from selected row...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
