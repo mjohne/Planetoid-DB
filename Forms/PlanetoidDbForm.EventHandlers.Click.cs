@@ -114,7 +114,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to show the acknowledgements.</remarks>
-	private void MenuItemAcknowledgements_Click(object sender, EventArgs e)
+	private void Acknowledgements_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking on MenuItemAcknowledgements
 		logger.Info(message: "Showing acknowledgements");
@@ -1645,7 +1645,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>Matches the form's topmost setting to the current form.</remarks>
-	private void MenuItemGeometricAlbedoAdjustedDiameter_Click(object sender, EventArgs e)
+	private void GeometricAlbedoAdjustedDiameter_Click(object sender, EventArgs e)
 	{
 		// Log the action of opening the GeometricAlbedoAdjustedDiameterForm
 		logger.Info(message: "Opening GeometricAlbedoAdjustedDiameterForm...");
@@ -2404,7 +2404,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method constructs a derived data context menu based on the current state of the list view and provides feedback to the user upon completion.</remarks>
-	private void MenuItemBuildDerivedDataContextMenuFromListView_Click(object sender, EventArgs e)
+	private void BuildDerivedDataContextMenuFromListView_Click(object sender, EventArgs e)
 	{
 		// Log the action of building the derived data context menu
 		logger.Info(message: "Building derived data context menu...");
@@ -2442,7 +2442,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Maximizes the window.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateMaximize_Click(object sender, EventArgs e)
+	private void WindowStateMaximize_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateMaximize
 		logger.Info(message: "Maximize the application window.");
@@ -2456,7 +2456,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Minimizes the window.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateMinimize_Click(object sender, EventArgs e)
+	private void WindowStateMinimize_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateMinimize
 		logger.Info(message: "Minimize the application window.");
@@ -2470,7 +2470,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Sets the window state to normal.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateNormal_Click(object sender, EventArgs e)
+	private void WindowStateNormal_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateNormal
 		logger.Info(message: "Normalize the application window.");
@@ -2484,7 +2484,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Centers the window on the screen.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateCenterToScreen_Click(object sender, EventArgs e)
+	private void WindowStateCenterToScreen_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateCenterToScreen
 		logger.Info(message: "Center the application window to the screen.");
@@ -2498,7 +2498,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Handles the menu item click and snaps the window to the left.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapLeft_Click(object sender, EventArgs e)
+	private void WindowStateSnapLeft_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapLeft
 		logger.Info(message: "Snap the application window on the left side.");
@@ -2512,7 +2512,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Snaps the window to the right.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapRight_Click(object sender, EventArgs e)
+	private void WindowStateSnapRight_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapRight
 		logger.Info(message: "Snap the application window on the right side.");
@@ -2526,7 +2526,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Snaps the window to the top.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapTop_Click(object sender, EventArgs e)
+	private void WindowStateSnapTop_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapTop
 		logger.Info(message: "Snap the application window on the upper half.");
@@ -2540,7 +2540,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Snaps the window to the bottom of the screen.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapBottom_Click(object sender, EventArgs e)
+	private void WindowStateSnapBottom_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapBottom
 		logger.Info(message: "Snap the application window on the lower half.");
@@ -2554,7 +2554,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Snaps the window to the top-left corner.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapTopLeft_Click(object sender, EventArgs e)
+	private void WindowStateSnapTopLeft_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapTopLeft
 		logger.Info(message: "Snap the application window to the upper left corner.");
@@ -2568,7 +2568,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Snaps the window to the top-right of the screen.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapTopRight_Click(object sender, EventArgs e)
+	private void WindowStateSnapTopRight_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapTopRight
 		logger.Info(message: "Snap the application window to the upper right corner.");
@@ -2582,7 +2582,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Snaps the window to the bottom-left corner.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapBottomLeft_Click(object sender, EventArgs e)
+	private void WindowStateSnapBottomLeft_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapBottomLeft
 		logger.Info(message: "Snap the application window to the lower left corner.");
@@ -2596,7 +2596,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Snaps the window to the bottom-right corner.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemWindowStateSnapBottomRight_Click(object sender, EventArgs e)
+	private void WindowStateSnapBottomRight_Click(object sender, EventArgs e)
 	{
 		// Log the action of Clicking on MenuItemWindowStateSnapBottomCenter
 		logger.Info(message: "Snap the application window to the lower right corner.");
@@ -2660,7 +2660,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>This method toggles the visibility of the MPCORB.JSON tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupMpcorbJson_Click(object sender, EventArgs e)
+	private void LoadDatabaseOnStartupMpcorbJson_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the MPCORB.JSON menu item
 		logger.Info(message: $"Load Database on Startup for MPCORB.JSON menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupMpcorbJson.Checked}");
@@ -2679,7 +2679,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>This method toggles the visibility of the ASTORB.DAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupAstorbDat_Click(object sender, EventArgs e)
+	private void LoadDatabaseOnStartupAstorbDat_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the ASTORB.DAT menu item
 		logger.Info(message: $"Load Database on Startup for ASTORB.DAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAstorbDat.Checked}");
@@ -2698,7 +2698,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>This method toggles the visibility of the ALLNUM.CAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupAllnumCat_Click(object sender, EventArgs e)
+	private void LoadDatabaseOnStartupAllnumCat_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the ALLNUM.CAT menu item
 		logger.Info(message: $"Load Database on Startup for ALLNUM.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAllnumCat.Checked}");
@@ -2717,7 +2717,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>This method toggles the visibility of the SINGOPP.CAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupSingoppCat_Click(object sender, EventArgs e)
+	private void LoadDatabaseOnStartupSingoppCat_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the SINGOPP.CAT menu item
 		logger.Info(message: $"Load Database on Startup for SINGOPP.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupSingoppCat.Checked}");
@@ -2736,7 +2736,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>This method toggles the visibility of the UFITOBS.CAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupUfitobsCat_Click(object sender, EventArgs e)
+	private void LoadDatabaseOnStartupUfitobsCat_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the UFITOBS.CAT menu item
 		logger.Info(message: $"Load Database on Startup for UFITOBS.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupUfitobsCat.Checked}");
@@ -2755,7 +2755,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">The event data associated with the click event.</param>
 	/// <remarks>This method updates the user setting for checking database updates on startup and saves the settings.</remarks>
-	private void MenuItemCheckingDatabaseUpdatesOnStartup_Click(object sender, EventArgs e)
+	private void CheckingDatabaseUpdatesOnStartup_Click(object sender, EventArgs e)
 	{
 		// Log the action of toggling the setting and the new checked state
 		logger.Info(message: $"Toggling the 'Checking Database Updates on Startup' setting. Check state: {menuItemCheckingDatabaseUpdatesOnStartup.Checked}");
@@ -2842,7 +2842,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method checks the checked state of the experimental features menu item and calls the appropriate method to enable or disable experimental features.</remarks>
-	private void MenuItemExperimentalFeatures_Click(object sender, EventArgs e)
+	private void ExperimentalFeatures_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the experimental features menu item
 		logger.Info(message: $"Experimental Features menu item clicked. Checked state: {menuItemExperimentalFeatures.Checked}");
@@ -2867,7 +2867,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method checks the checked state of the UI Sound menu item and calls the appropriate method to enable or disable UI sound.</remarks>
-	private void MenuItemOptionEnableUiSound_Click(object sender, EventArgs e)
+	private void OptionEnableUiSound_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the UI sound menu item
 		logger.Info(message: $"UI Sound menu item clicked. Checked state: {menuItemOptionEnableUiSound.Checked}");
@@ -2896,7 +2896,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event, typically the MenuItemLogging menu item.</param>
 	/// <param name="e">The event data associated with the click event.</param>
 	/// <remarks>This method enables or disables logging based on the checked state of the MenuItemLogging menu item. It also updates the user settings to reflect the current logging preference and enables or disables the logging level menu items accordingly.</remarks>
-	private void MenuItemLogging_Click(object sender, EventArgs e)
+	private void Logging_Click(object sender, EventArgs e)
 	{
 		// Log the click event and the current checked state of the logging menu item
 		logger.Info(message: $"Logging menu item clicked. Checked state: {menuItemLogging.Checked}");
@@ -2945,7 +2945,7 @@ public partial class PlanetoidDbForm
 	/// <remarks>The operation updates the table layout panel for reduced flicker and notifies the user that the optimization was applied.</remarks>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the click.</param>
-	private void MenuItemExecuteDoubleBuffering_Click(object sender, EventArgs e)
+	private void ExecuteDoubleBuffering_Click(object sender, EventArgs e)
 	{
 		// Log the action of executing double-buffering optimization
 		logger.Info(message: "Execute double-buffering...");
@@ -2965,7 +2965,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method registers Enter event handlers for the form and all descendant controls, allowing for consistent behavior when controls gain focus.</remarks>
-	private void MenuItemRegisterEnterEventHandler_Click(object sender, EventArgs e)
+	private void RegisterEnterEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Enter event handler
 		logger.Info(message: "Registered Enter event handler...");
@@ -2985,7 +2985,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method registers Mouse-Enter event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer enters controls.</remarks>
-	private void MenuItemRegisterMouseEnterEventHandler_Click(object sender, EventArgs e)
+	private void RegisterMouseEnterEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Mouse-Enter event handler
 		logger.Info(message: "Registered Mouse-Enter event handler...");
@@ -3005,7 +3005,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method registers Leave event handlers for the form and all descendant controls, allowing for consistent behavior when controls lose focus.</remarks>
-	private void MenuItemRegisterLeaveEventHandler_Click(object sender, EventArgs e)
+	private void RegisterLeaveEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Leave event handler
 		logger.Info(message: "Registered Leave event handler...");
@@ -3025,7 +3025,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method registers Mouse-Leave event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer leaves controls.</remarks>
-	private void MenuItemRegisterMouseLeaveEventHandler_Click(object sender, EventArgs e)
+	private void RegisterMouseLeaveEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Mouse-Leave event handler
 		logger.Info(message: "Registered Mouse-Leave event handler...");
@@ -3045,7 +3045,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method registers Mouse-Move event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer moves over controls.</remarks>
-	private void MenuItemRegisterMouseMoveEventHandler_Click(object sender, EventArgs e)
+	private void RegisterMouseMoveEventHandler_Click(object sender, EventArgs e)
 	{
 		// Log the action of registering the Mouse-Move event handler
 		logger.Info(message: "Registered Mouse-Move event handler...");
@@ -3065,7 +3065,7 @@ public partial class PlanetoidDbForm
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method registers tool strips for the form and all descendant controls, allowing for consistent behavior of tool strips throughout the application.</remarks>
-	private void MenuItemRegisterToolStripsRecursive_Click(object sender, EventArgs e)
+	private void RegisterToolStripsRecursive_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -3142,7 +3142,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowInformationLabel
 		logger.Info(message: $"MenuItemShowInformationLabel clicked.");
@@ -3158,7 +3158,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the MPCORB.DAT update label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowMpcorbDatUpdateLabel_Click(object sender, EventArgs e)
+	private void ShowMpcorbDatUpdateLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowMpcorbDatUpdateLabel
 		logger.Info(message: $"MenuItemShowMpcorbDatUpdateLabel clicked.");
@@ -3190,7 +3190,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the mouse coordinates label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowMouseCoordinatesLabel_Click(object sender, EventArgs e)
+	private void ShowMouseCoordinatesLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowMouseCoordinatesLabel
 		logger.Info(message: $"MenuItemShowMouseCoordinatesLabel clicked.");
@@ -3206,7 +3206,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the window size label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowWindowSizeLabel_Click(object sender, EventArgs e)
+	private void ShowWindowSizeLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowWindowSizeLabel
 		logger.Info(message: $"MenuItemShowWindowSizeLabel clicked.");
@@ -3222,7 +3222,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the time usage label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowTimeUsageLabel_Click(object sender, EventArgs e)
+	private void ShowTimeUsageLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowTimeUsageLabel
 		logger.Info(message: $"MenuItemShowTimeUsageLabel clicked.");
@@ -3238,7 +3238,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the CPU usage label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowProcessorUsageLabel_Click(object sender, EventArgs e)
+	private void ShowProcessorUsageLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowCpuUsageLabel
 		logger.Info(message: $"MenuItemShowCpuUsageLabel clicked.");
@@ -3254,7 +3254,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the RAM usage label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowMemoryUsageLabel_Click(object sender, EventArgs e)
+	private void ShowMemoryUsageLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowRamUsageLabel
 		logger.Info(message: $"MenuItemShowRamUsageLabel clicked.");
@@ -3270,7 +3270,7 @@ public partial class PlanetoidDbForm
 	/// <summary>Shows or hides the disk size label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowDiskSizeLabel_Click(object sender, EventArgs e)
+	private void ShowDiskSizeLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowDiskSizeLabel_
 		logger.Info(message: $"MenuItemShowDiskSizeLabel_ clicked.");
