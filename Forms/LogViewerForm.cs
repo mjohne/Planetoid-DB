@@ -32,9 +32,9 @@ internal partial class LogViewerForm : BaseKryptonForm
 {
 	#region Export override properties
 
-	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <summary>Gets the KryptonListView control used for export operations.</summary>
 	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
+	protected override KryptonListView? ExportKryptonListView => listView;
 
 	/// <summary>Gets the title used for exported data.</summary>
 	/// <remarks>Overrides the base export title for this form's content.</remarks>
@@ -242,6 +242,27 @@ internal partial class LogViewerForm : BaseKryptonForm
 			kryptonProgressBar.Values.Text = "100%";
 			UpdateButtonStates();
 		}
+	}
+
+	/// <summary>Retrieves the <see cref="ListViewItem"/> for the first selected row in virtual mode.</summary>
+	/// <returns>The <see cref="ListViewItem"/> representing the selected row if one is selected; otherwise, <see langword="null"/>.</returns>
+	private ListViewItem? GetFirstSelectedItem()
+	{
+		if (listView.SelectedIndices.Count == 0)
+		{
+			logger.Warn(message: "Copy to clipboard attempted with no row selected.");
+			return null;
+		}
+
+		int virtualIndex = listView.SelectedIndices[index: 0];
+		if (virtualIndex < 0 || virtualIndex >= listView.VirtualListSize)
+		{
+			logger.Warn(message: $"Invalid virtualIndex {virtualIndex} for VirtualListSize {listView.VirtualListSize}.");
+			return null;
+		}
+
+		// In VirtualMode, listView.Items[index] triggers RetrieveVirtualItem and returns the row with its 4 string SubItems
+		return listView.Items[index: virtualIndex];
 	}
 
 	#endregion
@@ -498,6 +519,114 @@ internal partial class LogViewerForm : BaseKryptonForm
 		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
+	}
+
+	/// <summary>Copies the date time from the selected list view row to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>If no row is selected, the operation has no effect.</remarks>
+	private void CopyDateTimeFromSelectedRow_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the date time from the first selected row
+		logger.Info(message: "Context menu: Copying date time from the first selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (GetFirstSelectedItem() is { SubItems.Count: >= 1 } item)
+		{
+			string text = item.SubItems[index: 0].Text;
+			logger.Info(message: $"Context menu: Copied date time from the first selected row with content \"{text}\".");
+			CopyToClipboard(text: text);
+		}
+	}
+
+	/// <summary>Copies the level from the selected list view row to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>If no row is selected, the operation has no effect.</remarks>
+	private void CopyLevelFromSelectedRow_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the level from the first selected row
+		logger.Info(message: "Context menu: Copying level from the first selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (GetFirstSelectedItem() is { SubItems.Count: >= 2 } item)
+		{
+			string text = item.SubItems[index: 1].Text;
+			logger.Info(message: $"Context menu: Copied level from the first selected row with content \"{text}\".");
+			CopyToClipboard(text: text);
+		}
+	}
+
+	/// <summary>Copies the exception type from the selected list view row to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>If no row is selected, the operation has no effect.</remarks>
+	private void CopyExceptionTypeFromSelectedRow_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the exception type from the first selected row
+		logger.Info(message: "Context menu: Copying exception type from the first selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (GetFirstSelectedItem() is { SubItems.Count: >= 3 } item)
+		{
+			string text = item.SubItems[index: 2].Text;
+			logger.Info(message: $"Context menu: Copied exception type from the first selected row with content \"{text}\".");
+			CopyToClipboard(text: text);
+		}
+	}
+
+	/// <summary>Copies the message from the selected list view row to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>If no row is selected, the operation has no effect.</remarks>
+	private void CopyMessageFromSelectedRow_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the message from the first selected row
+		logger.Info(message: "Context menu: Copying message from the first selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (GetFirstSelectedItem() is { SubItems.Count: >= 4 } item)
+		{
+			string text = item.SubItems[index: 3].Text;
+			logger.Info(message: $"Context menu: Copied message from the first selected row with content \"{text}\".");
+			CopyToClipboard(text: text);
+		}
+	}
+
+	/// <summary>Copies the formatted overview of the first selected row to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>Copies the date time, level, exception type and message columns separated by tab characters when a row is selected.</remarks>
+	private void CopyFormattedOverview_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the formatted overview from the first selected row
+		logger.Info(message: "Context menu: Copying formatted overview from first selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (GetFirstSelectedItem() is { SubItems.Count: >= 4 } item)
+		{
+			// Get the first cell of the selected row; date time
+			string firstCellText = item.SubItems[index: 0].Text;
+			// Get the second cell of the selected row; date time
+			string secondCellText = item.SubItems[index: 1].Text;
+			// Get the third cell of the selected row; date time
+			string thirdCellText = item.SubItems[index: 2].Text;
+			// Get the fourth cell of the selected row; date time
+			string fourthCellText = item.SubItems[index: 3].Text;
+			string formattedText = $"{firstCellText}\t{secondCellText}\t{thirdCellText}\t{fourthCellText}";
+			logger.Info(message: $"Context menu: Copied formatted row overview \"{formattedText}\".");
+			CopyToClipboard(text: formattedText);
+		}
 	}
 
 	#endregion
