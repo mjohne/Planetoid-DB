@@ -331,7 +331,7 @@ internal partial class DerivedDataForm : BaseKryptonForm
 		{
 			// Get the third cell of the selected row; value
 			string text = listView.SelectedItems[index: 0].SubItems[index: 2].Text;
-			logger.Info(message: $"Context menu: Copying formatted row overview for index {text}.");
+			logger.Info(message: $"Context menu: Copied derived data value from selected row with content \"{text}\".");
 			CopyToClipboard(text: text);
 		}
 	}
@@ -357,7 +357,7 @@ internal partial class DerivedDataForm : BaseKryptonForm
 			// Get the third cell of the selected row; value
 			string thirdCellText = listView.SelectedItems[index: 0].SubItems[index: 2].Text;
 			string formattedText = $"{firstCellText}\t{secondCellText}\t{thirdCellText}";
-			logger.Info(message: $"Context menu: Copying formatted row overview for index {formattedText}.");
+			logger.Info(message: $"Context menu: Copied formatted row overview for index {formattedText}.");
 			CopyToClipboard(text: formattedText);
 		}
 	}
