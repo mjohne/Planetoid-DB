@@ -33,6 +33,8 @@ namespace Planetoid_DB.Forms;
 /// <remarks>This file contains utility methods, navigation logic, dialog launchers, and data processing methods used by the main form.</remarks>
 public partial class PlanetoidDbForm
 {
+	#region Fields and properties
+
 	/// <summary>Gets the file path of the MPCORB.DAT file.</summary>
 	/// <remarks>This property is used to store the file path of the MPCORB.DAT file.</remarks>
 	private string MpcOrbDatFilePath { get; set; } = string.Empty;
@@ -46,63 +48,9 @@ public partial class PlanetoidDbForm
 	/// <remarks>This property is used to provide a custom display string for the debugger.</remarks>
 	private string DebuggerDisplay => ToString() ?? string.Empty;
 
-	/// <summary>A <see cref="CompositeFormat"/> instance for formatting unavailable bookmark databases.</summary>
-	/// <remarks>This field is used to format bookmark audit messages for unavailable databases.</remarks>
-	private static readonly CompositeFormat bookmarkAuditDatabaseUnavailableFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkAuditDatabaseUnavailable);
+	#endregion
 
-	/// <summary>A <see cref="CompositeFormat"/> instance for formatting missing bookmark designations.</summary>
-	/// <remarks>This field is used to format bookmark audit messages for entries without a designation.</remarks>
-	private static readonly CompositeFormat bookmarkAuditMissingDesignationFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkAuditMissingDesignation);
-
-	/// <summary>A <see cref="CompositeFormat"/> instance for formatting removed duplicate bookmarks.</summary>
-	/// <remarks>This field is used to format bookmark audit messages for removed duplicates.</remarks>
-	private static readonly CompositeFormat bookmarkAuditDuplicateRemovedFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkAuditDuplicateRemoved);
-
-	/// <summary>A <see cref="CompositeFormat"/> instance for formatting removed bookmarks.</summary>
-	/// <remarks>This field is used to format messages for bookmarks that have been removed.</remarks>
-	private static readonly CompositeFormat bookmarkRemovedFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkRemoved);
-
-	/// <summary>Calculates the total size of files in a directory and its subdirectories.</summary>
-	/// <param name="folderPath">The path to the directory.</param>
-	/// <returns>The total size of the files in bytes, or 0 if the directory does not exist.</returns>
-	/// <remarks>This method is used to calculate the total size of files in a directory and its subdirectories.</remarks>
-	private static long GetDirectorySize(string folderPath)
-	{
-		ArgumentException.ThrowIfNullOrEmpty(argument: folderPath);
-		// Check if the directory exists before attempting to calculate its size
-		if (!Directory.Exists(path: folderPath))
-		{
-			// Log a warning message if the directory does not exist
-			logger.Warn(message: $"Directory does not exist: {folderPath}");
-			return 0;
-		}
-		// Initialize a variable to hold the total size of files
-		long size = 0;
-		// Create a DirectoryInfo object to access the directory's files and subdirectories
-		DirectoryInfo dirInfo = new(path: folderPath);
-		// Use a foreach loop to iterate through all files in the directory and its subdirectories
-		foreach (FileInfo file in dirInfo.GetFiles(searchPattern: "*.*", searchOption: SearchOption.AllDirectories))
-		{
-			// Add the length of each file to the total size
-			size += file.Length;
-		}
-		return size;
-	}
-
-	/// <summary>Adds an item to the derived data ListView.</summary>
-	/// <param name="element">The name of the orbital element.</param>
-	/// <param name="unit">The unit of the orbital element.</param>
-	/// <param name="value">The calculated value of the orbital element.</param>
-	private void AddItemToListViewDerivedData(string element, string unit, string value)
-	{
-		ArgumentException.ThrowIfNullOrEmpty(argument: element);
-		ArgumentException.ThrowIfNullOrEmpty(argument: unit);
-		ArgumentException.ThrowIfNullOrEmpty(argument: value);
-		ListViewItem item = new(text: element);
-		_ = item.SubItems.Add(text: unit);
-		_ = item.SubItems.Add(text: value);
-		_ = listViewDerivedData.Items.Add(value: item);
-	}
+	#region Window management
 
 	/// <summary>A workaround to retrieve the window from its maximized state before positioning it</summary>
 	/// <remarks>Maximized windows cannot be reliably repositioned for snapping. This method restores the form to its normal state first; forms in any other state are left unchanged.</remarks>
@@ -210,6 +158,167 @@ public partial class PlanetoidDbForm
 		Height = area.Height / 2;
 	}
 
+	#endregion
+
+	#region UI state and settings
+
+	/// <summary>Checks if the form should stay on top of other windows.</summary>
+	/// <remarks>This method is used to check if the form should stay on top of other windows.</remarks>
+	private void CheckStayOnTop()
+	{
+		// Set the form's TopMost property based on the checked state of the corresponding menu item
+		TopMost = menuItemOptionStayOnTop.Checked;
+	}
+
+	/// <summary>Enables experimental features in the application and updates the user settings accordingly. If the 'silent' parameter is set to false, a message box will be displayed to inform the user about the enabled experimental features.</summary>
+	/// <param name="silent">If set to true, no message box will be displayed.</param>
+	/// <remarks>This method updates the user settings and logs the changes. It also enables the corresponding UI elements for the experimental features.</remarks>
+	private void EnableExperimentalFeatures(bool silent = false)
+	{
+		// Enable experimental features in the application
+		menuItemDistributions.Enabled = true;
+		menuItemScatterPlots.Enabled = true;
+		menuItemAEIDiagram3D.Enabled = true;
+		menuItemOrbitVisualization.Enabled = true;
+		buttonDistributions.Enabled = true;
+		buttonScatterPlots.Enabled = true;
+		dropDownButtonOrbit.Enabled = true;
+		menuItemLoadAdditionalDatabasesOnStartup.Enabled = true;
+		// Persist and log only when the setting actually changes
+		if (!Settings.Default.userEnableExperimentalFeatures)
+		{
+			Settings.Default.userEnableExperimentalFeatures = true;
+			Settings.Default.Save();
+			logger.Info(message: "Experimental features enabled.");
+		}
+		// Show a message box to inform the user about the enabled experimental features
+		if (!silent)
+		{
+			ShowWarnMessage(caption: I18nStrings.InformationCaption, message: "Experimental features have been enabled. Please note that these features are in development and may not be fully stable.");
+		}
+	}
+
+	/// <summary>Disables experimental features in the application and updates the user settings accordingly. If the 'silent' parameter is set to false, a message box will be displayed to inform the user about the disabled experimental features.</summary>
+	/// <param name="silent">If set to true, no message box will be displayed.</param>
+	/// <remarks>This method updates the user settings and logs the changes. It also disables the corresponding UI elements for the experimental features.</remarks>
+	private void DisableExperimentalFeatures(bool silent = false)
+	{
+		// Disable experimental features in the application
+		menuItemDistributions.Enabled = false;
+		menuItemScatterPlots.Enabled = false;
+		menuItemAEIDiagram3D.Enabled = false;
+		menuItemOrbitVisualization.Enabled = false;
+		buttonDistributions.Enabled = false;
+		buttonScatterPlots.Enabled = false;
+		dropDownButtonOrbit.Enabled = false;
+		menuItemLoadAdditionalDatabasesOnStartup.Enabled = false;
+		// Persist and log only when the setting actually changes
+		if (Settings.Default.userEnableExperimentalFeatures)
+		{
+			// Update the user settings to disable experimental features
+			Settings.Default.userEnableExperimentalFeatures = false;
+			Settings.Default.Save();
+			// Log the action of disabling experimental features
+			logger.Info(message: "Experimental features disabled.");
+		}
+		// Show a message box to inform the user about the disabled experimental features
+		if (!silent)
+		{
+			_ = KryptonMessageBox.Show(owner: this, text: "Experimental features have been disabled.", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information, defaultButton: KryptonMessageBoxDefaultButton.Button1);
+		}
+	}
+
+	/// <summary>Enables UI sound for the application and persists the setting when it changes.</summary>
+	/// <remarks>This method updates the user settings and logs the changes. It also updates the corresponding UI elements for the UI sound option.</remarks>
+	private void EnableUiSound()
+	{
+		// Enable UI sound in the application
+		menuItemOptionEnableUiSound.Checked = true;
+		// Persist and log only when the setting actually changes
+		if (!Settings.Default.userEnableUiSound)
+		{
+			// Update the user settings to enable UI sound
+			Settings.Default.userEnableUiSound = true;
+			Settings.Default.Save();
+			// Log the action of enabling UI sound
+			logger.Info(message: "UI sound enabled.");
+		}
+	}
+
+	/// <summary>Disables UI sound for the application and persists the setting when it changes.</summary>
+	/// <remarks>This method updates the user settings and logs the changes. It also updates the corresponding UI elements for the UI sound option.</remarks>
+	private void DisableUiSound()
+	{
+		// Disable UI sound in the application
+		menuItemOptionEnableUiSound.Checked = false;
+		// Persist and log only when the setting actually changes
+		if (Settings.Default.userEnableUiSound)
+		{
+			// Update the user settings to disable UI sound
+			Settings.Default.userEnableUiSound = false;
+			Settings.Default.Save();
+			// Log the action of disabling UI sound
+			logger.Info(message: "UI sound disabled.");
+		}
+	}
+
+	/// <summary>Restarts the application.</summary>
+	/// <remarks>This method is used to restart the application.</remarks>
+	private static void Restart()
+	{
+		// Restart the application and exit the current instance with an exit code of 0 (indicating a normal exit)
+		Application.Restart();
+		Environment.Exit(exitCode: 0);
+	}
+
+	/// <summary>Asks the user if they want to restart the application after downloading the database.</summary>
+	/// <remarks>This method is used to ask the user if they want to restart the application after downloading the database.</remarks>
+	private void AskForRestartAfterDownloadingDatabase()
+	{
+		logger.Info(message: "Asking user if they want to restart the application after downloading the database.");
+		// Bring the main form to the foreground before showing the message box, so it cannot appear behind other application windows.
+		Activate();
+		// Ask the user if they want to restart the application after downloading the database and show a message box with the option to restart or not
+		if (KryptonMessageBox.Show(owner: this, text: I18nStrings.DownloadCompleteAndRestartQuestionText, caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.YesNo, icon: KryptonMessageBoxIcon.Question, defaultButton: KryptonMessageBoxDefaultButton.Button1) == DialogResult.Yes)
+		{
+			// Log the user's choice to restart the application
+			logger.Info(message: "User chose to restart the application after downloading the database.");
+			// Restart the application
+			Restart();
+		}
+	}
+
+	#endregion
+
+	#region File, network and utility methods
+
+	/// <summary>Calculates the total size of files in a directory and its subdirectories.</summary>
+	/// <param name="folderPath">The path to the directory.</param>
+	/// <returns>The total size of the files in bytes, or 0 if the directory does not exist.</returns>
+	/// <remarks>This method is used to calculate the total size of files in a directory and its subdirectories.</remarks>
+	private static long GetDirectorySize(string folderPath)
+	{
+		ArgumentException.ThrowIfNullOrEmpty(argument: folderPath);
+		// Check if the directory exists before attempting to calculate its size
+		if (!Directory.Exists(path: folderPath))
+		{
+			// Log a warning message if the directory does not exist
+			logger.Warn(message: $"Directory does not exist: {folderPath}");
+			return 0;
+		}
+		// Initialize a variable to hold the total size of files
+		long size = 0;
+		// Create a DirectoryInfo object to access the directory's files and subdirectories
+		DirectoryInfo dirInfo = new(path: folderPath);
+		// Use a foreach loop to iterate through all files in the directory and its subdirectories
+		foreach (FileInfo file in dirInfo.GetFiles(searchPattern: "*.*", searchOption: SearchOption.AllDirectories))
+		{
+			// Add the length of each file to the total size
+			size += file.Length;
+		}
+		return size;
+	}
+
 	/// <summary>Displays the disk usage of the application directory and its Planetoid-Db application data folder.</summary>
 	/// <remarks>Updates the status bar with the combined size in MB of the application directory and the application data folder.</remarks>
 	private void DiskSizeUsage()
@@ -221,6 +330,123 @@ public partial class PlanetoidDbForm
 		double totalMegabytes = totalBytes / (1024.0 * 1024.0);
 		double appDataMegabytes = appDataBytes / (1024.0 * 1024.0);
 		labelDiskSizeUsage.Text = $"{totalMegabytes:F2} MB + {appDataMegabytes:F2} MB";
+	}
+
+	/// <summary>Displays the form's <see cref="openFileDialog"/> to allow the user to choose a local MPCORB.DAT file and restarts the application to load the selected file if confirmed.</summary>
+	/// <remarks>Uses the pre-configured <see cref="openFileDialog"/> component. If the user selects a valid, non-empty file, the application prompts for confirmation and restarts with the selected file as a command-line argument. If the file is invalid or empty, an error message is shown and the operation is aborted. This method is intended for scenarios where the user needs to manually specify a new MPCORB.DAT data source.</remarks>
+	private void OpenLocalMpcorbDat()
+	{
+		// Show the dialog and check if the user selected a file
+		if (openFileDialog.ShowDialog(owner: this) != DialogResult.OK)
+		{
+			logger.Warn(message: "User canceled the file selection dialog for local MPCORB.DAT.");
+			return;
+		}
+		// Get the selected file path
+		string selectedFilePath = openFileDialog.FileName;
+		// Validate the selected file
+		if (string.IsNullOrWhiteSpace(value: selectedFilePath) || !File.Exists(path: selectedFilePath))
+		{
+			logger.Error(message: $"Selected file does not exist: {selectedFilePath}");
+			ShowErrorMessage(message: "The selected file does not exist.");
+			return;
+		}
+		// Check if the file has content
+		FileInfo fileInfo = new(fileName: selectedFilePath);
+		if (fileInfo.Length == 0)
+		{
+			logger.Error(message: $"Selected file is empty: {selectedFilePath}");
+			ShowErrorMessage(message: "The selected file is empty.");
+			return;
+		}
+		// If the file is valid, prompt the user to confirm restarting the application to load the new file
+		try
+		{
+			logger.Info(message: $"User selected local MPCORB.DAT file: {selectedFilePath}");
+			// Ask the user if they want to restart the application
+			DialogResult result = _ = KryptonMessageBox.Show(
+				owner: this,
+				text: $"The application will restart to load the selected file:\n\n{selectedFilePath}\n\nDo you want to continue?",
+				caption: I18nStrings.InformationCaption,
+				buttons: KryptonMessageBoxButtons.YesNo,
+				icon: KryptonMessageBoxIcon.Question,
+				defaultButton: KryptonMessageBoxDefaultButton.Button1);
+			// If the user confirms, restart the application with the new file path as a command line argument
+			if (result == DialogResult.Yes)
+			{
+				logger.Info(message: "Restarting application to load new MPCORB.DAT file");
+				// Restart the application with the new file path as command line argument
+				ProcessStartInfo startInfo = new()
+				{
+					FileName = Application.ExecutablePath,
+					Arguments = $"\"{selectedFilePath}\"",
+					UseShellExecute = true
+				};
+				_ = Process.Start(startInfo: startInfo);
+				// Close the current application instance
+				Application.Exit();
+			}
+		}
+		// Handle any exceptions that may occur during the file selection and application restart process
+		catch (Exception ex)
+		{
+			logger.Error(exception: ex, message: $"Error while opening local MPCORB.DAT file: {ex.Message}");
+			ShowErrorMessage(message: $"Error while opening the file:\n\n{ex.Message}");
+		}
+	}
+
+	/// <summary>Retrieves the last modified date and time (in UTC) of the resource at the specified URI.</summary>
+	/// <param name="uri">The URI of the resource to check.</param>
+	/// <returns>The <see cref="DateTime"/> representing the last modified date and time in UTC if available; otherwise, <see cref="DateTime.MinValue"/>. </returns>
+	/// <remarks>This method is used to retrieve the last modified date and time of a resource.</remarks>
+	private static DateTime GetLastModified(Uri uri)
+	{
+		// Throw an exception if the URI is null
+		ArgumentNullException.ThrowIfNull(argument: uri);
+		// Create a HEAD request to get only the headers
+		using HttpRequestMessage request = new(method: HttpMethod.Head, requestUri: uri);
+		// Send the request and get the response
+		using HttpResponseMessage response = client.Send(request: request);
+		// Check if the request was successful
+		if (response.IsSuccessStatusCode)
+		{
+			// Check if the Last-Modified header is present and return its value
+			if (response.Content.Headers.LastModified.HasValue)
+			{
+				// Return the last modified date in UTC
+				return response.Content.Headers.LastModified.Value.UtcDateTime;
+			}
+		}
+		// If the Last-Modified header is not present or the request failed, log a warning and return DateTime.MinValue
+		logger.Warn(message: $"Failed to retrieve Last-Modified header for URI: {uri}");
+		return DateTime.MinValue;
+	}
+
+	/// <summary>Gets the content length of the specified URI.</summary>
+	/// <param name="uri">The URI to check.</param>
+	/// <returns>The content length of the URI.</returns>
+	/// <remarks>This method is used to retrieve the content length of a resource.</remarks>
+	private static long GetContentLength(Uri uri)
+	{
+		// Throw an exception if the URI is null
+		ArgumentNullException.ThrowIfNull(argument: uri);
+		// Create a HEAD request to get only the headers
+		using HttpRequestMessage request = new(method: HttpMethod.Head, requestUri: uri);
+		// Send the request and get the response
+		using HttpResponseMessage response = client.Send(request: request);
+		// Check if the request was successful
+		if (response.IsSuccessStatusCode)
+		{
+			// Check if the Content-Length header is present and return its value
+			if (response.Content.Headers.ContentLength.HasValue)
+			{
+				// Return the content length
+				return response.Content.Headers.ContentLength.Value;
+			}
+		}
+		// If the Content-Length header is not present or the request failed, log a warning and return 0
+		logger.Warn(message: $"Failed to retrieve Content-Length header for URI: {uri}");
+		return 0;
 	}
 
 	/// <summary>Tries to parse an integer from the input string.</summary>
@@ -253,30 +479,64 @@ public partial class PlanetoidDbForm
 		return true;
 	}
 
-	/// <summary>Restarts the application.</summary>
-	/// <remarks>This method is used to restart the application.</remarks>
-	private static void Restart()
+	/// <summary>Processes a designation string by removing parenthetical content, trimming whitespace, and removing spaces.</summary>
+	/// <param name="input">The input designation string to process.</param>
+	/// <returns>The processed string with parenthetical content removed, trimmed, and spaces removed.</returns>
+	/// <remarks>This method is useful for preparing designation strings for URL queries. For example, "(449127) 2013 AS15" becomes "2013AS15".</remarks>
+	private static string ProcessDesignationForUrl(string input)
 	{
-		// Restart the application and exit the current instance with an exit code of 0 (indicating a normal exit)
-		Application.Restart();
-		Environment.Exit(exitCode: 0);
+		// Validate input
+		if (string.IsNullOrWhiteSpace(value: input))
+		{
+			return string.Empty;
+		}
+		// Remove all content within parentheses (including the parentheses)
+		string result = Regex.Replace(input: input, pattern: @"\([^)]*\)", replacement: string.Empty);
+		// Trim leading and trailing whitespace
+		result = result.Trim();
+		// Replace all remaining spaces with nothing (remove spaces)
+		result = result.Replace(oldValue: " ", newValue: "", comparisonType: StringComparison.CurrentCulture);
+		return result;
 	}
 
-	/// <summary>Asks the user if they want to restart the application after downloading the database.</summary>
-	/// <remarks>This method is used to ask the user if they want to restart the application after downloading the database.</remarks>
-	private void AskForRestartAfterDownloadingDatabase()
+	/// <summary>Processes a designation string by removing parenthetical content, trimming whitespace, and removing spaces.</summary>
+	/// <param name="input">The input designation string to process.</param>
+	/// <returns>The processed string with parenthetical content removed, trimmed, and spaces removed.</returns>
+	/// <remarks>This method is useful for preparing designation strings for URL queries. For example, "(449127) 2013 AS15" becomes "2013%20AS15".</remarks>
+	private static string ProcessDesignationForUrl2(string input)
 	{
-		logger.Info(message: "Asking user if they want to restart the application after downloading the database.");
-		// Bring the main form to the foreground before showing the message box, so it cannot appear behind other application windows.
-		Activate();
-		// Ask the user if they want to restart the application after downloading the database and show a message box with the option to restart or not
-		if (KryptonMessageBox.Show(owner: this, text: I18nStrings.DownloadCompleteAndRestartQuestionText, caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.YesNo, icon: KryptonMessageBoxIcon.Question, defaultButton: KryptonMessageBoxDefaultButton.Button1) == DialogResult.Yes)
+		// Validate input
+		if (string.IsNullOrWhiteSpace(value: input))
 		{
-			// Log the user's choice to restart the application
-			logger.Info(message: "User chose to restart the application after downloading the database.");
-			// Restart the application
-			Restart();
+			return string.Empty;
 		}
+		// Remove all content within parentheses (including the parentheses)
+		string result = Regex.Replace(input: input, pattern: @"\([^)]*\)", replacement: string.Empty);
+		// Trim leading and trailing whitespace
+		result = result.Trim();
+		// Replace all remaining spaces with %20 (URL encoding for space)
+		result = result.Replace(oldValue: " ", newValue: "%20", comparisonType: StringComparison.CurrentCulture);
+		return result;
+	}
+
+	#endregion
+
+	#region Database loading and record display
+
+	/// <summary>Adds an item to the derived data ListView.</summary>
+	/// <param name="element">The name of the orbital element.</param>
+	/// <param name="unit">The unit of the orbital element.</param>
+	/// <param name="value">The calculated value of the orbital element.</param>
+	/// <remarks>Validates that none of the arguments are null or empty, constructs a new <see cref="ListViewItem"/> with the unit and value as sub-items, and appends it to <see cref="listViewDerivedData"/>.</remarks>remarks>
+	private void AddItemToListViewDerivedData(string element, string unit, string value)
+	{
+		ArgumentException.ThrowIfNullOrEmpty(argument: element);
+		ArgumentException.ThrowIfNullOrEmpty(argument: unit);
+		ArgumentException.ThrowIfNullOrEmpty(argument: value);
+		ListViewItem item = new(text: element);
+		_ = item.SubItems.Add(text: unit);
+		_ = item.SubItems.Add(text: value);
+		_ = listViewDerivedData.Items.Add(value: item);
 	}
 
 	/// <summary>Navigates to the specified position in the planetoids database.</summary>
@@ -414,6 +674,65 @@ public partial class PlanetoidDbForm
 			AddItemToListViewDerivedData(element: "Characteristic energy", unit: "AU²/yr²", value: DerivedElements.CalculateCharacteristicEnergy(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
 			AddItemToListViewDerivedData(element: "Is potentially hazardous?", unit: "---", value: DerivedElements.IsPotentiallyHazardous(earthMoidAu: MoidCalculator.CalculateMoidBetweenPlanetoids(semiMajorAxis1: 1.00000011, eccentricity1: 0.0167102, inclinationDeg1: 5E-05, longitudeAscendingNodeDeg1: 49.5785, argumentPerihelionDeg1: 114.208, semiMajorAxis2: semiMajorAxis, eccentricity2: numericalEccentricity, inclinationDeg2: inclination, longitudeAscendingNodeDeg2: longitudeAscendingNode, argumentPerihelionDeg2: argumentPerihelion), absoluteMagnitudeH: absoluteMagnitude).ToString(provider: provider));
 			AddItemToListViewDerivedData(element: "Geometric albedo-adjusted diameter", unit: "km", value: DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: absoluteMagnitude, geometricAlbedo: 0.154).ToString(provider: provider));
+
+			// Calculate MOIDs for all 8 planets
+			List<MoidCalculator.MoidResult> moids = MoidCalculator.CalculateMoids(semiMajorAxis: semiMajorAxis, eccentricity: numericalEccentricity, inclinationDeg: inclination, longitudeAscendingNodeDeg: longitudeAscendingNode, argumentPerihelionDeg: argumentPerihelion);
+			// Populate the data labels (one per planet row, index 0 = Mercury … 7 = Neptune)
+			if (moids.Count >= 8)
+			{
+				labelMercuryMoidData.Text = moids[index: 0].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelVenusMoidData.Text = moids[index: 1].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelEarthMoidData.Text = moids[index: 2].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelMarsMoidData.Text = moids[index: 3].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelJupiterMoidData.Text = moids[index: 4].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelSaturnMoidData.Text = moids[index: 5].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelUranusMoidData.Text = moids[index: 6].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelNeptuneMoidData.Text = moids[index: 7].MoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+			}
+			// Calculate MAXOIDs for all 8 planets
+			List<MaxoidCalculator.MaxoidResult> maxoids = MaxoidCalculator.CalculateMaxoids(semiMajorAxis: semiMajorAxis, eccentricity: numericalEccentricity, inclinationDeg: inclination, longitudeAscendingNodeDeg: longitudeAscendingNode, argumentPerihelionDeg: argumentPerihelion);
+			// Populate the data labels (one per planet row, index 0 = Mercury … 7 = Neptune)
+			if (maxoids.Count >= 8)
+			{
+				labelMercuryMaxoidData.Text = maxoids[index: 0].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelVenusMaxoidData.Text = maxoids[index: 1].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelEarthMaxoidData.Text = maxoids[index: 2].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelMarsMaxoidData.Text = maxoids[index: 3].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelJupiterMaxoidData.Text = maxoids[index: 4].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelSaturnMaxoidData.Text = maxoids[index: 5].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelUranusMaxoidData.Text = maxoids[index: 6].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+				labelNeptuneMaxoidData.Text = maxoids[index: 7].MaxoidAu.ToString(format: "F8", provider: CultureInfo.CurrentCulture);
+			}
+
+			// Calculate Tisserand parameters for all 8 planets
+			TisserandParameterCalculator.TisserandResult[] tisserandResults = TisserandParameterCalculator.CalculateTisserandParameters(semiMajorAxis: semiMajorAxis, eccentricity: numericalEccentricity, inclinationDeg: inclination);
+			// Populate the data labels (one per planet row, index 0 = Mercury … 7 = Neptune)
+			if (tisserandResults.Length >= 8)
+			{
+				labelMercuryTisserandData.Text = tisserandResults[0].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelVenusTisserandData.Text = tisserandResults[1].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelEarthTisserandData.Text = tisserandResults[2].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelMarsTisserandData.Text = tisserandResults[3].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelJupiterTisserandData.Text = tisserandResults[4].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelSaturnTisserandData.Text = tisserandResults[5].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelUranusTisserandData.Text = tisserandResults[6].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelNeptuneTisserandData.Text = tisserandResults[7].TisserandValue.ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+			}
+			// Populate the data labels (one per planet row, index 0 = Mercury … 7 = Neptune)
+			if (tisserandResults.Length >= 8)
+			{
+				labelMercuryEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToMercury(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelVenusEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToVenus(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelEarthEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToEarth(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelMarsEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToMars(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelJupiterEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToJupiter(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelSaturnEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToSaturn(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelUranusEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToUranus(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+				labelNeptuneEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToNeptune(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
+			}
+
+
+
 		}
 		catch (Exception ex)
 		{
@@ -485,1785 +804,6 @@ public partial class PlanetoidDbForm
 		finally
 		{
 			tableLayoutPanelMpcorbData.ResumeLayout(performLayout: false);
-		}
-	}
-
-	/// <summary>Jumps to the record with the specified index or designation.</summary>
-	/// <param name="index">The index of the record.</param>
-	/// <param name="designation">The designation of the record.</param>
-	/// <remarks>This method is used to jump to the record with the specified index or designation in the planetoids database.</remarks>
-	internal void JumpToRecord(string index, string designation)
-	{
-		ArgumentException.ThrowIfNullOrEmpty(argument: designation);
-		// Normalize search parameters
-		index = index?.Trim() ?? string.Empty;
-		designation = designation?.Trim() ?? string.Empty;
-		// Loop through the planetoids database to find the record with the specified index or designation.
-		for (int i = 0; i < planetoidsDatabase.Count; i++)
-		{
-			// Get the current entry from the database
-			string entry = planetoidsDatabase[index: i];
-			// Use ReadOnlySpan<char> to avoid allocating temporary strings during comparisons
-			bool indexMatches =
-				!string.IsNullOrEmpty(value: index) &&
-				entry.Length >= 7 &&
-				entry.AsSpan(start: 0, length: 7).Trim().Equals(other: index.AsSpan(), comparisonType: StringComparison.OrdinalIgnoreCase);
-			bool designationMatches =
-				!string.IsNullOrEmpty(value: designation) &&
-				entry.Length >= 194 &&
-				entry.AsSpan(start: 166, length: 28).Trim().Equals(other: designation.AsSpan(), comparisonType: StringComparison.OrdinalIgnoreCase);
-			// If either the index or designation matches, navigate to the record and update the current position.
-			if (indexMatches || designationMatches)
-			{
-				// Update navigation history.
-				PushNavigationHistory(previousPosition: currentMpcorbPosition);
-				// Navigate to the selected record.
-				currentMpcorbPosition = i;
-				GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-				currentAstorbPosition = currentMpcorbPosition;
-				GotoCurrentAstorbPosition(position: currentAstorbPosition);
-				currentMpcorbJsonPosition = currentMpcorbPosition;
-				GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-				currentAllnumCatPosition = currentMpcorbPosition;
-				GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-				currentSingoppCatPosition = currentMpcorbPosition;
-				GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-				currentUfitobsCatPosition = currentMpcorbPosition;
-				GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-				return;
-			}
-		}
-		// If no matching record is found, log a warning and show an error message to the user.
-		logger.Warn(message: $"Record not found. Index: {index}, Designation: {designation}");
-		ShowErrorMessage(message: "Record not found in the current loaded database.");
-	}
-
-	/// <summary>Retrieves the last modified date and time (in UTC) of the resource at the specified URI.</summary>
-	/// <param name="uri">The URI of the resource to check.</param>
-	/// <returns>The <see cref="DateTime"/> representing the last modified date and time in UTC if available; otherwise, <see cref="DateTime.MinValue"/>. </returns>
-	/// <remarks>This method is used to retrieve the last modified date and time of a resource.</remarks>
-	private static DateTime GetLastModified(Uri uri)
-	{
-		// Throw an exception if the URI is null
-		ArgumentNullException.ThrowIfNull(argument: uri);
-		// Create a HEAD request to get only the headers
-		using HttpRequestMessage request = new(method: HttpMethod.Head, requestUri: uri);
-		// Send the request and get the response
-		using HttpResponseMessage response = client.Send(request: request);
-		// Check if the request was successful
-		if (response.IsSuccessStatusCode)
-		{
-			// Check if the Last-Modified header is present and return its value
-			if (response.Content.Headers.LastModified.HasValue)
-			{
-				// Return the last modified date in UTC
-				return response.Content.Headers.LastModified.Value.UtcDateTime;
-			}
-		}
-		// If the Last-Modified header is not present or the request failed, log a warning and return DateTime.MinValue
-		logger.Warn(message: $"Failed to retrieve Last-Modified header for URI: {uri}");
-		return DateTime.MinValue;
-	}
-
-	/// <summary>Gets the content length of the specified URI.</summary>
-	/// <param name="uri">The URI to check.</param>
-	/// <returns>The content length of the URI.</returns>
-	/// <remarks>This method is used to retrieve the content length of a resource.</remarks>
-	private static long GetContentLength(Uri uri)
-	{
-		// Throw an exception if the URI is null
-		ArgumentNullException.ThrowIfNull(argument: uri);
-		// Create a HEAD request to get only the headers
-		using HttpRequestMessage request = new(method: HttpMethod.Head, requestUri: uri);
-		// Send the request and get the response
-		using HttpResponseMessage response = client.Send(request: request);
-		// Check if the request was successful
-		if (response.IsSuccessStatusCode)
-		{
-			// Check if the Content-Length header is present and return its value
-			if (response.Content.Headers.ContentLength.HasValue)
-			{
-				// Return the content length
-				return response.Content.Headers.ContentLength.Value;
-			}
-		}
-		// If the Content-Length header is not present or the request failed, log a warning and return 0
-		logger.Warn(message: $"Failed to retrieve Content-Length header for URI: {uri}");
-		return 0;
-	}
-
-	/// <summary>Loads a random minor planet from the database.</summary>
-	/// <remarks>This method is used to load a random minor planet from the database.</remarks>
-	private void LoadRandomMinorPlanet()
-	{
-		// Check if the planetoids database is empty before attempting to load a random minor planet
-		if (planetoidsDatabase.Count == 0)
-		{
-			logger.Warn(message: "Attempted to load a random minor planet, but the database is empty.");
-			return;
-		}
-		// Record the current position in the navigation history before navigating
-		PushNavigationHistory(previousPosition: currentMpcorbPosition);
-		// Generate a random index within the bounds of the planetoids database
-		currentMpcorbPosition = Random.Shared.Next(maxValue: planetoidsDatabase.Count);
-		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-		currentAstorbPosition = currentMpcorbPosition;
-		GotoCurrentAstorbPosition(position: currentAstorbPosition);
-		currentMpcorbJsonPosition = currentMpcorbPosition;
-		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-		currentAllnumCatPosition = currentMpcorbPosition;
-		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		currentSingoppCatPosition = currentMpcorbPosition;
-		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-		currentUfitobsCatPosition = currentMpcorbPosition;
-		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-	}
-
-	/// <summary>Navigates to the beginning of the data.</summary>
-	/// <remarks>This method is used to navigate to the beginning of the data.</remarks>
-	private void NavigateToTheBeginOfTheData()
-	{
-		// Record the current position in the navigation history before navigating
-		PushNavigationHistory(previousPosition: currentMpcorbPosition);
-		GotoCurrentMpcorbPosition(position: currentMpcorbPosition = 0);
-		currentAstorbPosition = currentMpcorbPosition;
-		GotoCurrentAstorbPosition(position: currentAstorbPosition);
-		currentMpcorbJsonPosition = currentMpcorbPosition;
-		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-		currentAllnumCatPosition = currentMpcorbPosition;
-		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		currentSingoppCatPosition = currentMpcorbPosition;
-		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-		currentUfitobsCatPosition = currentMpcorbPosition;
-		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-	}
-
-	/// <summary>Navigates backward by a specified step in the data.</summary>
-	/// <remarks>This method is used to navigate backward by a specified step in the data.</remarks>
-	private void NavigateSomeDataBackward()
-	{
-		// Check if the planetoids database is empty before attempting to navigate backward
-		if (planetoidsDatabase.Count == 0)
-		{
-			logger.Warn(message: "Attempted to navigate backward, but the planetoids database is empty.");
-			return;
-		}
-		// Record the current position in the navigation history before navigating
-		PushNavigationHistory(previousPosition: currentMpcorbPosition);
-		// Calculate the new position by subtracting the step position and wrapping around using modulo
-		currentMpcorbPosition = (currentMpcorbPosition - stepPosition) % planetoidsDatabase.Count;
-		if (currentMpcorbPosition < 0)
-		{
-			currentMpcorbPosition += planetoidsDatabase.Count;
-		}
-		// Navigate to the new position
-		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-		currentAstorbPosition = currentMpcorbPosition;
-		GotoCurrentAstorbPosition(position: currentAstorbPosition);
-		currentMpcorbJsonPosition = currentMpcorbPosition;
-		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-		currentAllnumCatPosition = currentMpcorbPosition;
-		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		currentSingoppCatPosition = currentMpcorbPosition;
-		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-		currentUfitobsCatPosition = currentMpcorbPosition;
-		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-	}
-
-	/// <summary>Navigates to the previous data entry.</summary>
-	/// <remarks>This method is used to navigate to the previous data entry in the planetoids database.</remarks>
-	private void NavigateToThePreviousData()
-	{
-		// Record the current position in the navigation history before navigating
-		PushNavigationHistory(previousPosition: currentMpcorbPosition);
-		// If the current position is 0, wrap around to the last entry in the database
-		if (currentMpcorbPosition == 0)
-		{
-			// Set the current position to the last entry in the database
-			currentMpcorbPosition = planetoidsDatabase.Count - 1;
-		}
-		else
-		{
-			// Decrease the current position by 1
-			currentMpcorbPosition--;
-		}
-		// Navigate to the current position
-		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-		currentAstorbPosition = currentMpcorbPosition;
-		GotoCurrentAstorbPosition(position: currentAstorbPosition);
-		currentMpcorbJsonPosition = currentMpcorbPosition;
-		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-		currentAllnumCatPosition = currentMpcorbPosition;
-		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		currentSingoppCatPosition = currentMpcorbPosition;
-		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-		currentUfitobsCatPosition = currentMpcorbPosition;
-		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-	}
-
-	/// <summary>Navigates to the next data entry.</summary>
-	/// <remarks>This method is used to navigate to the next data entry in the planetoids database.</remarks>
-	private void NavigateToTheNextData()
-	{
-		// Record the current position in the navigation history before navigating
-		PushNavigationHistory(previousPosition: currentMpcorbPosition);
-		// If the current position is the last entry in the database, wrap around to the first entry
-		if (currentMpcorbPosition == planetoidsDatabase.Count - 1)
-		{
-			// Set the current position to 0 (the first entry in the database)
-			currentMpcorbPosition = 0;
-		}
-		else
-		{
-			// Increase the current position by 1
-			currentMpcorbPosition++;
-		}
-		// Navigate to the current position
-		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-		currentAstorbPosition = currentMpcorbPosition;
-		GotoCurrentAstorbPosition(position: currentAstorbPosition);
-		currentMpcorbJsonPosition = currentMpcorbPosition;
-		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-		currentAllnumCatPosition = currentMpcorbPosition;
-		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		currentSingoppCatPosition = currentMpcorbPosition;
-		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-		currentUfitobsCatPosition = currentMpcorbPosition;
-		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-	}
-
-	/// <summary>Navigates forward by a specified step in the data.</summary>
-	/// <remarks>This method is used to navigate forward by a specified step in the data.</remarks>
-	private void NavigateSomeDataForward()
-	{
-		// Check if the planetoids database is empty before attempting to navigate forward
-		if (planetoidsDatabase.Count == 0)
-		{
-			logger.Warn(message: "Attempted to navigate forward, but the planetoids database is empty.");
-			return;
-		}
-		// Record the current position in the navigation history before navigating
-		PushNavigationHistory(previousPosition: currentMpcorbPosition);
-		// Calculate the new position by adding the step position and wrapping around using modulo
-		currentMpcorbPosition = (currentMpcorbPosition + stepPosition) % planetoidsDatabase.Count;
-		// Navigate to the new position
-		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-		currentAstorbPosition = currentMpcorbPosition;
-		GotoCurrentAstorbPosition(position: currentAstorbPosition);
-		currentMpcorbJsonPosition = currentMpcorbPosition;
-		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-		currentAllnumCatPosition = currentMpcorbPosition;
-		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		currentSingoppCatPosition = currentMpcorbPosition;
-		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-		currentUfitobsCatPosition = currentMpcorbPosition;
-		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-	}
-
-	/// <summary>Navigates to the end of the data.</summary>
-	/// <remarks>This method is used to navigate to the end of the data.</remarks>
-	private void NavigateToTheEndOfTheData()
-	{
-		// Record the current position in the navigation history before navigating
-		PushNavigationHistory(previousPosition: currentMpcorbPosition);
-		GotoCurrentMpcorbPosition(position: currentMpcorbPosition = planetoidsDatabase.Count - 1);
-		currentAstorbPosition = currentMpcorbPosition;
-		GotoCurrentAstorbPosition(position: currentAstorbPosition);
-		currentMpcorbJsonPosition = currentMpcorbPosition;
-		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-		currentAllnumCatPosition = currentMpcorbPosition;
-		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		currentSingoppCatPosition = currentMpcorbPosition;
-		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-		currentUfitobsCatPosition = currentMpcorbPosition;
-		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-	}
-
-	/// <summary>Pushes the specified position onto the navigation history back-stack and updates the history navigation buttons.</summary>
-	/// <param name="previousPosition">The zero-based index of the position to record in the back-history.</param>
-	/// <remarks>Call this method before changing <see cref="currentMpcorbPosition"/> so that the <em>previous</em> position is recorded. When a new position is pushed, the forward-history stack is cleared because the user started a new navigation branch. This method has no effect when <see cref="isNavigatingHistory"/> is <c>true</c> to avoid re-entrancy.</remarks>
-	private void PushNavigationHistory(int previousPosition)
-	{
-		// Avoid pushing history when navigating through history to prevent re-entrancy issues
-		if (isNavigatingHistory)
-		{
-			return;
-		}
-		// Record the current position before the navigation
-		navigationHistoryBack.Push(item: previousPosition);
-		// Starting a new branch clears the forward history
-		navigationHistoryForward.Clear();
-		UpdateHistoryNavigationButtons();
-	}
-
-	/// <summary>Updates the enabled state of the history navigation <see cref="ToolStripSplitButton"/> controls based on the current back and forward history stacks.</summary>
-	/// <remarks>This method should be called whenever the history stacks change. The drop-down menus are populated lazily in the DropDownOpening handlers.</remarks>
-	private void UpdateHistoryNavigationButtons()
-	{
-		// Enable/disable the back buttons depending on whether there is any back history
-		splitButtonHistoryBack.Enabled = menuItemHistoryBack.Enabled = navigationHistoryBack.Count > 0;
-		// Enable/disable the forward buttons depending on whether there is any forward history
-		splitButtonHistoryForward.Enabled = menuItemHistoryForward.Enabled = navigationHistoryForward.Count > 0;
-	}
-
-	/// <summary>Navigates back one step in the planetoid history.</summary>
-	/// <remarks>Pops the top entry from the back-history stack, pushes the current position onto the forward-history stack, and displays the planetoid at the popped position.</remarks>
-	private void NavigateHistoryBack()
-	{
-		// If there is no back history, do nothing
-		if (navigationHistoryBack.Count == 0)
-		{
-			return;
-		}
-		// Push current position to forward stack before moving back
-		navigationHistoryForward.Push(item: currentMpcorbPosition);
-		// Pop the previous position from the back stack
-		int targetPosition = navigationHistoryBack.Pop();
-		// Set the flag so PushNavigationHistory does not fire during this internal navigation
-		isNavigatingHistory = true;
-		// Navigate to the target position and update all related positions
-		try
-		{
-			currentMpcorbPosition = targetPosition;
-			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-			currentAstorbPosition = currentMpcorbPosition;
-			GotoCurrentAstorbPosition(position: currentAstorbPosition);
-			currentMpcorbJsonPosition = currentMpcorbPosition;
-			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-			currentAllnumCatPosition = currentMpcorbPosition;
-			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-			currentSingoppCatPosition = currentMpcorbPosition;
-			GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-			currentUfitobsCatPosition = currentMpcorbPosition;
-			GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-		}
-		// Catch any exceptions that occur during navigation and log them
-		catch (Exception ex)
-		{
-			logger.Error(message: $"Error navigating back in history to position {targetPosition}: {ex.Message}", exception: ex);
-			ShowErrorMessage(message: $"An error occurred while navigating back in history to position {targetPosition + 1}. Please try again.");
-		}
-		// Ensure that the navigation flag is reset even if an exception occurs
-		finally
-		{
-			isNavigatingHistory = false;
-		}
-		// Update the enabled state of the history navigation buttons after navigating
-		UpdateHistoryNavigationButtons();
-	}
-
-	/// <summary>Navigates forward one step in the planetoid history.</summary>
-	/// <remarks>Pops the top entry from the forward-history stack, pushes the current position onto the back-history stack, and displays the planetoid at the popped position.</remarks>
-	private void NavigateHistoryForward()
-	{
-		// If there is no forward history, do nothing
-		if (navigationHistoryForward.Count == 0)
-		{
-			return;
-		}
-		// Push current position to back stack before moving forward
-		navigationHistoryBack.Push(item: currentMpcorbPosition);
-		// Pop the next position from the forward stack
-		int targetPosition = navigationHistoryForward.Pop();
-		// Set the flag so PushNavigationHistory does not fire during this internal navigation
-		isNavigatingHistory = true;
-		// Navigate to the target position and update all related positions
-		try
-		{
-			currentMpcorbPosition = targetPosition;
-			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-			currentAstorbPosition = currentMpcorbPosition;
-			GotoCurrentAstorbPosition(position: currentAstorbPosition);
-			currentMpcorbJsonPosition = currentMpcorbPosition;
-			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-			currentAllnumCatPosition = currentMpcorbPosition;
-			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-			currentSingoppCatPosition = currentMpcorbPosition;
-			GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-			currentUfitobsCatPosition = currentMpcorbPosition;
-			GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-		}
-		// Catch any exceptions that occur during navigation and log them
-		catch (Exception ex)
-		{
-			logger.Error(message: $"Error navigating forward in history to position {targetPosition}: {ex.Message}", exception: ex);
-			ShowErrorMessage(message: $"An error occurred while navigating forward in history to position {targetPosition + 1}. Please try again.");
-		}
-		// Ensure that the navigation flag is reset even if an exception occurs
-		finally
-		{
-			isNavigatingHistory = false;
-		}
-		// Update the enabled state of the history navigation buttons after navigating
-		UpdateHistoryNavigationButtons();
-	}
-
-	/// <summary>Returns the readable designation (name) for the planetoid at the specified zero-based database position.</summary>
-	/// <param name="position">The zero-based index into the planetoids database.</param>
-	/// <returns>The trimmed readable designation string, or an empty string when the position is out of range or the entry is too short.</returns>
-	private string GetPlanetoidNameAtPosition(int position)
-	{
-		ArgumentOutOfRangeException.ThrowIfNegative(value: position);
-		// Validate the position to ensure it is within the bounds of the planetoids database
-		if (position < 0 || position >= planetoidsDatabase.Count)
-		{
-			logger.Warn(message: $"Attempted to get planetoid name at invalid position {position}. Database count: {planetoidsDatabase.Count}");
-			return string.Empty;
-		}
-		// Retrieve the entry from the planetoids database at the specified position
-		string entry = planetoidsDatabase[index: position];
-		// Check if the entry is long enough to contain the readable designation field
-		return entry.Length < 194 ? string.Empty : entry.Substring(startIndex: 166, length: 28).Trim();
-	}
-
-	/// <summary>Navigates directly to a specific position in the history, adjusting both back and forward stacks to reflect the jump.</summary>
-	/// <param name="targetPosition">The zero-based database index to navigate to.</param>
-	/// <param name="fromBack">When <c>true</c>, the target was chosen from the back-history drop-down; when <c>false</c>, it was chosen from the forward-history drop-down.</param>
-	/// <remarks>All history entries between the current position and the selected entry are moved to the opposite stack so that the full history remains navigable after the jump, just as in a classic web browser.</remarks>
-	private void NavigateHistoryToPosition(int targetPosition, bool fromBack)
-	{
-		ArgumentOutOfRangeException.ThrowIfNegative(value: targetPosition);
-		// If the target position is the same as the current position, do nothing
-		if (fromBack)
-		{
-			// Collect intermediate entries popped from the back stack
-			List<int> intermediates = [];
-			// Pop entries from the back stack until we find the target position or the stack is empty
-			while (navigationHistoryBack.Count > 0 && navigationHistoryBack.Peek() != targetPosition)
-			{
-				intermediates.Add(item: navigationHistoryBack.Pop());
-			}
-			// If we found the target position in the back stack, pop it and push the current position and intermediate entries onto the forward stack
-			if (navigationHistoryBack.Count > 0)
-			{
-				// Remove the target from back stack
-				_ = navigationHistoryBack.Pop();
-				// Push currentMpcorbPosition first so it is the next forward step
-				navigationHistoryForward.Push(item: currentMpcorbPosition);
-				// Push intermediate entries in pop-order so the nearest entry is on top
-				foreach (int entry in intermediates)
-				{
-					navigationHistoryForward.Push(item: entry);
-				}
-			}
-		}
-		// If the target position is from the forward history, handle it accordingly
-		else
-		{
-			// Collect intermediate entries popped from the forward stack
-			List<int> intermediates = [];
-			// Pop entries from the forward stack until we find the target position or the stack is empty
-			while (navigationHistoryForward.Count > 0 && navigationHistoryForward.Peek() != targetPosition)
-			{
-				intermediates.Add(item: navigationHistoryForward.Pop());
-			}
-			// If we found the target position in the forward stack, pop it and push the current position and intermediate entries onto the back stack
-			if (navigationHistoryForward.Count > 0)
-			{
-				// Remove the target from forward stack
-				_ = navigationHistoryForward.Pop();
-				// Push currentMpcorbPosition first so it is the next back step
-				navigationHistoryBack.Push(item: currentMpcorbPosition);
-				// Push intermediate entries in pop-order so the nearest entry is on top
-				foreach (int entry in intermediates)
-				{
-					navigationHistoryBack.Push(item: entry);
-				}
-			}
-		}
-		// Navigate to the target position without re-entering history logic
-		isNavigatingHistory = true;
-		// Update the current position and navigate to it
-		try
-		{
-			currentMpcorbPosition = targetPosition;
-			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-			currentAstorbPosition = currentMpcorbPosition;
-			GotoCurrentAstorbPosition(position: currentAstorbPosition);
-			currentMpcorbJsonPosition = currentMpcorbPosition;
-			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-			currentAllnumCatPosition = currentMpcorbPosition;
-			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-			currentSingoppCatPosition = currentMpcorbPosition;
-			GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
-			currentUfitobsCatPosition = currentMpcorbPosition;
-			GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
-		}
-		// Catch any exceptions that occur during navigation and log them
-		catch (Exception ex)
-		{
-			logger.Error(message: $"Error navigating to history position {targetPosition}: {ex.Message}", exception: ex);
-			ShowErrorMessage(message: $"An error occurred while navigating to history position {targetPosition + 1}. Please try again.");
-		}
-		// Ensure that the navigation flag is reset even if an exception occurs
-		finally
-		{
-			isNavigatingHistory = false;
-		}
-		// Update the enabled state of the history navigation buttons after navigating
-		UpdateHistoryNavigationButtons();
-	}
-
-	/// <summary>Processes a designation string by removing parenthetical content, trimming whitespace, and removing spaces.</summary>
-	/// <param name="input">The input designation string to process.</param>
-	/// <returns>The processed string with parenthetical content removed, trimmed, and spaces removed.</returns>
-	/// <remarks>This method is useful for preparing designation strings for URL queries. For example, "(449127) 2013 AS15" becomes "2013AS15".</remarks>
-	private static string ProcessDesignationForUrl(string input)
-	{
-		// Validate input
-		if (string.IsNullOrWhiteSpace(value: input))
-		{
-			return string.Empty;
-		}
-		// Remove all content within parentheses (including the parentheses)
-		string result = Regex.Replace(input: input, pattern: @"\([^)]*\)", replacement: string.Empty);
-		// Trim leading and trailing whitespace
-		result = result.Trim();
-		// Replace all remaining spaces with nothing (remove spaces)
-		result = result.Replace(oldValue: " ", newValue: "", comparisonType: StringComparison.CurrentCulture);
-		return result;
-	}
-
-	/// <summary>Processes a designation string by removing parenthetical content, trimming whitespace, and removing spaces.</summary>
-	/// <param name="input">The input designation string to process.</param>
-	/// <returns>The processed string with parenthetical content removed, trimmed, and spaces removed.</returns>
-	/// <remarks>This method is useful for preparing designation strings for URL queries. For example, "(449127) 2013 AS15" becomes "2013%20AS15".</remarks>
-	private static string ProcessDesignationForUrl2(string input)
-	{
-		// Validate input
-		if (string.IsNullOrWhiteSpace(value: input))
-		{
-			return string.Empty;
-		}
-		// Remove all content within parentheses (including the parentheses)
-		string result = Regex.Replace(input: input, pattern: @"\([^)]*\)", replacement: string.Empty);
-		// Trim leading and trailing whitespace
-		result = result.Trim();
-		// Replace all remaining spaces with %20 (URL encoding for space)
-		result = result.Replace(oldValue: " ", newValue: "%20", comparisonType: StringComparison.CurrentCulture);
-		return result;
-	}
-
-	/// <summary>Opens the terminology form with the specified index.</summary>
-	/// <param name="index">The index to set active in the terminology form.</param>
-	/// <remarks>This method is used to open the terminology form with the specified index.</remarks>
-	private void OpenTerminology(uint index)
-	{
-		// Create a new instance of the TerminologyForm
-		using TerminologyForm formTerminology = new();
-		// Set the active terminology based on the index
-		formTerminology.SelectedElement = index switch
-		{
-			0 => TerminologyElement.IndexNumber,
-			1 => TerminologyElement.ReadableDesignation,
-			2 => TerminologyElement.Epoch,
-			3 => TerminologyElement.MeanAnomalyAtTheEpoch,
-			4 => TerminologyElement.ArgumentOfThePerihelion,
-			5 => TerminologyElement.LongitudeOfTheAscendingNode,
-			6 => TerminologyElement.InclinationToTheEcliptic,
-			7 => TerminologyElement.OrbitalEccentricity,
-			8 => TerminologyElement.MeanDailyMotion,
-			9 => TerminologyElement.SemiMajorAxis,
-			10 => TerminologyElement.AbsoluteMagnitude,
-			11 => TerminologyElement.SlopeParameter,
-			12 => TerminologyElement.Reference,
-			13 => TerminologyElement.NumberOfOppositions,
-			14 => TerminologyElement.NumberOfObservations,
-			15 => TerminologyElement.ObservationSpan,
-			16 => TerminologyElement.RmsResidual,
-			17 => TerminologyElement.ComputerName,
-			18 => TerminologyElement.Flags,
-			19 => TerminologyElement.DateOfLastObservation,
-			20 => TerminologyElement.LinearEccentricity,
-			21 => TerminologyElement.SemiMinorAxis,
-			22 => TerminologyElement.MajorAxis,
-			23 => TerminologyElement.MinorAxis,
-			24 => TerminologyElement.EccentricAnomaly,
-			25 => TerminologyElement.TrueAnomaly,
-			26 => TerminologyElement.PerihelionDistance,
-			27 => TerminologyElement.AphelionDistance,
-			28 => TerminologyElement.LongitudeOfTheDescendingNode,
-			29 => TerminologyElement.ArgumentOfTheAphelion,
-			30 => TerminologyElement.FocalParameter,
-			31 => TerminologyElement.SemiLatusRectum,
-			32 => TerminologyElement.LatusRectum,
-			33 => TerminologyElement.OrbitalPeriod,
-			34 => TerminologyElement.OrbitalArea,
-			35 => TerminologyElement.OrbitalPerimeter,
-			36 => TerminologyElement.SemiMeanAxis,
-			37 => TerminologyElement.MeanAxis,
-			38 => TerminologyElement.StandardGravitationalParameter,
-			_ => TerminologyElement.IndexNumber,
-		};
-		// Log the action of opening the terminology form with the selected element
-		logger.Info(message: $"Opening terminology form with selected element: {formTerminology.SelectedElement}");
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formTerminology.TopMost = TopMost;
-		// Show the terminology form as a modal dialog
-		_ = formTerminology.ShowDialog(owner: this);
-	}
-
-	/// <summary>Opens the table mode form.</summary>
-	/// <remarks>This method is used to open the table mode form.</remarks>
-	private void OpenTableMode()
-	{
-		// Create a new instance of the TableModeForm
-		using TableModeForm formTableMode = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formTableMode.TopMost = TopMost;
-		// Fill the form with the planetoids database
-		formTableMode.FillArray(arrTemp: planetoidsDatabase);
-		// Log the action of opening the table mode form with the current planetoids database
-		logger.Info(message: "Opening table mode form with the current planetoids database.");
-		// Show the table mode form as a modal dialog
-		_ = formTableMode.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the orbital resonances form for the current planetoid.</summary>
-	/// <remarks>Parses the semi-major axis from the UI label and opens the <see cref="OrbitalResonancesOfOneMinorPlanetForm"/>.</remarks>
-	private void ShowOrbitalResonances()
-	{
-		// Try to parse the semi-major axis from the label text using invariant culture to ensure consistent parsing regardless of the user's locale settings
-		IFormatProvider provider = CultureInfo.InvariantCulture;
-		// If parsing fails, log an error and show an error message to the user, then return early to avoid opening the form with invalid data
-		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis))
-		{
-			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
-			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
-			return;
-		}
-		// Create a new instance of the OrbitalResonancesOfOneMinorPlanetForm
-		using OrbitalResonancesOfOneMinorPlanetForm formOrbitalResonances = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formOrbitalResonances.TopMost = TopMost;
-		// Pass the parsed semi-major axis to the form so it can calculate and display the relevant orbital resonances for the current planetoid
-		formOrbitalResonances.SetSemiMajorAxis(semiMajorAxis: semiMajorAxis);
-		// Log the action of opening the orbital resonances form with the parsed semi-major axis
-		logger.Info(message: $"Opening orbital resonances form with semi-major axis: {semiMajorAxis}");
-		// Show the orbital resonances form as a modal dialog
-		_ = formOrbitalResonances.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the observations form for the current planetoid.</summary>
-	/// <remarks>Passes the index data label text to the <see cref="ObservationsForm"/> and shows it as a modal dialog.</remarks>
-	private void ShowObservations()
-	{
-		// Check if the network is available before attempting to show the observations form
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		{
-			// If the network is not available, show an error message to the user and return early
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-			return;
-		}
-		// Create a new instance of the ObservationsForm
-		using ObservationsForm formObservations = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formObservations.TopMost = TopMost;
-		// Pass the index data label text to the observations form so it can use it to fetch and display the relevant observations for the current planetoid
-		formObservations.SetIndexData(indexData: labelMpcorbIndexData.Text);
-		// Log the action of opening the observations form with the provided index data
-		logger.Info(message: $"Opening observations form with index data: {labelMpcorbIndexData.Text}");
-		// Show the observations form as a modal dialog
-		_ = formObservations.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the orbit elements grouping form.</summary>
-	/// <remarks>Passes the full planetoids database to the <see cref="OrbitElementsGroupingForm"/> and shows it as a modal dialog.</remarks>
-	private void ShowOrbitElementsGrouping()
-	{
-		// Create a new instance of the OrbitElementsGroupingForm and pass the planetoids database to it
-		using OrbitElementsGroupingForm formOrbitElementsGrouping = new(planetoids: planetoidsDatabase);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formOrbitElementsGrouping.TopMost = TopMost;
-		// Log the action of opening the orbit elements grouping form with the current planetoids database
-		logger.Info(message: "Opening orbit elements grouping form with the current planetoids database.");
-		// Show the orbit elements grouping form as a modal dialog
-		_ = formOrbitElementsGrouping.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the asteroid families form.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can display asteroid families.</remarks>
-	private void ShowAsteroidFamiliesDetection()
-	{
-		// Create a new instance of the AsteroidFamiliesForm and pass the planetoids database to it
-		using AsteroidFamiliesForm formAsteroidFamilies = new(planetoids: planetoidsDatabase);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formAsteroidFamilies.TopMost = TopMost;
-		// Log the action of opening the asteroid families form with the current planetoids database
-		logger.Info(message: "Opening asteroid families form with the current planetoids database.");
-		// Show the asteroid families form as a modal dialog
-		_ = formAsteroidFamilies.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the orbital resonances of all minor planets form. Opens the form to find orbital resonances of all planetoids relative to the solar system planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
-	private void ShowOrbitalResonancesOfAllMinorPlanets()
-	{
-		// Create a new instance of the OrbitalResonancesOfAllMinorPlanetsForm
-		using OrbitalResonancesOfAllMinorPlanetsForm formOrbitalResonances = new(planetoids: planetoidsDatabase);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formOrbitalResonances.TopMost = TopMost;
-		// Log the action of opening the orbital resonances form with the current planetoids database
-		logger.Info(message: "Opening orbital resonances form with the current planetoids database.");
-		// Show the orbital resonances form as a modal dialog
-		_ = formOrbitalResonances.ShowDialog(owner: this);
-	}
-
-	/// <summary>Tries to parse the current planetoid orbital elements from the UI labels.</summary>
-	/// <param name="semiMajorAxis">When this method returns, contains the parsed semi-major axis in AU.</param>
-	/// <param name="eccentricity">When this method returns, contains the parsed eccentricity.</param>
-	/// <param name="inclinationDeg">When this method returns, contains the parsed inclination in degrees.</param>
-	/// <param name="longitudeAscendingNodeDeg">When this method returns, contains the parsed longitude of ascending node in degrees.</param>
-	/// <param name="argumentPerihelionDeg">When this method returns, contains the parsed argument of perihelion in degrees.</param>
-	/// <returns><see langword="true"/> if all orbital elements were parsed successfully; otherwise, <see langword="false"/>.</returns>
-	/// <remarks>This method uses the <see cref="labelMpcorbSemiMajorAxisData"/>, <see cref="labelMpcorbOrbitalEccentricityData"/>, <see cref="labelMpcorbInclinationToTheEclipticData"/>, <see cref="labelMpcorbLongitudeOfTheAscendingNodeData"/>, and <see cref="labelMpcorbArgumentOfThePerihelionData"/> labels to parse the orbital elements.</remarks>
-	private bool TryParseCurrentOrbitalElements(out double semiMajorAxis, out double eccentricity, out double inclinationDeg, out double longitudeAscendingNodeDeg, out double argumentPerihelionDeg)
-	{
-		// Initialize output parameters
-		semiMajorAxis = default;
-		eccentricity = default;
-		inclinationDeg = default;
-		longitudeAscendingNodeDeg = default;
-		argumentPerihelionDeg = default;
-		// Use a consistent culture for parsing to ensure that decimal separators are handled correctly
-		IFormatProvider provider = CultureInfo.CreateSpecificCulture(name: "en");
-		// Try to parse each orbital element from the corresponding label
-		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out semiMajorAxis))
-		{
-			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
-			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
-			return false;
-		}
-		if (!double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out eccentricity))
-		{
-			logger.Error(message: $"Failed to parse eccentricity: '{labelMpcorbOrbitalEccentricityData.Text}'");
-			ShowErrorMessage(message: $"Could not parse eccentricity value: '{labelMpcorbOrbitalEccentricityData.Text}'");
-			return false;
-		}
-		if (!double.TryParse(s: labelMpcorbInclinationToTheEclipticData.Text, style: NumberStyles.Any, provider: provider, result: out inclinationDeg))
-		{
-			logger.Error(message: $"Failed to parse inclination: '{labelMpcorbInclinationToTheEclipticData.Text}'");
-			ShowErrorMessage(message: $"Could not parse inclination value: '{labelMpcorbInclinationToTheEclipticData.Text}'");
-			return false;
-		}
-		if (!double.TryParse(s: labelMpcorbLongitudeOfTheAscendingNodeData.Text, style: NumberStyles.Any, provider: provider, result: out longitudeAscendingNodeDeg))
-		{
-			logger.Error(message: $"Failed to parse longitude of ascending node: '{labelMpcorbLongitudeOfTheAscendingNodeData.Text}'");
-			ShowErrorMessage(message: $"Could not parse longitude of ascending node value: '{labelMpcorbLongitudeOfTheAscendingNodeData.Text}'");
-			return false;
-		}
-		if (!double.TryParse(s: labelMpcorbArgumentOfThePerihelionData.Text, style: NumberStyles.Any, provider: provider, result: out argumentPerihelionDeg))
-		{
-			logger.Error(message: $"Failed to parse argument of perihelion: '{labelMpcorbArgumentOfThePerihelionData.Text}'");
-			ShowErrorMessage(message: $"Could not parse argument of perihelion value: '{labelMpcorbArgumentOfThePerihelionData.Text}'");
-			return false;
-		}
-		return true;
-	}
-
-	/// <summary>Shows the MOIDs form for the current planetoid.</summary>
-	/// <remarks>Parses the orbital elements from the UI labels and opens the <see cref="MoidsOfOneMinorPlanetForm"/>.</remarks>
-	private void ShowMoids()
-	{
-		// Try to parse the current orbital elements from the UI labels
-		if (!TryParseCurrentOrbitalElements(
-			semiMajorAxis: out double semiMajorAxis,
-			eccentricity: out double eccentricity,
-			inclinationDeg: out double inclinationDeg,
-			longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg,
-			argumentPerihelionDeg: out double argumentPerihelionDeg))
-		{
-			logger.Error(message: "Failed to parse orbital elements for MOIDs form.");
-			return;
-		}
-		// Log the action of opening the MOIDs form with the parsed orbital elements
-		logger.Info(message: $"Opening MOIDs form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}");
-		// Create a new instance of the MoidsOfOneMinorPlanetForm
-		using MoidsOfOneMinorPlanetForm formMoids = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formMoids.TopMost = TopMost;
-		// Pass the parsed orbital elements to the form
-		formMoids.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, longitudeAscendingNodeDeg: longitudeAscendingNodeDeg, argumentPerihelionDeg: argumentPerihelionDeg);
-		// Show the MOIDs form as a modal dialog
-		_ = formMoids.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the MAXOIDs form for the current planetoid.</summary>
-	/// <remarks>Parses the orbital elements from the UI labels and opens the <see cref="MaxoidsOfOneMinorPlanetForm"/>.</remarks>
-	private void ShowMaxoids()
-	{
-		// Try to parse the current orbital elements from the UI labels
-		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg, argumentPerihelionDeg: out double argumentPerihelionDeg))
-		{
-			logger.Error(message: "Failed to parse orbital elements for MAXOIDs form.");
-			return;
-		}
-		// Log the action of opening the MAXOIDs form with the parsed orbital elements
-		logger.Info(message: $"Opening MAXOIDs form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}");
-		// Create a new instance of the MaxoidsOfOneMinorPlanetForm
-		using MaxoidsOfOneMinorPlanetForm formMaxoids = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formMaxoids.TopMost = TopMost;
-		// Pass the parsed orbital elements to the form
-		formMaxoids.SetOrbitalElements(
-			semiMajorAxis: semiMajorAxis,
-			eccentricity: eccentricity,
-			inclinationDeg: inclinationDeg,
-			longitudeAscendingNodeDeg: longitudeAscendingNodeDeg,
-			argumentPerihelionDeg: argumentPerihelionDeg);
-		// Show the MAXOIDs form as a modal dialog
-		_ = formMaxoids.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the MOIDs and MAXOIDs form for the current planetoid.</summary>
-	/// <remarks>Parses the orbital elements from the UI labels and opens the <see cref="MoidsAndMaxoidsOfOneMinorPlanetForm"/>.</remarks>
-	private void ShowMoidsAndMaxoids()
-	{
-		// Try to parse the current orbital elements from the UI labels
-		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg, argumentPerihelionDeg: out double argumentPerihelionDeg))
-		{
-			logger.Error(message: "Failed to parse orbital elements for MOIDs and MAXOIDs form.");
-			return;
-		}
-		// Log the action of opening the MOIDs and MAXOIDs form with the parsed orbital elements
-		logger.Info(message: $"Opening MOIDs and MAXOIDs form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}");
-		// Create a new instance of the MoidsAndMaxoidsOfOneMinorPlanetForm
-		using MoidsAndMaxoidsOfOneMinorPlanetForm formMoidsAndMaxoids = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formMoidsAndMaxoids.TopMost = TopMost;
-		// Pass the parsed orbital elements to the form
-		formMoidsAndMaxoids.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, longitudeAscendingNodeDeg: longitudeAscendingNodeDeg, argumentPerihelionDeg: argumentPerihelionDeg);
-		// Show the MOIDs and MAXOIDs form as a modal dialog
-		_ = formMoidsAndMaxoids.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the MOIDs of all minor planets form. Opens the form to find MOIDs of all planetoids relative to the solar system planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
-	private void ShowMoidsOfAllMinorPlanets()
-	{
-		// Log the action of opening the MOIDs of all minor planets form with the current planetoids database
-		logger.Info(message: "Opening MOIDs of all minor planets form with the current planetoids database.");
-		// Create a new instance of the MoidsOfAllMinorPlanetsForm
-		using MoidsOfAllMinorPlanetsForm formMoidsOfAll = new(planetoids: planetoidsDatabase);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formMoidsOfAll.TopMost = TopMost;
-		// Show the MOIDs of all minor planets form as a modal dialog
-		_ = formMoidsOfAll.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the MAXOIDs of all minor planets form. Opens the form to find MAXOIDs of all planetoids relative to the solar system planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
-	private void ShowMaxoidsOfAllMinorPlanets()
-	{
-		// Log the action of opening the MAXOIDs of all minor planets form with the current planetoids database
-		logger.Info(message: "Opening MAXOIDs of all minor planets form with the current planetoids database.");
-		// Create a new instance of the MaxoidsOfAllMinorPlanetsForm
-		using MaxoidsOfAllMinorPlanetsForm formMaxoidsOfAll = new(planetoids: planetoidsDatabase);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formMaxoidsOfAll.TopMost = TopMost;
-		// Show the MAXOIDs of all minor planets form as a modal dialog
-		_ = formMaxoidsOfAll.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the histogram form. Opens the form to display histograms of orbital elements and properties of all minor planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can create histograms of various properties.</remarks>
-	private void ShowHistogram()
-	{
-		// Log the action of opening the histogram form with the current planetoids database
-		logger.Info(message: "Opening histogram form with the current planetoids database.");
-		// Create a new instance of the HistogramsForm
-		using DistributionsForm formHistogram = new(planetoids: planetoidsDatabase);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formHistogram.TopMost = TopMost;
-		// Show the histogram form as a modal dialog
-		_ = formHistogram.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the scatterplots form. Opens the form to display scatterplots of orbital elements and properties of all minor planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can create scatterplots of various properties.</remarks>
-	private void ShowScatterPlot()
-	{
-		// Log the action of opening the scatterplots form with the current planetoids database
-		logger.Info(message: "Opening scatterplots form with the current planetoids database.");
-		// Create a new instance of the ScatterplotsForm
-		using ScatterplotsForm formScatterplot = new(planetoids: planetoidsDatabase);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formScatterplot.TopMost = TopMost;
-		// Show the scatterplots form as a modal dialog
-		_ = formScatterplot.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the orbit visualization form for the current planetoid.</summary>
-	/// <remarks>Parses the semi-major axis, eccentricity, and argument of perihelion from the UI labels and opens the <see cref="Orbit2DTopViewForm"/>.</remarks>
-	private void ShowOrbit2DTopView()
-	{
-		// Use the TryParseCurrentOrbitalElements method to parse the necessary orbital elements from the UI labels.
-		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out _, longitudeAscendingNodeDeg: out _, argumentPerihelionDeg: out double argumentPerihelionDeg))
-		{
-			logger.Error(message: "Failed to parse orbital elements for Orbit2DTopView form.");
-			return;
-		}
-		// Log the action of opening the Orbit2DTopView form with the parsed orbital elements
-		logger.Info(message: $"Opening Orbit2DTopView form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, argument of perihelion={argumentPerihelionDeg}");
-		// Use the readable designation as the planetoid label in the diagram title.
-		string planetoidName = labelMpcorbReadableDesignationData.Text;
-		// Create a new instance of the Orbit2DTopViewForm and show it as a modal dialog.
-		using Orbit2DTopViewForm formOrbit2DTopView = new(planetoidName: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, argumentPerihelionDeg: argumentPerihelionDeg);
-		formOrbit2DTopView.TopMost = TopMost;
-		_ = formOrbit2DTopView.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the 2D side-view orbit diagram for the current planetoid.</summary>
-	/// <remarks>Parses the semi-major axis, eccentricity, and inclination from the UI labels and opens the <see cref="Orbit2DSideViewForm"/>.</remarks>
-	private void ShowOrbit2DSideView()
-	{
-		// Use the TryParseCurrentOrbitalElements method to parse the necessary orbital elements from the UI labels.
-		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out _, argumentPerihelionDeg: out _))
-		{
-			logger.Error(message: "Failed to parse orbital elements for Orbit2DSideView form.");
-			return;
-		}
-		// Log the action of opening the Orbit2DSideView form with the parsed orbital elements
-		logger.Info(message: $"Opening Orbit2DSideView form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}");
-		// Use the readable designation as the planetoid label in the diagram title.
-		string planetoidName = labelMpcorbReadableDesignationData.Text;
-		// Create a new instance of the Orbit2DSideViewForm and show it as a modal dialog.
-		using Orbit2DSideViewForm formOrbit2DSideView = new(planetoidName: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg);
-		formOrbit2DSideView.TopMost = TopMost;
-		_ = formOrbit2DSideView.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the 3D orbit visualization for the current planetoid.</summary>
-	/// <remarks>Parses all six Keplerian orbital elements plus the mean anomaly and the MPCORB epoch from the UI labels and opens the <see cref="Orbit3DForm"/>.</remarks>
-	private void ShowOrbit3DView()
-	{
-		// Use the TryParseCurrentOrbitalElements method to parse the necessary orbital elements from the UI labels.
-		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg, argumentPerihelionDeg: out double argumentPerihelionDeg))
-		{
-			logger.Error(message: "Failed to parse orbital elements for Orbit3DForm.");
-			return;
-		}
-		// Parse the mean anomaly at the epoch from the corresponding label on the form
-		IFormatProvider provider = CultureInfo.InvariantCulture;
-		// If parsing fails, log the error and show an error message to the user, then return early to avoid opening the form with invalid data
-		if (!double.TryParse(s: labelMpcorbMeanAnomalyAtTheEpochData.Text, style: NumberStyles.Any, provider: provider, result: out double meanAnomalyDeg))
-		{
-			logger.Error(message: $"Failed to parse mean anomaly: '{labelMpcorbMeanAnomalyAtTheEpochData.Text}'");
-			ShowErrorMessage(message: $"Could not parse mean anomaly value: '{labelMpcorbMeanAnomalyAtTheEpochData.Text}'");
-			return;
-		}
-		// Use the readable designation as the planetoid label in the diagram title.
-		string planetoidName = labelMpcorbReadableDesignationData.Text;
-		// Parse the epoch from the corresponding label on the form
-		string epochMpcorb = labelMpcorbEpochData.Text;
-		// Log the action of opening the Orbit3DForm with the parsed orbital elements
-		logger.Info(message: $"Opening Orbit3DForm with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}, mean anomaly={meanAnomalyDeg}, epoch={epochMpcorb}");
-		// Create a new instance of the Orbit3DForm and show it as a modal dialog.
-		using Orbit3DForm formOrbit3D = new(planetoidName: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, longitudeAscendingNodeDeg: longitudeAscendingNodeDeg, argumentPerihelionDeg: argumentPerihelionDeg, meanAnomalyDeg: meanAnomalyDeg, epochMpcorb: epochMpcorb);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formOrbit3D.TopMost = TopMost;
-		// Show the 3D orbit visualization form as a modal dialog
-		_ = formOrbit3D.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the ephemerides form for the current planetoid.</summary>
-	/// <remarks>Passes the raw MPCORB record of the current planetoid to the <see cref="EphemeridesForm"/>.</remarks>
-	private void ShowEphemerides()
-	{
-		// Create a new instance of the EphemerisForm
-		using EphemeridesForm formEphemeris = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formEphemeris.TopMost = TopMost;
-		// Pass the raw MPCORB record of the current planetoid to the form
-		string? rawRecord = currentMpcorbPosition >= 0 && currentMpcorbPosition < planetoidsDatabase.Count ? planetoidsDatabase[index: currentMpcorbPosition]?.ToString() : null;
-		formEphemeris.SetPlanetoidRecord(rawRecord: rawRecord);
-		// Show the ephemerides form as a modal dialog
-		_ = formEphemeris.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the Tisserand parameters form for the current planetoid.</summary>
-	/// <remarks>Parses the semi-major axis, eccentricity, and inclination from the UI labels and opens the <see cref="TisserandParameterOfOneMinorPlanetForm"/>.</remarks>
-	private void ShowTisserandParameters()
-	{
-		// Create a culture-specific format provider for parsing the orbital elements
-		IFormatProvider provider = CultureInfo.CreateSpecificCulture(name: "en");
-		// Parse the semi-major axis from the corresponding label on the form
-		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis))
-		{
-			// If parsing fails, log the error and show an error message to the user
-			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
-			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
-			return;
-		}
-		// Parse the eccentricity from the corresponding label on the form
-		if (!double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out double eccentricity))
-		{
-			// If parsing fails, log the error and show an error message to the user
-			logger.Error(message: $"Failed to parse eccentricity: '{labelMpcorbOrbitalEccentricityData.Text}'");
-			ShowErrorMessage(message: $"Could not parse eccentricity value: '{labelMpcorbOrbitalEccentricityData.Text}'");
-			return;
-		}
-		// Parse the inclination to the ecliptic from the corresponding label on the form
-		if (!double.TryParse(s: labelMpcorbInclinationToTheEclipticData.Text, style: NumberStyles.Any, provider: provider, result: out double inclinationDeg))
-		{
-			// If parsing fails, log the error and show an error message to the user
-			logger.Error(message: $"Failed to parse inclination: '{labelMpcorbInclinationToTheEclipticData.Text}'");
-			ShowErrorMessage(message: $"Could not parse inclination value: '{labelMpcorbInclinationToTheEclipticData.Text}'");
-			return;
-		}
-		// Create a new instance of the TisserandParameterOfOneMinorPlanetForm
-		using TisserandParameterOfOneMinorPlanetForm formTisserand = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formTisserand.TopMost = TopMost;
-		// Pass the parsed orbital elements to the form
-		formTisserand.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg);
-		// Log the action of opening the TisserandParameterOfOneMinorPlanetForm with the parsed orbital elements
-		logger.Info(message: $"Opening TisserandParameterOfOneMinorPlanetForm with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}");
-		// Show the Tisserand parameters form as a modal dialog
-		_ = formTisserand.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the Tisserand parameters of all minor planets form. Opens the form to compute the Tisserand parameters for all planetoids relative to the solar system planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
-	private void ShowTisserandParametersOfAllMinorPlanets()
-	{
-		// Create a new instance of the TisserandParameterOfAllMinorPlanetsForm
-		using TisserandParameterOfAllMinorPlanetsForm formTisserandOfAll = new(planetoids: planetoidsDatabase);
-		formTisserandOfAll.TopMost = TopMost;
-		_ = formTisserandOfAll.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the encounter velocities form for the current planetoid.</summary>
-	/// <remarks>Parses the semi-major axis, eccentricity, and inclination from the UI labels and opens the <see cref="EncounterVelocityOfOneMinorPlanetForm"/>.</remarks>
-	private void ShowEncounterVelocities()
-	{
-		// Create a culture-specific format provider for parsing the orbital elements
-		IFormatProvider provider = CultureInfo.CreateSpecificCulture(name: "en");
-		// Parse the semi-major axis from the corresponding label on the form
-		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis))
-		{
-			// If parsing fails, log the error and show an error message to the user
-			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
-			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
-			return;
-		}
-		// Parse the eccentricity from the corresponding label on the form
-		if (!double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out double eccentricity))
-		{
-			// If parsing fails, log the error and show an error message to the user
-			logger.Error(message: $"Failed to parse eccentricity: '{labelMpcorbOrbitalEccentricityData.Text}'");
-			ShowErrorMessage(message: $"Could not parse eccentricity value: '{labelMpcorbOrbitalEccentricityData.Text}'");
-			return;
-		}
-		// Parse the inclination to the ecliptic from the corresponding label on the form
-		if (!double.TryParse(s: labelMpcorbInclinationToTheEclipticData.Text, style: NumberStyles.Any, provider: provider, result: out double inclinationDeg))
-		{
-			// If parsing fails, log the error and show an error message to the user
-			logger.Error(message: $"Failed to parse inclination: '{labelMpcorbInclinationToTheEclipticData.Text}'");
-			ShowErrorMessage(message: $"Could not parse inclination value: '{labelMpcorbInclinationToTheEclipticData.Text}'");
-			return;
-		}
-		// Create a new instance of the EncounterVelocityOfOneMinorPlanetForm
-		using EncounterVelocityOfOneMinorPlanetForm formEncounterVelocity = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formEncounterVelocity.TopMost = TopMost;
-		// Pass the parsed orbital elements to the form
-		formEncounterVelocity.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg);
-		// Log the action of opening the EncounterVelocityOfOneMinorPlanetForm with the parsed orbital elements
-		logger.Info(message: $"Opening EncounterVelocityOfOneMinorPlanetForm with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}");
-		// Show the Tisserand parameters form as a modal dialog
-		_ = formEncounterVelocity.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the encounter velocities of all minor planets form. Opens the form to compute the encounter velocities for all planetoids relative to the solar system planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
-	private void ShowEncounterVelocitiesOfAllMinorPlanets()
-	{
-		// Create a new instance of the TisserandParameterOfAllMinorPlanetsForm
-		using EncounterVelocityOfAllMinorPlanetsForm formEncounterVelocityOfAll = new(planetoids: planetoidsDatabase);
-		formEncounterVelocityOfAll.TopMost = TopMost;
-		_ = formEncounterVelocityOfAll.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the bulk observations data downloader form. Opens the form to download observation data files for a range of minor planets from the MPC website and save them to disk.</summary>
-	/// <remarks>Passes the full planetoids database to the form and pre-populates the minimum (1) and maximum (database record count) spinners.</remarks>
-	private void ShowBulkObservationDataDownloader()
-	{
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		{
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-			return;
-		}
-		using BulkObservationsDataDownloaderForm formBulkDownloader = new(planetoids: planetoidsDatabase);
-		formBulkDownloader.TopMost = TopMost;
-		formBulkDownloader.SetMinimum(minimum: 1);
-		formBulkDownloader.SetMaximum(maximum: planetoidsDatabase.Count);
-		// Log the action of opening the BulkObservationsDataDownloaderForm with the current planetoids database
-		logger.Info(message: "Opening BulkObservationsDataDownloaderForm with the current planetoids database.");
-		_ = formBulkDownloader.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the MOIDs relative to minor planets form. Opens the form to calculate the MOID between two user-selected minor planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can populate the combo boxes with all available planetoid designations.</remarks>
-	private void ShowMoidsRelativeToMinorPlanets()
-	{
-		// Create a new instance of the MoidsRelativeToMinorPlanetsForm
-		using MoidsRelativeToMinorPlanetsForm formMoidsRelative = new(planetoids: planetoidsDatabase);
-		formMoidsRelative.TopMost = TopMost;
-		// Log the action of opening the MoidsRelativeToMinorPlanetsForm with the current planetoids database
-		logger.Info(message: "Opening MoidsRelativeToMinorPlanetsForm with the current planetoids database.");
-		_ = formMoidsRelative.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the MAXOIDs relative to minor planets form. Opens the form to calculate the MAXOID between two user-selected minor planets.</summary>
-	/// <remarks>Passes the full planetoids database to the form so it can populate the combo boxes with all available planetoid designations.</remarks>
-	private void ShowMaxoidsRelativeToMinorPlanets()
-	{
-		// Create a new instance of the MaxoidsRelativeToMinorPlanetsForm
-		using MaxoidsRelativeToMinorPlanetsForm formMaxoidsRelative = new(planetoids: planetoidsDatabase);
-		formMaxoidsRelative.TopMost = TopMost;
-		// Log the action of opening the MaxoidsRelativeToMinorPlanetsForm with the current planetoids database
-		logger.Info(message: "Opening MaxoidsRelativeToMinorPlanetsForm with the current planetoids database.");
-		_ = formMaxoidsRelative.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the application information form.</summary>
-	/// <remarks>This method is used to show the application information form.</remarks>
-	private void ShowAppInfo()
-	{
-		// Create a new instance of the AppInfoForm
-		using AppInfoForm formAppInfo = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formAppInfo.TopMost = TopMost;
-		// Log the action of opening the AppInfoForm
-		logger.Info(message: "Opening AppInfoForm.");
-		// Show the application information form as a modal dialog
-		_ = formAppInfo.ShowDialog(owner: this);
-	}
-
-	/// <summary>Displays the archive form as a modal dialog, ensuring it remains on top of other windows.</summary>
-	/// <remarks>This method creates an instance of the ArchiveMpcorbForm and sets its TopMost property to true, which keeps the form above other application windows. The form is shown modally, meaning the user must interact with it before returning to the main application.</remarks>
-	private void ShowArchive()
-	{
-		// Create a new instance of the ArchiveMpcorbForm
-		using ArchiveMpcorbForm formArchive = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formArchive.TopMost = TopMost;
-		// Log the action of opening the ArchiveMpcorbForm
-		logger.Info(message: "Opening ArchiveMpcorbForm.");
-		// Show the archive form as a modal dialog
-		_ = formArchive.ShowDialog(owner: this);
-	}
-
-	/// <summary>Displays the acknowledgements form as a modal dialog, ensuring it remains on top of other windows.</summary>
-	/// <remarks>This method creates an instance of the AcknowledgementsForm and sets its TopMost property to true, which keeps the form above other application windows. The form is shown modally, meaning the user must interact with it before returning to the main application.</remarks>
-	private void ShowAcknowledgements()
-	{
-		// Create a new instance of the AcknowledgementsForm
-		using AcknowledgementsForm formAcknowledgements = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formAcknowledgements.TopMost = TopMost;
-		// Log the action of opening the AcknowledgementsForm
-		logger.Info(message: "Opening AcknowledgementsForm.");
-		// Show the AcknowledgementsForm form as a modal dialog
-		_ = formAcknowledgements.ShowDialog(owner: this);
-	}
-
-	/// <summary>Displays the archive comparison form as a modal dialog, allowing users to view differences between database archives.</summary>
-	/// <remarks>The form is set to remain on top of other windows while it is open, ensuring that users can easily interact with it without losing focus.</remarks>
-	private void ShowCompareArchives()
-	{
-		// Create a new instance of the DatabaseDifferencesForm
-		using DatabaseDifferencesForm formDataDifferences = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formDataDifferences.TopMost = TopMost;
-		// Log the action of opening the DatabaseDifferencesForm
-		logger.Info(message: "Opening DatabaseDifferencesForm.");
-		// Show the archive form as a modal dialog
-		_ = formDataDifferences.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the license form.</summary>
-	/// <remarks>This method is used to show the license form.</remarks>
-	private void ShowLicense()
-	{
-		// Create a new instance of the LicenseForm
-		using LicenseForm formLicense = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formLicense.TopMost = TopMost;
-		// Log the action of opening the LicenseForm
-		logger.Info(message: "Opening LicenseForm.");
-		// Show the license form as a modal dialog
-		_ = formLicense.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the records form that scans all orbital elements for maximum or minimum record values.</summary>
-	/// <remarks>This method creates the <see cref="RecordsForm"/>, passes a copy of the current planetoid database, and displays the form as a modal dialog.</remarks>
-	private void ShowRecords()
-	{
-		// Create a new instance of the RecordsForm
-		using RecordsForm formRecords = new();
-		// Pass a copy of the current database to the form
-		formRecords.FillArray(arrTemp: planetoidsDatabase);
-		// Set the TopMost property to keep the form on top of other windows
-		formRecords.TopMost = TopMost;
-		// Log the action of opening the RecordsForm
-		logger.Info(message: "Opening RecordsForm with the current planetoids database.");
-		// Show the records form as a modal dialog
-		_ = formRecords.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the top ten records form for the specified orbital element.</summary>
-	/// <param name="selectedElement">The orbital element to preselect in the form, or <see langword="null"/> to keep the default selection.</param>
-	/// <remarks>This method creates the <see cref="RecordsTop10Form"/>, passes a copy of the current planetoid database, and displays the form as a modal dialog.</remarks>
-	private void ShowRecordsTop10(string? selectedElement = null)
-	{
-		// Create a new instance of the RecordsTop10Form
-		using RecordsTop10Form formRecordsTop10 = new(arrTemp: planetoidsDatabase, selectedElement: selectedElement);
-		// Set the TopMost property to keep the form on top of other windows
-		formRecordsTop10.TopMost = TopMost;
-		// Log the action of opening the RecordsTop10Form
-		logger.Info(message: $"Opening RecordsTop10Form with the current planetoids database and selected element: {selectedElement}");
-		// Show the records form as a modal dialog
-		_ = formRecordsTop10.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the MPCORB.DAT data check form.</summary>
-	/// <remarks>This method is used to check the MPCORB.DAT data for updates.</remarks>
-	private void ShowMpcorbDatUpdateCheck()
-	{
-		// Check if the network is available before proceeding with the download
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		//if (!await HasInternetAsync(client: httpClient, url: uriMpcorb.OriginalString))
-		{
-			// Display an error message if the network is not available
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-		}
-		else
-		{
-			// Create and show the MPCORB data check form
-			using CheckDatabaseForm formCheckMpcorbDat = new(url: Settings.Default.systemMpcorbDatUrl, localFilePath: Settings.Default.systemFilenameMpcorbDat, databaseName: "MPCORB.DAT");
-			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-			formCheckMpcorbDat.TopMost = TopMost;
-			// Log the action of opening the CheckDatabaseForm for MPCORB.DAT
-			logger.Info(message: "Opening CheckDatabaseForm for MPCORB.DAT.");
-			// Show the MPCORB data check form as a modal dialog
-			_ = formCheckMpcorbDat.ShowDialog(owner: this);
-		}
-	}
-
-	/// <summary>Shows the MPCORB.JSON data check form.</summary>
-	/// <remarks>This method is used to check the MPCORB.JSON data for updates.</remarks>
-	private void ShowMpcorbJsonUpdateCheck()
-	{
-		// Check if the network is available before proceeding with the download
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		//if (!await HasInternetAsync(client: httpClient, url: uriMpcorb.OriginalString))
-		{
-			// Display an error message if the network is not available
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-		}
-		else
-		{
-			// Create and show the MPCORB.JSON data check form
-			using CheckDatabaseForm formCheckMpcorbJson = new(url: Settings.Default.systemMpcorbJsonGzUrl, localFilePath: Settings.Default.systemFilenameMpcorbJson, databaseName: "MPCORB.JSON");
-			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-			formCheckMpcorbJson.TopMost = TopMost;
-			// Log the action of opening the CheckDatabaseForm for MPCORB.JSON
-			logger.Info(message: "Opening CheckDatabaseForm for MPCORB.JSON.");
-			// Show the MPCORB.JSON data check form as a modal dialog
-			_ = formCheckMpcorbJson.ShowDialog(owner: this);
-		}
-	}
-
-	/// <summary>Shows the ASTORB data check form.</summary>
-	/// <remarks>This method is used to check the ASTORB data for updates.</remarks>
-	private void ShowAstorbDatUpdateCheck()
-	{
-		// Check if the network is available before proceeding with the download
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		{
-			// Display an error message if the network is not available
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-		}
-		else
-		{
-			// Create and show the ASTORB data check form
-			using CheckDatabaseForm formCheckAstorbDat = new(url: Settings.Default.systemAstorbDatUrl, localFilePath: Settings.Default.systemFilenameAstorbDat, databaseName: "ASTORB.DAT");
-			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-			formCheckAstorbDat.TopMost = TopMost;
-			// Log the action of opening the CheckDatabaseForm for ASTORB.DAT
-			logger.Info(message: "Opening CheckDatabaseForm for ASTORB.DAT.");
-			// Show the ASTORB data check form as a modal dialog
-			_ = formCheckAstorbDat.ShowDialog(owner: this);
-		}
-	}
-
-	/// <summary>Shows the ALLNUM.CAT data check form.</summary>
-	/// <remarks>This method is used to check the ALLNUM.CAT data for updates.</remarks>
-	private void ShowAllnumCatUpdateCheck()
-	{
-		// Check if the network is available before proceeding with the download
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		{
-			// Display an error message if the network is not available
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-		}
-		else
-		{
-			// Create and show the ALLNUM.CAT data check form
-			using CheckDatabaseForm formCheckAllnumCat = new(url: Settings.Default.systemAllnumCatUrl, localFilePath: Settings.Default.systemFilenameAllnumCat, databaseName: "allnum.cat");
-			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-			formCheckAllnumCat.TopMost = TopMost;
-			// Log the action of opening the CheckDatabaseForm for ALLNUM.CAT
-			logger.Info(message: "Opening CheckDatabaseForm for ALLNUM.CAT.");
-			// Show the ALLNUM.CAT data check form as a modal dialog
-			_ = formCheckAllnumCat.ShowDialog(owner: this);
-		}
-	}
-
-	/// <summary>Shows the UFITOBS.CAT data check form.</summary>
-	/// <remarks>This method is used to check the UFITOBS.CAT data for updates.</remarks>
-	private void ShowUfitobsCatUpdateCheck()
-	{
-		// Check if the network is available before proceeding with the download
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		{
-			// Display an error message if the network is not available
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-		}
-		else
-		{
-			// Create and show the UFITOBS.CAT data check form
-			using CheckDatabaseForm formCheckUfitobsCat = new(url: Settings.Default.systemUfitobsCatUrl, localFilePath: Settings.Default.systemFilenameUfitobsCat, databaseName: "ufitobs.cat");
-			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-			formCheckUfitobsCat.TopMost = TopMost;
-			// Log the action of opening the CheckDatabaseForm for UFITOBS.CAT
-			logger.Info(message: "Opening CheckDatabaseForm for UFITOBS.CAT.");
-			// Show the UFITOBS.CAT data check form as a modal dialog
-			_ = formCheckUfitobsCat.ShowDialog(owner: this);
-		}
-	}
-
-	/// <summary>Shows the SINGOPP.CAT data check form.</summary>
-	/// <remarks>This method is used to check the SINGOPP.CAT data for updates.</remarks>
-	private void ShowSingoppCatUpdateCheck()
-	{
-		// Check if the network is available before proceeding with the download
-		if (!NetworkInterface.GetIsNetworkAvailable())
-		{
-			// Display an error message if the network is not available
-			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
-		}
-		else
-		{
-			// Create and show the SINGOPP.CAT data check form
-			using CheckDatabaseForm formCheckSingoppCat = new(url: Settings.Default.systemSingoppCatUrl, localFilePath: Settings.Default.systemFilenameSingoppCat, databaseName: "singopp.cat");
-			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-			formCheckSingoppCat.TopMost = TopMost;
-			// Log the action of opening the CheckDatabaseForm for SINGOPP.CAT
-			logger.Info(message: "Opening CheckDatabaseForm for SINGOPP.CAT.");
-			// Show the SINGOPP.CAT data check form as a modal dialog
-			_ = formCheckSingoppCat.ShowDialog(owner: this);
-		}
-	}
-
-	/// <summary>Shows the database information form.</summary>
-	/// <remarks>This method is used to show the database information form.</remarks>
-	private void ShowDatabaseInformation()
-	{
-		// Create a new instance of the DatabaseInformationForm
-		using DatabaseInformationForm formDatabaseInformation = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formDatabaseInformation.TopMost = TopMost;
-		// Log the action of opening the DatabaseInformationForm
-		logger.Info(message: "Opening DatabaseInformationForm.");
-		// Fill the form with the planetoids database
-		_ = formDatabaseInformation.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the search form.</summary>
-	///	<remarks>This method is used to show the search form.</remarks>
-	private void ShowSearch()
-	{
-		// Create a new instance of the SearchForm
-		using SearchForm formSearch = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formSearch.TopMost = TopMost;
-		// Log the action of opening the SearchForm
-		logger.Info(message: "Opening SearchForm.");
-		// Show the search form as a modal dialog
-		_ = formSearch.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the filter form.</summary>
-	/// <remarks>This method passes a copy of the current planetoids database to the filter form. When the user confirms the filter settings, the filtered result replaces the current database and the view is refreshed to the first record.</remarks>
-	private void ShowFilter()
-	{
-		// Create a new instance of the FilterForm
-		using FilterForm formFilter = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formFilter.TopMost = TopMost;
-		// Pass a copy of the current database to the filter form
-		formFilter.FillArray(arrTemp: planetoidsDatabase);
-		// Log the action of opening the FilterForm with the current planetoids database
-		logger.Info(message: "Opening FilterForm with the current planetoids database.");
-		// Show the filter form as a modal dialog
-		if (formFilter.ShowDialog(owner: this) == DialogResult.OK && formFilter.FilteredDatabase is { } filtered)
-		{
-			// Replace the current database with the filtered result
-			planetoidsDatabase.Clear();
-			planetoidsDatabase.AddRange(collection: filtered);
-			// Navigate to the first record of the filtered database
-			currentMpcorbPosition = 0;
-			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
-			currentAstorbPosition = currentMpcorbPosition;
-			GotoCurrentAstorbPosition(position: currentAstorbPosition);
-			currentMpcorbJsonPosition = currentMpcorbPosition;
-			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-			currentAllnumCatPosition = currentMpcorbPosition;
-			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-			logger.Info(message: $"Filter applied: database now contains {planetoidsDatabase.Count} records.");
-		}
-	}
-
-	/// <summary>Shows the settings form.</summary>
-	/// <remarks>This method is used to show the settings form.</remarks>
-	private void ShowSettings()
-	{
-		// Create a new instance of the SettingsForm
-		using SettingsForm formSettings = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formSettings.TopMost = TopMost;
-		// Log the action of opening the SettingsForm
-		logger.Info(message: "Opening SettingsForm.");
-		// Fill the form with the planetoids database
-		_ = formSettings.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the settings export form.</summary>
-	/// <remarks>Opens a modal dialog that lets the user export all program settings to CSV, INI, XML, JSON, or YAML.</remarks>
-	private void ShowSettingsExport()
-	{
-		// Create a new instance of the SettingsExportForm
-		using SettingsExportForm formSettingsExport = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formSettingsExport.TopMost = TopMost;
-		// Log the action of opening the SettingsExportForm
-		logger.Info(message: "Opening SettingsExportForm.");
-		_ = formSettingsExport.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the settings import form.</summary>
-	/// <remarks>Opens a modal dialog that lets the user import all user-scoped program settings from CSV, INI, XML, JSON, or YAML.</remarks>
-	private void ShowSettingsImport()
-	{
-		// Create a new instance of the SettingsImportForm
-		using SettingsImportForm formSettingsImport = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formSettingsImport.TopMost = TopMost;
-		// Log the action of opening the SettingsImportForm
-		logger.Info(message: "Opening SettingsImportForm.");
-		_ = formSettingsImport.ShowDialog(owner: this);
-	}
-
-	/// <summary>Lists readable designations.</summary>
-	/// <remarks>This method is used to show the list of readable designations.</remarks>
-	private void ListReadableDesignations()
-	{
-		// Create a new instance of the ListReadableDesignationsForm
-		using ListReadableDesignationsForm formListReadableDesignations = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formListReadableDesignations.TopMost = TopMost;
-		// Fill the form with the planetoids database
-		formListReadableDesignations.SetDatabaseReference(database: planetoidsDatabase);
-		// Set the maximum index for the form
-		//formListReadableDesignations.SetMaxIndex(maxIndex: planetoidsDatabase.Count);
-		// Log the action of opening the ListReadableDesignationsForm
-		logger.Info(message: "Opening ListReadableDesignationsForm.");
-		// Show the list readable designations form as a modal dialog
-		_ = formListReadableDesignations.ShowDialog(owner: this);
-		// Check if the dialog result is OK and the selected index is greater than 0
-		if (formListReadableDesignations.DialogResult == DialogResult.OK && formListReadableDesignations.SelectedIndex > 0)
-		{
-			// Navigate to the current position in the database
-			GotoCurrentMpcorbPosition(position: formListReadableDesignations.SelectedIndex);
-			currentAstorbPosition = currentMpcorbPosition;
-			GotoCurrentAstorbPosition(position: currentAstorbPosition);
-			currentMpcorbJsonPosition = currentMpcorbPosition;
-			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
-			currentAllnumCatPosition = currentMpcorbPosition;
-			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
-		}
-	}
-
-	/// <summary>Generates a complete list of orbital and derived elements safely.</summary>
-	/// <remarks>This method parses the orbital elements from the UI labels, calculates derived elements, and returns a list of strings representing all relevant data.</remarks>
-	private List<string> GenerateFullOrbitalElementsList()
-	{
-		// Create a list to hold the orbital and derived elements
-		List<string> elements = [];
-		// Use the invariant culture for consistent parsing of numeric values
-		IFormatProvider provider = CultureInfo.InvariantCulture;
-		// Parse the necessary orbital elements from the UI labels, using TryParse to handle potential parsing errors gracefully
-		_ = double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis);
-		_ = double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out double numericalEccentricity);
-		_ = double.TryParse(s: labelMpcorbMeanAnomalyAtTheEpochData.Text, style: NumberStyles.Any, provider: provider, result: out double meanAnomaly);
-		_ = double.TryParse(s: labelMpcorbLongitudeOfTheAscendingNodeData.Text, style: NumberStyles.Any, provider: provider, result: out double longitudeAscendingNode);
-		_ = double.TryParse(s: labelMpcorbArgumentOfThePerihelionData.Text, style: NumberStyles.Any, provider: provider, result: out double argumentAphelion);
-		// Add the original orbital elements to the list
-		elements.Add(item: labelMpcorbIndexData.Text);
-		elements.Add(item: labelMpcorbReadableDesignationData.Text);
-		elements.Add(item: labelMpcorbEpochData.Text);
-		elements.Add(item: labelMpcorbMeanAnomalyAtTheEpochData.Text);
-		elements.Add(item: labelMpcorbArgumentOfThePerihelionData.Text);
-		elements.Add(item: labelMpcorbLongitudeOfTheAscendingNodeData.Text);
-		elements.Add(item: labelMpcorbInclinationToTheEclipticData.Text);
-		elements.Add(item: labelMpcorbOrbitalEccentricityData.Text);
-		elements.Add(item: labelMpcorbMeanDailyMotionData.Text);
-		elements.Add(item: labelMpcorbSemiMajorAxisData.Text);
-		elements.Add(item: labelMpcorbAbsoluteMagnitudeData.Text);
-		elements.Add(item: labelMpcorbSlopeParameterData.Text);
-		elements.Add(item: labelMpcorbReferenceData.Text);
-		elements.Add(item: labelMpcorbNumberOfOppositionsData.Text);
-		elements.Add(item: labelMpcorbNumberOfObservationsData.Text);
-		elements.Add(item: labelMpcorbObservationSpanData.Text);
-		elements.Add(item: labelMpcorbRmsResidualData.Text);
-		elements.Add(item: labelMpcorbComputerNameData.Text);
-		elements.Add(item: labelMpcorbFlagsData.Text);
-		elements.Add(item: labelMpcorbDateLastObservationData.Text);
-		elements.Add(item: DerivedElements.CalculateLinearEccentricity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateSemiMinorAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateMajorAxis(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateMinorAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateEccentricAnomaly(meanAnomaly: meanAnomaly, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateTrueAnomaly(meanAnomaly: meanAnomaly, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculatePerihelionDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateAphelionDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateLongitudeDescendingNode(longitudeAscendingNode: longitudeAscendingNode).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateArgumentOfAphelion(argumentPerihelion: argumentAphelion).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateFocusDirectrixDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateSemiLatusRectum(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateLatusRectum(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateSiderealOrbitalPeriod(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateOrbitalArea(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateOrbitalPerimeter(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateSemiMeanAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		elements.Add(item: DerivedElements.CalculateMeanAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
-		// Return the complete list of orbital and derived elements
-		return elements;
-	}
-
-	/// <summary>Exports the data sheet.</summary>
-	///	<remarks>This method is used to export the data sheet.</remarks>
-	private void ExportDataSheet()
-	{
-		// Create a new instance of the ExportDataSheetForm
-		using ExportDataSheetForm formExportDataSheet = new() { TopMost = this.TopMost };
-		// Fill the form with the complete list of orbital and derived elements
-		formExportDataSheet.SetDatabase(list: GenerateFullOrbitalElementsList());
-		// Log the action of opening the ExportDataSheetForm with the current planetoids database
-		logger.Info(message: "Opening ExportDataSheetForm with the current planetoids database.");
-		// Show the export data sheet form as a modal dialog
-		_ = formExportDataSheet.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the print data sheet form.</summary>
-	/// <remarks>This method is used to show the print data sheet form.</remarks>
-	private void PrintDataSheet()
-	{
-		// Create a new instance of the PrintDataSheetForm
-		using PrintDataSheetForm formPrintDataSheet = new() { TopMost = TopMost };
-		// Fill the form with the complete list of orbital and derived elements
-		formPrintDataSheet.SetDatabase(db: GenerateFullOrbitalElementsList());
-		// Log the action of opening the PrintDataSheetForm with the current planetoids database
-		logger.Info(message: "Opening PrintDataSheetForm with the current planetoids database.");
-		// Show the print data sheet form as a modal dialog
-		_ = formPrintDataSheet.ShowDialog(owner: this);
-	}
-
-	/// <summary>Shows the derived orbit elements form.</summary>
-	/// <remarks>This method is used to show the derived orbit elements form.</remarks>
-	private void ShowDerivedData()
-	{
-		using DerivedDataForm formDerivedData = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formDerivedData.TopMost = TopMost;
-		// Create a deep copy of all ListViewItems and pass them to the dialog
-		List<ListViewItem> copiedItems = [.. listViewDerivedData.Items.Cast<ListViewItem>().Select(selector: static item => (ListViewItem)item.Clone())];
-		formDerivedData.SetDerivedData(items: copiedItems);
-		// Log the action of opening the DerivedDataForm with the current planetoids database
-		logger.Info(message: "Opening DerivedDataForm with the current planetoids database.");
-		// Show the derived orbit elements form as a modal dialog
-		_ = formDerivedData.ShowDialog(owner: this);
-	}
-
-	/// <summary>Checks if the form should stay on top of other windows.</summary>
-	/// <remarks>This method is used to check if the form should stay on top of other windows.</remarks>
-	private void CheckStayOnTop()
-	{
-		// Set the form's TopMost property based on the checked state of the corresponding menu item
-		TopMost = menuItemOptionStayOnTop.Checked;
-	}
-
-	/// <summary>Displays the form's <see cref="openFileDialog"/> to allow the user to choose a local MPCORB.DAT file and restarts the application to load the selected file if confirmed.</summary>
-	/// <remarks>Uses the pre-configured <see cref="openFileDialog"/> component. If the user selects a valid, non-empty file, the application prompts for confirmation and restarts with the selected file as a command-line argument. If the file is invalid or empty, an error message is shown and the operation is aborted. This method is intended for scenarios where the user needs to manually specify a new MPCORB.DAT data source.</remarks>
-	private void OpenLocalMpcorbDat()
-	{
-		// Show the dialog and check if the user selected a file
-		if (openFileDialog.ShowDialog(owner: this) != DialogResult.OK)
-		{
-			logger.Warn(message: "User canceled the file selection dialog for local MPCORB.DAT.");
-			return;
-		}
-		// Get the selected file path
-		string selectedFilePath = openFileDialog.FileName;
-		// Validate the selected file
-		if (string.IsNullOrWhiteSpace(value: selectedFilePath) || !File.Exists(path: selectedFilePath))
-		{
-			logger.Error(message: $"Selected file does not exist: {selectedFilePath}");
-			ShowErrorMessage(message: "The selected file does not exist.");
-			return;
-		}
-		// Check if the file has content
-		FileInfo fileInfo = new(fileName: selectedFilePath);
-		if (fileInfo.Length == 0)
-		{
-			logger.Error(message: $"Selected file is empty: {selectedFilePath}");
-			ShowErrorMessage(message: "The selected file is empty.");
-			return;
-		}
-		// If the file is valid, prompt the user to confirm restarting the application to load the new file
-		try
-		{
-			logger.Info(message: $"User selected local MPCORB.DAT file: {selectedFilePath}");
-			// Ask the user if they want to restart the application
-			DialogResult result = _ = KryptonMessageBox.Show(
-				owner: this,
-				text: $"The application will restart to load the selected file:\n\n{selectedFilePath}\n\nDo you want to continue?",
-				caption: I18nStrings.InformationCaption,
-				buttons: KryptonMessageBoxButtons.YesNo,
-				icon: KryptonMessageBoxIcon.Question,
-				defaultButton: KryptonMessageBoxDefaultButton.Button1);
-			// If the user confirms, restart the application with the new file path as a command line argument
-			if (result == DialogResult.Yes)
-			{
-				logger.Info(message: "Restarting application to load new MPCORB.DAT file");
-				// Restart the application with the new file path as command line argument
-				ProcessStartInfo startInfo = new()
-				{
-					FileName = Application.ExecutablePath,
-					Arguments = $"\"{selectedFilePath}\"",
-					UseShellExecute = true
-				};
-				_ = Process.Start(startInfo: startInfo);
-				// Close the current application instance
-				Application.Exit();
-			}
-		}
-		// Handle any exceptions that may occur during the file selection and application restart process
-		catch (Exception ex)
-		{
-			logger.Error(exception: ex, message: $"Error while opening local MPCORB.DAT file: {ex.Message}");
-			ShowErrorMessage(message: $"Error while opening the file:\n\n{ex.Message}");
-		}
-	}
-
-	/// <summary>Enables experimental features in the application and updates the user settings accordingly. If the 'silent' parameter is set to false, a message box will be displayed to inform the user about the enabled experimental features.</summary>
-	/// <param name="silent">If set to true, no message box will be displayed.</param>
-	/// <remarks>This method updates the user settings and logs the changes. It also enables the corresponding UI elements for the experimental features.</remarks>
-	private void EnableExperimentalFeatures(bool silent = false)
-	{
-		// Enable experimental features in the application
-		menuItemDistributions.Enabled = true;
-		menuItemScatterPlots.Enabled = true;
-		menuItemAEIDiagram3D.Enabled = true;
-		menuItemOrbitVisualization.Enabled = true;
-		buttonDistributions.Enabled = true;
-		buttonScatterPlots.Enabled = true;
-		dropDownButtonOrbit.Enabled = true;
-		menuItemLoadAdditionalDatabasesOnStartup.Enabled = true;
-		// Persist and log only when the setting actually changes
-		if (!Settings.Default.userEnableExperimentalFeatures)
-		{
-			Settings.Default.userEnableExperimentalFeatures = true;
-			Settings.Default.Save();
-			logger.Info(message: "Experimental features enabled.");
-		}
-		// Show a message box to inform the user about the enabled experimental features
-		if (!silent)
-		{
-			_ = KryptonMessageBox.Show(
-				owner: this,
-				text: "Experimental features have been enabled. Please note that these features are in development and may not be fully stable.",
-				caption: I18nStrings.InformationCaption,
-				buttons: KryptonMessageBoxButtons.OK,
-				icon: KryptonMessageBoxIcon.Warning,
-				defaultButton: KryptonMessageBoxDefaultButton.Button1);
-		}
-	}
-
-	/// <summary>Disables experimental features in the application and updates the user settings accordingly. If the 'silent' parameter is set to false, a message box will be displayed to inform the user about the disabled experimental features.</summary>
-	/// <param name="silent">If set to true, no message box will be displayed.</param>
-	/// <remarks>This method updates the user settings and logs the changes. It also disables the corresponding UI elements for the experimental features.</remarks>
-	private void DisableExperimentalFeatures(bool silent = false)
-	{
-		// Disable experimental features in the application
-		menuItemDistributions.Enabled = false;
-		menuItemScatterPlots.Enabled = false;
-		menuItemAEIDiagram3D.Enabled = false;
-		menuItemOrbitVisualization.Enabled = false;
-		buttonDistributions.Enabled = false;
-		buttonScatterPlots.Enabled = false;
-		dropDownButtonOrbit.Enabled = false;
-		menuItemLoadAdditionalDatabasesOnStartup.Enabled = false;
-		// Persist and log only when the setting actually changes
-		if (Settings.Default.userEnableExperimentalFeatures)
-		{
-			// Update the user settings to disable experimental features
-			Settings.Default.userEnableExperimentalFeatures = false;
-			Settings.Default.Save();
-			// Log the action of disabling experimental features
-			logger.Info(message: "Experimental features disabled.");
-		}
-		// Show a message box to inform the user about the disabled experimental features
-		if (!silent)
-		{
-			_ = KryptonMessageBox.Show(owner: this, text: "Experimental features have been disabled.", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information, defaultButton: KryptonMessageBoxDefaultButton.Button1);
-		}
-	}
-
-	/// <summary>Enables UI sound for the application and persists the setting when it changes.</summary>
-	/// <remarks>This method updates the user settings and logs the changes. It also updates the corresponding UI elements for the UI sound option.</remarks>
-	private void EnableUiSound()
-	{
-		// Enable UI sound in the application
-		menuItemOptionEnableUiSound.Checked = true;
-		// Persist and log only when the setting actually changes
-		if (!Settings.Default.userEnableUiSound)
-		{
-			// Update the user settings to enable UI sound
-			Settings.Default.userEnableUiSound = true;
-			Settings.Default.Save();
-			// Log the action of enabling UI sound
-			logger.Info(message: "UI sound enabled.");
-		}
-	}
-
-	/// <summary>Disables UI sound for the application and persists the setting when it changes.</summary>
-	/// <remarks>This method updates the user settings and logs the changes. It also updates the corresponding UI elements for the UI sound option.</remarks>
-	private void DisableUiSound()
-	{
-		// Disable UI sound in the application
-		menuItemOptionEnableUiSound.Checked = false;
-		// Persist and log only when the setting actually changes
-		if (Settings.Default.userEnableUiSound)
-		{
-			// Update the user settings to disable UI sound
-			Settings.Default.userEnableUiSound = false;
-			Settings.Default.Save();
-			// Log the action of disabling UI sound
-			logger.Info(message: "UI sound disabled.");
 		}
 	}
 
@@ -3017,7 +1557,25 @@ public partial class PlanetoidDbForm
 		}
 	}
 
+	#endregion
+
 	#region Bookmark methods
+
+	/// <summary>A <see cref="CompositeFormat"/> instance for formatting unavailable bookmark databases.</summary>
+	/// <remarks>This field is used to format bookmark audit messages for unavailable databases.</remarks>
+	private static readonly CompositeFormat bookmarkAuditDatabaseUnavailableFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkAuditDatabaseUnavailable);
+
+	/// <summary>A <see cref="CompositeFormat"/> instance for formatting missing bookmark designations.</summary>
+	/// <remarks>This field is used to format bookmark audit messages for entries without a designation.</remarks>
+	private static readonly CompositeFormat bookmarkAuditMissingDesignationFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkAuditMissingDesignation);
+
+	/// <summary>A <see cref="CompositeFormat"/> instance for formatting removed duplicate bookmarks.</summary>
+	/// <remarks>This field is used to format bookmark audit messages for removed duplicates.</remarks>
+	private static readonly CompositeFormat bookmarkAuditDuplicateRemovedFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkAuditDuplicateRemoved);
+
+	/// <summary>A <see cref="CompositeFormat"/> instance for formatting removed bookmarks.</summary>
+	/// <remarks>This field is used to format messages for bookmarks that have been removed.</remarks>
+	private static readonly CompositeFormat bookmarkRemovedFormat = CompositeFormat.Parse(format: I18nStrings.BookmarkRemoved);
 
 	/// <summary>In-memory list of bookmarks for the MPCORB.DAT database.</summary>
 	/// <remarks>This list is loaded from disk at application startup and updated in memory as bookmarks are added or removed. Changes are persisted to disk when bookmarks are modified.</remarks>
@@ -3206,6 +1764,7 @@ public partial class PlanetoidDbForm
 	}
 
 	/// <summary>Updates the menu item bookmark toggle checked state based on the current MPCORB.DAT position.</summary>
+	/// <remarks>Evaluates whether <see cref="currentMpcorbPosition"/> has an active bookmark and sets the <see cref="menuItemBookmarkToggle"/> checked property accordingly.</remarks>
 	internal void UpdateBookmarkMenuToggleState()
 	{
 		// Determine if the current position is bookmarked
@@ -3283,6 +1842,7 @@ public partial class PlanetoidDbForm
 	}
 
 	/// <summary>Clears all bookmarks for the ASTORB.DAT database.</summary>
+	/// <remarks>This method clears the in-memory list of bookmarks for ASTORB.DAT and removes all entries from the persistent storage.</remarks>
 	private void ClearAstorbDatBookmarks()
 	{
 		// Clear the in-memory list of bookmarks for ASTORB.DAT
@@ -3294,6 +1854,7 @@ public partial class PlanetoidDbForm
 	}
 
 	/// <summary>Clears all bookmarks for the ALLNUM.CAT database.</summary>
+	/// <remarks>This method clears the in-memory list of bookmarks for ALLNUM.CAT and removes all entries from the persistent storage.</remarks>
 	private void ClearAllnumCatBookmarks()
 	{
 		// Clear the in-memory list of bookmarks for ALLNUM.CAT
@@ -3305,6 +1866,7 @@ public partial class PlanetoidDbForm
 	}
 
 	/// <summary>Clears all bookmarks for the SINGOPP.CAT database.</summary>
+	/// <remarks>This method clears the in-memory list of bookmarks for SINGOPP.CAT and removes all entries from the persistent storage.</remarks>
 	private void ClearSingoppCatBookmarks()
 	{
 		// Clear the in-memory list of bookmarks for SINGOPP.CAT
@@ -3316,6 +1878,7 @@ public partial class PlanetoidDbForm
 	}
 
 	/// <summary>Clears all bookmarks for the UFITOBS.CAT database.</summary>
+	/// <remarks>This method clears the in-memory list of bookmarks for UFITOBS.CAT and removes all entries from the persistent storage.</remarks>
 	private void ClearUfitobsCatBookmarks()
 	{
 		// Clear the in-memory list of bookmarks for UFITOBS.CAT
@@ -3331,6 +1894,7 @@ public partial class PlanetoidDbForm
 	/// <param name="start">The zero-based start column of the identifier.</param>
 	/// <param name="length">The length of the identifier field.</param>
 	/// <returns>The trimmed identifier, or an empty string if the line is too short.</returns>
+	/// <remarks>Uses a <see cref="ReadOnlySpan{T}"/> slice to extract and trim the substring without allocating intermediate strings when validating bounds.</remarks>
 	private static string ExtractBookmarkIdentifier(string? line, int start, int length)
 	{
 		return string.IsNullOrEmpty(value: line) || line.Length < start + length ? string.Empty : line.AsSpan(start: start, length: length).Trim().ToString();
@@ -3532,6 +2096,1556 @@ public partial class PlanetoidDbForm
 		// Use the generic ValidateBookmark method with parameters specific to UFITOBS.CAT
 		return ValidateBookmark(entry: entry, bookmarks: bookmarksUfitobsCat, databaseFilename: filenameUfitobsCat, databaseLabel: "UFITOBS.CAT", count: ufitobsCatDatabase.Count, getDesignation: i => ExtractBookmarkIdentifier(line: ufitobsCatDatabase[index: i]?.ToString(), start: 0, length: 14), auditReport: auditReport);
 	}
+
+	#endregion
+
+	#region Database navigation
+
+	/// <summary>Jumps to the record with the specified index or designation.</summary>
+	/// <param name="index">The index of the record.</param>
+	/// <param name="designation">The designation of the record.</param>
+	/// <remarks>This method is used to jump to the record with the specified index or designation in the planetoids database.</remarks>
+	internal void JumpToRecord(string index, string designation)
+	{
+		ArgumentException.ThrowIfNullOrEmpty(argument: designation);
+		// Normalize search parameters
+		index = index?.Trim() ?? string.Empty;
+		designation = designation?.Trim() ?? string.Empty;
+		// Loop through the planetoids database to find the record with the specified index or designation.
+		for (int i = 0; i < planetoidsDatabase.Count; i++)
+		{
+			// Get the current entry from the database
+			string entry = planetoidsDatabase[index: i];
+			// Use ReadOnlySpan<char> to avoid allocating temporary strings during comparisons
+			bool indexMatches =
+				!string.IsNullOrEmpty(value: index) &&
+				entry.Length >= 7 &&
+				entry.AsSpan(start: 0, length: 7).Trim().Equals(other: index.AsSpan(), comparisonType: StringComparison.OrdinalIgnoreCase);
+			bool designationMatches =
+				!string.IsNullOrEmpty(value: designation) &&
+				entry.Length >= 194 &&
+				entry.AsSpan(start: 166, length: 28).Trim().Equals(other: designation.AsSpan(), comparisonType: StringComparison.OrdinalIgnoreCase);
+			// If either the index or designation matches, navigate to the record and update the current position.
+			if (indexMatches || designationMatches)
+			{
+				// Update navigation history.
+				PushNavigationHistory(previousPosition: currentMpcorbPosition);
+				// Navigate to the selected record.
+				currentMpcorbPosition = i;
+				GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+				currentAstorbPosition = currentMpcorbPosition;
+				GotoCurrentAstorbPosition(position: currentAstorbPosition);
+				currentMpcorbJsonPosition = currentMpcorbPosition;
+				GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+				currentAllnumCatPosition = currentMpcorbPosition;
+				GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+				currentSingoppCatPosition = currentMpcorbPosition;
+				GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+				currentUfitobsCatPosition = currentMpcorbPosition;
+				GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+				return;
+			}
+		}
+		// If no matching record is found, log a warning and show an error message to the user.
+		logger.Warn(message: $"Record not found. Index: {index}, Designation: {designation}");
+		ShowErrorMessage(message: "Record not found in the current loaded database.");
+	}
+
+	/// <summary>Loads a random minor planet from the database.</summary>
+	/// <remarks>This method is used to load a random minor planet from the database.</remarks>
+	private void LoadRandomMinorPlanet()
+	{
+		// Check if the planetoids database is empty before attempting to load a random minor planet
+		if (planetoidsDatabase.Count == 0)
+		{
+			logger.Warn(message: "Attempted to load a random minor planet, but the database is empty.");
+			return;
+		}
+		// Record the current position in the navigation history before navigating
+		PushNavigationHistory(previousPosition: currentMpcorbPosition);
+		// Generate a random index within the bounds of the planetoids database
+		currentMpcorbPosition = Random.Shared.Next(maxValue: planetoidsDatabase.Count);
+		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+		currentAstorbPosition = currentMpcorbPosition;
+		GotoCurrentAstorbPosition(position: currentAstorbPosition);
+		currentMpcorbJsonPosition = currentMpcorbPosition;
+		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+		currentAllnumCatPosition = currentMpcorbPosition;
+		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		currentSingoppCatPosition = currentMpcorbPosition;
+		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+		currentUfitobsCatPosition = currentMpcorbPosition;
+		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+	}
+
+	/// <summary>Navigates to the beginning of the data.</summary>
+	/// <remarks>This method is used to navigate to the beginning of the data.</remarks>
+	private void NavigateToTheBeginOfTheData()
+	{
+		// Record the current position in the navigation history before navigating
+		PushNavigationHistory(previousPosition: currentMpcorbPosition);
+		GotoCurrentMpcorbPosition(position: currentMpcorbPosition = 0);
+		currentAstorbPosition = currentMpcorbPosition;
+		GotoCurrentAstorbPosition(position: currentAstorbPosition);
+		currentMpcorbJsonPosition = currentMpcorbPosition;
+		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+		currentAllnumCatPosition = currentMpcorbPosition;
+		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		currentSingoppCatPosition = currentMpcorbPosition;
+		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+		currentUfitobsCatPosition = currentMpcorbPosition;
+		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+	}
+
+	/// <summary>Navigates backward by a specified step in the data.</summary>
+	/// <remarks>This method is used to navigate backward by a specified step in the data.</remarks>
+	private void NavigateSomeDataBackward()
+	{
+		// Check if the planetoids database is empty before attempting to navigate backward
+		if (planetoidsDatabase.Count == 0)
+		{
+			logger.Warn(message: "Attempted to navigate backward, but the planetoids database is empty.");
+			return;
+		}
+		// Record the current position in the navigation history before navigating
+		PushNavigationHistory(previousPosition: currentMpcorbPosition);
+		// Calculate the new position by subtracting the step position and wrapping around using modulo
+		currentMpcorbPosition = (currentMpcorbPosition - stepPosition) % planetoidsDatabase.Count;
+		if (currentMpcorbPosition < 0)
+		{
+			currentMpcorbPosition += planetoidsDatabase.Count;
+		}
+		// Navigate to the new position
+		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+		currentAstorbPosition = currentMpcorbPosition;
+		GotoCurrentAstorbPosition(position: currentAstorbPosition);
+		currentMpcorbJsonPosition = currentMpcorbPosition;
+		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+		currentAllnumCatPosition = currentMpcorbPosition;
+		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		currentSingoppCatPosition = currentMpcorbPosition;
+		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+		currentUfitobsCatPosition = currentMpcorbPosition;
+		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+	}
+
+	/// <summary>Navigates to the previous data entry.</summary>
+	/// <remarks>This method is used to navigate to the previous data entry in the planetoids database.</remarks>
+	private void NavigateToThePreviousData()
+	{
+		// Record the current position in the navigation history before navigating
+		PushNavigationHistory(previousPosition: currentMpcorbPosition);
+		// If the current position is 0, wrap around to the last entry in the database
+		if (currentMpcorbPosition == 0)
+		{
+			// Set the current position to the last entry in the database
+			currentMpcorbPosition = planetoidsDatabase.Count - 1;
+		}
+		else
+		{
+			// Decrease the current position by 1
+			currentMpcorbPosition--;
+		}
+		// Navigate to the current position
+		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+		currentAstorbPosition = currentMpcorbPosition;
+		GotoCurrentAstorbPosition(position: currentAstorbPosition);
+		currentMpcorbJsonPosition = currentMpcorbPosition;
+		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+		currentAllnumCatPosition = currentMpcorbPosition;
+		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		currentSingoppCatPosition = currentMpcorbPosition;
+		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+		currentUfitobsCatPosition = currentMpcorbPosition;
+		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+	}
+
+	/// <summary>Navigates to the next data entry.</summary>
+	/// <remarks>This method is used to navigate to the next data entry in the planetoids database.</remarks>
+	private void NavigateToTheNextData()
+	{
+		// Record the current position in the navigation history before navigating
+		PushNavigationHistory(previousPosition: currentMpcorbPosition);
+		// If the current position is the last entry in the database, wrap around to the first entry
+		if (currentMpcorbPosition == planetoidsDatabase.Count - 1)
+		{
+			// Set the current position to 0 (the first entry in the database)
+			currentMpcorbPosition = 0;
+		}
+		else
+		{
+			// Increase the current position by 1
+			currentMpcorbPosition++;
+		}
+		// Navigate to the current position
+		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+		currentAstorbPosition = currentMpcorbPosition;
+		GotoCurrentAstorbPosition(position: currentAstorbPosition);
+		currentMpcorbJsonPosition = currentMpcorbPosition;
+		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+		currentAllnumCatPosition = currentMpcorbPosition;
+		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		currentSingoppCatPosition = currentMpcorbPosition;
+		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+		currentUfitobsCatPosition = currentMpcorbPosition;
+		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+	}
+
+	/// <summary>Navigates forward by a specified step in the data.</summary>
+	/// <remarks>This method is used to navigate forward by a specified step in the data.</remarks>
+	private void NavigateSomeDataForward()
+	{
+		// Check if the planetoids database is empty before attempting to navigate forward
+		if (planetoidsDatabase.Count == 0)
+		{
+			logger.Warn(message: "Attempted to navigate forward, but the planetoids database is empty.");
+			return;
+		}
+		// Record the current position in the navigation history before navigating
+		PushNavigationHistory(previousPosition: currentMpcorbPosition);
+		// Calculate the new position by adding the step position and wrapping around using modulo
+		currentMpcorbPosition = (currentMpcorbPosition + stepPosition) % planetoidsDatabase.Count;
+		// Navigate to the new position
+		GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+		currentAstorbPosition = currentMpcorbPosition;
+		GotoCurrentAstorbPosition(position: currentAstorbPosition);
+		currentMpcorbJsonPosition = currentMpcorbPosition;
+		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+		currentAllnumCatPosition = currentMpcorbPosition;
+		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		currentSingoppCatPosition = currentMpcorbPosition;
+		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+		currentUfitobsCatPosition = currentMpcorbPosition;
+		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+	}
+
+	/// <summary>Navigates to the end of the data.</summary>
+	/// <remarks>This method is used to navigate to the end of the data.</remarks>
+	private void NavigateToTheEndOfTheData()
+	{
+		// Record the current position in the navigation history before navigating
+		PushNavigationHistory(previousPosition: currentMpcorbPosition);
+		GotoCurrentMpcorbPosition(position: currentMpcorbPosition = planetoidsDatabase.Count - 1);
+		currentAstorbPosition = currentMpcorbPosition;
+		GotoCurrentAstorbPosition(position: currentAstorbPosition);
+		currentMpcorbJsonPosition = currentMpcorbPosition;
+		GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+		currentAllnumCatPosition = currentMpcorbPosition;
+		GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		currentSingoppCatPosition = currentMpcorbPosition;
+		GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+		currentUfitobsCatPosition = currentMpcorbPosition;
+		GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+	}
+
+	/// <summary>Pushes the specified position onto the navigation history back-stack and updates the history navigation buttons.</summary>
+	/// <param name="previousPosition">The zero-based index of the position to record in the back-history.</param>
+	/// <remarks>Call this method before changing <see cref="currentMpcorbPosition"/> so that the <em>previous</em> position is recorded. When a new position is pushed, the forward-history stack is cleared because the user started a new navigation branch. This method has no effect when <see cref="isNavigatingHistory"/> is <c>true</c> to avoid re-entrancy.</remarks>
+	private void PushNavigationHistory(int previousPosition)
+	{
+		// Avoid pushing history when navigating through history to prevent re-entrancy issues
+		if (isNavigatingHistory)
+		{
+			return;
+		}
+		// Record the current position before the navigation
+		navigationHistoryBack.Push(item: previousPosition);
+		// Starting a new branch clears the forward history
+		navigationHistoryForward.Clear();
+		UpdateHistoryNavigationButtons();
+	}
+
+	#endregion
+
+	#region Navigation History
+
+	/// <summary>Updates the enabled state of the history navigation <see cref="ToolStripSplitButton"/> controls based on the current back and forward history stacks.</summary>
+	/// <remarks>This method should be called whenever the history stacks change. The drop-down menus are populated lazily in the DropDownOpening handlers.</remarks>
+	private void UpdateHistoryNavigationButtons()
+	{
+		// Enable/disable the back buttons depending on whether there is any back history
+		splitButtonHistoryBack.Enabled = menuItemHistoryBack.Enabled = navigationHistoryBack.Count > 0;
+		// Enable/disable the forward buttons depending on whether there is any forward history
+		splitButtonHistoryForward.Enabled = menuItemHistoryForward.Enabled = navigationHistoryForward.Count > 0;
+	}
+
+	/// <summary>Navigates back one step in the planetoid history.</summary>
+	/// <remarks>Pops the top entry from the back-history stack, pushes the current position onto the forward-history stack, and displays the planetoid at the popped position.</remarks>
+	private void NavigateHistoryBack()
+	{
+		// If there is no back history, do nothing
+		if (navigationHistoryBack.Count == 0)
+		{
+			return;
+		}
+		// Push current position to forward stack before moving back
+		navigationHistoryForward.Push(item: currentMpcorbPosition);
+		// Pop the previous position from the back stack
+		int targetPosition = navigationHistoryBack.Pop();
+		// Set the flag so PushNavigationHistory does not fire during this internal navigation
+		isNavigatingHistory = true;
+		// Navigate to the target position and update all related positions
+		try
+		{
+			currentMpcorbPosition = targetPosition;
+			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+			currentAstorbPosition = currentMpcorbPosition;
+			GotoCurrentAstorbPosition(position: currentAstorbPosition);
+			currentMpcorbJsonPosition = currentMpcorbPosition;
+			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+			currentAllnumCatPosition = currentMpcorbPosition;
+			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+			currentSingoppCatPosition = currentMpcorbPosition;
+			GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+			currentUfitobsCatPosition = currentMpcorbPosition;
+			GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+		}
+		// Catch any exceptions that occur during navigation and log them
+		catch (Exception ex)
+		{
+			logger.Error(message: $"Error navigating back in history to position {targetPosition}: {ex.Message}", exception: ex);
+			ShowErrorMessage(message: $"An error occurred while navigating back in history to position {targetPosition + 1}. Please try again.");
+		}
+		// Ensure that the navigation flag is reset even if an exception occurs
+		finally
+		{
+			isNavigatingHistory = false;
+		}
+		// Update the enabled state of the history navigation buttons after navigating
+		UpdateHistoryNavigationButtons();
+	}
+
+	/// <summary>Navigates forward one step in the planetoid history.</summary>
+	/// <remarks>Pops the top entry from the forward-history stack, pushes the current position onto the back-history stack, and displays the planetoid at the popped position.</remarks>
+	private void NavigateHistoryForward()
+	{
+		// If there is no forward history, do nothing
+		if (navigationHistoryForward.Count == 0)
+		{
+			return;
+		}
+		// Push current position to back stack before moving forward
+		navigationHistoryBack.Push(item: currentMpcorbPosition);
+		// Pop the next position from the forward stack
+		int targetPosition = navigationHistoryForward.Pop();
+		// Set the flag so PushNavigationHistory does not fire during this internal navigation
+		isNavigatingHistory = true;
+		// Navigate to the target position and update all related positions
+		try
+		{
+			currentMpcorbPosition = targetPosition;
+			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+			currentAstorbPosition = currentMpcorbPosition;
+			GotoCurrentAstorbPosition(position: currentAstorbPosition);
+			currentMpcorbJsonPosition = currentMpcorbPosition;
+			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+			currentAllnumCatPosition = currentMpcorbPosition;
+			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+			currentSingoppCatPosition = currentMpcorbPosition;
+			GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+			currentUfitobsCatPosition = currentMpcorbPosition;
+			GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+		}
+		// Catch any exceptions that occur during navigation and log them
+		catch (Exception ex)
+		{
+			logger.Error(message: $"Error navigating forward in history to position {targetPosition}: {ex.Message}", exception: ex);
+			ShowErrorMessage(message: $"An error occurred while navigating forward in history to position {targetPosition + 1}. Please try again.");
+		}
+		// Ensure that the navigation flag is reset even if an exception occurs
+		finally
+		{
+			isNavigatingHistory = false;
+		}
+		// Update the enabled state of the history navigation buttons after navigating
+		UpdateHistoryNavigationButtons();
+	}
+
+	/// <summary>Returns the readable designation (name) for the planetoid at the specified zero-based database position.</summary>
+	/// <param name="position">The zero-based index into the planetoids database.</param>
+	/// <returns>The trimmed readable designation string, or an empty string when the position is out of range or the entry is too short.</returns>
+	private string GetPlanetoidNameAtPosition(int position)
+	{
+		ArgumentOutOfRangeException.ThrowIfNegative(value: position);
+		// Validate the position to ensure it is within the bounds of the planetoids database
+		if (position < 0 || position >= planetoidsDatabase.Count)
+		{
+			logger.Warn(message: $"Attempted to get planetoid name at invalid position {position}. Database count: {planetoidsDatabase.Count}");
+			return string.Empty;
+		}
+		// Retrieve the entry from the planetoids database at the specified position
+		string entry = planetoidsDatabase[index: position];
+		// Check if the entry is long enough to contain the readable designation field
+		return entry.Length < 194 ? string.Empty : entry.Substring(startIndex: 166, length: 28).Trim();
+	}
+
+	/// <summary>Navigates directly to a specific position in the history, adjusting both back and forward stacks to reflect the jump.</summary>
+	/// <param name="targetPosition">The zero-based database index to navigate to.</param>
+	/// <param name="fromBack">When <c>true</c>, the target was chosen from the back-history drop-down; when <c>false</c>, it was chosen from the forward-history drop-down.</param>
+	/// <remarks>All history entries between the current position and the selected entry are moved to the opposite stack so that the full history remains navigable after the jump, just as in a classic web browser.</remarks>
+	private void NavigateHistoryToPosition(int targetPosition, bool fromBack)
+	{
+		ArgumentOutOfRangeException.ThrowIfNegative(value: targetPosition);
+		// If the target position is the same as the current position, do nothing
+		if (fromBack)
+		{
+			// Collect intermediate entries popped from the back stack
+			List<int> intermediates = [];
+			// Pop entries from the back stack until we find the target position or the stack is empty
+			while (navigationHistoryBack.Count > 0 && navigationHistoryBack.Peek() != targetPosition)
+			{
+				intermediates.Add(item: navigationHistoryBack.Pop());
+			}
+			// If we found the target position in the back stack, pop it and push the current position and intermediate entries onto the forward stack
+			if (navigationHistoryBack.Count > 0)
+			{
+				// Remove the target from back stack
+				_ = navigationHistoryBack.Pop();
+				// Push currentMpcorbPosition first so it is the next forward step
+				navigationHistoryForward.Push(item: currentMpcorbPosition);
+				// Push intermediate entries in pop-order so the nearest entry is on top
+				foreach (int entry in intermediates)
+				{
+					navigationHistoryForward.Push(item: entry);
+				}
+			}
+		}
+		// If the target position is from the forward history, handle it accordingly
+		else
+		{
+			// Collect intermediate entries popped from the forward stack
+			List<int> intermediates = [];
+			// Pop entries from the forward stack until we find the target position or the stack is empty
+			while (navigationHistoryForward.Count > 0 && navigationHistoryForward.Peek() != targetPosition)
+			{
+				intermediates.Add(item: navigationHistoryForward.Pop());
+			}
+			// If we found the target position in the forward stack, pop it and push the current position and intermediate entries onto the back stack
+			if (navigationHistoryForward.Count > 0)
+			{
+				// Remove the target from forward stack
+				_ = navigationHistoryForward.Pop();
+				// Push currentMpcorbPosition first so it is the next back step
+				navigationHistoryBack.Push(item: currentMpcorbPosition);
+				// Push intermediate entries in pop-order so the nearest entry is on top
+				foreach (int entry in intermediates)
+				{
+					navigationHistoryBack.Push(item: entry);
+				}
+			}
+		}
+		// Navigate to the target position without re-entering history logic
+		isNavigatingHistory = true;
+		// Update the current position and navigate to it
+		try
+		{
+			currentMpcorbPosition = targetPosition;
+			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+			currentAstorbPosition = currentMpcorbPosition;
+			GotoCurrentAstorbPosition(position: currentAstorbPosition);
+			currentMpcorbJsonPosition = currentMpcorbPosition;
+			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+			currentAllnumCatPosition = currentMpcorbPosition;
+			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+			currentSingoppCatPosition = currentMpcorbPosition;
+			GotoCurrentSingoppCatPosition(position: currentSingoppCatPosition);
+			currentUfitobsCatPosition = currentMpcorbPosition;
+			GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
+		}
+		// Catch any exceptions that occur during navigation and log them
+		catch (Exception ex)
+		{
+			logger.Error(message: $"Error navigating to history position {targetPosition}: {ex.Message}", exception: ex);
+			ShowErrorMessage(message: $"An error occurred while navigating to history position {targetPosition + 1}. Please try again.");
+		}
+		// Ensure that the navigation flag is reset even if an exception occurs
+		finally
+		{
+			isNavigatingHistory = false;
+		}
+		// Update the enabled state of the history navigation buttons after navigating
+		UpdateHistoryNavigationButtons();
+	}
+
+	#endregion
+
+	#region Dialog and form launchers
+
+	#region Calculations and analyses
+
+	/// <summary>Shows the orbital resonances form for the current planetoid.</summary>
+	/// <remarks>Parses the semi-major axis from the UI label and opens the <see cref="OrbitalResonancesOfOneMinorPlanetForm"/>.</remarks>
+	private void ShowOrbitalResonances()
+	{
+		// Try to parse the semi-major axis from the label text using invariant culture to ensure consistent parsing regardless of the user's locale settings
+		IFormatProvider provider = CultureInfo.InvariantCulture;
+		// If parsing fails, log an error and show an error message to the user, then return early to avoid opening the form with invalid data
+		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis))
+		{
+			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
+			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
+			return;
+		}
+		// Create a new instance of the OrbitalResonancesOfOneMinorPlanetForm
+		using OrbitalResonancesOfOneMinorPlanetForm formOrbitalResonances = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formOrbitalResonances.TopMost = TopMost;
+		// Pass the parsed semi-major axis to the form so it can calculate and display the relevant orbital resonances for the current planetoid
+		formOrbitalResonances.SetSemiMajorAxis(semiMajorAxis: semiMajorAxis);
+		// Log the action of opening the orbital resonances form with the parsed semi-major axis
+		logger.Info(message: $"Opening orbital resonances form with semi-major axis: {semiMajorAxis}");
+		// Show the orbital resonances form as a modal dialog
+		_ = formOrbitalResonances.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the orbital resonances of all minor planets form. Opens the form to find orbital resonances of all planetoids relative to the solar system planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
+	private void ShowOrbitalResonancesOfAllMinorPlanets()
+	{
+		// Create a new instance of the OrbitalResonancesOfAllMinorPlanetsForm
+		using OrbitalResonancesOfAllMinorPlanetsForm formOrbitalResonances = new(planetoids: planetoidsDatabase);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formOrbitalResonances.TopMost = TopMost;
+		// Log the action of opening the orbital resonances form with the current planetoids database
+		logger.Info(message: "Opening orbital resonances form with the current planetoids database.");
+		// Show the orbital resonances form as a modal dialog
+		_ = formOrbitalResonances.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MOIDs form for the current planetoid.</summary>
+	/// <remarks>Parses the orbital elements from the UI labels and opens the <see cref="MoidsOfOneMinorPlanetForm"/>.</remarks>
+	private void ShowMoids()
+	{
+		// Try to parse the current orbital elements from the UI labels
+		if (!TryParseCurrentOrbitalElements(
+			semiMajorAxis: out double semiMajorAxis,
+			eccentricity: out double eccentricity,
+			inclinationDeg: out double inclinationDeg,
+			longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg,
+			argumentPerihelionDeg: out double argumentPerihelionDeg))
+		{
+			logger.Error(message: "Failed to parse orbital elements for MOIDs form.");
+			return;
+		}
+		// Log the action of opening the MOIDs form with the parsed orbital elements
+		logger.Info(message: $"Opening MOIDs form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}");
+		// Create a new instance of the MoidsOfOneMinorPlanetForm
+		using MoidsOfOneMinorPlanetForm formMoids = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formMoids.TopMost = TopMost;
+		// Pass the parsed orbital elements to the form
+		formMoids.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, longitudeAscendingNodeDeg: longitudeAscendingNodeDeg, argumentPerihelionDeg: argumentPerihelionDeg);
+		// Show the MOIDs form as a modal dialog
+		_ = formMoids.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MAXOIDs form for the current planetoid.</summary>
+	/// <remarks>Parses the orbital elements from the UI labels and opens the <see cref="MaxoidsOfOneMinorPlanetForm"/>.</remarks>
+	private void ShowMaxoids()
+	{
+		// Try to parse the current orbital elements from the UI labels
+		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg, argumentPerihelionDeg: out double argumentPerihelionDeg))
+		{
+			logger.Error(message: "Failed to parse orbital elements for MAXOIDs form.");
+			return;
+		}
+		// Log the action of opening the MAXOIDs form with the parsed orbital elements
+		logger.Info(message: $"Opening MAXOIDs form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}");
+		// Create a new instance of the MaxoidsOfOneMinorPlanetForm
+		using MaxoidsOfOneMinorPlanetForm formMaxoids = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formMaxoids.TopMost = TopMost;
+		// Pass the parsed orbital elements to the form
+		formMaxoids.SetOrbitalElements(
+			semiMajorAxis: semiMajorAxis,
+			eccentricity: eccentricity,
+			inclinationDeg: inclinationDeg,
+			longitudeAscendingNodeDeg: longitudeAscendingNodeDeg,
+			argumentPerihelionDeg: argumentPerihelionDeg);
+		// Show the MAXOIDs form as a modal dialog
+		_ = formMaxoids.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MOIDs and MAXOIDs form for the current planetoid.</summary>
+	/// <remarks>Parses the orbital elements from the UI labels and opens the <see cref="MoidsAndMaxoidsOfOneMinorPlanetForm"/>.</remarks>
+	private void ShowMoidsAndMaxoids()
+	{
+		// Try to parse the current orbital elements from the UI labels
+		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg, argumentPerihelionDeg: out double argumentPerihelionDeg))
+		{
+			logger.Error(message: "Failed to parse orbital elements for MOIDs and MAXOIDs form.");
+			return;
+		}
+		// Log the action of opening the MOIDs and MAXOIDs form with the parsed orbital elements
+		logger.Info(message: $"Opening MOIDs and MAXOIDs form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}");
+		// Create a new instance of the MoidsAndMaxoidsOfOneMinorPlanetForm
+		using MoidsAndMaxoidsOfOneMinorPlanetForm formMoidsAndMaxoids = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formMoidsAndMaxoids.TopMost = TopMost;
+		// Pass the parsed orbital elements to the form
+		formMoidsAndMaxoids.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, longitudeAscendingNodeDeg: longitudeAscendingNodeDeg, argumentPerihelionDeg: argumentPerihelionDeg);
+		// Show the MOIDs and MAXOIDs form as a modal dialog
+		_ = formMoidsAndMaxoids.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MOIDs of all minor planets form. Opens the form to find MOIDs of all planetoids relative to the solar system planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
+	private void ShowMoidsOfAllMinorPlanets()
+	{
+		// Log the action of opening the MOIDs of all minor planets form with the current planetoids database
+		logger.Info(message: "Opening MOIDs of all minor planets form with the current planetoids database.");
+		// Create a new instance of the MoidsOfAllMinorPlanetsForm
+		using MoidsOfAllMinorPlanetsForm formMoidsOfAll = new(planetoids: planetoidsDatabase);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formMoidsOfAll.TopMost = TopMost;
+		// Show the MOIDs of all minor planets form as a modal dialog
+		_ = formMoidsOfAll.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MAXOIDs of all minor planets form. Opens the form to find MAXOIDs of all planetoids relative to the solar system planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
+	private void ShowMaxoidsOfAllMinorPlanets()
+	{
+		// Log the action of opening the MAXOIDs of all minor planets form with the current planetoids database
+		logger.Info(message: "Opening MAXOIDs of all minor planets form with the current planetoids database.");
+		// Create a new instance of the MaxoidsOfAllMinorPlanetsForm
+		using MaxoidsOfAllMinorPlanetsForm formMaxoidsOfAll = new(planetoids: planetoidsDatabase);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formMaxoidsOfAll.TopMost = TopMost;
+		// Show the MAXOIDs of all minor planets form as a modal dialog
+		_ = formMaxoidsOfAll.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MOIDs relative to minor planets form. Opens the form to calculate the MOID between two user-selected minor planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can populate the combo boxes with all available planetoid designations.</remarks>
+	private void ShowMoidsRelativeToMinorPlanets()
+	{
+		// Create a new instance of the MoidsRelativeToMinorPlanetsForm
+		using MoidsRelativeToMinorPlanetsForm formMoidsRelative = new(planetoids: planetoidsDatabase);
+		formMoidsRelative.TopMost = TopMost;
+		// Log the action of opening the MoidsRelativeToMinorPlanetsForm with the current planetoids database
+		logger.Info(message: "Opening MoidsRelativeToMinorPlanetsForm with the current planetoids database.");
+		_ = formMoidsRelative.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MAXOIDs relative to minor planets form. Opens the form to calculate the MAXOID between two user-selected minor planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can populate the combo boxes with all available planetoid designations.</remarks>
+	private void ShowMaxoidsRelativeToMinorPlanets()
+	{
+		// Create a new instance of the MaxoidsRelativeToMinorPlanetsForm
+		using MaxoidsRelativeToMinorPlanetsForm formMaxoidsRelative = new(planetoids: planetoidsDatabase);
+		formMaxoidsRelative.TopMost = TopMost;
+		// Log the action of opening the MaxoidsRelativeToMinorPlanetsForm with the current planetoids database
+		logger.Info(message: "Opening MaxoidsRelativeToMinorPlanetsForm with the current planetoids database.");
+		_ = formMaxoidsRelative.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the Tisserand parameters form for the current planetoid.</summary>
+	/// <remarks>Parses the semi-major axis, eccentricity, and inclination from the UI labels and opens the <see cref="TisserandParameterOfOneMinorPlanetForm"/>.</remarks>
+	private void ShowTisserandParameters()
+	{
+		// Create a culture-specific format provider for parsing the orbital elements
+		IFormatProvider provider = CultureInfo.CreateSpecificCulture(name: "en");
+		// Parse the semi-major axis from the corresponding label on the form
+		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis))
+		{
+			// If parsing fails, log the error and show an error message to the user
+			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
+			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
+			return;
+		}
+		// Parse the eccentricity from the corresponding label on the form
+		if (!double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out double eccentricity))
+		{
+			// If parsing fails, log the error and show an error message to the user
+			logger.Error(message: $"Failed to parse eccentricity: '{labelMpcorbOrbitalEccentricityData.Text}'");
+			ShowErrorMessage(message: $"Could not parse eccentricity value: '{labelMpcorbOrbitalEccentricityData.Text}'");
+			return;
+		}
+		// Parse the inclination to the ecliptic from the corresponding label on the form
+		if (!double.TryParse(s: labelMpcorbInclinationToTheEclipticData.Text, style: NumberStyles.Any, provider: provider, result: out double inclinationDeg))
+		{
+			// If parsing fails, log the error and show an error message to the user
+			logger.Error(message: $"Failed to parse inclination: '{labelMpcorbInclinationToTheEclipticData.Text}'");
+			ShowErrorMessage(message: $"Could not parse inclination value: '{labelMpcorbInclinationToTheEclipticData.Text}'");
+			return;
+		}
+		// Create a new instance of the TisserandParameterOfOneMinorPlanetForm
+		using TisserandParameterOfOneMinorPlanetForm formTisserand = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formTisserand.TopMost = TopMost;
+		// Pass the parsed orbital elements to the form
+		formTisserand.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg);
+		// Log the action of opening the TisserandParameterOfOneMinorPlanetForm with the parsed orbital elements
+		logger.Info(message: $"Opening TisserandParameterOfOneMinorPlanetForm with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}");
+		// Show the Tisserand parameters form as a modal dialog
+		_ = formTisserand.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the Tisserand parameters of all minor planets form. Opens the form to compute the Tisserand parameters for all planetoids relative to the solar system planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
+	private void ShowTisserandParametersOfAllMinorPlanets()
+	{
+		// Create a new instance of the TisserandParameterOfAllMinorPlanetsForm
+		using TisserandParameterOfAllMinorPlanetsForm formTisserandOfAll = new(planetoids: planetoidsDatabase);
+		formTisserandOfAll.TopMost = TopMost;
+		_ = formTisserandOfAll.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the encounter velocities form for the current planetoid.</summary>
+	/// <remarks>Parses the semi-major axis, eccentricity, and inclination from the UI labels and opens the <see cref="EncounterVelocityOfOneMinorPlanetForm"/>.</remarks>
+	private void ShowEncounterVelocities()
+	{
+		// Create a culture-specific format provider for parsing the orbital elements
+		IFormatProvider provider = CultureInfo.CreateSpecificCulture(name: "en");
+		// Parse the semi-major axis from the corresponding label on the form
+		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis))
+		{
+			// If parsing fails, log the error and show an error message to the user
+			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
+			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
+			return;
+		}
+		// Parse the eccentricity from the corresponding label on the form
+		if (!double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out double eccentricity))
+		{
+			// If parsing fails, log the error and show an error message to the user
+			logger.Error(message: $"Failed to parse eccentricity: '{labelMpcorbOrbitalEccentricityData.Text}'");
+			ShowErrorMessage(message: $"Could not parse eccentricity value: '{labelMpcorbOrbitalEccentricityData.Text}'");
+			return;
+		}
+		// Parse the inclination to the ecliptic from the corresponding label on the form
+		if (!double.TryParse(s: labelMpcorbInclinationToTheEclipticData.Text, style: NumberStyles.Any, provider: provider, result: out double inclinationDeg))
+		{
+			// If parsing fails, log the error and show an error message to the user
+			logger.Error(message: $"Failed to parse inclination: '{labelMpcorbInclinationToTheEclipticData.Text}'");
+			ShowErrorMessage(message: $"Could not parse inclination value: '{labelMpcorbInclinationToTheEclipticData.Text}'");
+			return;
+		}
+		// Create a new instance of the EncounterVelocityOfOneMinorPlanetForm
+		using EncounterVelocityOfOneMinorPlanetForm formEncounterVelocity = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formEncounterVelocity.TopMost = TopMost;
+		// Pass the parsed orbital elements to the form
+		formEncounterVelocity.SetOrbitalElements(semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg);
+		// Log the action of opening the EncounterVelocityOfOneMinorPlanetForm with the parsed orbital elements
+		logger.Info(message: $"Opening EncounterVelocityOfOneMinorPlanetForm with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}");
+		// Show the Tisserand parameters form as a modal dialog
+		_ = formEncounterVelocity.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the encounter velocities of all minor planets form. Opens the form to compute the encounter velocities for all planetoids relative to the solar system planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can iterate over all records.</remarks>
+	private void ShowEncounterVelocitiesOfAllMinorPlanets()
+	{
+		// Create a new instance of the TisserandParameterOfAllMinorPlanetsForm
+		using EncounterVelocityOfAllMinorPlanetsForm formEncounterVelocityOfAll = new(planetoids: planetoidsDatabase);
+		formEncounterVelocityOfAll.TopMost = TopMost;
+		_ = formEncounterVelocityOfAll.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the orbit elements grouping form.</summary>
+	/// <remarks>Passes the full planetoids database to the <see cref="OrbitElementsGroupingForm"/> and shows it as a modal dialog.</remarks>
+	private void ShowOrbitElementsGrouping()
+	{
+		// Create a new instance of the OrbitElementsGroupingForm and pass the planetoids database to it
+		using OrbitElementsGroupingForm formOrbitElementsGrouping = new(planetoids: planetoidsDatabase);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formOrbitElementsGrouping.TopMost = TopMost;
+		// Log the action of opening the orbit elements grouping form with the current planetoids database
+		logger.Info(message: "Opening orbit elements grouping form with the current planetoids database.");
+		// Show the orbit elements grouping form as a modal dialog
+		_ = formOrbitElementsGrouping.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the asteroid families form.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can display asteroid families.</remarks>
+	private void ShowAsteroidFamiliesDetection()
+	{
+		// Create a new instance of the AsteroidFamiliesForm and pass the planetoids database to it
+		using AsteroidFamiliesForm formAsteroidFamilies = new(planetoids: planetoidsDatabase);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formAsteroidFamilies.TopMost = TopMost;
+		// Log the action of opening the asteroid families form with the current planetoids database
+		logger.Info(message: "Opening asteroid families form with the current planetoids database.");
+		// Show the asteroid families form as a modal dialog
+		_ = formAsteroidFamilies.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the ephemerides form for the current planetoid.</summary>
+	/// <remarks>Passes the raw MPCORB record of the current planetoid to the <see cref="EphemeridesForm"/>.</remarks>
+	private void ShowEphemerides()
+	{
+		// Create a new instance of the EphemerisForm
+		using EphemeridesForm formEphemeris = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formEphemeris.TopMost = TopMost;
+		// Pass the raw MPCORB record of the current planetoid to the form
+		string? rawRecord = currentMpcorbPosition >= 0 && currentMpcorbPosition < planetoidsDatabase.Count ? planetoidsDatabase[index: currentMpcorbPosition]?.ToString() : null;
+		formEphemeris.SetPlanetoidRecord(rawRecord: rawRecord);
+		// Show the ephemerides form as a modal dialog
+		_ = formEphemeris.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the derived orbit elements form.</summary>
+	/// <remarks>This method is used to show the derived orbit elements form.</remarks>
+	private void ShowDerivedData()
+	{
+		using DerivedDataForm formDerivedData = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formDerivedData.TopMost = TopMost;
+		// Create a deep copy of all ListViewItems and pass them to the dialog
+		List<ListViewItem> copiedItems = [.. listViewDerivedData.Items.Cast<ListViewItem>().Select(selector: static item => (ListViewItem)item.Clone())];
+		formDerivedData.SetDerivedData(items: copiedItems);
+		// Log the action of opening the DerivedDataForm with the current planetoids database
+		logger.Info(message: "Opening DerivedDataForm with the current planetoids database.");
+		// Show the derived orbit elements form as a modal dialog
+		_ = formDerivedData.ShowDialog(owner: this);
+	}
+
+	#endregion
+
+	#region Visualizations and diagrams
+
+	/// <summary>Shows the histogram form. Opens the form to display histograms of orbital elements and properties of all minor planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can create histograms of various properties.</remarks>
+	private void ShowHistogram()
+	{
+		// Log the action of opening the histogram form with the current planetoids database
+		logger.Info(message: "Opening histogram form with the current planetoids database.");
+		// Create a new instance of the HistogramsForm
+		using DistributionsForm formHistogram = new(planetoids: planetoidsDatabase);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formHistogram.TopMost = TopMost;
+		// Show the histogram form as a modal dialog
+		_ = formHistogram.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the scatterplots form. Opens the form to display scatterplots of orbital elements and properties of all minor planets.</summary>
+	/// <remarks>Passes the full planetoids database to the form so it can create scatterplots of various properties.</remarks>
+	private void ShowScatterPlot()
+	{
+		// Log the action of opening the scatterplots form with the current planetoids database
+		logger.Info(message: "Opening scatterplots form with the current planetoids database.");
+		// Create a new instance of the ScatterplotsForm
+		using ScatterplotsForm formScatterplot = new(planetoids: planetoidsDatabase);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formScatterplot.TopMost = TopMost;
+		// Show the scatterplots form as a modal dialog
+		_ = formScatterplot.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the orbit visualization form for the current planetoid.</summary>
+	/// <remarks>Parses the semi-major axis, eccentricity, and argument of perihelion from the UI labels and opens the <see cref="Orbit2DTopViewForm"/>.</remarks>
+	private void ShowOrbit2DTopView()
+	{
+		// Use the TryParseCurrentOrbitalElements method to parse the necessary orbital elements from the UI labels.
+		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out _, longitudeAscendingNodeDeg: out _, argumentPerihelionDeg: out double argumentPerihelionDeg))
+		{
+			logger.Error(message: "Failed to parse orbital elements for Orbit2DTopView form.");
+			return;
+		}
+		// Log the action of opening the Orbit2DTopView form with the parsed orbital elements
+		logger.Info(message: $"Opening Orbit2DTopView form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, argument of perihelion={argumentPerihelionDeg}");
+		// Use the readable designation as the planetoid label in the diagram title.
+		string planetoidName = labelMpcorbReadableDesignationData.Text;
+		// Create a new instance of the Orbit2DTopViewForm and show it as a modal dialog.
+		using Orbit2DTopViewForm formOrbit2DTopView = new(planetoidName: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, argumentPerihelionDeg: argumentPerihelionDeg);
+		formOrbit2DTopView.TopMost = TopMost;
+		_ = formOrbit2DTopView.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the 2D side-view orbit diagram for the current planetoid.</summary>
+	/// <remarks>Parses the semi-major axis, eccentricity, and inclination from the UI labels and opens the <see cref="Orbit2DSideViewForm"/>.</remarks>
+	private void ShowOrbit2DSideView()
+	{
+		// Use the TryParseCurrentOrbitalElements method to parse the necessary orbital elements from the UI labels.
+		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out _, argumentPerihelionDeg: out _))
+		{
+			logger.Error(message: "Failed to parse orbital elements for Orbit2DSideView form.");
+			return;
+		}
+		// Log the action of opening the Orbit2DSideView form with the parsed orbital elements
+		logger.Info(message: $"Opening Orbit2DSideView form with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}");
+		// Use the readable designation as the planetoid label in the diagram title.
+		string planetoidName = labelMpcorbReadableDesignationData.Text;
+		// Create a new instance of the Orbit2DSideViewForm and show it as a modal dialog.
+		using Orbit2DSideViewForm formOrbit2DSideView = new(planetoidName: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg);
+		formOrbit2DSideView.TopMost = TopMost;
+		_ = formOrbit2DSideView.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the 3D orbit visualization for the current planetoid.</summary>
+	/// <remarks>Parses all six Keplerian orbital elements plus the mean anomaly and the MPCORB epoch from the UI labels and opens the <see cref="Orbit3DForm"/>.</remarks>
+	private void ShowOrbit3DView()
+	{
+		// Use the TryParseCurrentOrbitalElements method to parse the necessary orbital elements from the UI labels.
+		if (!TryParseCurrentOrbitalElements(semiMajorAxis: out double semiMajorAxis, eccentricity: out double eccentricity, inclinationDeg: out double inclinationDeg, longitudeAscendingNodeDeg: out double longitudeAscendingNodeDeg, argumentPerihelionDeg: out double argumentPerihelionDeg))
+		{
+			logger.Error(message: "Failed to parse orbital elements for Orbit3DForm.");
+			return;
+		}
+		// Parse the mean anomaly at the epoch from the corresponding label on the form
+		IFormatProvider provider = CultureInfo.InvariantCulture;
+		// If parsing fails, log the error and show an error message to the user, then return early to avoid opening the form with invalid data
+		if (!double.TryParse(s: labelMpcorbMeanAnomalyAtTheEpochData.Text, style: NumberStyles.Any, provider: provider, result: out double meanAnomalyDeg))
+		{
+			logger.Error(message: $"Failed to parse mean anomaly: '{labelMpcorbMeanAnomalyAtTheEpochData.Text}'");
+			ShowErrorMessage(message: $"Could not parse mean anomaly value: '{labelMpcorbMeanAnomalyAtTheEpochData.Text}'");
+			return;
+		}
+		// Use the readable designation as the planetoid label in the diagram title.
+		string planetoidName = labelMpcorbReadableDesignationData.Text;
+		// Parse the epoch from the corresponding label on the form
+		string epochMpcorb = labelMpcorbEpochData.Text;
+		// Log the action of opening the Orbit3DForm with the parsed orbital elements
+		logger.Info(message: $"Opening Orbit3DForm with orbital elements: semi-major axis={semiMajorAxis}, eccentricity={eccentricity}, inclination={inclinationDeg}, longitude of ascending node={longitudeAscendingNodeDeg}, argument of perihelion={argumentPerihelionDeg}, mean anomaly={meanAnomalyDeg}, epoch={epochMpcorb}");
+		// Create a new instance of the Orbit3DForm and show it as a modal dialog.
+		using Orbit3DForm formOrbit3D = new(planetoidName: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, longitudeAscendingNodeDeg: longitudeAscendingNodeDeg, argumentPerihelionDeg: argumentPerihelionDeg, meanAnomalyDeg: meanAnomalyDeg, epochMpcorb: epochMpcorb);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formOrbit3D.TopMost = TopMost;
+		// Show the 3D orbit visualization form as a modal dialog
+		_ = formOrbit3D.ShowDialog(owner: this);
+	}
+
+	/// <summary>Opens the terminology form with the specified index.</summary>
+	/// <param name="index">The index to set active in the terminology form.</param>
+	/// <remarks>This method is used to open the terminology form with the specified index.</remarks>
+	private void OpenTerminology(uint index)
+	{
+		// Create a new instance of the TerminologyForm
+		using TerminologyForm formTerminology = new();
+		// Set the active terminology based on the index
+		formTerminology.SelectedElement = index switch
+		{
+			0 => TerminologyElement.IndexNumber,
+			1 => TerminologyElement.ReadableDesignation,
+			2 => TerminologyElement.Epoch,
+			3 => TerminologyElement.MeanAnomalyAtTheEpoch,
+			4 => TerminologyElement.ArgumentOfThePerihelion,
+			5 => TerminologyElement.LongitudeOfTheAscendingNode,
+			6 => TerminologyElement.InclinationToTheEcliptic,
+			7 => TerminologyElement.OrbitalEccentricity,
+			8 => TerminologyElement.MeanDailyMotion,
+			9 => TerminologyElement.SemiMajorAxis,
+			10 => TerminologyElement.AbsoluteMagnitude,
+			11 => TerminologyElement.SlopeParameter,
+			12 => TerminologyElement.Reference,
+			13 => TerminologyElement.NumberOfOppositions,
+			14 => TerminologyElement.NumberOfObservations,
+			15 => TerminologyElement.ObservationSpan,
+			16 => TerminologyElement.RmsResidual,
+			17 => TerminologyElement.ComputerName,
+			18 => TerminologyElement.Flags,
+			19 => TerminologyElement.DateOfLastObservation,
+			20 => TerminologyElement.LinearEccentricity,
+			21 => TerminologyElement.SemiMinorAxis,
+			22 => TerminologyElement.MajorAxis,
+			23 => TerminologyElement.MinorAxis,
+			24 => TerminologyElement.EccentricAnomaly,
+			25 => TerminologyElement.TrueAnomaly,
+			26 => TerminologyElement.PerihelionDistance,
+			27 => TerminologyElement.AphelionDistance,
+			28 => TerminologyElement.LongitudeOfTheDescendingNode,
+			29 => TerminologyElement.ArgumentOfTheAphelion,
+			30 => TerminologyElement.FocalParameter,
+			31 => TerminologyElement.SemiLatusRectum,
+			32 => TerminologyElement.LatusRectum,
+			33 => TerminologyElement.OrbitalPeriod,
+			34 => TerminologyElement.OrbitalArea,
+			35 => TerminologyElement.OrbitalPerimeter,
+			36 => TerminologyElement.SemiMeanAxis,
+			37 => TerminologyElement.MeanAxis,
+			38 => TerminologyElement.StandardGravitationalParameter,
+			_ => TerminologyElement.IndexNumber,
+		};
+		// Log the action of opening the terminology form with the selected element
+		logger.Info(message: $"Opening terminology form with selected element: {formTerminology.SelectedElement}");
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formTerminology.TopMost = TopMost;
+		// Show the terminology form as a modal dialog
+		_ = formTerminology.ShowDialog(owner: this);
+	}
+
+	/// <summary>Opens the table mode form.</summary>
+	/// <remarks>This method is used to open the table mode form.</remarks>
+	private void OpenTableMode()
+	{
+		// Create a new instance of the TableModeForm
+		using TableModeForm formTableMode = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formTableMode.TopMost = TopMost;
+		// Fill the form with the planetoids database
+		formTableMode.FillArray(arrTemp: planetoidsDatabase);
+		// Log the action of opening the table mode form with the current planetoids database
+		logger.Info(message: "Opening table mode form with the current planetoids database.");
+		// Show the table mode form as a modal dialog
+		_ = formTableMode.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the observations form for the current planetoid.</summary>
+	/// <remarks>Passes the index data label text to the <see cref="ObservationsForm"/> and shows it as a modal dialog.</remarks>
+	private void ShowObservations()
+	{
+		// Check if the network is available before attempting to show the observations form
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		{
+			// If the network is not available, show an error message to the user and return early
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+			return;
+		}
+		// Create a new instance of the ObservationsForm
+		using ObservationsForm formObservations = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formObservations.TopMost = TopMost;
+		// Pass the index data label text to the observations form so it can use it to fetch and display the relevant observations for the current planetoid
+		formObservations.SetIndexData(indexData: labelMpcorbIndexData.Text);
+		// Log the action of opening the observations form with the provided index data
+		logger.Info(message: $"Opening observations form with index data: {labelMpcorbIndexData.Text}");
+		// Show the observations form as a modal dialog
+		_ = formObservations.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the bulk observations data downloader form. Opens the form to download observation data files for a range of minor planets from the MPC website and save them to disk.</summary>
+	/// <remarks>Passes the full planetoids database to the form and pre-populates the minimum (1) and maximum (database record count) spinners.</remarks>
+	private void ShowBulkObservationDataDownloader()
+	{
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		{
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+			return;
+		}
+		using BulkObservationsDataDownloaderForm formBulkDownloader = new(planetoids: planetoidsDatabase);
+		formBulkDownloader.TopMost = TopMost;
+		formBulkDownloader.SetMinimum(minimum: 1);
+		formBulkDownloader.SetMaximum(maximum: planetoidsDatabase.Count);
+		// Log the action of opening the BulkObservationsDataDownloaderForm with the current planetoids database
+		logger.Info(message: "Opening BulkObservationsDataDownloaderForm with the current planetoids database.");
+		_ = formBulkDownloader.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the records form that scans all orbital elements for maximum or minimum record values.</summary>
+	/// <remarks>This method creates the <see cref="RecordsForm"/>, passes a copy of the current planetoid database, and displays the form as a modal dialog.</remarks>
+	private void ShowRecords()
+	{
+		// Create a new instance of the RecordsForm
+		using RecordsForm formRecords = new();
+		// Pass a copy of the current database to the form
+		formRecords.FillArray(arrTemp: planetoidsDatabase);
+		// Set the TopMost property to keep the form on top of other windows
+		formRecords.TopMost = TopMost;
+		// Log the action of opening the RecordsForm
+		logger.Info(message: "Opening RecordsForm with the current planetoids database.");
+		// Show the records form as a modal dialog
+		_ = formRecords.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the top ten records form for the specified orbital element.</summary>
+	/// <param name="selectedElement">The orbital element to preselect in the form, or <see langword="null"/> to keep the default selection.</param>
+	/// <remarks>This method creates the <see cref="RecordsTop10Form"/>, passes a copy of the current planetoid database, and displays the form as a modal dialog.</remarks>
+	private void ShowRecordsTop10(string? selectedElement = null)
+	{
+		// Create a new instance of the RecordsTop10Form
+		using RecordsTop10Form formRecordsTop10 = new(arrTemp: planetoidsDatabase, selectedElement: selectedElement);
+		// Set the TopMost property to keep the form on top of other windows
+		formRecordsTop10.TopMost = TopMost;
+		// Log the action of opening the RecordsTop10Form
+		logger.Info(message: $"Opening RecordsTop10Form with the current planetoids database and selected element: {selectedElement}");
+		// Show the records form as a modal dialog
+		_ = formRecordsTop10.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the search form.</summary>
+	///	<remarks>This method is used to show the search form.</remarks>
+	private void ShowSearch()
+	{
+		// Create a new instance of the SearchForm
+		using SearchForm formSearch = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formSearch.TopMost = TopMost;
+		// Log the action of opening the SearchForm
+		logger.Info(message: "Opening SearchForm.");
+		// Show the search form as a modal dialog
+		_ = formSearch.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the filter form.</summary>
+	/// <remarks>This method passes a copy of the current planetoids database to the filter form. When the user confirms the filter settings, the filtered result replaces the current database and the view is refreshed to the first record.</remarks>
+	private void ShowFilter()
+	{
+		// Create a new instance of the FilterForm
+		using FilterForm formFilter = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formFilter.TopMost = TopMost;
+		// Pass a copy of the current database to the filter form
+		formFilter.FillArray(arrTemp: planetoidsDatabase);
+		// Log the action of opening the FilterForm with the current planetoids database
+		logger.Info(message: "Opening FilterForm with the current planetoids database.");
+		// Show the filter form as a modal dialog
+		if (formFilter.ShowDialog(owner: this) == DialogResult.OK && formFilter.FilteredDatabase is { } filtered)
+		{
+			// Replace the current database with the filtered result
+			planetoidsDatabase.Clear();
+			planetoidsDatabase.AddRange(collection: filtered);
+			// Navigate to the first record of the filtered database
+			currentMpcorbPosition = 0;
+			GotoCurrentMpcorbPosition(position: currentMpcorbPosition);
+			currentAstorbPosition = currentMpcorbPosition;
+			GotoCurrentAstorbPosition(position: currentAstorbPosition);
+			currentMpcorbJsonPosition = currentMpcorbPosition;
+			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+			currentAllnumCatPosition = currentMpcorbPosition;
+			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+			logger.Info(message: $"Filter applied: database now contains {planetoidsDatabase.Count} records.");
+		}
+	}
+
+	/// <summary>Lists readable designations.</summary>
+	/// <remarks>This method is used to show the list of readable designations.</remarks>
+	private void ListReadableDesignations()
+	{
+		// Create a new instance of the ListReadableDesignationsForm
+		using ListReadableDesignationsForm formListReadableDesignations = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formListReadableDesignations.TopMost = TopMost;
+		// Fill the form with the planetoids database
+		formListReadableDesignations.SetDatabaseReference(database: planetoidsDatabase);
+		// Set the maximum index for the form
+		//formListReadableDesignations.SetMaxIndex(maxIndex: planetoidsDatabase.Count);
+		// Log the action of opening the ListReadableDesignationsForm
+		logger.Info(message: "Opening ListReadableDesignationsForm.");
+		// Show the list readable designations form as a modal dialog
+		_ = formListReadableDesignations.ShowDialog(owner: this);
+		// Check if the dialog result is OK and the selected index is greater than 0
+		if (formListReadableDesignations.DialogResult == DialogResult.OK && formListReadableDesignations.SelectedIndex > 0)
+		{
+			// Navigate to the current position in the database
+			GotoCurrentMpcorbPosition(position: formListReadableDesignations.SelectedIndex);
+			currentAstorbPosition = currentMpcorbPosition;
+			GotoCurrentAstorbPosition(position: currentAstorbPosition);
+			currentMpcorbJsonPosition = currentMpcorbPosition;
+			GotoCurrentMpcorbJsonPosition(position: currentMpcorbJsonPosition);
+			currentAllnumCatPosition = currentMpcorbPosition;
+			GotoCurrentAllnumCatPosition(position: currentAllnumCatPosition);
+		}
+	}
+
+	#endregion
+
+	#region Archive & update checks
+
+	/// <summary>Displays the archive form as a modal dialog, ensuring it remains on top of other windows.</summary>
+	/// <remarks>This method creates an instance of the ArchiveMpcorbForm and sets its TopMost property to true, which keeps the form above other application windows. The form is shown modally, meaning the user must interact with it before returning to the main application.</remarks>
+	private void ShowArchive()
+	{
+		// Create a new instance of the ArchiveMpcorbForm
+		using ArchiveMpcorbForm formArchive = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formArchive.TopMost = TopMost;
+		// Log the action of opening the ArchiveMpcorbForm
+		logger.Info(message: "Opening ArchiveMpcorbForm.");
+		// Show the archive form as a modal dialog
+		_ = formArchive.ShowDialog(owner: this);
+	}
+
+	/// <summary>Displays the archive comparison form as a modal dialog, allowing users to view differences between database archives.</summary>
+	/// <remarks>The form is set to remain on top of other windows while it is open, ensuring that users can easily interact with it without losing focus.</remarks>
+	private void ShowCompareArchives()
+	{
+		// Create a new instance of the DatabaseDifferencesForm
+		using DatabaseDifferencesForm formDataDifferences = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formDataDifferences.TopMost = TopMost;
+		// Log the action of opening the DatabaseDifferencesForm
+		logger.Info(message: "Opening DatabaseDifferencesForm.");
+		// Show the archive form as a modal dialog
+		_ = formDataDifferences.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the database information form.</summary>
+	/// <remarks>This method is used to show the database information form.</remarks>
+	private void ShowDatabaseInformation()
+	{
+		// Create a new instance of the DatabaseInformationForm
+		using DatabaseInformationForm formDatabaseInformation = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formDatabaseInformation.TopMost = TopMost;
+		// Log the action of opening the DatabaseInformationForm
+		logger.Info(message: "Opening DatabaseInformationForm.");
+		// Fill the form with the planetoids database
+		_ = formDatabaseInformation.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the MPCORB.DAT data check form.</summary>
+	/// <remarks>This method is used to check the MPCORB.DAT data for updates.</remarks>
+	private void ShowMpcorbDatUpdateCheck()
+	{
+		// Check if the network is available before proceeding with the download
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		//if (!await HasInternetAsync(client: httpClient, url: uriMpcorb.OriginalString))
+		{
+			// Display an error message if the network is not available
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+		}
+		else
+		{
+			// Create and show the MPCORB data check form
+			using CheckDatabaseForm formCheckMpcorbDat = new(url: Settings.Default.systemMpcorbDatUrl, localFilePath: Settings.Default.systemFilenameMpcorbDat, databaseName: "MPCORB.DAT");
+			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+			formCheckMpcorbDat.TopMost = TopMost;
+			// Log the action of opening the CheckDatabaseForm for MPCORB.DAT
+			logger.Info(message: "Opening CheckDatabaseForm for MPCORB.DAT.");
+			// Show the MPCORB data check form as a modal dialog
+			_ = formCheckMpcorbDat.ShowDialog(owner: this);
+		}
+	}
+
+	/// <summary>Shows the MPCORB.JSON data check form.</summary>
+	/// <remarks>This method is used to check the MPCORB.JSON data for updates.</remarks>
+	private void ShowMpcorbJsonUpdateCheck()
+	{
+		// Check if the network is available before proceeding with the download
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		//if (!await HasInternetAsync(client: httpClient, url: uriMpcorb.OriginalString))
+		{
+			// Display an error message if the network is not available
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+		}
+		else
+		{
+			// Create and show the MPCORB.JSON data check form
+			using CheckDatabaseForm formCheckMpcorbJson = new(url: Settings.Default.systemMpcorbJsonGzUrl, localFilePath: Settings.Default.systemFilenameMpcorbJson, databaseName: "MPCORB.JSON");
+			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+			formCheckMpcorbJson.TopMost = TopMost;
+			// Log the action of opening the CheckDatabaseForm for MPCORB.JSON
+			logger.Info(message: "Opening CheckDatabaseForm for MPCORB.JSON.");
+			// Show the MPCORB.JSON data check form as a modal dialog
+			_ = formCheckMpcorbJson.ShowDialog(owner: this);
+		}
+	}
+
+	/// <summary>Shows the ASTORB data check form.</summary>
+	/// <remarks>This method is used to check the ASTORB data for updates.</remarks>
+	private void ShowAstorbDatUpdateCheck()
+	{
+		// Check if the network is available before proceeding with the download
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		{
+			// Display an error message if the network is not available
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+		}
+		else
+		{
+			// Create and show the ASTORB data check form
+			using CheckDatabaseForm formCheckAstorbDat = new(url: Settings.Default.systemAstorbDatUrl, localFilePath: Settings.Default.systemFilenameAstorbDat, databaseName: "ASTORB.DAT");
+			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+			formCheckAstorbDat.TopMost = TopMost;
+			// Log the action of opening the CheckDatabaseForm for ASTORB.DAT
+			logger.Info(message: "Opening CheckDatabaseForm for ASTORB.DAT.");
+			// Show the ASTORB data check form as a modal dialog
+			_ = formCheckAstorbDat.ShowDialog(owner: this);
+		}
+	}
+
+	/// <summary>Shows the ALLNUM.CAT data check form.</summary>
+	/// <remarks>This method is used to check the ALLNUM.CAT data for updates.</remarks>
+	private void ShowAllnumCatUpdateCheck()
+	{
+		// Check if the network is available before proceeding with the download
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		{
+			// Display an error message if the network is not available
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+		}
+		else
+		{
+			// Create and show the ALLNUM.CAT data check form
+			using CheckDatabaseForm formCheckAllnumCat = new(url: Settings.Default.systemAllnumCatUrl, localFilePath: Settings.Default.systemFilenameAllnumCat, databaseName: "allnum.cat");
+			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+			formCheckAllnumCat.TopMost = TopMost;
+			// Log the action of opening the CheckDatabaseForm for ALLNUM.CAT
+			logger.Info(message: "Opening CheckDatabaseForm for ALLNUM.CAT.");
+			// Show the ALLNUM.CAT data check form as a modal dialog
+			_ = formCheckAllnumCat.ShowDialog(owner: this);
+		}
+	}
+
+	/// <summary>Shows the UFITOBS.CAT data check form.</summary>
+	/// <remarks>This method is used to check the UFITOBS.CAT data for updates.</remarks>
+	private void ShowUfitobsCatUpdateCheck()
+	{
+		// Check if the network is available before proceeding with the download
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		{
+			// Display an error message if the network is not available
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+		}
+		else
+		{
+			// Create and show the UFITOBS.CAT data check form
+			using CheckDatabaseForm formCheckUfitobsCat = new(url: Settings.Default.systemUfitobsCatUrl, localFilePath: Settings.Default.systemFilenameUfitobsCat, databaseName: "ufitobs.cat");
+			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+			formCheckUfitobsCat.TopMost = TopMost;
+			// Log the action of opening the CheckDatabaseForm for UFITOBS.CAT
+			logger.Info(message: "Opening CheckDatabaseForm for UFITOBS.CAT.");
+			// Show the UFITOBS.CAT data check form as a modal dialog
+			_ = formCheckUfitobsCat.ShowDialog(owner: this);
+		}
+	}
+
+	/// <summary>Shows the SINGOPP.CAT data check form.</summary>
+	/// <remarks>This method is used to check the SINGOPP.CAT data for updates.</remarks>
+	private void ShowSingoppCatUpdateCheck()
+	{
+		// Check if the network is available before proceeding with the download
+		if (!NetworkInterface.GetIsNetworkAvailable())
+		{
+			// Display an error message if the network is not available
+			ShowErrorMessage(message: I18nStrings.NoInternetConnectionText);
+		}
+		else
+		{
+			// Create and show the SINGOPP.CAT data check form
+			using CheckDatabaseForm formCheckSingoppCat = new(url: Settings.Default.systemSingoppCatUrl, localFilePath: Settings.Default.systemFilenameSingoppCat, databaseName: "singopp.cat");
+			// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+			formCheckSingoppCat.TopMost = TopMost;
+			// Log the action of opening the CheckDatabaseForm for SINGOPP.CAT
+			logger.Info(message: "Opening CheckDatabaseForm for SINGOPP.CAT.");
+			// Show the SINGOPP.CAT data check form as a modal dialog
+			_ = formCheckSingoppCat.ShowDialog(owner: this);
+		}
+	}
+
+	#endregion
+
+	#region Settings, export & info
+
+	/// <summary>Shows the settings form.</summary>
+	/// <remarks>This method is used to show the settings form.</remarks>
+	private void ShowSettings()
+	{
+		// Create a new instance of the SettingsForm
+		using SettingsForm formSettings = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formSettings.TopMost = TopMost;
+		// Log the action of opening the SettingsForm
+		logger.Info(message: "Opening SettingsForm.");
+		// Fill the form with the planetoids database
+		_ = formSettings.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the settings export form.</summary>
+	/// <remarks>Opens a modal dialog that lets the user export all program settings to CSV, INI, XML, JSON, or YAML.</remarks>
+	private void ShowSettingsExport()
+	{
+		// Create a new instance of the SettingsExportForm
+		using SettingsExportForm formSettingsExport = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formSettingsExport.TopMost = TopMost;
+		// Log the action of opening the SettingsExportForm
+		logger.Info(message: "Opening SettingsExportForm.");
+		_ = formSettingsExport.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the settings import form.</summary>
+	/// <remarks>Opens a modal dialog that lets the user import all user-scoped program settings from CSV, INI, XML, JSON, or YAML.</remarks>
+	private void ShowSettingsImport()
+	{
+		// Create a new instance of the SettingsImportForm
+		using SettingsImportForm formSettingsImport = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formSettingsImport.TopMost = TopMost;
+		// Log the action of opening the SettingsImportForm
+		logger.Info(message: "Opening SettingsImportForm.");
+		_ = formSettingsImport.ShowDialog(owner: this);
+	}
+
+	/// <summary>Exports the data sheet.</summary>
+	///	<remarks>This method is used to export the data sheet.</remarks>
+	private void ExportDataSheet()
+	{
+		// Create a new instance of the ExportDataSheetForm
+		using ExportDataSheetForm formExportDataSheet = new() { TopMost = this.TopMost };
+		// Fill the form with the complete list of orbital and derived elements
+		formExportDataSheet.SetDatabase(list: GenerateFullOrbitalElementsList());
+		// Log the action of opening the ExportDataSheetForm with the current planetoids database
+		logger.Info(message: "Opening ExportDataSheetForm with the current planetoids database.");
+		// Show the export data sheet form as a modal dialog
+		_ = formExportDataSheet.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the print data sheet form.</summary>
+	/// <remarks>This method is used to show the print data sheet form.</remarks>
+	private void PrintDataSheet()
+	{
+		// Create a new instance of the PrintDataSheetForm
+		using PrintDataSheetForm formPrintDataSheet = new() { TopMost = TopMost };
+		// Fill the form with the complete list of orbital and derived elements
+		formPrintDataSheet.SetDatabase(db: GenerateFullOrbitalElementsList());
+		// Log the action of opening the PrintDataSheetForm with the current planetoids database
+		logger.Info(message: "Opening PrintDataSheetForm with the current planetoids database.");
+		// Show the print data sheet form as a modal dialog
+		_ = formPrintDataSheet.ShowDialog(owner: this);
+	}
+
+	/// <summary>Shows the application information form.</summary>
+	/// <remarks>This method is used to show the application information form.</remarks>
+	private void ShowAppInfo()
+	{
+		// Create a new instance of the AppInfoForm
+		using AppInfoForm formAppInfo = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formAppInfo.TopMost = TopMost;
+		// Log the action of opening the AppInfoForm
+		logger.Info(message: "Opening AppInfoForm.");
+		// Show the application information form as a modal dialog
+		_ = formAppInfo.ShowDialog(owner: this);
+	}
+
+
+	/// <summary>Displays the acknowledgements form as a modal dialog, ensuring it remains on top of other windows.</summary>
+	/// <remarks>This method creates an instance of the AcknowledgementsForm and sets its TopMost property to true, which keeps the form above other application windows. The form is shown modally, meaning the user must interact with it before returning to the main application.</remarks>
+	private void ShowAcknowledgements()
+	{
+		// Create a new instance of the AcknowledgementsForm
+		using AcknowledgementsForm formAcknowledgements = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formAcknowledgements.TopMost = TopMost;
+		// Log the action of opening the AcknowledgementsForm
+		logger.Info(message: "Opening AcknowledgementsForm.");
+		// Show the AcknowledgementsForm form as a modal dialog
+		_ = formAcknowledgements.ShowDialog(owner: this);
+	}
+
+
+	/// <summary>Shows the license form.</summary>
+	/// <remarks>This method is used to show the license form.</remarks>
+	private void ShowLicense()
+	{
+		// Create a new instance of the LicenseForm
+		using LicenseForm formLicense = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formLicense.TopMost = TopMost;
+		// Log the action of opening the LicenseForm
+		logger.Info(message: "Opening LicenseForm.");
+		// Show the license form as a modal dialog
+		_ = formLicense.ShowDialog(owner: this);
+	}
+
+	#endregion
+
+	#region Related data helpers
+
+	/// <summary>Tries to parse the current planetoid orbital elements from the UI labels.</summary>
+	/// <param name="semiMajorAxis">When this method returns, contains the parsed semi-major axis in AU.</param>
+	/// <param name="eccentricity">When this method returns, contains the parsed eccentricity.</param>
+	/// <param name="inclinationDeg">When this method returns, contains the parsed inclination in degrees.</param>
+	/// <param name="longitudeAscendingNodeDeg">When this method returns, contains the parsed longitude of ascending node in degrees.</param>
+	/// <param name="argumentPerihelionDeg">When this method returns, contains the parsed argument of perihelion in degrees.</param>
+	/// <returns><see langword="true"/> if all orbital elements were parsed successfully; otherwise, <see langword="false"/>.</returns>
+	/// <remarks>This method uses the <see cref="labelMpcorbSemiMajorAxisData"/>, <see cref="labelMpcorbOrbitalEccentricityData"/>, <see cref="labelMpcorbInclinationToTheEclipticData"/>, <see cref="labelMpcorbLongitudeOfTheAscendingNodeData"/>, and <see cref="labelMpcorbArgumentOfThePerihelionData"/> labels to parse the orbital elements.</remarks>
+	private bool TryParseCurrentOrbitalElements(out double semiMajorAxis, out double eccentricity, out double inclinationDeg, out double longitudeAscendingNodeDeg, out double argumentPerihelionDeg)
+	{
+		// Initialize output parameters
+		semiMajorAxis = default;
+		eccentricity = default;
+		inclinationDeg = default;
+		longitudeAscendingNodeDeg = default;
+		argumentPerihelionDeg = default;
+		// Use a consistent culture for parsing to ensure that decimal separators are handled correctly
+		IFormatProvider provider = CultureInfo.CreateSpecificCulture(name: "en");
+		// Try to parse each orbital element from the corresponding label
+		if (!double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out semiMajorAxis))
+		{
+			logger.Error(message: $"Failed to parse semi-major axis: '{labelMpcorbSemiMajorAxisData.Text}'");
+			ShowErrorMessage(message: $"Could not parse semi-major axis value: '{labelMpcorbSemiMajorAxisData.Text}'");
+			return false;
+		}
+		if (!double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out eccentricity))
+		{
+			logger.Error(message: $"Failed to parse eccentricity: '{labelMpcorbOrbitalEccentricityData.Text}'");
+			ShowErrorMessage(message: $"Could not parse eccentricity value: '{labelMpcorbOrbitalEccentricityData.Text}'");
+			return false;
+		}
+		if (!double.TryParse(s: labelMpcorbInclinationToTheEclipticData.Text, style: NumberStyles.Any, provider: provider, result: out inclinationDeg))
+		{
+			logger.Error(message: $"Failed to parse inclination: '{labelMpcorbInclinationToTheEclipticData.Text}'");
+			ShowErrorMessage(message: $"Could not parse inclination value: '{labelMpcorbInclinationToTheEclipticData.Text}'");
+			return false;
+		}
+		if (!double.TryParse(s: labelMpcorbLongitudeOfTheAscendingNodeData.Text, style: NumberStyles.Any, provider: provider, result: out longitudeAscendingNodeDeg))
+		{
+			logger.Error(message: $"Failed to parse longitude of ascending node: '{labelMpcorbLongitudeOfTheAscendingNodeData.Text}'");
+			ShowErrorMessage(message: $"Could not parse longitude of ascending node value: '{labelMpcorbLongitudeOfTheAscendingNodeData.Text}'");
+			return false;
+		}
+		if (!double.TryParse(s: labelMpcorbArgumentOfThePerihelionData.Text, style: NumberStyles.Any, provider: provider, result: out argumentPerihelionDeg))
+		{
+			logger.Error(message: $"Failed to parse argument of perihelion: '{labelMpcorbArgumentOfThePerihelionData.Text}'");
+			ShowErrorMessage(message: $"Could not parse argument of perihelion value: '{labelMpcorbArgumentOfThePerihelionData.Text}'");
+			return false;
+		}
+		return true;
+	}
+
+	/// <summary>Generates a complete list of orbital and derived elements safely.</summary>
+	/// <remarks>This method parses the orbital elements from the UI labels, calculates derived elements, and returns a list of strings representing all relevant data.</remarks>
+	private List<string> GenerateFullOrbitalElementsList()
+	{
+		// Create a list to hold the orbital and derived elements
+		List<string> elements = [];
+		// Use the invariant culture for consistent parsing of numeric values
+		IFormatProvider provider = CultureInfo.InvariantCulture;
+		// Parse the necessary orbital elements from the UI labels, using TryParse to handle potential parsing errors gracefully
+		_ = double.TryParse(s: labelMpcorbSemiMajorAxisData.Text, style: NumberStyles.Any, provider: provider, result: out double semiMajorAxis);
+		_ = double.TryParse(s: labelMpcorbOrbitalEccentricityData.Text, style: NumberStyles.Any, provider: provider, result: out double numericalEccentricity);
+		_ = double.TryParse(s: labelMpcorbMeanAnomalyAtTheEpochData.Text, style: NumberStyles.Any, provider: provider, result: out double meanAnomaly);
+		_ = double.TryParse(s: labelMpcorbLongitudeOfTheAscendingNodeData.Text, style: NumberStyles.Any, provider: provider, result: out double longitudeAscendingNode);
+		_ = double.TryParse(s: labelMpcorbArgumentOfThePerihelionData.Text, style: NumberStyles.Any, provider: provider, result: out double argumentAphelion);
+		// Add the original orbital elements to the list
+		elements.Add(item: labelMpcorbIndexData.Text);
+		elements.Add(item: labelMpcorbReadableDesignationData.Text);
+		elements.Add(item: labelMpcorbEpochData.Text);
+		elements.Add(item: labelMpcorbMeanAnomalyAtTheEpochData.Text);
+		elements.Add(item: labelMpcorbArgumentOfThePerihelionData.Text);
+		elements.Add(item: labelMpcorbLongitudeOfTheAscendingNodeData.Text);
+		elements.Add(item: labelMpcorbInclinationToTheEclipticData.Text);
+		elements.Add(item: labelMpcorbOrbitalEccentricityData.Text);
+		elements.Add(item: labelMpcorbMeanDailyMotionData.Text);
+		elements.Add(item: labelMpcorbSemiMajorAxisData.Text);
+		elements.Add(item: labelMpcorbAbsoluteMagnitudeData.Text);
+		elements.Add(item: labelMpcorbSlopeParameterData.Text);
+		elements.Add(item: labelMpcorbReferenceData.Text);
+		elements.Add(item: labelMpcorbNumberOfOppositionsData.Text);
+		elements.Add(item: labelMpcorbNumberOfObservationsData.Text);
+		elements.Add(item: labelMpcorbObservationSpanData.Text);
+		elements.Add(item: labelMpcorbRmsResidualData.Text);
+		elements.Add(item: labelMpcorbComputerNameData.Text);
+		elements.Add(item: labelMpcorbFlagsData.Text);
+		elements.Add(item: labelMpcorbDateLastObservationData.Text);
+		elements.Add(item: DerivedElements.CalculateLinearEccentricity(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateSemiMinorAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateMajorAxis(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateMinorAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateEccentricAnomaly(meanAnomaly: meanAnomaly, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateTrueAnomaly(meanAnomaly: meanAnomaly, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculatePerihelionDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateAphelionDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateLongitudeDescendingNode(longitudeAscendingNode: longitudeAscendingNode).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateArgumentOfAphelion(argumentPerihelion: argumentAphelion).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateFocusDirectrixDistance(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateSemiLatusRectum(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateLatusRectum(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateSiderealOrbitalPeriod(semiMajorAxis: semiMajorAxis).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateOrbitalArea(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateOrbitalPerimeter(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateSemiMeanAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		elements.Add(item: DerivedElements.CalculateMeanAxis(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity).ToString(provider: provider));
+		// Return the complete list of orbital and derived elements
+		return elements;
+	}
+
+	#endregion
 
 	#endregion
 }
