@@ -52,7 +52,7 @@ partial class LogViewerForm
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(LogViewerForm));
 		kryptonManager = new KryptonManager(components);
 		kryptonPanelMain = new KryptonPanel();
-		listView = new ListView();
+		listView = new KryptonListView();
 		columnHeaderDateTime = new ColumnHeader();
 		columnHeaderLevel = new ColumnHeader();
 		columnHeaderExceptionType = new ColumnHeader();
@@ -99,15 +99,23 @@ partial class LogViewerForm
 		toolStripMenuItemSaveAsFictionBook2 = new ToolStripMenuItem();
 		toolStripMenuItemSaveAsChm = new ToolStripMenuItem();
 		toolStripDropDownButtonSaveList = new ToolStripDropDownButton();
-		kryptonStatusStrip = new Krypton.Toolkit.KryptonStatusStrip();
+		kryptonStatusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
 		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		toolStripContainer = new ToolStripContainer();
-		kryptonToolStripMain = new Krypton.Toolkit.KryptonToolStrip();
+		kryptonToolStripMain = new KryptonToolStrip();
 		toolStripButtonDeleteSelected = new ToolStripButton();
 		toolStripButtonDeleteAll = new ToolStripButton();
 		toolStripSeparator1 = new ToolStripSeparator();
+		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
+		contextMenuCopyToClipboard = new ContextMenuStrip(components);
+		menuItemCopyDateTimeFromSelectedRow = new ToolStripMenuItem();
+		menuItemCopyLevelFromSelectedRow = new ToolStripMenuItem();
+		menuItemCopyExceptionTypeFromSelectedRow = new ToolStripMenuItem();
+		menuItemCopyMessageFromSelectedRow = new ToolStripMenuItem();
+		separator3 = new ToolStripSeparator();
+		menuItemCopyFormattedOverview = new ToolStripMenuItem();
 		toolStripSeparator2 = new ToolStripSeparator();
 		toolStripLabelProgress = new ToolStripLabel();
 		kryptonProgressBar = new KryptonProgressBarToolStripItem();
@@ -121,13 +129,14 @@ partial class LogViewerForm
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
 		kryptonToolStripMain.SuspendLayout();
+		contextMenuCopyToClipboard.SuspendLayout();
 		SuspendLayout();
 		// 
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
 		// 
-		// panelMain
+		// kryptonPanelMain
 		// 
 		kryptonPanelMain.AccessibleDescription = "Groups the log event data";
 		kryptonPanelMain.AccessibleName = "Log events panel";
@@ -136,9 +145,9 @@ partial class LogViewerForm
 		kryptonPanelMain.Controls.Add(listView);
 		kryptonPanelMain.Dock = DockStyle.Fill;
 		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
+		kryptonPanelMain.Name = "kryptonPanelMain";
 		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(654, 384);
+		kryptonPanelMain.Size = new Size(755, 384);
 		kryptonPanelMain.TabIndex = 0;
 		kryptonPanelMain.TabStop = true;
 		kryptonPanelMain.Text = "Main panel";
@@ -156,15 +165,14 @@ partial class LogViewerForm
 		listView.Columns.AddRange(new ColumnHeader[] { columnHeaderDateTime, columnHeaderLevel, columnHeaderExceptionType, columnHeaderMessage });
 		listView.ContextMenuStrip = contextMenuSaveToFile;
 		listView.Dock = DockStyle.Fill;
-		listView.Font = new Font("Segoe UI", 9F);
 		listView.FullRowSelect = true;
 		listView.GridLines = true;
+		listView.HideSelection = false;
 		listView.Location = new Point(0, 0);
 		listView.Name = "listView";
 		listView.ShowItemToolTips = true;
-		listView.Size = new Size(654, 384);
+		listView.Size = new Size(755, 384);
 		listView.TabIndex = 0;
-		listView.UseCompatibleStateImageBehavior = false;
 		listView.View = View.Details;
 		listView.VirtualMode = true;
 		listView.ColumnClick += ListView_ColumnClick;
@@ -214,7 +222,7 @@ partial class LogViewerForm
 		contextMenuSaveToFile.MouseEnter += Control_Enter;
 		contextMenuSaveToFile.MouseLeave += Control_Leave;
 		// 
-		// menuItemTextFiles
+		// toolStripMenuItemTextFiles
 		// 
 		toolStripMenuItemTextFiles.AccessibleDescription = "Saves the list as text file";
 		toolStripMenuItemTextFiles.AccessibleName = "Save as text file";
@@ -222,111 +230,111 @@ partial class LogViewerForm
 		toolStripMenuItemTextFiles.AutoToolTip = true;
 		toolStripMenuItemTextFiles.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsText, toolStripMenuItemSaveAsLatex, toolStripMenuItemSaveAsMarkdown, toolStripMenuItemSaveAsAsciiDoc, toolStripMenuItemSaveAsReStructuredText, toolStripMenuItemSaveAsTextile, toolStripMenuItemSaveAsTypst });
 		toolStripMenuItemTextFiles.Image = FatcowIcons16px.fatcow_file_extension_txt_16px;
-		toolStripMenuItemTextFiles.Name = "menuItemTextFiles";
+		toolStripMenuItemTextFiles.Name = "toolStripMenuItemTextFiles";
 		toolStripMenuItemTextFiles.Size = new Size(201, 22);
 		toolStripMenuItemTextFiles.Text = "&Text files";
 		toolStripMenuItemTextFiles.MouseEnter += Control_Enter;
 		toolStripMenuItemTextFiles.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsText
+		// toolStripMenuItemSaveAsText
 		// 
 		toolStripMenuItemSaveAsText.AccessibleDescription = "Saves the list as text file";
 		toolStripMenuItemSaveAsText.AccessibleName = "Save as text";
 		toolStripMenuItemSaveAsText.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsText.AutoToolTip = true;
 		toolStripMenuItemSaveAsText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsText.Name = "menuItemSaveAsText";
+		toolStripMenuItemSaveAsText.Name = "toolStripMenuItemSaveAsText";
 		toolStripMenuItemSaveAsText.Size = new Size(201, 22);
 		toolStripMenuItemSaveAsText.Text = "Save as &text";
 		toolStripMenuItemSaveAsText.Click += SaveAsText_Click;
 		toolStripMenuItemSaveAsText.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsText.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsLatex
+		// toolStripMenuItemSaveAsLatex
 		// 
 		toolStripMenuItemSaveAsLatex.AccessibleDescription = "Saves the list as Latex file";
 		toolStripMenuItemSaveAsLatex.AccessibleName = "Save as Latex";
 		toolStripMenuItemSaveAsLatex.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsLatex.AutoToolTip = true;
 		toolStripMenuItemSaveAsLatex.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsLatex.Name = "menuItemSaveAsLatex";
+		toolStripMenuItemSaveAsLatex.Name = "toolStripMenuItemSaveAsLatex";
 		toolStripMenuItemSaveAsLatex.Size = new Size(201, 22);
 		toolStripMenuItemSaveAsLatex.Text = "Save as &Latex";
 		toolStripMenuItemSaveAsLatex.Click += SaveAsLatex_Click;
 		toolStripMenuItemSaveAsLatex.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsLatex.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsMarkdown
+		// toolStripMenuItemSaveAsMarkdown
 		// 
 		toolStripMenuItemSaveAsMarkdown.AccessibleDescription = "Saves the list as Markdown file";
 		toolStripMenuItemSaveAsMarkdown.AccessibleName = "Save as Markdown";
 		toolStripMenuItemSaveAsMarkdown.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsMarkdown.AutoToolTip = true;
 		toolStripMenuItemSaveAsMarkdown.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsMarkdown.Name = "menuItemSaveAsMarkdown";
+		toolStripMenuItemSaveAsMarkdown.Name = "toolStripMenuItemSaveAsMarkdown";
 		toolStripMenuItemSaveAsMarkdown.Size = new Size(201, 22);
 		toolStripMenuItemSaveAsMarkdown.Text = "Save as &Markdown";
 		toolStripMenuItemSaveAsMarkdown.Click += SaveAsMarkdown_Click;
 		toolStripMenuItemSaveAsMarkdown.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsMarkdown.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsAsciiDoc
+		// toolStripMenuItemSaveAsAsciiDoc
 		// 
 		toolStripMenuItemSaveAsAsciiDoc.AccessibleDescription = "Saves the list as AsciiDoc file";
 		toolStripMenuItemSaveAsAsciiDoc.AccessibleName = "Save as AsciiDoc";
 		toolStripMenuItemSaveAsAsciiDoc.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsAsciiDoc.AutoToolTip = true;
 		toolStripMenuItemSaveAsAsciiDoc.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsAsciiDoc.Name = "menuItemSaveAsAsciiDoc";
+		toolStripMenuItemSaveAsAsciiDoc.Name = "toolStripMenuItemSaveAsAsciiDoc";
 		toolStripMenuItemSaveAsAsciiDoc.Size = new Size(201, 22);
 		toolStripMenuItemSaveAsAsciiDoc.Text = "Save as &AsciiDoc";
 		toolStripMenuItemSaveAsAsciiDoc.Click += SaveAsAsciiDoc_Click;
 		toolStripMenuItemSaveAsAsciiDoc.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsAsciiDoc.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsReStructuredText
+		// toolStripMenuItemSaveAsReStructuredText
 		// 
 		toolStripMenuItemSaveAsReStructuredText.AccessibleDescription = "Saves the list as reStructuredText file";
 		toolStripMenuItemSaveAsReStructuredText.AccessibleName = "Save as reStructuredText";
 		toolStripMenuItemSaveAsReStructuredText.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsReStructuredText.AutoToolTip = true;
 		toolStripMenuItemSaveAsReStructuredText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsReStructuredText.Name = "menuItemSaveAsReStructuredText";
+		toolStripMenuItemSaveAsReStructuredText.Name = "toolStripMenuItemSaveAsReStructuredText";
 		toolStripMenuItemSaveAsReStructuredText.Size = new Size(201, 22);
 		toolStripMenuItemSaveAsReStructuredText.Text = "Save as &reStructuredText";
 		toolStripMenuItemSaveAsReStructuredText.Click += SaveAsReStructuredText_Click;
 		toolStripMenuItemSaveAsReStructuredText.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsReStructuredText.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsTextile
+		// toolStripMenuItemSaveAsTextile
 		// 
 		toolStripMenuItemSaveAsTextile.AccessibleDescription = "Saves the list as Textile file";
 		toolStripMenuItemSaveAsTextile.AccessibleName = "Save as Textile";
 		toolStripMenuItemSaveAsTextile.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsTextile.AutoToolTip = true;
 		toolStripMenuItemSaveAsTextile.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsTextile.Name = "menuItemSaveAsTextile";
+		toolStripMenuItemSaveAsTextile.Name = "toolStripMenuItemSaveAsTextile";
 		toolStripMenuItemSaveAsTextile.Size = new Size(201, 22);
 		toolStripMenuItemSaveAsTextile.Text = "Save as Te&xtile";
 		toolStripMenuItemSaveAsTextile.Click += SaveAsTextile_Click;
 		toolStripMenuItemSaveAsTextile.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsTextile.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsTypst
+		// toolStripMenuItemSaveAsTypst
 		// 
 		toolStripMenuItemSaveAsTypst.AccessibleDescription = "Saves the list as Typst file";
 		toolStripMenuItemSaveAsTypst.AccessibleName = "Save as Typst";
 		toolStripMenuItemSaveAsTypst.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsTypst.AutoToolTip = true;
 		toolStripMenuItemSaveAsTypst.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsTypst.Name = "menuItemSaveAsTypst";
+		toolStripMenuItemSaveAsTypst.Name = "toolStripMenuItemSaveAsTypst";
 		toolStripMenuItemSaveAsTypst.Size = new Size(201, 22);
 		toolStripMenuItemSaveAsTypst.Text = "Save as T&ypst";
 		toolStripMenuItemSaveAsTypst.Click += SaveAsTypst_Click;
 		toolStripMenuItemSaveAsTypst.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsTypst.MouseLeave += Control_Leave;
 		// 
-		// menuItemWriterDocuments
+		// toolStripMenuItemWriterDocuments
 		// 
 		toolStripMenuItemWriterDocuments.AccessibleDescription = "Saves the list as writer document";
 		toolStripMenuItemWriterDocuments.AccessibleName = "Save as writer document";
@@ -334,83 +342,83 @@ partial class LogViewerForm
 		toolStripMenuItemWriterDocuments.AutoToolTip = true;
 		toolStripMenuItemWriterDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsWord, toolStripMenuItemSaveAsOdt, toolStripMenuItemSaveAsRtf, toolStripMenuItemSaveAsAbiword, toolStripMenuItemSaveAsWps });
 		toolStripMenuItemWriterDocuments.Image = FatcowIcons16px.fatcow_file_extension_doc_16px;
-		toolStripMenuItemWriterDocuments.Name = "menuItemWriterDocuments";
+		toolStripMenuItemWriterDocuments.Name = "toolStripMenuItemWriterDocuments";
 		toolStripMenuItemWriterDocuments.Size = new Size(201, 22);
 		toolStripMenuItemWriterDocuments.Text = "&Writer documents";
 		toolStripMenuItemWriterDocuments.MouseEnter += Control_Enter;
 		toolStripMenuItemWriterDocuments.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsWord
+		// toolStripMenuItemSaveAsWord
 		// 
 		toolStripMenuItemSaveAsWord.AccessibleDescription = "Saves the list as Word file";
 		toolStripMenuItemSaveAsWord.AccessibleName = "Save as Word";
 		toolStripMenuItemSaveAsWord.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsWord.AutoToolTip = true;
 		toolStripMenuItemSaveAsWord.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsWord.Name = "menuItemSaveAsWord";
+		toolStripMenuItemSaveAsWord.Name = "toolStripMenuItemSaveAsWord";
 		toolStripMenuItemSaveAsWord.Size = new Size(257, 22);
 		toolStripMenuItemSaveAsWord.Text = "Save as &Word Text (DOCX)";
 		toolStripMenuItemSaveAsWord.Click += SaveAsWord_Click;
 		toolStripMenuItemSaveAsWord.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsWord.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsOdt
+		// toolStripMenuItemSaveAsOdt
 		// 
 		toolStripMenuItemSaveAsOdt.AccessibleDescription = "Saves the list as ODT file";
 		toolStripMenuItemSaveAsOdt.AccessibleName = "Save as ODT";
 		toolStripMenuItemSaveAsOdt.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsOdt.AutoToolTip = true;
 		toolStripMenuItemSaveAsOdt.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsOdt.Name = "menuItemSaveAsOdt";
+		toolStripMenuItemSaveAsOdt.Name = "toolStripMenuItemSaveAsOdt";
 		toolStripMenuItemSaveAsOdt.Size = new Size(257, 22);
 		toolStripMenuItemSaveAsOdt.Text = "Save as &OpenDocument Text (ODT)";
 		toolStripMenuItemSaveAsOdt.Click += SaveAsOdt_Click;
 		toolStripMenuItemSaveAsOdt.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsOdt.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsRtf
+		// toolStripMenuItemSaveAsRtf
 		// 
 		toolStripMenuItemSaveAsRtf.AccessibleDescription = "Saves the list as RTF file";
 		toolStripMenuItemSaveAsRtf.AccessibleName = "Save as RTF";
 		toolStripMenuItemSaveAsRtf.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsRtf.AutoToolTip = true;
 		toolStripMenuItemSaveAsRtf.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsRtf.Name = "menuItemSaveAsRtf";
+		toolStripMenuItemSaveAsRtf.Name = "toolStripMenuItemSaveAsRtf";
 		toolStripMenuItemSaveAsRtf.Size = new Size(257, 22);
 		toolStripMenuItemSaveAsRtf.Text = "Save as &Rich Text Format (RTF)";
 		toolStripMenuItemSaveAsRtf.Click += SaveAsRtf_Click;
 		toolStripMenuItemSaveAsRtf.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsRtf.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsAbiword
+		// toolStripMenuItemSaveAsAbiword
 		// 
 		toolStripMenuItemSaveAsAbiword.AccessibleDescription = "Saves the list as Abiword file";
 		toolStripMenuItemSaveAsAbiword.AccessibleName = "Save as Abiword";
 		toolStripMenuItemSaveAsAbiword.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsAbiword.AutoToolTip = true;
 		toolStripMenuItemSaveAsAbiword.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsAbiword.Name = "menuItemSaveAsAbiword";
+		toolStripMenuItemSaveAsAbiword.Name = "toolStripMenuItemSaveAsAbiword";
 		toolStripMenuItemSaveAsAbiword.Size = new Size(257, 22);
 		toolStripMenuItemSaveAsAbiword.Text = "Save as &Abiword file (ABW)";
 		toolStripMenuItemSaveAsAbiword.Click += SaveAsAbiword_Click;
 		toolStripMenuItemSaveAsAbiword.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsAbiword.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsWps
+		// toolStripMenuItemSaveAsWps
 		// 
 		toolStripMenuItemSaveAsWps.AccessibleDescription = "Saves the list as WPS file";
 		toolStripMenuItemSaveAsWps.AccessibleName = "Save as WPS";
 		toolStripMenuItemSaveAsWps.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsWps.AutoToolTip = true;
 		toolStripMenuItemSaveAsWps.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsWps.Name = "menuItemSaveAsWps";
+		toolStripMenuItemSaveAsWps.Name = "toolStripMenuItemSaveAsWps";
 		toolStripMenuItemSaveAsWps.Size = new Size(257, 22);
 		toolStripMenuItemSaveAsWps.Text = "Save as W&PS Office Writer (WPS)";
 		toolStripMenuItemSaveAsWps.Click += SaveAsWps_Click;
 		toolStripMenuItemSaveAsWps.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsWps.MouseLeave += Control_Leave;
 		// 
-		// menuItemSpreadsheetDocuments
+		// toolStripMenuItemSpreadsheetDocuments
 		// 
 		toolStripMenuItemSpreadsheetDocuments.AccessibleDescription = "Saves the list as spreadsheet document";
 		toolStripMenuItemSpreadsheetDocuments.AccessibleName = "Save as spreadsheet document";
@@ -418,97 +426,97 @@ partial class LogViewerForm
 		toolStripMenuItemSpreadsheetDocuments.AutoToolTip = true;
 		toolStripMenuItemSpreadsheetDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsExcel, toolStripMenuItemSaveAsOds, toolStripMenuItemSaveAsCsv, toolStripMenuItemSaveAsTsv, toolStripMenuItemSaveAsPsv, toolStripMenuItemSaveAsEt });
 		toolStripMenuItemSpreadsheetDocuments.Image = FatcowIcons16px.fatcow_file_extension_xls_16px;
-		toolStripMenuItemSpreadsheetDocuments.Name = "menuItemSpreadsheetDocuments";
+		toolStripMenuItemSpreadsheetDocuments.Name = "toolStripMenuItemSpreadsheetDocuments";
 		toolStripMenuItemSpreadsheetDocuments.Size = new Size(201, 22);
 		toolStripMenuItemSpreadsheetDocuments.Text = "&Spreadsheet documents";
 		toolStripMenuItemSpreadsheetDocuments.MouseEnter += Control_Enter;
 		toolStripMenuItemSpreadsheetDocuments.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsExcel
+		// toolStripMenuItemSaveAsExcel
 		// 
 		toolStripMenuItemSaveAsExcel.AccessibleDescription = "Saves the list as Excel file";
 		toolStripMenuItemSaveAsExcel.AccessibleName = "Save as Excel";
 		toolStripMenuItemSaveAsExcel.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsExcel.AutoToolTip = true;
 		toolStripMenuItemSaveAsExcel.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsExcel.Name = "menuItemSaveAsExcel";
+		toolStripMenuItemSaveAsExcel.Name = "toolStripMenuItemSaveAsExcel";
 		toolStripMenuItemSaveAsExcel.Size = new Size(301, 22);
 		toolStripMenuItemSaveAsExcel.Text = "Save as &Excel Spreadsheet (XLSX)";
 		toolStripMenuItemSaveAsExcel.Click += SaveAsExcel_Click;
 		toolStripMenuItemSaveAsExcel.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsExcel.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsOds
+		// toolStripMenuItemSaveAsOds
 		// 
 		toolStripMenuItemSaveAsOds.AccessibleDescription = "Saves the list as ODS file";
 		toolStripMenuItemSaveAsOds.AccessibleName = "Save as ODS";
 		toolStripMenuItemSaveAsOds.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsOds.AutoToolTip = true;
 		toolStripMenuItemSaveAsOds.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsOds.Name = "menuItemSaveAsOds";
+		toolStripMenuItemSaveAsOds.Name = "toolStripMenuItemSaveAsOds";
 		toolStripMenuItemSaveAsOds.Size = new Size(301, 22);
 		toolStripMenuItemSaveAsOds.Text = "Save as &OpenDocument Spreadsheet (ODS)";
 		toolStripMenuItemSaveAsOds.Click += SaveAsOds_Click;
 		toolStripMenuItemSaveAsOds.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsOds.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsCsv
+		// toolStripMenuItemSaveAsCsv
 		// 
 		toolStripMenuItemSaveAsCsv.AccessibleDescription = "Saves the list as CSV file";
 		toolStripMenuItemSaveAsCsv.AccessibleName = "Save as CSV";
 		toolStripMenuItemSaveAsCsv.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsCsv.AutoToolTip = true;
 		toolStripMenuItemSaveAsCsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsCsv.Name = "menuItemSaveAsCsv";
+		toolStripMenuItemSaveAsCsv.Name = "toolStripMenuItemSaveAsCsv";
 		toolStripMenuItemSaveAsCsv.Size = new Size(301, 22);
 		toolStripMenuItemSaveAsCsv.Text = "Save as &Comma separated value (CSV)";
 		toolStripMenuItemSaveAsCsv.Click += SaveAsCsv_Click;
 		toolStripMenuItemSaveAsCsv.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsCsv.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsTsv
+		// toolStripMenuItemSaveAsTsv
 		// 
 		toolStripMenuItemSaveAsTsv.AccessibleDescription = "Saves the list as TSV file";
 		toolStripMenuItemSaveAsTsv.AccessibleName = "Save as TSV";
 		toolStripMenuItemSaveAsTsv.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsTsv.AutoToolTip = true;
 		toolStripMenuItemSaveAsTsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsTsv.Name = "menuItemSaveAsTsv";
+		toolStripMenuItemSaveAsTsv.Name = "toolStripMenuItemSaveAsTsv";
 		toolStripMenuItemSaveAsTsv.Size = new Size(301, 22);
 		toolStripMenuItemSaveAsTsv.Text = "Save as &Tabulator separated value (TSV)";
 		toolStripMenuItemSaveAsTsv.Click += SaveAsTsv_Click;
 		toolStripMenuItemSaveAsTsv.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsTsv.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsPsv
+		// toolStripMenuItemSaveAsPsv
 		// 
 		toolStripMenuItemSaveAsPsv.AccessibleDescription = "Saves the list as PSV file";
 		toolStripMenuItemSaveAsPsv.AccessibleName = "Save as PSV";
 		toolStripMenuItemSaveAsPsv.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsPsv.AutoToolTip = true;
 		toolStripMenuItemSaveAsPsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsPsv.Name = "menuItemSaveAsPsv";
+		toolStripMenuItemSaveAsPsv.Name = "toolStripMenuItemSaveAsPsv";
 		toolStripMenuItemSaveAsPsv.Size = new Size(301, 22);
 		toolStripMenuItemSaveAsPsv.Text = "Save as &Pipe separated value (PSV)";
 		toolStripMenuItemSaveAsPsv.Click += SaveAsPsv_Click;
 		toolStripMenuItemSaveAsPsv.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsPsv.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsEt
+		// toolStripMenuItemSaveAsEt
 		// 
 		toolStripMenuItemSaveAsEt.AccessibleDescription = "Saves the list as ET";
 		toolStripMenuItemSaveAsEt.AccessibleName = "Save as ET";
 		toolStripMenuItemSaveAsEt.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsEt.AutoToolTip = true;
 		toolStripMenuItemSaveAsEt.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsEt.Name = "menuItemSaveAsEt";
+		toolStripMenuItemSaveAsEt.Name = "toolStripMenuItemSaveAsEt";
 		toolStripMenuItemSaveAsEt.Size = new Size(301, 22);
 		toolStripMenuItemSaveAsEt.Text = "Save as &WPS Office Spreadsheet (ET)";
 		toolStripMenuItemSaveAsEt.Click += SaveAsEt_Click;
 		toolStripMenuItemSaveAsEt.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsEt.MouseLeave += Control_Leave;
 		// 
-		// menuItemXmlDocuments
+		// toolStripMenuItemXmlDocuments
 		// 
 		toolStripMenuItemXmlDocuments.AccessibleDescription = "Saves the list as XML documents";
 		toolStripMenuItemXmlDocuments.AccessibleName = "Save as XML documents";
@@ -516,55 +524,55 @@ partial class LogViewerForm
 		toolStripMenuItemXmlDocuments.AutoToolTip = true;
 		toolStripMenuItemXmlDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsHtml, toolStripMenuItemSaveAsXml, toolStripMenuItemSaveAsDocBook });
 		toolStripMenuItemXmlDocuments.Image = FatcowIcons16px.fatcow_file_extension_bin_16px;
-		toolStripMenuItemXmlDocuments.Name = "menuItemXmlDocuments";
+		toolStripMenuItemXmlDocuments.Name = "toolStripMenuItemXmlDocuments";
 		toolStripMenuItemXmlDocuments.Size = new Size(201, 22);
 		toolStripMenuItemXmlDocuments.Text = "&XML documents";
 		toolStripMenuItemXmlDocuments.MouseEnter += Control_Enter;
 		toolStripMenuItemXmlDocuments.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsHtml
+		// toolStripMenuItemSaveAsHtml
 		// 
 		toolStripMenuItemSaveAsHtml.AccessibleDescription = "Saves the list as HTML file";
 		toolStripMenuItemSaveAsHtml.AccessibleName = "Save as HTML";
 		toolStripMenuItemSaveAsHtml.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsHtml.AutoToolTip = true;
 		toolStripMenuItemSaveAsHtml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsHtml.Name = "menuItemSaveAsHtml";
+		toolStripMenuItemSaveAsHtml.Name = "toolStripMenuItemSaveAsHtml";
 		toolStripMenuItemSaveAsHtml.Size = new Size(163, 22);
 		toolStripMenuItemSaveAsHtml.Text = "Save as &HTML";
 		toolStripMenuItemSaveAsHtml.Click += SaveAsHtml_Click;
 		toolStripMenuItemSaveAsHtml.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsHtml.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsXml
+		// toolStripMenuItemSaveAsXml
 		// 
 		toolStripMenuItemSaveAsXml.AccessibleDescription = "Saves the list as XML file";
 		toolStripMenuItemSaveAsXml.AccessibleName = "Save as XML";
 		toolStripMenuItemSaveAsXml.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsXml.AutoToolTip = true;
 		toolStripMenuItemSaveAsXml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsXml.Name = "menuItemSaveAsXml";
+		toolStripMenuItemSaveAsXml.Name = "toolStripMenuItemSaveAsXml";
 		toolStripMenuItemSaveAsXml.Size = new Size(163, 22);
 		toolStripMenuItemSaveAsXml.Text = "Save as &XML";
 		toolStripMenuItemSaveAsXml.Click += SaveAsXml_Click;
 		toolStripMenuItemSaveAsXml.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsXml.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsDocBook
+		// toolStripMenuItemSaveAsDocBook
 		// 
 		toolStripMenuItemSaveAsDocBook.AccessibleDescription = "Saves the list as DocBook file";
 		toolStripMenuItemSaveAsDocBook.AccessibleName = "Save as DocBook";
 		toolStripMenuItemSaveAsDocBook.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsDocBook.AutoToolTip = true;
 		toolStripMenuItemSaveAsDocBook.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsDocBook.Name = "menuItemSaveAsDocBook";
+		toolStripMenuItemSaveAsDocBook.Name = "toolStripMenuItemSaveAsDocBook";
 		toolStripMenuItemSaveAsDocBook.Size = new Size(163, 22);
 		toolStripMenuItemSaveAsDocBook.Text = "Save as &DocBook";
 		toolStripMenuItemSaveAsDocBook.Click += SaveAsDocBook_Click;
 		toolStripMenuItemSaveAsDocBook.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsDocBook.MouseLeave += Control_Leave;
 		// 
-		// menuItemConfigurationFiles
+		// toolStripMenuItemConfigurationFiles
 		// 
 		toolStripMenuItemConfigurationFiles.AccessibleDescription = "Saves the list as configuration file";
 		toolStripMenuItemConfigurationFiles.AccessibleName = "Save as configuration file";
@@ -572,55 +580,55 @@ partial class LogViewerForm
 		toolStripMenuItemConfigurationFiles.AutoToolTip = true;
 		toolStripMenuItemConfigurationFiles.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsJson, toolStripMenuItemSaveAsYaml, toolStripMenuItemSaveAsToml });
 		toolStripMenuItemConfigurationFiles.Image = FatcowIcons16px.fatcow_file_extension_bat_16px;
-		toolStripMenuItemConfigurationFiles.Name = "menuItemConfigurationFiles";
+		toolStripMenuItemConfigurationFiles.Name = "toolStripMenuItemConfigurationFiles";
 		toolStripMenuItemConfigurationFiles.Size = new Size(201, 22);
 		toolStripMenuItemConfigurationFiles.Text = "&Configuration files";
 		toolStripMenuItemConfigurationFiles.MouseEnter += Control_Enter;
 		toolStripMenuItemConfigurationFiles.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsJson
+		// toolStripMenuItemSaveAsJson
 		// 
 		toolStripMenuItemSaveAsJson.AccessibleDescription = "Saves the list as JSON file";
 		toolStripMenuItemSaveAsJson.AccessibleName = "Save as JSON";
 		toolStripMenuItemSaveAsJson.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsJson.AutoToolTip = true;
 		toolStripMenuItemSaveAsJson.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsJson.Name = "menuItemSaveAsJson";
+		toolStripMenuItemSaveAsJson.Name = "toolStripMenuItemSaveAsJson";
 		toolStripMenuItemSaveAsJson.Size = new Size(146, 22);
 		toolStripMenuItemSaveAsJson.Text = "Save as &JSON";
 		toolStripMenuItemSaveAsJson.Click += SaveAsJson_Click;
 		toolStripMenuItemSaveAsJson.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsJson.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsYaml
+		// toolStripMenuItemSaveAsYaml
 		// 
 		toolStripMenuItemSaveAsYaml.AccessibleDescription = "Saves the list as YAML file";
 		toolStripMenuItemSaveAsYaml.AccessibleName = "Save as YAML";
 		toolStripMenuItemSaveAsYaml.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsYaml.AutoToolTip = true;
 		toolStripMenuItemSaveAsYaml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsYaml.Name = "menuItemSaveAsYaml";
+		toolStripMenuItemSaveAsYaml.Name = "toolStripMenuItemSaveAsYaml";
 		toolStripMenuItemSaveAsYaml.Size = new Size(146, 22);
 		toolStripMenuItemSaveAsYaml.Text = "Save as &YAML";
 		toolStripMenuItemSaveAsYaml.Click += SaveAsYaml_Click;
 		toolStripMenuItemSaveAsYaml.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsYaml.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsToml
+		// toolStripMenuItemSaveAsToml
 		// 
 		toolStripMenuItemSaveAsToml.AccessibleDescription = "Saves the list as TOML file";
 		toolStripMenuItemSaveAsToml.AccessibleName = "Save as TOML";
 		toolStripMenuItemSaveAsToml.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsToml.AutoToolTip = true;
 		toolStripMenuItemSaveAsToml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsToml.Name = "menuItemSaveAsToml";
+		toolStripMenuItemSaveAsToml.Name = "toolStripMenuItemSaveAsToml";
 		toolStripMenuItemSaveAsToml.Size = new Size(146, 22);
 		toolStripMenuItemSaveAsToml.Text = "Save as &TOML";
 		toolStripMenuItemSaveAsToml.Click += SaveAsToml_Click;
 		toolStripMenuItemSaveAsToml.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsToml.MouseLeave += Control_Leave;
 		// 
-		// menuItemDatabaseScripts
+		// toolStripMenuItemDatabaseScripts
 		// 
 		toolStripMenuItemDatabaseScripts.AccessibleDescription = "Saves the list as database script";
 		toolStripMenuItemDatabaseScripts.AccessibleName = "Save as database script";
@@ -628,41 +636,41 @@ partial class LogViewerForm
 		toolStripMenuItemDatabaseScripts.AutoToolTip = true;
 		toolStripMenuItemDatabaseScripts.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsSql, toolStripMenuItemSaveAsSqlite });
 		toolStripMenuItemDatabaseScripts.Image = FatcowIcons16px.fatcow_file_extension_ptb_16px;
-		toolStripMenuItemDatabaseScripts.Name = "menuItemDatabaseScripts";
+		toolStripMenuItemDatabaseScripts.Name = "toolStripMenuItemDatabaseScripts";
 		toolStripMenuItemDatabaseScripts.Size = new Size(201, 22);
 		toolStripMenuItemDatabaseScripts.Text = "&Database scripts";
 		toolStripMenuItemDatabaseScripts.MouseEnter += Control_Enter;
 		toolStripMenuItemDatabaseScripts.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsSql
+		// toolStripMenuItemSaveAsSql
 		// 
 		toolStripMenuItemSaveAsSql.AccessibleDescription = "Saves the list as SQL script";
 		toolStripMenuItemSaveAsSql.AccessibleName = "Save as SQL";
 		toolStripMenuItemSaveAsSql.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsSql.AutoToolTip = true;
 		toolStripMenuItemSaveAsSql.Image = FatcowIcons16px.fatcow_page_white_database_16px;
-		toolStripMenuItemSaveAsSql.Name = "menuItemSaveAsSql";
+		toolStripMenuItemSaveAsSql.Name = "toolStripMenuItemSaveAsSql";
 		toolStripMenuItemSaveAsSql.Size = new Size(168, 22);
 		toolStripMenuItemSaveAsSql.Text = "Save as &SQL script";
 		toolStripMenuItemSaveAsSql.Click += SaveAsSql_Click;
 		toolStripMenuItemSaveAsSql.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsSql.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsSqlite
+		// toolStripMenuItemSaveAsSqlite
 		// 
 		toolStripMenuItemSaveAsSqlite.AccessibleDescription = "Saves the list as SQLite file";
 		toolStripMenuItemSaveAsSqlite.AccessibleName = "Save as SQLite";
 		toolStripMenuItemSaveAsSqlite.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsSqlite.AutoToolTip = true;
 		toolStripMenuItemSaveAsSqlite.Image = FatcowIcons16px.fatcow_page_white_database_16px;
-		toolStripMenuItemSaveAsSqlite.Name = "menuItemSaveAsSqlite";
+		toolStripMenuItemSaveAsSqlite.Name = "toolStripMenuItemSaveAsSqlite";
 		toolStripMenuItemSaveAsSqlite.Size = new Size(168, 22);
 		toolStripMenuItemSaveAsSqlite.Text = "Save as SQ&Lite";
 		toolStripMenuItemSaveAsSqlite.Click += SaveAsSqlite_Click;
 		toolStripMenuItemSaveAsSqlite.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsSqlite.MouseLeave += Control_Leave;
 		// 
-		// menuItemPortableDocuments
+		// toolStripMenuItemPortableDocuments
 		// 
 		toolStripMenuItemPortableDocuments.AccessibleDescription = "Saves the list as portable document";
 		toolStripMenuItemPortableDocuments.AccessibleName = "Save as portable document";
@@ -670,104 +678,104 @@ partial class LogViewerForm
 		toolStripMenuItemPortableDocuments.AutoToolTip = true;
 		toolStripMenuItemPortableDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsPdf, toolStripMenuItemSaveAsPostScript, toolStripMenuItemSaveAsEpub, toolStripMenuItemSaveAsMobi, toolStripMenuItemSaveAsXps, toolStripMenuItemSaveAsFictionBook2, toolStripMenuItemSaveAsChm });
 		toolStripMenuItemPortableDocuments.Image = FatcowIcons16px.fatcow_file_extension_pdf_16px;
-		toolStripMenuItemPortableDocuments.Name = "menuItemPortableDocuments";
+		toolStripMenuItemPortableDocuments.Name = "toolStripMenuItemPortableDocuments";
 		toolStripMenuItemPortableDocuments.Size = new Size(201, 22);
 		toolStripMenuItemPortableDocuments.Text = "&Portable documents";
 		toolStripMenuItemPortableDocuments.MouseEnter += Control_Enter;
 		toolStripMenuItemPortableDocuments.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsPdf
+		// toolStripMenuItemSaveAsPdf
 		// 
 		toolStripMenuItemSaveAsPdf.AccessibleDescription = "Saves the list as PDF file";
 		toolStripMenuItemSaveAsPdf.AccessibleName = "Save as PDF";
 		toolStripMenuItemSaveAsPdf.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsPdf.AutoToolTip = true;
 		toolStripMenuItemSaveAsPdf.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsPdf.Name = "menuItemSaveAsPdf";
+		toolStripMenuItemSaveAsPdf.Name = "toolStripMenuItemSaveAsPdf";
 		toolStripMenuItemSaveAsPdf.Size = new Size(214, 22);
 		toolStripMenuItemSaveAsPdf.Text = "Save as &PDF";
 		toolStripMenuItemSaveAsPdf.Click += SaveAsPdf_Click;
 		toolStripMenuItemSaveAsPdf.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsPdf.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsPostScript
+		// toolStripMenuItemSaveAsPostScript
 		// 
 		toolStripMenuItemSaveAsPostScript.AccessibleDescription = "Saves the list as PostScript file";
 		toolStripMenuItemSaveAsPostScript.AccessibleName = "Save as PostScript";
 		toolStripMenuItemSaveAsPostScript.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsPostScript.AutoToolTip = true;
 		toolStripMenuItemSaveAsPostScript.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsPostScript.Name = "menuItemSaveAsPostScript";
+		toolStripMenuItemSaveAsPostScript.Name = "toolStripMenuItemSaveAsPostScript";
 		toolStripMenuItemSaveAsPostScript.Size = new Size(214, 22);
 		toolStripMenuItemSaveAsPostScript.Text = "Save as Post&Script (PS)";
 		toolStripMenuItemSaveAsPostScript.Click += SaveAsPostScript_Click;
 		toolStripMenuItemSaveAsPostScript.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsPostScript.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsEpub
+		// toolStripMenuItemSaveAsEpub
 		// 
 		toolStripMenuItemSaveAsEpub.AccessibleDescription = "Saves the list as EPUB file";
 		toolStripMenuItemSaveAsEpub.AccessibleName = "Save as EPUB";
 		toolStripMenuItemSaveAsEpub.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsEpub.AutoToolTip = true;
 		toolStripMenuItemSaveAsEpub.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsEpub.Name = "menuItemSaveAsEpub";
+		toolStripMenuItemSaveAsEpub.Name = "toolStripMenuItemSaveAsEpub";
 		toolStripMenuItemSaveAsEpub.Size = new Size(214, 22);
 		toolStripMenuItemSaveAsEpub.Text = "Save as &EPUB";
 		toolStripMenuItemSaveAsEpub.Click += SaveAsEpub_Click;
 		toolStripMenuItemSaveAsEpub.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsEpub.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsMobi
+		// toolStripMenuItemSaveAsMobi
 		// 
 		toolStripMenuItemSaveAsMobi.AccessibleDescription = "Saves the list as MOBI file";
 		toolStripMenuItemSaveAsMobi.AccessibleName = "Save as MOBI";
 		toolStripMenuItemSaveAsMobi.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsMobi.AutoToolTip = true;
 		toolStripMenuItemSaveAsMobi.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsMobi.Name = "menuItemSaveAsMobi";
+		toolStripMenuItemSaveAsMobi.Name = "toolStripMenuItemSaveAsMobi";
 		toolStripMenuItemSaveAsMobi.Size = new Size(214, 22);
 		toolStripMenuItemSaveAsMobi.Text = "Save as &MOBI";
 		toolStripMenuItemSaveAsMobi.Click += SaveAsMobi_Click;
 		toolStripMenuItemSaveAsMobi.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsMobi.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsXps
+		// toolStripMenuItemSaveAsXps
 		// 
 		toolStripMenuItemSaveAsXps.AccessibleDescription = "Saves the list as XPS file";
 		toolStripMenuItemSaveAsXps.AccessibleName = "Save as XPS";
 		toolStripMenuItemSaveAsXps.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsXps.AutoToolTip = true;
 		toolStripMenuItemSaveAsXps.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsXps.Name = "menuItemSaveAsXps";
+		toolStripMenuItemSaveAsXps.Name = "toolStripMenuItemSaveAsXps";
 		toolStripMenuItemSaveAsXps.Size = new Size(214, 22);
 		toolStripMenuItemSaveAsXps.Text = "Save as &XPS";
 		toolStripMenuItemSaveAsXps.Click += SaveAsXps_Click;
 		toolStripMenuItemSaveAsXps.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsXps.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsFictionBook2
+		// toolStripMenuItemSaveAsFictionBook2
 		// 
 		toolStripMenuItemSaveAsFictionBook2.AccessibleDescription = "Saves the list as FictionBook2 file";
 		toolStripMenuItemSaveAsFictionBook2.AccessibleName = "Save as FB2";
 		toolStripMenuItemSaveAsFictionBook2.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsFictionBook2.AutoToolTip = true;
 		toolStripMenuItemSaveAsFictionBook2.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsFictionBook2.Name = "menuItemSaveAsFictionBook2";
+		toolStripMenuItemSaveAsFictionBook2.Name = "toolStripMenuItemSaveAsFictionBook2";
 		toolStripMenuItemSaveAsFictionBook2.Size = new Size(214, 22);
 		toolStripMenuItemSaveAsFictionBook2.Text = "Save as &FictionBook2 (FB2)";
 		toolStripMenuItemSaveAsFictionBook2.Click += SaveAsFictionBook2_Click;
 		toolStripMenuItemSaveAsFictionBook2.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsFictionBook2.MouseLeave += Control_Leave;
 		// 
-		// menuItemSaveAsChm
+		// toolStripMenuItemSaveAsChm
 		// 
 		toolStripMenuItemSaveAsChm.AccessibleDescription = "Saves the list as CHM file";
 		toolStripMenuItemSaveAsChm.AccessibleName = "Save as CHM";
 		toolStripMenuItemSaveAsChm.AccessibleRole = AccessibleRole.MenuItem;
 		toolStripMenuItemSaveAsChm.AutoToolTip = true;
 		toolStripMenuItemSaveAsChm.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsChm.Name = "menuItemSaveAsChm";
+		toolStripMenuItemSaveAsChm.Name = "toolStripMenuItemSaveAsChm";
 		toolStripMenuItemSaveAsChm.Size = new Size(214, 22);
 		toolStripMenuItemSaveAsChm.Text = "Save as &CHM";
 		toolStripMenuItemSaveAsChm.Click += SaveAsChm_Click;
@@ -788,7 +796,7 @@ partial class LogViewerForm
 		toolStripDropDownButtonSaveList.MouseEnter += Control_Enter;
 		toolStripDropDownButtonSaveList.MouseLeave += Control_Leave;
 		// 
-		// statusStrip
+		// kryptonStatusStrip
 		// 
 		kryptonStatusStrip.AccessibleDescription = "Shows some information about the log events";
 		kryptonStatusStrip.AccessibleName = "Status bar";
@@ -800,10 +808,10 @@ partial class LogViewerForm
 		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
 		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
+		kryptonStatusStrip.Name = "kryptonStatusStrip";
 		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(654, 22);
+		kryptonStatusStrip.Size = new Size(755, 22);
 		kryptonStatusStrip.TabIndex = 0;
 		kryptonStatusStrip.TabStop = true;
 		kryptonStatusStrip.Text = "Status bar";
@@ -827,7 +835,7 @@ partial class LogViewerForm
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// menuItemShowInformationLabel
+		// toolStripMenuItemShowInformationLabel
 		// 
 		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
 		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
@@ -836,7 +844,7 @@ partial class LogViewerForm
 		toolStripMenuItemShowInformationLabel.Checked = true;
 		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
 		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
 		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
 		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
@@ -876,7 +884,7 @@ partial class LogViewerForm
 		toolStripContainer.ContentPanel.AccessibleName = "Content area";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
-		toolStripContainer.ContentPanel.Size = new Size(654, 384);
+		toolStripContainer.ContentPanel.Size = new Size(755, 384);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -892,7 +900,7 @@ partial class LogViewerForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(654, 431);
+		toolStripContainer.Size = new Size(755, 431);
 		toolStripContainer.TabIndex = 0;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -912,10 +920,10 @@ partial class LogViewerForm
 		kryptonToolStripMain.AllowItemReorder = true;
 		kryptonToolStripMain.Dock = DockStyle.None;
 		kryptonToolStripMain.Font = new Font("Segoe UI", 9F);
-		kryptonToolStripMain.Items.AddRange(new ToolStripItem[] { toolStripButtonDeleteSelected, toolStripButtonDeleteAll, toolStripSeparator1, toolStripDropDownButtonSaveList, toolStripSeparator2, toolStripLabelProgress, kryptonProgressBar });
+		kryptonToolStripMain.Items.AddRange(new ToolStripItem[] { toolStripButtonDeleteSelected, toolStripButtonDeleteAll, toolStripSeparator1, dropDownButtonCopyToClipboard, toolStripDropDownButtonSaveList, toolStripSeparator2, toolStripLabelProgress, kryptonProgressBar });
 		kryptonToolStripMain.Location = new Point(0, 0);
 		kryptonToolStripMain.Name = "kryptonToolStripMain";
-		kryptonToolStripMain.Size = new Size(654, 25);
+		kryptonToolStripMain.Size = new Size(755, 25);
 		kryptonToolStripMain.Stretch = true;
 		kryptonToolStripMain.TabIndex = 0;
 		kryptonToolStripMain.TabStop = true;
@@ -954,44 +962,154 @@ partial class LogViewerForm
 		toolStripButtonDeleteAll.MouseEnter += Control_Enter;
 		toolStripButtonDeleteAll.MouseLeave += Control_Leave;
 		// 
-		// separator1
+		// toolStripSeparator1
 		// 
 		toolStripSeparator1.AccessibleDescription = "Just a separator";
 		toolStripSeparator1.AccessibleName = "Just a separator";
 		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "separator1";
+		toolStripSeparator1.Name = "toolStripSeparator1";
 		toolStripSeparator1.Size = new Size(6, 25);
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// separator2
+		// dropDownButtonCopyToClipboard
+		// 
+		dropDownButtonCopyToClipboard.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonCopyToClipboard.DropDown = contextMenuCopyToClipboard;
+		dropDownButtonCopyToClipboard.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
+		dropDownButtonCopyToClipboard.ImageTransparentColor = Color.Magenta;
+		dropDownButtonCopyToClipboard.Name = "dropDownButtonCopyToClipboard";
+		dropDownButtonCopyToClipboard.Size = new Size(131, 22);
+		dropDownButtonCopyToClipboard.Text = "&Copy to clipboard";
+		dropDownButtonCopyToClipboard.MouseEnter += Control_Enter;
+		dropDownButtonCopyToClipboard.MouseLeave += Control_Leave;
+		// 
+		// contextMenuCopyToClipboard
+		// 
+		contextMenuCopyToClipboard.AccessibleDescription = "Copies to clipboard";
+		contextMenuCopyToClipboard.AccessibleName = "Copy to clipboard";
+		contextMenuCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuCopyToClipboard.AllowClickThrough = true;
+		contextMenuCopyToClipboard.Font = new Font("Segoe UI", 9F);
+		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyDateTimeFromSelectedRow, menuItemCopyLevelFromSelectedRow, menuItemCopyExceptionTypeFromSelectedRow, menuItemCopyMessageFromSelectedRow, separator3, menuItemCopyFormattedOverview });
+		contextMenuCopyToClipboard.Name = "contextMenuCopyToClipboard";
+		contextMenuCopyToClipboard.OwnerItem = dropDownButtonCopyToClipboard;
+		contextMenuCopyToClipboard.Size = new Size(468, 142);
+		contextMenuCopyToClipboard.TabStop = true;
+		contextMenuCopyToClipboard.Text = "Copy to clipboard";
+		contextMenuCopyToClipboard.Enter += Control_Enter;
+		contextMenuCopyToClipboard.Leave += Control_Leave;
+		contextMenuCopyToClipboard.MouseEnter += Control_Enter;
+		contextMenuCopyToClipboard.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyDateTimeFromSelectedRow
+		// 
+		menuItemCopyDateTimeFromSelectedRow.AccessibleDescription = "Copies the date and time from the first selected row";
+		menuItemCopyDateTimeFromSelectedRow.AccessibleName = "Copy date and time from first selected row";
+		menuItemCopyDateTimeFromSelectedRow.AccessibleRole = AccessibleRole.StaticText;
+		menuItemCopyDateTimeFromSelectedRow.AutoToolTip = true;
+		menuItemCopyDateTimeFromSelectedRow.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyDateTimeFromSelectedRow.Name = "menuItemCopyDateTimeFromSelectedRow";
+		menuItemCopyDateTimeFromSelectedRow.Size = new Size(467, 22);
+		menuItemCopyDateTimeFromSelectedRow.Text = "Copy &date && time from first selected row";
+		menuItemCopyDateTimeFromSelectedRow.Click += CopyDateTimeFromSelectedRow_Click;
+		menuItemCopyDateTimeFromSelectedRow.MouseEnter += Control_Enter;
+		menuItemCopyDateTimeFromSelectedRow.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyLevelFromSelectedRow
+		// 
+		menuItemCopyLevelFromSelectedRow.AccessibleDescription = "Copies the level from the first selected row";
+		menuItemCopyLevelFromSelectedRow.AccessibleName = "Copy level from first selected row";
+		menuItemCopyLevelFromSelectedRow.AccessibleRole = AccessibleRole.StaticText;
+		menuItemCopyLevelFromSelectedRow.AutoToolTip = true;
+		menuItemCopyLevelFromSelectedRow.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyLevelFromSelectedRow.Name = "menuItemCopyLevelFromSelectedRow";
+		menuItemCopyLevelFromSelectedRow.Size = new Size(467, 22);
+		menuItemCopyLevelFromSelectedRow.Text = "Copy &level from first selected row";
+		menuItemCopyLevelFromSelectedRow.Click += CopyLevelFromSelectedRow_Click;
+		menuItemCopyLevelFromSelectedRow.MouseEnter += Control_Enter;
+		menuItemCopyLevelFromSelectedRow.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyExceptionTypeFromSelectedRow
+		// 
+		menuItemCopyExceptionTypeFromSelectedRow.AccessibleDescription = "Copies the exception type from the first selected row";
+		menuItemCopyExceptionTypeFromSelectedRow.AccessibleName = "Copy exception type from first selected row";
+		menuItemCopyExceptionTypeFromSelectedRow.AccessibleRole = AccessibleRole.StaticText;
+		menuItemCopyExceptionTypeFromSelectedRow.AutoToolTip = true;
+		menuItemCopyExceptionTypeFromSelectedRow.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyExceptionTypeFromSelectedRow.Name = "menuItemCopyExceptionTypeFromSelectedRow";
+		menuItemCopyExceptionTypeFromSelectedRow.Size = new Size(467, 22);
+		menuItemCopyExceptionTypeFromSelectedRow.Text = "Copy &exception type from first selected row";
+		menuItemCopyExceptionTypeFromSelectedRow.Click += CopyExceptionTypeFromSelectedRow_Click;
+		menuItemCopyExceptionTypeFromSelectedRow.MouseEnter += Control_Enter;
+		menuItemCopyExceptionTypeFromSelectedRow.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyMessageFromSelectedRow
+		// 
+		menuItemCopyMessageFromSelectedRow.AccessibleDescription = "Copies the message from the first selected row";
+		menuItemCopyMessageFromSelectedRow.AccessibleName = "Copy message from first selected row";
+		menuItemCopyMessageFromSelectedRow.AccessibleRole = AccessibleRole.StaticText;
+		menuItemCopyMessageFromSelectedRow.AutoToolTip = true;
+		menuItemCopyMessageFromSelectedRow.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyMessageFromSelectedRow.Name = "menuItemCopyMessageFromSelectedRow";
+		menuItemCopyMessageFromSelectedRow.Size = new Size(467, 22);
+		menuItemCopyMessageFromSelectedRow.Text = "Copy &message from first selected row";
+		menuItemCopyMessageFromSelectedRow.Click += CopyMessageFromSelectedRow_Click;
+		menuItemCopyMessageFromSelectedRow.MouseEnter += Control_Enter;
+		menuItemCopyMessageFromSelectedRow.MouseLeave += Control_Leave;
+		// 
+		// separator3
+		// 
+		separator3.AccessibleDescription = "Just a separator";
+		separator3.AccessibleName = "Just a separator";
+		separator3.AccessibleRole = AccessibleRole.Separator;
+		separator3.Name = "separator3";
+		separator3.Size = new Size(464, 6);
+		separator3.MouseEnter += Control_Enter;
+		separator3.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyFormattedOverview
+		// 
+		menuItemCopyFormattedOverview.AccessibleDescription = "Copies the formatted overview of the first selected row";
+		menuItemCopyFormattedOverview.AccessibleName = "Copy formatted overview of first selected row";
+		menuItemCopyFormattedOverview.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyFormattedOverview.AutoToolTip = true;
+		menuItemCopyFormattedOverview.Image = FatcowIcons16px.fatcow_table_row_insert_16px;
+		menuItemCopyFormattedOverview.Name = "menuItemCopyFormattedOverview";
+		menuItemCopyFormattedOverview.Size = new Size(467, 22);
+		menuItemCopyFormattedOverview.Text = "Copy formatted &overview (Date && time / Level / Exception type / Message)";
+		menuItemCopyFormattedOverview.Click += CopyFormattedOverview_Click;
+		menuItemCopyFormattedOverview.MouseEnter += Control_Enter;
+		menuItemCopyFormattedOverview.MouseLeave += Control_Leave;
+		// 
+		// toolStripSeparator2
 		// 
 		toolStripSeparator2.AccessibleDescription = "Just a separator";
 		toolStripSeparator2.AccessibleName = "Just a separator";
 		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "separator2";
+		toolStripSeparator2.Name = "toolStripSeparator2";
 		toolStripSeparator2.Size = new Size(6, 25);
 		toolStripSeparator2.MouseEnter += Control_Enter;
 		toolStripSeparator2.MouseLeave += Control_Leave;
 		// 
-		// labelProgress
+		// toolStripLabelProgress
 		// 
 		toolStripLabelProgress.AccessibleDescription = "Shows the label for the progress bar";
 		toolStripLabelProgress.AccessibleName = "Progress label";
 		toolStripLabelProgress.AccessibleRole = AccessibleRole.ProgressBar;
-		toolStripLabelProgress.Name = "labelProgress";
+		toolStripLabelProgress.Name = "toolStripLabelProgress";
 		toolStripLabelProgress.Size = new Size(53, 22);
 		toolStripLabelProgress.Text = "&Loading:";
 		toolStripLabelProgress.MouseEnter += Control_Enter;
 		toolStripLabelProgress.MouseLeave += Control_Leave;
 		// 
-		// progressBar
+		// kryptonProgressBar
 		// 
 		kryptonProgressBar.AccessibleDescription = "Shows the progress of loading log entries";
 		kryptonProgressBar.AccessibleName = "Progress bar";
 		kryptonProgressBar.AccessibleRole = AccessibleRole.ProgressBar;
 		kryptonProgressBar.AutoToolTip = true;
-		kryptonProgressBar.Name = "progressBar";
+		kryptonProgressBar.Name = "kryptonProgressBar";
 		kryptonProgressBar.Size = new Size(250, 22);
 		kryptonProgressBar.Enter += Control_Enter;
 		kryptonProgressBar.Leave += Control_Leave;
@@ -1005,7 +1123,8 @@ partial class LogViewerForm
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(654, 431);
+		AutoScroll = true;
+		ClientSize = new Size(755, 431);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Name = "LogViewerForm";
@@ -1014,6 +1133,10 @@ partial class LogViewerForm
 		Text = "Log Viewer";
 		FormClosing += LogViewerForm_FormClosing;
 		Load += LogViewerForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		((ISupportInitialize)kryptonPanelMain).EndInit();
 		kryptonPanelMain.ResumeLayout(false);
 		contextMenuSaveToFile.ResumeLayout(false);
@@ -1029,6 +1152,7 @@ partial class LogViewerForm
 		toolStripContainer.PerformLayout();
 		kryptonToolStripMain.ResumeLayout(false);
 		kryptonToolStripMain.PerformLayout();
+		contextMenuCopyToClipboard.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
@@ -1041,7 +1165,7 @@ partial class LogViewerForm
 	private KryptonPanel kryptonPanelMain;
 
 	/// <summary>ListView that displays log events in virtual mode.</summary>
-	private ListView listView;
+	private KryptonListView listView;
 
 	/// <summary>Column header for the date and time of the log event.</summary>
 	private ColumnHeader columnHeaderDateTime;
@@ -1126,4 +1250,12 @@ partial class LogViewerForm
 	private ToolStripSeparator toolStripSeparator2;
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	private ToolStripDropDownButton dropDownButtonCopyToClipboard;
+	private ContextMenuStrip contextMenuCopyToClipboard;
+	private ToolStripMenuItem menuItemCopyDateTimeFromSelectedRow;
+	private ToolStripMenuItem menuItemCopyLevelFromSelectedRow;
+	private ToolStripMenuItem menuItemCopyExceptionTypeFromSelectedRow;
+	private ToolStripMenuItem menuItemCopyMessageFromSelectedRow;
+	private ToolStripSeparator separator3;
+	private ToolStripMenuItem menuItemCopyFormattedOverview;
 }
