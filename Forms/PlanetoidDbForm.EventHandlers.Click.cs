@@ -29,22 +29,41 @@ namespace Planetoid_DB.Forms;
 /// <remarks>This file contains all Click event handlers.</remarks>
 public partial class PlanetoidDbForm
 {
-	/// <summary>Handles the click event for the LabelDiskSizeUsage. Shows an information message box.</summary>
-	/// <summary>Handles the click event for the LabelDiskSizeUsage. Shows an information message box.</summary>
+	#region Application Lifecycle
+
+	/// <summary>Handles the click event for the MenuItemExit. Closes the application.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show an information message box.</remarks>
-	private void LabelDiskSizeUsage_Click(object sender, EventArgs e)
+	/// <remarks>This method is used to close the application.</remarks>
+	private void Exit_Click(object sender, EventArgs e)
 	{
-		// Log the click action for the LabelDiskSizeUsage
-		logger.Info(message: "LabelDiskSizeUsage clicked");
+		// Log the action of exiting the application
+		logger.Info(message: "Exiting application");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show an information message box with the specified message
-		_ = KryptonMessageBox.Show(text: "This label indicates the hard drive space occupied by the program.\n\nThe first value refers to the program directory, and the second value refers to the user directory.", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+		Close();
 	}
+
+	/// <summary>Handles the click event for the MenuItemRestart. Restarts the application.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to restart the application.</remarks>
+	private void Restart_Click(object sender, EventArgs e)
+	{
+		// Log the action of restarting the application
+		logger.Info(message: "Restarting application");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		Restart();
+	}
+
+	#endregion
+
+	#region Help and Information
 
 	/// <summary>Handles the click event for the MenuItemArchive. Opens the archive.</summary>
 	/// <param name="sender">The event source.</param>
@@ -60,6 +79,55 @@ public partial class PlanetoidDbForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		ShowArchive();
 	}
+
+	/// <summary>Handles the click event for the ButtonAbout. Shows the application information form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the application information form.</remarks>
+	private void About_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the application information form
+		logger.Info(message: "Showing application information form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowAppInfo();
+	}
+
+	/// <summary>Handles the click event for the ButtonLicense. Opens the license.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the license.</remarks>
+	private void License_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the license
+		logger.Info(message: "Showing license");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowLicense();
+	}
+
+	/// <summary>Handles the click event for the MenuAcknowledgements. Opens the acknowledgements.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the acknowledgements.</remarks>
+	private void MenuItemAcknowledgements_Click(object sender, EventArgs e)
+	{
+		// Log the action of clicking on MenuItemAcknowledgements
+		logger.Info(message: "Showing acknowledgements");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowAcknowledgements();
+	}
+
+	#endregion
+
+	#region Database Navigation
 
 	/// <summary>Handles the click event for the ButtonGoToIndex. Navigates to the specified index in the data.</summary>
 	/// <param name="sender">The event source.</param>
@@ -117,21 +185,6 @@ public partial class PlanetoidDbForm
 			currentUfitobsCatPosition = currentMpcorbPosition;
 			GotoCurrentUfitobsCatPosition(position: currentUfitobsCatPosition);
 		}
-	}
-
-	/// <summary>Handles the click event for the ButtonTerminology. Opens the terminology form with the specified index.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to open the terminology form with the specified index.</remarks>
-	private void Terminology_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the terminology form with index 0
-		logger.Info(message: $"Opening terminology form with index 0");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenTerminology(index: 0);
 	}
 
 	/// <summary>Handles the click event for the MenuItem10. Sets the navigation step to 10 and updates the menu item checked state.</summary>
@@ -232,327 +285,6 @@ public partial class PlanetoidDbForm
 		MenuItem_Clear();
 		// Set the checked state of the menu item to true
 		menuItemNavigateStep100000.Checked = true;
-	}
-
-	/// <summary>Handles the click event for the MenuItemExit. Closes the application.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to close the application.</remarks>
-	private void Exit_Click(object sender, EventArgs e)
-	{
-		// Log the action of exiting the application
-		logger.Info(message: "Exiting application");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		Close();
-	}
-
-	/// <summary>Handles the click event for the MenuItemOpenWebsiteMPC. Opens the Minor Planet Center website.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to open the Minor Planet Center website.</remarks>
-	private void OpenWebsiteMPC_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the MPC website
-		logger.Info(message: $"Opening MPC website: {Settings.Default.systemWebsiteMpc}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		AudioPlayback.PlaySendDataSound();
-		OpenWebsite(fileName: Settings.Default.systemWebsiteMpc);
-	}
-
-	/// <summary>Handles the click event for the MenuItemOpenMPCORBWebsite. Opens the MPCORB website.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to open the MPCORB website.</remarks>
-	private void OpenMpcorbDatWebsite_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the MPCORB website
-		logger.Info(message: $"Opening MPCORB website: {Settings.Default.systemWebsiteMpcorb}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		AudioPlayback.PlaySendDataSound();
-		OpenWebsite(fileName: Settings.Default.systemWebsiteMpcorb);
-	}
-
-	/// <summary>Handles the click event for the MenuItemDownloadMpcorbDat. Shows the downloader form for the MPCORB.DAT database.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the downloader form for the MPCORB.DAT database.</remarks>
-	private void DownloadMpcorbDat_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the downloader form for the MPCORB.DAT database
-		logger.Info(message: "Showing downloader form for MPCORB.DAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowMpcorbDatDownloader();
-	}
-
-	/// <summary>Handles the click event for the MenuItemDownloadMpcorbJson. Shows the downloader form for the MPCORB.JSON database.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the downloader form for the MPCORB.JSON database.</remarks>
-	private void DownloadMpcorbJson_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the downloader form for the MPCORB.JSON database
-		logger.Info(message: "Showing downloader form for MPCORB.JSON database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowMpcorbJsonDownloader();
-	}
-
-	/// <summary>Handles the click event for the MenuItemDownloadAstorbDat. Shows the downloader form for the ASTORB.DAT database.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the downloader form for the ASTORB.DAT database.</remarks>
-	private void DownloadAstorbDat_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the downloader form for the ASTORB.DAT database
-		logger.Info(message: "Showing downloader form for ASTORB.DAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowAstorbDatDownloader();
-	}
-
-	/// <summary>Handles the click event for the MenuItemDownloadAllnumCat. Shows the downloader form for the ALLNUM.CAT database.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the downloader form for the ALLNUM.CAT database.</remarks>
-	private void DownloadAllnumCat_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the downloader form for the ALLNUM.CAT database
-		logger.Info(message: "Showing downloader form for ALLNUM.CAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowAllnumCatDownloader();
-	}
-
-	/// <summary>Handles the click event for the MenuItemDownloadUfitobsCat. Shows the downloader form for the UFITOBS.CAT database.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the downloader form for the UFITOBS.CAT database.</remarks>
-	private void DownloadUfitobsCat_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the downloader form for the UFITOBS.CAT database
-		logger.Info(message: "Showing downloader form for UFITOBS.CAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowUfitobsCatDownloader();
-	}
-
-	/// <summary>Handles the click event for the MenuItemDownloadSingoppCat. Shows the downloader form for the SINGOPP.CAT database.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the downloader form for the SINGOPP.CAT database.</remarks>
-	private void DownloadSingoppCat_Click(object sender, EventArgs e)
-	{
-		//	Log the action of showing the downloader form for the SINGOPP.CAT database
-		logger.Info(message: "Showing downloader form for SINGOPP.CAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowSingoppCatDownloader();
-	}
-
-	/// <summary>Handles the click event for the ButtonCheckMpcorbDatUpdate. Shows the MPCORB.DAT data check form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	///	<remarks>
-	///	This method is used to show the MPCORB.DAT data check form.</remarks>
-	private void CheckMpcorbDatUpdate_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the data check form for the MPCORB.DAT database
-		logger.Info(message: "Showing data check form for MPCORB.DAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowMpcorbDatUpdateCheck();
-	}
-
-	/// <summary>Handles the click event for the ButtonCheckMpcorbJsonUpdate. Shows the MPCORB.JSON data check form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	///	<remarks>
-	///	This method is used to show the MPCORB.JSON data check form.</remarks>
-	private void CheckMpcorbJsonUpdate_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the data check form for the MPCORB.JSON database
-		logger.Info(message: "Showing data check form for MPCORB.JSON database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowMpcorbJsonUpdateCheck();
-	}
-
-	/// <summary>Handles the click event for the MenuItemCheckAstorbDat. Shows the ASTORB.DAT data check form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the ASTORB.DAT data check form.</remarks>
-	private void CheckAstorbDatUpdate_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the data check form for the ASTORB.DAT database
-		logger.Info(message: "Showing data check form for ASTORB.DAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowAstorbDatUpdateCheck();
-	}
-
-	/// <summary>Handles the click event for the MenuItemCheckAllnumCat. Shows the ALLNUM.CAT data check form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the ALLNUM.CAT data check form.</remarks>
-	private void CheckAllnumCatUpdate_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the data check form for the ALLNUM.CAT database
-		logger.Info(message: "Showing data check form for ALLNUM.CAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowAllnumCatUpdateCheck();
-	}
-
-	/// <summary>Handles the click event for the MenuItemCheckUfitobsCat. Shows the UFITOBS.CAT data check form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the UFITOBS.CAT data check form.</remarks>
-	private void CheckUfitobsCatUpdate_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the data check form for the UFITOBS.CAT database
-		logger.Info(message: "Showing data check form for UFITOBS.CAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowUfitobsCatUpdateCheck();
-	}
-
-	/// <summary>Handles the click event for the MenuItemCheckSingoppCat. Shows the SINGOPP.CAT data check form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the SINGOPP.CAT data check form.</remarks>
-	private void CheckSingoppCatUpdate_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the data check form for the SINGOPP.CAT database
-		logger.Info(message: "Showing data check form for SINGOPP.CAT database");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowSingoppCatUpdateCheck();
-	}
-
-	/// <summary>Handles the click event for the ButtonAbout. Shows the application information form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the application information form.</remarks>
-	private void About_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the application information form
-		logger.Info(message: "Showing application information form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowAppInfo();
-	}
-
-	/// <summary>Handles the click event for the ButtonOpenWebsitePDB. Opens the Planetoid Database website.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to open the Planetoid Database website.</remarks>
-	private void OpenWebsitePDB_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the Planetoid Database website
-		logger.Info(message: $"Opening Planetoid Database website; {Settings.Default.systemHomepage}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenWebsite(fileName: Settings.Default.systemHomepage);
-		AudioPlayback.PlaySendDataSound();
-	}
-
-	/// <summary>Handles the click event for the TableMode button. Opens the table mode form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to open the table mode form.</remarks>
-	private void TableMode_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the table mode form
-		logger.Info(message: "Opening table mode form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenTableMode();
-	}
-
-	/// <summary>Handles the click event for the ButtonDatabaseInformation. Shows the database information form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	///	<remarks>
-	///	This method is used to show the database information form.</remarks>
-	private void DatabaseInformation_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the database information form
-		logger.Info(message: "Showing database information form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowDatabaseInformation();
-	}
-
-	/// <summary>Handles the click event for the MenuItemPrint. Shows the print data sheet form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the print data sheet form.</remarks>
-	private void PrintDataSheet_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the print data sheet form
-		logger.Info(message: "Showing print data sheet form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		PrintDataSheet();
-	}
-
-	/// <summary>Handles the click event for the MenuItemSearch. Shows the search form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the search form.</remarks>
-	private void Search_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the search form
-		logger.Info(message: "Showing search form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowSearch();
 	}
 
 	/// <summary>Handles the click event for the ButtonLoadRandomMinorPlanet. Loads a random minor planet from the database.</summary>
@@ -660,49 +392,68 @@ public partial class PlanetoidDbForm
 		NavigateToTheEndOfTheData();
 	}
 
-	/// <summary>Handles the click event for the MenuItemSettings. Shows the settings form.</summary>
+	#endregion
+
+	#region Database Management
+
+	/// <summary>Handles the click event for the toolbar button that opens a local MPCORB.DAT file. Opens a file dialog to select a local MPCORB.DAT file, and if a valid file is selected, restarts the application with the selected file path as a command-line argument.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the settings form.</remarks>
-	private void Settings_Click(object sender, EventArgs e)
+	/// <remarks>This method allows the user to select a custom local MPCORB.DAT file instead of using the default one.</remarks>
+	private void OpenLocalMpcorbDat_Click(object sender, EventArgs e)
 	{
-		// Log the action of showing the settings form
-		logger.Info(message: "Showing settings form");
+		// Log the action of opening a local MPCORB.DAT file
+		logger.Info(message: "Opening local MPCORB.DAT file");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowSettings();
+		OpenLocalMpcorbDat();
 	}
 
-	/// <summary>Handles the click event for the MenuItemExportSettings. Shows the settings export form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the settings export form.</remarks>
-	private void ExportSettings_Click(object sender, EventArgs e)
+	/// <summary>Handles the click event for the Compare Databases menu item and initiates the process to compare database archives.</summary>
+	/// <remarks>This method is intended to be used as an event handler for a menu item click event. It delegates the comparison operation to the ShowCompareArchives method.</remarks>
+	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
+	/// <param name="e">An EventArgs object that contains the event data.</param>
+	private void CompareDatabases_Click(object sender, EventArgs e)
 	{
-		// Log the action of showing the settings export form
-		logger.Info(message: "Showing settings export form.");
+		// Log the action of comparing database archives
+		logger.Info(message: "Comparing database archives");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowSettingsExport();
+		ShowCompareArchives();
 	}
 
-	/// <summary>Handles the click event for the MenuItemImportSettings. Shows the settings import form.</summary>
+	/// <summary>Handles the click event for the ButtonDatabaseInformation. Shows the database information form.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the settings import form.</remarks>
-	private void ImportSettings_Click(object sender, EventArgs e)
+	///	<remarks>This method is used to show the database information form.</remarks>
+	private void DatabaseInformation_Click(object sender, EventArgs e)
 	{
-		// Log the action of showing the settings import form
-		logger.Info(message: "Showing settings import form.");
+		// Log the action of showing the database information form
+		logger.Info(message: "Showing database information form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowSettingsImport();
+		ShowDatabaseInformation();
+	}
+
+	/// <summary>Handles the click event for the MenuItemSearch. Shows the search form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the search form.</remarks>
+	private void Search_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the search form
+		logger.Info(message: "Showing search form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowSearch();
 	}
 
 	/// <summary>Handles the click event for the ButtonFilter. Shows the filter form.</summary>
@@ -751,50 +502,490 @@ public partial class PlanetoidDbForm
 		logger.Info(message: $"Filter reset: database now contains {planetoidsDatabase.Count} records.");
 	}
 
-	/// <summary>Handles the click event for the ButtonDerivedOrbitElements. Shows the derived orbit elements form.</summary>
+	#endregion
+
+	#region Database Downloads and Updates
+
+	#region Database Download Handlers
+
+	/// <summary>Handles the click event for the MenuItemDownloadMpcorbDat. Shows the downloader form for the MPCORB.DAT database.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the derived orbit elements form.</remarks>
-	private void DerivedOrbitElements_Click(object sender, EventArgs e)
+	/// <remarks>This method is used to show the downloader form for the MPCORB.DAT database.</remarks>
+	private void DownloadMpcorbDat_Click(object sender, EventArgs e)
 	{
-		// Log the action of showing the derived orbit elements form
-		logger.Info(message: "Showing derived orbit elements form");
+		// Log the action of showing the downloader form for the MPCORB.DAT database
+		logger.Info(message: "Showing downloader form for MPCORB.DAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowDerivedData();
+		ShowMpcorbDatDownloader();
 	}
 
-	/// <summary>Handles the click event for the MenuItemRestart. Restarts the application.</summary>
+	/// <summary>Handles the click event for the MenuItemDownloadMpcorbJson. Shows the downloader form for the MPCORB.JSON database.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to restart the application.</remarks>
-	private void Restart_Click(object sender, EventArgs e)
+	/// <remarks>This method is used to show the downloader form for the MPCORB.JSON database.</remarks>
+	private void DownloadMpcorbJson_Click(object sender, EventArgs e)
 	{
-		// Log the action of restarting the application
-		logger.Info(message: "Restarting application");
+		// Log the action of showing the downloader form for the MPCORB.JSON database
+		logger.Info(message: "Showing downloader form for MPCORB.JSON database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		Restart();
+		ShowMpcorbJsonDownloader();
 	}
 
-	/// <summary>Handles the click event for the MenuItemStayOnTop. Checks if the form should stay on top of other windows.</summary>
+	/// <summary>Handles the click event for the MenuItemDownloadAstorbDat. Shows the downloader form for the ASTORB.DAT database.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to check if the form should stay on top of other windows.</remarks>
-	private void StayOnTop_Click(object sender, EventArgs e)
+	/// <remarks>This method is used to show the downloader form for the ASTORB.DAT database.</remarks>
+	private void DownloadAstorbDat_Click(object sender, EventArgs e)
 	{
-		// Log the action of checking if the form should stay on top of other windows
-		logger.Info(message: "Checking if the form should stay on top of other windows");
+		// Log the action of showing the downloader form for the ASTORB.DAT database
+		logger.Info(message: "Showing downloader form for ASTORB.DAT database");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		CheckStayOnTop();
+		ShowAstorbDatDownloader();
 	}
+
+	/// <summary>Handles the click event for the MenuItemDownloadAllnumCat. Shows the downloader form for the ALLNUM.CAT database.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the downloader form for the ALLNUM.CAT database.</remarks>
+	private void DownloadAllnumCat_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the downloader form for the ALLNUM.CAT database
+		logger.Info(message: "Showing downloader form for ALLNUM.CAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowAllnumCatDownloader();
+	}
+
+	/// <summary>Handles the click event for the MenuItemDownloadUfitobsCat. Shows the downloader form for the UFITOBS.CAT database.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the downloader form for the UFITOBS.CAT database.</remarks>
+	private void DownloadUfitobsCat_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the downloader form for the UFITOBS.CAT database
+		logger.Info(message: "Showing downloader form for UFITOBS.CAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowUfitobsCatDownloader();
+	}
+
+	/// <summary>Handles the click event for the MenuItemDownloadSingoppCat. Shows the downloader form for the SINGOPP.CAT database.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the downloader form for the SINGOPP.CAT database.</remarks>
+	private void DownloadSingoppCat_Click(object sender, EventArgs e)
+	{
+		//	Log the action of showing the downloader form for the SINGOPP.CAT database
+		logger.Info(message: "Showing downloader form for SINGOPP.CAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowSingoppCatDownloader();
+	}
+
+	/// <summary>Handles the click event for the MenuItemBulkObservationDataDownloader_Click. Shows the bulk observations data downloader form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the bulk observations data downloader form.</remarks>
+	private void BulkObservationDataDownloader_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the bulk observations data downloader form
+		logger.Info(message: "Showing bulk observations data downloader form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowBulkObservationDataDownloader();
+	}
+
+	/// <summary>Opens the angle measure form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method logs the action and opens the <see cref="DistanceConversionForm"/> as a modal dialog.</remarks>
+	private void NeaLists_Click(object sender, EventArgs e)
+	{
+		// Log the action of opening the NeaListDownloadForm
+		logger.Info(message: "Opening NeaListDownloadForm...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Open the NeaListDownloadForm as a modal dialog
+		using NeaListDownloadForm form = new();
+		_ = form.ShowDialog(owner: this);
+	}
+
+	#endregion
+
+	#region Database Update Check Handlers
+
+	/// <summary>Handles the click event for the ButtonCheckMpcorbDatUpdate. Shows the MPCORB.DAT data check form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	///	<remarks>
+	///	This method is used to show the MPCORB.DAT data check form.</remarks>
+	private void CheckMpcorbDatUpdate_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the data check form for the MPCORB.DAT database
+		logger.Info(message: "Showing data check form for MPCORB.DAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowMpcorbDatUpdateCheck();
+	}
+
+	/// <summary>Handles the click event for the ButtonCheckMpcorbJsonUpdate. Shows the MPCORB.JSON data check form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	///	<remarks>This method is used to show the MPCORB.JSON data check form.</remarks>
+	private void CheckMpcorbJsonUpdate_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the data check form for the MPCORB.JSON database
+		logger.Info(message: "Showing data check form for MPCORB.JSON database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowMpcorbJsonUpdateCheck();
+	}
+
+	/// <summary>Handles the click event for the MenuItemCheckAstorbDat. Shows the ASTORB.DAT data check form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the ASTORB.DAT data check form.</remarks>
+	private void CheckAstorbDatUpdate_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the data check form for the ASTORB.DAT database
+		logger.Info(message: "Showing data check form for ASTORB.DAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowAstorbDatUpdateCheck();
+	}
+
+	/// <summary>Handles the click event for the MenuItemCheckAllnumCat. Shows the ALLNUM.CAT data check form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the ALLNUM.CAT data check form.</remarks>
+	private void CheckAllnumCatUpdate_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the data check form for the ALLNUM.CAT database
+		logger.Info(message: "Showing data check form for ALLNUM.CAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowAllnumCatUpdateCheck();
+	}
+
+	/// <summary>Handles the click event for the MenuItemCheckUfitobsCat. Shows the UFITOBS.CAT data check form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the UFITOBS.CAT data check form.</remarks>
+	private void CheckUfitobsCatUpdate_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the data check form for the UFITOBS.CAT database
+		logger.Info(message: "Showing data check form for UFITOBS.CAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowUfitobsCatUpdateCheck();
+	}
+
+	/// <summary>Handles the click event for the MenuItemCheckSingoppCat. Shows the SINGOPP.CAT data check form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the SINGOPP.CAT data check form.</remarks>
+	private void CheckSingoppCatUpdate_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the data check form for the SINGOPP.CAT database
+		logger.Info(message: "Showing data check form for SINGOPP.CAT database");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowSingoppCatUpdateCheck();
+	}
+
+	#endregion
+
+	#endregion
+
+	#region Data Export, Printing and Record Lists
+
+	/// <summary>Handles the click event for the MenuItemPrint. Shows the print data sheet form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the print data sheet form.</remarks>
+	private void PrintDataSheet_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the print data sheet form
+		logger.Info(message: "Showing print data sheet form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		PrintDataSheet();
+	}
+
+	/// <summary>Handles the click event for the ButtonExport. Exports the data sheet.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to export the data sheet.</remarks>
+	private void Export_Click(object sender, EventArgs e)
+	{
+		// Log the action of exporting the data sheet
+		logger.Info(message: "Exporting data sheet");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ExportDataSheet();
+	}
+
+	/// <summary>Handles the click event for the MenuItemListReadableDesignations. Lists readable designations.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the distribution form for the selected parameter.</remarks>
+	private void ListReadableDesignations_Click(object sender, EventArgs e)
+	{
+		// Log the action of listing readable designations
+		logger.Info(message: "Listing readable designations");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ListReadableDesignations();
+	}
+
+	/// <summary>Handles the button click event for the SplitButtonTopTenRecords. Shows the records main form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the records main form.</remarks>
+	private void Records_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the records main form
+		logger.Info(message: "Showing records main form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowRecords();
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsMeanAnomalyAtTheEpoch. Shows the top ten records form for mean anomaly at the epoch.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for mean anomaly at the epoch.</remarks>
+	private void RecordsMeanAnomalyAtTheEpoch_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for mean anomaly at the epoch
+		logger.Info(message: "Showing top ten records form for mean anomaly at the epoch");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for mean anomaly at the epoch
+		ShowRecordsTop10(selectedElement: "Mean anomaly at the epoch");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsArgumentOfThePerihelion. Shows the top ten records form for the argument of the perihelion.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for the argument of the perihelion.</remarks>
+	private void RecordsArgumentOfThePerihelion_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for the argument of the perihelion
+		logger.Info(message: "Showing top ten records form for argument of the perihelion");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for the argument of the perihelion
+		ShowRecordsTop10(selectedElement: "Argument of the perihelion");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsLongitudeOfTheAscendingNode. Shows the top ten records form for the longitude of the ascending node.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for the longitude of the ascending node.</remarks>
+	private void RecordsLongitudeOfTheAscendingNode_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for the longitude of the ascending node
+		logger.Info(message: "Showing top ten records form for longitude of the ascending node");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for the longitude of the ascending node
+		ShowRecordsTop10(selectedElement: "Longitude of the ascending node");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsInclination. Shows the top ten records form for inclination.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for inclination.</remarks>
+	private void RecordsInclination_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for inclination
+		logger.Info(message: "Showing top ten records form for inclination");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for inclination
+		ShowRecordsTop10(selectedElement: "Inclination");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsOrbitalEccentricity. Shows the top ten records form for orbital eccentricity.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for orbital eccentricity.</remarks>
+	private void RecordsOrbitalEccentricity_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for orbital eccentricity
+		logger.Info(message: "Showing top ten records form for orbital eccentricity");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for orbital eccentricity
+		ShowRecordsTop10(selectedElement: "Orbital eccentricity");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsMeanDailyMotion. Shows the top ten records form for mean daily motion.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for mean daily motion.</remarks>
+	private void RecordsMeanDailyMotion_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for mean daily motion
+		logger.Info(message: "Showing top ten records form for mean daily motion");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for mean daily motion
+		ShowRecordsTop10(selectedElement: "Mean daily motion");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsSemiMajorAxis. Shows the top ten records form for semi-major axis.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for semi-major axis.</remarks>
+	private void RecordsSemiMajorAxis_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for semi-major axis
+		logger.Info(message: "Showing top ten records form for semi-major axis");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for semi-major axis
+		ShowRecordsTop10(selectedElement: "Semi-major axis");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsAbsoluteMagnitude. Shows the top ten records form for absolute magnitude.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for absolute magnitude.</remarks>
+	private void RecordsAbsoluteMagnitude_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for absolute magnitude
+		logger.Info(message: "Showing top ten records form for absolute magnitude");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for absolute magnitude
+		ShowRecordsTop10(selectedElement: "Absolute magnitude");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsSlopeParameter. Shows the top ten records form for slope parameter.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for slope parameter.</remarks>
+	private void RecordsSlopeParameter_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for slope parameter
+		logger.Info(message: "Showing top ten records form for slope parameter");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for slope parameter
+		ShowRecordsTop10(selectedElement: "Slope parameter");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsNumberOfOppositions. Shows the top ten records form for number of oppositions.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for number of oppositions.</remarks>
+	private void RecordsNumberOfOppositions_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for number of oppositions
+		logger.Info(message: "Showing top ten records form for number of oppositions");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for number of oppositions
+		ShowRecordsTop10(selectedElement: "Number of oppositions");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsNumberOfObservations. Shows the top ten records form for number of observations.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for number of observations.</remarks>
+	private void RecordsNumberOfObservations_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for number of observations
+		logger.Info(message: "Showing top ten records form for number of observations");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for number of observations
+		ShowRecordsTop10(selectedElement: "Number of observations");
+	}
+
+	/// <summary>Handles the click event for the MenuItemRecordsRmsResidual. Shows the top ten records form for RMS residual.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the top ten records form for RMS residual.</remarks>
+	private void RecordsRmsResidual_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the top ten records form for RMS residual
+		logger.Info(message: "Showing top ten records form for RMS residual");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the top ten records form for RMS residual
+		ShowRecordsTop10(selectedElement: "r.m.s. residual");
+	}
+
+	#endregion
+
+	#region Clipboard Operations
 
 	/// <summary>Handles the click event for the MenuIndexNumberCopyToClipboard_Click. Copies the index number to the clipboard.</summary>
 	/// <param name="sender">The event source.</param>
@@ -1096,413 +1287,103 @@ public partial class PlanetoidDbForm
 		CopyToClipboard(text: labelMpcorbFlagsData.Text);
 	}
 
-	/// <summary>Handles the click event for the ButtonExport. Exports the data sheet.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to export the data sheet.</remarks>
-	private void Export_Click(object sender, EventArgs e)
-	{
-		// Log the action of exporting the data sheet
-		logger.Info(message: "Exporting data sheet");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ExportDataSheet();
-	}
 
-	/// <summary>Handles the button click event for the SplitButtonTopTenRecords. Shows the records main form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the records main form.</remarks>
-	private void Records_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the records main form
-		logger.Info(message: "Showing records main form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowRecords();
-	}
+	#endregion
 
-	/// <summary>Handles the click event for the MenuItemRecordsMeanAnomalyAtTheEpoch. Shows the top ten records form for mean anomaly at the epoch.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for mean anomaly at the epoch.</remarks>
-	private void RecordsMeanAnomalyAtTheEpoch_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for mean anomaly at the epoch
-		logger.Info(message: "Showing top ten records form for mean anomaly at the epoch");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for mean anomaly at the epoch
-		ShowRecordsTop10(selectedElement: "Mean anomaly at the epoch");
-	}
+	#region MPCORB Record Decoding
 
-	/// <summary>Handles the click event for the MenuItemRecordsArgumentOfThePerihelion. Shows the top ten records form for the argument of the perihelion.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for the argument of the perihelion.</remarks>
-	private void RecordsArgumentOfThePerihelion_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for the argument of the perihelion
-		logger.Info(message: "Showing top ten records form for argument of the perihelion");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for the argument of the perihelion
-		ShowRecordsTop10(selectedElement: "Argument of the perihelion");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsLongitudeOfTheAscendingNode. Shows the top ten records form for the longitude of the ascending node.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for the longitude of the ascending node.</remarks>
-	private void RecordsLongitudeOfTheAscendingNode_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for the longitude of the ascending node
-		logger.Info(message: "Showing top ten records form for longitude of the ascending node");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for the longitude of the ascending node
-		ShowRecordsTop10(selectedElement: "Longitude of the ascending node");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsInclination. Shows the top ten records form for inclination.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for inclination.</remarks>
-	private void RecordsInclination_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for inclination
-		logger.Info(message: "Showing top ten records form for inclination");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for inclination
-		ShowRecordsTop10(selectedElement: "Inclination");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsOrbitalEccentricity. Shows the top ten records form for orbital eccentricity.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for orbital eccentricity.</remarks>
-	private void RecordsOrbitalEccentricity_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for orbital eccentricity
-		logger.Info(message: "Showing top ten records form for orbital eccentricity");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for orbital eccentricity
-		ShowRecordsTop10(selectedElement: "Orbital eccentricity");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsMeanDailyMotion. Shows the top ten records form for mean daily motion.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for mean daily motion.</remarks>
-	private void RecordsMeanDailyMotion_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for mean daily motion
-		logger.Info(message: "Showing top ten records form for mean daily motion");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for mean daily motion
-		ShowRecordsTop10(selectedElement: "Mean daily motion");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsSemiMajorAxis. Shows the top ten records form for semi-major axis.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for semi-major axis.</remarks>
-	private void RecordsSemiMajorAxis_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for semi-major axis
-		logger.Info(message: "Showing top ten records form for semi-major axis");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for semi-major axis
-		ShowRecordsTop10(selectedElement: "Semi-major axis");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsAbsoluteMagnitude. Shows the top ten records form for absolute magnitude.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for absolute magnitude.</remarks>
-	private void RecordsAbsoluteMagnitude_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for absolute magnitude
-		logger.Info(message: "Showing top ten records form for absolute magnitude");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for absolute magnitude
-		ShowRecordsTop10(selectedElement: "Absolute magnitude");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsSlopeParameter. Shows the top ten records form for slope parameter.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for slope parameter.</remarks>
-	private void RecordsSlopeParameter_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for slope parameter
-		logger.Info(message: "Showing top ten records form for slope parameter");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for slope parameter
-		ShowRecordsTop10(selectedElement: "Slope parameter");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsNumberOfOppositions. Shows the top ten records form for number of oppositions.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for number of oppositions.</remarks>
-	private void RecordsNumberOfOppositions_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for number of oppositions
-		logger.Info(message: "Showing top ten records form for number of oppositions");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for number of oppositions
-		ShowRecordsTop10(selectedElement: "Number of oppositions");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsNumberOfObservations. Shows the top ten records form for number of observations.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for number of observations.</remarks>
-	private void RecordsNumberOfObservations_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for number of observations
-		logger.Info(message: "Showing top ten records form for number of observations");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for number of observations
-		ShowRecordsTop10(selectedElement: "Number of observations");
-	}
-
-	/// <summary>Handles the click event for the MenuItemRecordsRmsResidual. Shows the top ten records form for RMS residual.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the top ten records form for RMS residual.</remarks>
-	private void RecordsRmsResidual_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the top ten records form for RMS residual
-		logger.Info(message: "Showing top ten records form for RMS residual");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the top ten records form for RMS residual
-		ShowRecordsTop10(selectedElement: "r.m.s. residual");
-	}
-
-	/// <summary>Handles the click event for the histogram menu item or button. Shows the histogram form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	///	<remarks>This method is used to show the histogram form for the selected parameter.</remarks>
-	private void Distributions_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the histogram form for the selected parameter
-		logger.Info(message: "Showing histogram form for the selected parameter");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the histogram form for the selected parameter
-		ShowHistogram();
-	}
-
-	/// <summary>Handles the click event for the scatter plot menu item or button. Shows the scatter plot form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	///	<remarks>This method is used to show the scatter plot form for the selected parameter.</remarks>
-	private void ScatterPlots_Click(object sender, EventArgs e)
-	{
-		//	Log the action of showing the scatter plot form for the selected parameter
-		logger.Info(message: "Showing scatter plot form for the selected parameter");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Show the scatter plot form for the selected parameter
-		ShowScatterPlot();
-	}
-
-	/// <summary>Handles the click event by opening a modal dialog displaying a 3D diagram of planetoids.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">An EventArgs that contains the event data.</param>
-	/// <remarks>This method is used to show the 3D diagram form for the selected parameter.</remarks>
-	private void AEIDiagram3D_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the 3D diagram form for the selected parameter
-		logger.Info(message: "Showing 3D diagram form for the selected parameter");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		using AEIDiagram3DForm formAEIDiagram = new(planetoids: planetoidsDatabase);
-		formAEIDiagram.TopMost = TopMost;
-		_ = formAEIDiagram.ShowDialog(owner: this);
-	}
-
-	/// <summary>Handles the click event by opening a modal dialog displaying the animated orrery of all planetoids and planets.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">An EventArgs that contains the event data.</param>
-	/// <remarks>This method shows the orrery form, passing the full planetoid database so that all objects can be visualized.</remarks>
-	private void Orrery_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the orrery form
-		logger.Info(message: "Showing orrery form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		using OrreryForm formOrrery = new(planetoids: planetoidsDatabase);
-		formOrrery.TopMost = TopMost;
-		_ = formOrrery.ShowDialog(owner: this);
-	}
-
-	/// <summary>Handles the click event by opening a modal dialog displaying planetary orbital and physical properties.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
-	/// <remarks>This method shows the planetary information form.</remarks>
-	private void PlanetaryInformation_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the planetary information form
-		logger.Info(message: "Showing planetary information form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		using PlanetaryInformationForm formPlanetaryInformation = new();
-		formPlanetaryInformation.TopMost = TopMost;
-		_ = formPlanetaryInformation.ShowDialog(owner: this);
-	}
-
-	/// <summary>Handles the click event for the Average Asteroid menu item. Shows the average asteroid form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the Average Asteroid form that displays various types of averages for all orbital elements and astrophysical properties.</remarks>
-	private void AverageAsteroid_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the Average Asteroid form
-		logger.Info(message: "Showing Average Asteroid form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Check if the database is loaded and contains data before attempting to show the form
-		try
-		{
-			// If the database is null or empty, show an error message and return
-			if (planetoidsDatabase == null || planetoidsDatabase.Count == 0)
-			{
-				// Log the error and show an error message to the user
-				logger.Error(message: "No planetoid database loaded. Please load a database first.");
-				ShowErrorMessage(message: "No planetoid database loaded. Please load a database first.");
-				return;
-			}
-			logger.Info(message: $"Showing Average Asteroid form with {planetoidsDatabase.Count} records");
-			// Show the Average Asteroid form, passing the current planetoids database as a parameter
-			using AverageAsteroidForm formAverageAsteroid = new(planetoids: planetoidsDatabase);
-			formAverageAsteroid.TopMost = TopMost;
-			_ = formAverageAsteroid.ShowDialog(owner: this);
-		}
-		// Catch any exceptions that occur while trying to show the form, log the error, and show an error message to the user
-		catch (Exception ex)
-		{
-			// Log the error with the exception details and show an error message to the user
-			// Ensure that an event source was supplied
-			ArgumentNullException.ThrowIfNull(argument: sender);
-			// Ensure that the event data was supplied
-			ArgumentNullException.ThrowIfNull(argument: e);
-			logger.Error(message: "Failed to open Average Asteroid form: {0}", args: ex);
-			ShowErrorMessage(message: $"Failed to open Average Asteroid form: {ex.Message}");
-		}
-	}
-
-	/// <summary>Handles the click event for the world map menu item. Shows the world map form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the world map form that displays the world map.</remarks>
-	private void WorldMap_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the world map form
-		logger.Info(message: "Showing world map form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		using WorldMapForm formWorldMap = new();
-		formWorldMap.TopMost = TopMost;
-		_ = formWorldMap.ShowDialog(owner: this);
-	}
-
-	/// <summary>Handles the click event for the MenuItemListReadableDesignations. Lists readable designations.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the distribution form for the selected parameter.</remarks>
-	private void ListReadableDesignations_Click(object sender, EventArgs e)
-	{
-		// Log the action of listing readable designations
-		logger.Info(message: "Listing readable designations");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ListReadableDesignations();
-	}
-
-	/// <summary>Handles the click event for the ButtonLicense. Opens the license.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the license.</remarks>
-	private void License_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the license
-		logger.Info(message: "Showing license");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowLicense();
-	}
-
-	/// <summary>Handles the click event for the Compare Databases menu item and initiates the process to compare database archives.</summary>
-	/// <remarks>This method is intended to be used as an event handler for a menu item click event. It delegates the comparison operation to the ShowCompareArchives method.</remarks>
-	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
+	/// <summary>Handles the Click event for the label that displays MPCORB flag data and initiates decoding of the flags.</summary>
+	/// <param name="sender">The source of the event, typically the label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void CompareDatabases_Click(object sender, EventArgs e)
+	/// <remarks>This method decodes the MPCORB flags when the label is clicked.</remarks>
+	private void LabelFlagsData_Click(object sender, EventArgs e)
 	{
-		// Log the action of comparing database archives
-		logger.Info(message: "Comparing database archives");
+		// Log the action of decoding MPCORB flags for the selected object
+		logger.Info(message: $"Decoding MPCORB flags for object {labelMpcorbIndexData.Text}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowCompareArchives();
+		DecodeMpcorbFlags();
+	}
+
+	/// <summary>Handles the Click event for the label that displays MPCORB reference data and initiates decoding of the reference.</summary>
+	/// <param name="sender">The source of the event, typically the label control that was clicked.</param>
+	/// <param name="e">An EventArgs object that contains the event data.</param>
+	/// <remarks>This method decodes the MPCORB reference when the label is clicked.</remarks>
+	private void LabelReferenceData_Click(object sender, EventArgs e)
+	{
+		// Log the action of decoding MPCORB reference for the selected object
+		logger.Info(message: $"Decoding MPCORB reference for object {labelMpcorbIndexData.Text}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		DecodeMpcorbReference();
+	}
+
+	/// <summary>Handles the DoubleClick event for the label that displays the packed epoch and initiates decoding of the epoch.</summary>
+	/// <param name="sender">The source of the event, typically the label control that was double-clicked.</param>
+	/// <param name="e">An <see cref="EventArgs"/> object that contains the event data.</param>
+	/// <remarks>This method decodes the packed epoch when the label is double-clicked.</remarks>
+	private void LabelEpochData_Click(object sender, EventArgs e)
+	{
+		// Log the action of decoding packed epoch for the selected object
+		logger.Info(message: $"Decoding packed epoch for object {labelMpcorbIndexData.Text}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		DecodePackedEpoch();
+	}
+
+	/// <summary>Handles the DoubleClick event for the label that displays the readable designation and initiates decoding of the designation.</summary>
+	/// <param name="sender">The source of the event, typically the label control that was double-clicked.</param>
+	/// <param name="e">An <see cref="EventArgs"/> object that contains the event data.</param>
+	/// <remarks>This method decodes the packed readable designation when the label is double-clicked.</remarks>
+	private void LabelReadableDesignationData_Click(object sender, EventArgs e)
+	{
+		// Log the action of decoding readable designation for the selected object
+		logger.Info(message: $"Decoding readable designation for object {labelMpcorbIndexData.Text}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		DecodeReadableDesignation();
+	}
+
+	/// <summary>Handles the DoubleClick event for the label that displays the readable date of last observation and initiates decoding of the date.</summary>
+	/// <param name="sender">The source of the event, typically the label control that was double-clicked.</param>
+	/// <param name="e">An <see cref="EventArgs"/> object that contains the event data.</param>
+	/// <remarks>This method decodes the packed readable date of last observation when the label is double-clicked.</remarks>
+	private void LabelDateOfLastObservation_Click(object sender, EventArgs e)
+	{
+		// Log the action of decoding readable date of last observation for the selected object
+		logger.Info(message: $"Decoding readable date of last observation for object {labelMpcorbIndexData.Text}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		DecodeDateOfLastObservation();
+	}
+
+	#endregion
+
+	#region Orbital Analysis
+
+	/// <summary>Handles the click event for the ButtonDerivedOrbitElements. Shows the derived orbit elements form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the derived orbit elements form.</remarks>
+	private void DerivedOrbitElements_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the derived orbit elements form
+		logger.Info(message: "Showing derived orbit elements form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowDerivedData();
 	}
 
 	/// <summary>Handles the click event for the MenuItemOrbitalResonances. Shows the orbital resonances form.</summary>
@@ -1730,21 +1611,6 @@ public partial class PlanetoidDbForm
 		ShowEphemerides();
 	}
 
-	/// <summary>Handles the click event for the MenuItemBulkObservationDataDownloader_Click. Shows the bulk observations data downloader form.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the bulk observations data downloader form.</remarks>
-	private void BulkObservationDataDownloader_Click(object sender, EventArgs e)
-	{
-		// Log the action of showing the bulk observations data downloader form
-		logger.Info(message: "Showing bulk observations data downloader form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowBulkObservationDataDownloader();
-	}
-
 	/// <summary>Handles the click event for the MenuItemMoidsRelativeToMinorPlanets. Shows the MOIDs relative to minor planets form.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
@@ -1775,19 +1641,284 @@ public partial class PlanetoidDbForm
 		ShowMaxoidsRelativeToMinorPlanets();
 	}
 
-	/// <summary>Handles the click event for the toolbar button that opens a local MPCORB.DAT file. Opens a file dialog to select a local MPCORB.DAT file, and if a valid file is selected, restarts the application with the selected file path as a command-line argument.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method allows the user to select a custom local MPCORB.DAT file instead of using the default one.</remarks>
-	private void OpenLocalMpcorbDat_Click(object sender, EventArgs e)
+	/// <summary>Opens the geometric albedo-adjusted diameter form as a modal dialog.</summary>
+	/// <param name="sender">The object that raised the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>Matches the form's topmost setting to the current form.</remarks>
+	private void MenuItemGeometricAlbedoAdjustedDiameter_Click(object sender, EventArgs e)
 	{
-		// Log the action of opening a local MPCORB.DAT file
-		logger.Info(message: "Opening local MPCORB.DAT file");
+		// Log the action of opening the GeometricAlbedoAdjustedDiameterForm
+		logger.Info(message: "Opening GeometricAlbedoAdjustedDiameterForm...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		OpenLocalMpcorbDat();
+		string textMag = labelMpcorbAbsoluteMagnitudeData.Text;
+		_ = double.TryParse(s: textMag, NumberStyles.Any, CultureInfo.InvariantCulture, result: out double resultMag);
+		// Create a new instance of the GeometricAlbedoAdjustedDiameterForm
+		using GeometricAlbedoAdjustedDiameterForm formGeometricAlbedoAdjustedDiameter = new(mag: resultMag);
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formGeometricAlbedoAdjustedDiameter.TopMost = TopMost;
+		// Show the GeometricAlbedoAdjustedDiameterForm as a modal dialog
+		_ = formGeometricAlbedoAdjustedDiameter.ShowDialog(owner: this);
+	}
+
+	#endregion
+
+	#region Data Visualization
+
+	/// <summary>Handles the click event for the TableMode button. Opens the table mode form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to open the table mode form.</remarks>
+	private void TableMode_Click(object sender, EventArgs e)
+	{
+		// Log the action of opening the table mode form
+		logger.Info(message: "Opening table mode form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		OpenTableMode();
+	}
+
+	/// <summary>Handles the click event for the histogram menu item or button. Shows the histogram form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	///	<remarks>This method is used to show the histogram form for the selected parameter.</remarks>
+	private void Distributions_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the histogram form for the selected parameter
+		logger.Info(message: "Showing histogram form for the selected parameter");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the histogram form for the selected parameter
+		ShowHistogram();
+	}
+
+	/// <summary>Handles the click event for the scatter plot menu item or button. Shows the scatter plot form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	///	<remarks>This method is used to show the scatter plot form for the selected parameter.</remarks>
+	private void ScatterPlots_Click(object sender, EventArgs e)
+	{
+		//	Log the action of showing the scatter plot form for the selected parameter
+		logger.Info(message: "Showing scatter plot form for the selected parameter");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show the scatter plot form for the selected parameter
+		ShowScatterPlot();
+	}
+
+	/// <summary>Handles the click event by opening a modal dialog displaying a 3D diagram of planetoids.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">An EventArgs that contains the event data.</param>
+	/// <remarks>This method is used to show the 3D diagram form for the selected parameter.</remarks>
+	private void AEIDiagram3D_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the 3D diagram form for the selected parameter
+		logger.Info(message: "Showing 3D diagram form for the selected parameter");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		using AEIDiagram3DForm formAEIDiagram = new(planetoids: planetoidsDatabase);
+		formAEIDiagram.TopMost = TopMost;
+		_ = formAEIDiagram.ShowDialog(owner: this);
+	}
+
+	/// <summary>Handles the click event by opening a modal dialog displaying the animated orrery of all planetoids and planets.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">An EventArgs that contains the event data.</param>
+	/// <remarks>This method shows the orrery form, passing the full planetoid database so that all objects can be visualized.</remarks>
+	private void Orrery_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the orrery form
+		logger.Info(message: "Showing orrery form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		using OrreryForm formOrrery = new(planetoids: planetoidsDatabase);
+		formOrrery.TopMost = TopMost;
+		_ = formOrrery.ShowDialog(owner: this);
+	}
+
+	/// <summary>Handles the click event by opening a modal dialog displaying planetary orbital and physical properties.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
+	/// <remarks>This method shows the planetary information form.</remarks>
+	private void PlanetaryInformation_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the planetary information form
+		logger.Info(message: "Showing planetary information form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		using PlanetaryInformationForm formPlanetaryInformation = new();
+		formPlanetaryInformation.TopMost = TopMost;
+		_ = formPlanetaryInformation.ShowDialog(owner: this);
+	}
+
+	/// <summary>Handles the click event for the Average Asteroid menu item. Shows the average asteroid form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the Average Asteroid form that displays various types of averages for all orbital elements and astrophysical properties.</remarks>
+	private void AverageAsteroid_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the Average Asteroid form
+		logger.Info(message: "Showing Average Asteroid form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Check if the database is loaded and contains data before attempting to show the form
+		try
+		{
+			// If the database is null or empty, show an error message and return
+			if (planetoidsDatabase == null || planetoidsDatabase.Count == 0)
+			{
+				// Log the error and show an error message to the user
+				logger.Error(message: "No planetoid database loaded. Please load a database first.");
+				ShowErrorMessage(message: "No planetoid database loaded. Please load a database first.");
+				return;
+			}
+			logger.Info(message: $"Showing Average Asteroid form with {planetoidsDatabase.Count} records");
+			// Show the Average Asteroid form, passing the current planetoids database as a parameter
+			using AverageAsteroidForm formAverageAsteroid = new(planetoids: planetoidsDatabase);
+			formAverageAsteroid.TopMost = TopMost;
+			_ = formAverageAsteroid.ShowDialog(owner: this);
+		}
+		// Catch any exceptions that occur while trying to show the form, log the error, and show an error message to the user
+		catch (Exception ex)
+		{
+			// Log the error with the exception details and show an error message to the user
+			// Ensure that an event source was supplied
+			ArgumentNullException.ThrowIfNull(argument: sender);
+			// Ensure that the event data was supplied
+			ArgumentNullException.ThrowIfNull(argument: e);
+			logger.Error(message: "Failed to open Average Asteroid form: {0}", args: ex);
+			ShowErrorMessage(message: $"Failed to open Average Asteroid form: {ex.Message}");
+		}
+	}
+
+	/// <summary>Handles the click event for the world map menu item. Shows the world map form.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show the world map form that displays the world map.</remarks>
+	private void WorldMap_Click(object sender, EventArgs e)
+	{
+		// Log the action of showing the world map form
+		logger.Info(message: "Showing world map form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		using WorldMapForm formWorldMap = new();
+		formWorldMap.TopMost = TopMost;
+		_ = formWorldMap.ShowDialog(owner: this);
+	}
+
+	/// <summary>Handles the Click event to display the orbit 2D top view.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
+	/// <remarks>This method displays the 2D top view of the orbit when the corresponding control is clicked.</remarks>
+	private void Orbit2DTopView_Click(object sender, EventArgs e)
+	{
+		//	Log the action of displaying the 2D top view of the orbit for the selected object
+		logger.Info(message: $"Displaying 2D top view of the orbit for object {labelMpcorbIndexData.Text}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowOrbit2DTopView();
+	}
+
+	/// <summary>Handles the Click event to display the orbit 2D side view.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
+	/// <remarks>This method displays the 2D side view of the orbit when the corresponding control is clicked.</remarks>
+	private void Orbit2DSideView_Click(object sender, EventArgs e)
+	{
+		//	Log the action of displaying the 2D side view of the orbit for the selected object
+		logger.Info(message: $"Displaying 2D side view of the orbit for object {labelMpcorbIndexData.Text}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowOrbit2DSideView();
+	}
+
+	/// <summary>Handles the Click event to display the orbit 3D view.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
+	/// <remarks>This method displays the 3D view of the orbit when the corresponding control is clicked.</remarks>
+	private void Orbit3DView_Click(object sender, EventArgs e)
+	{
+		//	Log the action of displaying the 3D view of the orbit for the selected object
+		logger.Info(message: $"Displaying 3D view of the orbit for object {labelMpcorbIndexData.Text}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		ShowOrbit3DView();
+	}
+
+	#endregion
+
+	#region External Websites and Online Data Sources
+
+	/// <summary>Handles the click event for the MenuItemOpenWebsiteMPC. Opens the Minor Planet Center website.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to open the Minor Planet Center website.</remarks>
+	private void OpenWebsiteMPC_Click(object sender, EventArgs e)
+	{
+		// Log the action of opening the MPC website
+		logger.Info(message: $"Opening MPC website: {Settings.Default.systemWebsiteMpc}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		AudioPlayback.PlaySendDataSound();
+		OpenWebsite(fileName: Settings.Default.systemWebsiteMpc);
+	}
+
+	/// <summary>Handles the click event for the MenuItemOpenMPCORBWebsite. Opens the MPCORB website.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to open the MPCORB website.</remarks>
+	private void OpenMpcorbDatWebsite_Click(object sender, EventArgs e)
+	{
+		// Log the action of opening the MPCORB website
+		logger.Info(message: $"Opening MPCORB website: {Settings.Default.systemWebsiteMpcorb}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		AudioPlayback.PlaySendDataSound();
+		OpenWebsite(fileName: Settings.Default.systemWebsiteMpcorb);
+	}
+
+	/// <summary>Handles the click event for the ButtonOpenWebsitePDB. Opens the Planetoid Database website.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to open the Planetoid Database website.</remarks>
+	private void OpenWebsitePDB_Click(object sender, EventArgs e)
+	{
+		// Log the action of opening the Planetoid Database website
+		logger.Info(message: $"Opening Planetoid Database website; {Settings.Default.systemHomepage}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		OpenWebsite(fileName: Settings.Default.systemHomepage);
+		AudioPlayback.PlaySendDataSound();
 	}
 
 	/// <summary>Handles the Click event for the MPC Database menu item and opens the Minor Planet Center database page for the selected object.</summary>
@@ -1975,79 +2106,23 @@ public partial class PlanetoidDbForm
 		OpenDataPageMp3CAtLe_Click(sender: sender, e: e);
 	}
 
-	/// <summary>Handles the Click event for the label that displays MPCORB flag data and initiates decoding of the flags.</summary>
-	/// <param name="sender">The source of the event, typically the label control that was clicked.</param>
-	/// <param name="e">An EventArgs object that contains the event data.</param>
-	/// <remarks>This method decodes the MPCORB flags when the label is clicked.</remarks>
-	private void LabelFlagsData_Click(object sender, EventArgs e)
-	{
-		// Log the action of decoding MPCORB flags for the selected object
-		logger.Info(message: $"Decoding MPCORB flags for object {labelMpcorbIndexData.Text}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		DecodeMpcorbFlags();
-	}
+	#endregion
 
-	/// <summary>Handles the Click event for the label that displays MPCORB reference data and initiates decoding of the reference.</summary>
-	/// <param name="sender">The source of the event, typically the label control that was clicked.</param>
-	/// <param name="e">An EventArgs object that contains the event data.</param>
-	/// <remarks>This method decodes the MPCORB reference when the label is clicked.</remarks>
-	private void LabelReferenceData_Click(object sender, EventArgs e)
-	{
-		// Log the action of decoding MPCORB reference for the selected object
-		logger.Info(message: $"Decoding MPCORB reference for object {labelMpcorbIndexData.Text}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		DecodeMpcorbReference();
-	}
+	#region Reference Data and Scientific Utilities
 
-	/// <summary>Handles the DoubleClick event for the label that displays the packed epoch and initiates decoding of the epoch.</summary>
-	/// <param name="sender">The source of the event, typically the label control that was double-clicked.</param>
-	/// <param name="e">An <see cref="EventArgs"/> object that contains the event data.</param>
-	/// <remarks>This method decodes the packed epoch when the label is double-clicked.</remarks>
-	private void LabelEpochData_Click(object sender, EventArgs e)
+	/// <summary>Handles the click event for the ButtonTerminology. Opens the terminology form with the specified index.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to open the terminology form with the specified index.</remarks>
+	private void Terminology_Click(object sender, EventArgs e)
 	{
-		// Log the action of decoding packed epoch for the selected object
-		logger.Info(message: $"Decoding packed epoch for object {labelMpcorbIndexData.Text}");
+		// Log the action of opening the terminology form with index 0
+		logger.Info(message: $"Opening terminology form with index 0");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		DecodePackedEpoch();
-	}
-
-	/// <summary>Handles the DoubleClick event for the label that displays the readable designation and initiates decoding of the designation.</summary>
-	/// <param name="sender">The source of the event, typically the label control that was double-clicked.</param>
-	/// <param name="e">An <see cref="EventArgs"/> object that contains the event data.</param>
-	/// <remarks>This method decodes the packed readable designation when the label is double-clicked.</remarks>
-	private void LabelReadableDesignationData_Click(object sender, EventArgs e)
-	{
-		// Log the action of decoding readable designation for the selected object
-		logger.Info(message: $"Decoding readable designation for object {labelMpcorbIndexData.Text}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		DecodeReadableDesignation();
-	}
-
-	/// <summary>Handles the DoubleClick event for the label that displays the readable date of last observation and initiates decoding of the date.</summary>
-	/// <param name="sender">The source of the event, typically the label control that was double-clicked.</param>
-	/// <param name="e">An <see cref="EventArgs"/> object that contains the event data.</param>
-	/// <remarks>This method decodes the packed readable date of last observation when the label is double-clicked.</remarks>
-	private void LabelDateOfLastObservation_Click(object sender, EventArgs e)
-	{
-		// Log the action of decoding readable date of last observation for the selected object
-		logger.Info(message: $"Decoding readable date of last observation for object {labelMpcorbIndexData.Text}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		DecodeDateOfLastObservation();
+		OpenTerminology(index: 0);
 	}
 
 	/// <summary>Handles the Click event of the Observatory Codes button to open the <see cref="ObservatoryCodesForm"/>.</summary>
@@ -2069,9 +2144,9 @@ public partial class PlanetoidDbForm
 	}
 
 	/// <summary>Opens the cities list in a modal dialog.</summary>
-	/// <remarks>The cities form inherits the main form's topmost state.</remarks>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
+	/// <remarks>The cities form inherits the main form's topmost state.</remarks>
 	private void Cities_Click(object sender, EventArgs e)
 	{
 		// Log the action of opening the Cities form
@@ -2084,507 +2159,6 @@ public partial class PlanetoidDbForm
 		using CitiesForm formCities = new();
 		formCities.TopMost = TopMost;
 		_ = formCities.ShowDialog(owner: this);
-	}
-
-	/// <summary>Handles the Click event to display the orbit 2D top view.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
-	/// <remarks>This method displays the 2D top view of the orbit when the corresponding control is clicked.</remarks>
-	private void Orbit2DTopView_Click(object sender, EventArgs e)
-	{
-		//	Log the action of displaying the 2D top view of the orbit for the selected object
-		logger.Info(message: $"Displaying 2D top view of the orbit for object {labelMpcorbIndexData.Text}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowOrbit2DTopView();
-	}
-
-	/// <summary>Handles the Click event to display the orbit 2D side view.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
-	/// <remarks>This method displays the 2D side view of the orbit when the corresponding control is clicked.</remarks>
-	private void Orbit2DSideView_Click(object sender, EventArgs e)
-	{
-		//	Log the action of displaying the 2D side view of the orbit for the selected object
-		logger.Info(message: $"Displaying 2D side view of the orbit for object {labelMpcorbIndexData.Text}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowOrbit2DSideView();
-	}
-
-	/// <summary>Handles the Click event to display the orbit 3D view.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">An <see cref="EventArgs"/> that contains the event data.</param>
-	/// <remarks>This method displays the 3D view of the orbit when the corresponding control is clicked.</remarks>
-	private void Orbit3DView_Click(object sender, EventArgs e)
-	{
-		//	Log the action of displaying the 3D view of the orbit for the selected object
-		logger.Info(message: $"Displaying 3D view of the orbit for object {labelMpcorbIndexData.Text}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowOrbit3DView();
-	}
-
-	/// <summary>Handles the click event for the MenuItemLogging menu item. Toggles logging on or off based on the checked state of the menu item and updates user settings accordingly.</summary>
-	/// <param name="sender">The source of the event, typically the MenuItemLogging menu item.</param>
-	/// <param name="e">The event data associated with the click event.</param>
-	/// <remarks>This method enables or disables logging based on the checked state of the MenuItemLogging menu item. It also updates the user settings to reflect the current logging preference and enables or disables the logging level menu items accordingly.</remarks>
-	private void MenuItemLogging_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the logging menu item
-		logger.Info(message: $"Logging menu item clicked. Checked state: {menuItemLogging.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Enable or disable logging based on the checked state of the menu item
-		if (menuItemLogging.Checked)
-		{
-			// Enable logging
-			LogManager.ResumeLogging();
-			logger.Info(message: "Logging enabled");
-		}
-		else
-		{
-			// Disable logging
-			logger.Info(message: "Logging disabled");
-			logger.Log(level: LogLevel.Off, message: "Logging has been disabled.");
-			_ = LogManager.SuspendLogging();
-		}
-		// Save the logging preference to user settings
-		Settings.Default.userEnableLogging = menuItemLogging.Checked;
-		Settings.Default.Save();
-	}
-
-	/// <summary>Handles the click event for the "Load Database on Startup" menu item for MPCORB.JSON.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-	/// <remarks>This method toggles the visibility of the MPCORB.JSON tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupMpcorbJson_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the MPCORB.JSON menu item
-		logger.Info(message: $"Load Database on Startup for MPCORB.JSON menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupMpcorbJson.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Toggle the visibility of the MPCORB.JSON tab based on the menu item checked state
-		kryptonPageMpcorbJson.Visible = menuItemLoadDatabaseOnStartupMpcorbJson.Checked;
-		// Update the user setting to reflect the new state
-		Settings.Default.userLoadAdditionalDatabaseOnStartupMpcorbJson = menuItemLoadDatabaseOnStartupMpcorbJson.Checked;
-		Settings.Default.Save();
-	}
-
-	/// <summary>Handles the click event for the "Load Database on Startup" menu item for ASTORB.DAT.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-	/// <remarks>This method toggles the visibility of the ASTORB.DAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupAstorbDat_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the ASTORB.DAT menu item
-		logger.Info(message: $"Load Database on Startup for ASTORB.DAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAstorbDat.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Toggle the visibility of the ASTORB.DAT tab based on the menu item checked state
-		kryptonPageAstorbDat.Visible = menuItemLoadDatabaseOnStartupAstorbDat.Checked;
-		// Update the user setting to reflect the new state
-		Settings.Default.userLoadAdditionalDatabaseOnStartupAstorbDat = menuItemLoadDatabaseOnStartupAstorbDat.Checked;
-		Settings.Default.Save();
-	}
-
-	/// <summary>Handles the click event for the "Load Database on Startup" menu item for ALLNUM.CAT.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-	/// <remarks>This method toggles the visibility of the ALLNUM.CAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupAllnumCat_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the ALLNUM.CAT menu item
-		logger.Info(message: $"Load Database on Startup for ALLNUM.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAllnumCat.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Toggle the visibility of the ALLNUM.CAT tab based on the menu item checked state
-		kryptonPageAllnumCat.Visible = menuItemLoadDatabaseOnStartupAllnumCat.Checked;
-		// Update the user setting to reflect the new state
-		Settings.Default.userLoadAdditionalDatabaseOnStartupAllnumCat = menuItemLoadDatabaseOnStartupAllnumCat.Checked;
-		Settings.Default.Save();
-	}
-
-	/// <summary>Handles the click event for the "Load Database on Startup" menu item for SINGOPP.CAT.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-	/// <remarks>This method toggles the visibility of the SINGOPP.CAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupSingoppCat_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the SINGOPP.CAT menu item
-		logger.Info(message: $"Load Database on Startup for SINGOPP.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupSingoppCat.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Toggle the visibility of the SINGOPP.CAT tab based on the menu item checked state
-		kryptonPageSingoppCat.Visible = menuItemLoadDatabaseOnStartupSingoppCat.Checked;
-		// Update the user setting to reflect the new state
-		Settings.Default.userLoadAdditionalDatabaseOnStartupSingoppCat = menuItemLoadDatabaseOnStartupSingoppCat.Checked;
-		Settings.Default.Save();
-	}
-
-	/// <summary>Handles the click event for the "Load Database on Startup" menu item for UFITOBS.CAT.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-	/// <remarks>This method toggles the visibility of the UFITOBS.CAT tab and updates the user settings accordingly.</remarks>
-	private void MenuItemLoadDatabaseOnStartupUfitobsCat_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the UFITOBS.CAT menu item
-		logger.Info(message: $"Load Database on Startup for UFITOBS.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupUfitobsCat.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Toggle the visibility of the UFITOBS.CAT tab based on the menu item checked state
-		kryptonPageUfitobsCat.Visible = menuItemLoadDatabaseOnStartupUfitobsCat.Checked;
-		// Update the user setting to reflect the new state
-		Settings.Default.userLoadAdditionalDatabaseOnStartupUfitobsCat = menuItemLoadDatabaseOnStartupUfitobsCat.Checked;
-		Settings.Default.Save();
-	}
-
-	/// <summary>Handles the click event for the "Checking Database Updates on Startup" menu item.</summary>
-	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
-	/// <param name="e">The event data associated with the click event.</param>
-	/// <remarks>This method updates the user setting for checking database updates on startup and saves the settings.</remarks>
-	private void MenuItemCheckingDatabaseUpdatesOnStartup_Click(object sender, EventArgs e)
-	{
-		// Log the action of toggling the setting and the new checked state
-		logger.Info(message: $"Toggling the 'Checking Database Updates on Startup' setting. Check state: {menuItemCheckingDatabaseUpdatesOnStartup.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Update the user setting based on the checked state of the menu item
-		Settings.Default.userCheckingDatabaseUpdatesOnStartup = menuItemCheckingDatabaseUpdatesOnStartup.Checked;
-		Settings.Default.Save();
-	}
-
-	/// <summary>Applies the double-buffering optimization used to reduce flicker in the table layout and logs the operation. </summary>
-	/// <remarks>The operation updates the table layout panel for reduced flicker and notifies the user that the optimization was applied.</remarks>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data associated with the click.</param>
-	private void MenuItemExecuteDoubleBuffering_Click(object sender, EventArgs e)
-	{
-		// Log the action of executing double-buffering optimization
-		logger.Info(message: "Execute double-buffering...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Apply the double-buffering optimization to the table layout panel to reduce flicker
-		OptimizeTableLayoutPanelForFlickerReduction();
-		// Log the completion of the double-buffering optimization and notify the user
-		logger.Info(message: "Executed double-buffering.");
-		// Show an informational message to the user indicating that the double-buffering optimization has been executed
-		ShowInfoMessage(message: "Executed double-buffering.");
-	}
-
-	/// <summary>Builds the derived data context menu from the list view and displays a confirmation message.</summary>
-	/// <param name="sender">The object that raised the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method constructs a derived data context menu based on the current state of the list view and provides feedback to the user upon completion.</remarks>
-	private void MenuItemBuildDerivedDataContextMenuFromListView_Click(object sender, EventArgs e)
-	{
-		// Log the action of building the derived data context menu
-		logger.Info(message: "Building derived data context menu...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Build the derived data context menu from the list view
-		BuildDerivedDataContextMenuFromListView();
-		// Log the completion of building the derived data context menu and notify the user
-		logger.Info(message: "Built derived data context menu.");
-		// Show an informational message to the user indicating that the derived data context menu has been built
-		ShowInfoMessage(message: "Built derived data context menu.");
-	}
-
-	/// <summary>Registers Enter event handlers for the form and all descendant controls.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method registers Enter event handlers for the form and all descendant controls, allowing for consistent behavior when controls gain focus.</remarks>
-	private void MenuItemRegisterEnterEventHandler_Click(object sender, EventArgs e)
-	{
-		// Log the action of registering the Enter event handler
-		logger.Info(message: "Registered Enter event handler...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Register the enter handler for the specified control and all its descendants
-		RegisterEnterRecursive(control: this);
-		// Log the successful registration of the Enter event handler
-		logger.Info(message: "Registered Enter event handler.");
-		// Display an informational message to the user indicating that the Enter event handler has been registered
-		ShowInfoMessage(message: "Registered Enter event handler.");
-	}
-
-	/// <summary>Registers Mouse-Enter event handlers for the form and all descendant controls.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method registers Mouse-Enter event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer enters controls.</remarks>
-	private void MenuItemRegisterMouseEnterEventHandler_Click(object sender, EventArgs e)
-	{
-		// Log the action of registering the Mouse-Enter event handler
-		logger.Info(message: "Registered Mouse-Enter event handler...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Register the mouse-enter handler for the specified control and all its descendants
-		RegisterMouseEnterRecursive(control: this);
-		// Log the successful registration of the Mouse-Enter event handler
-		logger.Info(message: "Registered Mouse-Enter event handler.");
-		// Display an informational message to the user indicating that the Mouse-Enter event handler has been registered
-		ShowInfoMessage(message: "Registered Mouse-Enter event handler.");
-	}
-
-	/// <summary>Registers Leave event handlers for the form and all descendant controls.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method registers Leave event handlers for the form and all descendant controls, allowing for consistent behavior when controls lose focus.</remarks>
-	private void MenuItemRegisterLeaveEventHandler_Click(object sender, EventArgs e)
-	{
-		// Log the action of registering the Leave event handler
-		logger.Info(message: "Registered Leave event handler...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Register the leave handler for the specified control and all its descendants
-		RegisterLeaveRecursive(control: this);
-		// Log the successful registration of the Leave event handler
-		logger.Info(message: "Registered Leave event handler.");
-		// Display an informational message to the user indicating that the Leave event handler has been registered
-		ShowInfoMessage(message: "Registered Leave event handler.");
-	}
-
-	/// <summary>Registers Mouse-Leave event handlers for the form and all descendant controls.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method registers Mouse-Leave event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer leaves controls.</remarks>
-	private void MenuItemRegisterMouseLeaveEventHandler_Click(object sender, EventArgs e)
-	{
-		// Log the action of registering the Mouse-Leave event handler
-		logger.Info(message: "Registered Mouse-Leave event handler...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Register the mouse-leave handler for the specified control and all its descendants
-		RegisterMouseLeaveRecursive(control: this);
-		// Log the successful registration of the Mouse-Leave event handler
-		logger.Info(message: "Registered Mouse-Leave event handler.");
-		// Display an informational message to the user indicating that the Mouse-Leave event handler has been registered
-		ShowInfoMessage(message: "Registered Mouse-Leave event handler.");
-	}
-
-	/// <summary>Registers Mouse-Move event handlers for the form and all descendant controls.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method registers Mouse-Move event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer moves over controls.</remarks>
-	private void MenuItemRegisterMouseMoveEventHandler_Click(object sender, EventArgs e)
-	{
-		// Log the action of registering the Mouse-Move event handler
-		logger.Info(message: "Registered Mouse-Move event handler...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Register the mouse-move handler for the specified control and all its descendants
-		RegisterMouseMoveRecursive(control: this);
-		// Log the successful registration of the Mouse-Move event handler
-		logger.Info(message: "Registered Mouse-Move event handler.");
-		// Display an informational message to the user indicating that the Mouse-Move event handler has been registered
-		ShowInfoMessage(message: "Registered Mouse-Move event handler.");
-	}
-
-	/// <summary>Registers tool strips for the form and all descendant controls.</summary>
-	/// <param name="sender">The object that raised the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method registers tool strips for the form and all descendant controls, allowing for consistent behavior of tool strips throughout the application.</remarks>
-	private void MenuItemRegisterToolStripsRecursive_Click(object sender, EventArgs e)
-	{
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Register the tool strips for the specified control and all its descendants
-		RegisterToolStripsRecursive(control: this);
-		// Log the successful registration of the tool strips
-		logger.Info(message: "Registered ToolStrips recursively.");
-		// Display an informational message to the user indicating that the ToolStrips have been registered
-		ShowInfoMessage(message: "Registered ToolStrips recursively.");
-	}
-
-	/// <summary>Opens the theme test form as a modal dialog, matching the current form's topmost setting.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method opens the ThemeTestForm as a modal dialog, ensuring that it inherits the topmost setting of the current form for consistent window layering.</remarks>
-	private void TestThemes_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the ThemeTestForm
-		logger.Info(message: "Opening ThemeTestForm...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Create a new instance of the ThemeTestForm
-		using ThemeTestForm formThemeTest = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formThemeTest.TopMost = TopMost;
-		// Show the ThemeTestForm as a modal dialog
-		_ = formThemeTest.ShowDialog(owner: this);
-	}
-
-	/// <summary>Opens the sound test form as a modal dialog, matching the current form's topmost setting.</summary>
-	/// <param name="sender">The source of the event.</param>
-	/// <param name="e">The event data.</param>
-	/// <remarks>This method opens the SoundTestForm as a modal dialog, ensuring that it inherits the topmost setting of the current form for consistent window layering.</remarks>
-	private void TestSounds_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the SoundTestForm
-		logger.Info(message: "Opening SoundTestForm...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Create a new instance of the SoundTestForm
-		using SoundTestForm formSoundTest = new();
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formSoundTest.TopMost = TopMost;
-		// Show the SoundTestForm as a modal dialog
-		_ = formSoundTest.ShowDialog(owner: this);
-	}
-
-	/// <summary>Opens the geometric albedo-adjusted diameter form as a modal dialog.</summary>
-	/// <remarks>Matches the form's topmost setting to the current form.</remarks>
-	/// <param name="sender">The object that raised the event.</param>
-	/// <param name="e">The event data.</param>
-	private void MenuItemGeometricAlbedoAdjustedDiameter_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the GeometricAlbedoAdjustedDiameterForm
-		logger.Info(message: "Opening GeometricAlbedoAdjustedDiameterForm...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		string textMag = labelMpcorbAbsoluteMagnitudeData.Text;
-		_ = double.TryParse(s: textMag, NumberStyles.Any, CultureInfo.InvariantCulture, result: out double resultMag);
-		// Create a new instance of the GeometricAlbedoAdjustedDiameterForm
-		using GeometricAlbedoAdjustedDiameterForm formGeometricAlbedoAdjustedDiameter = new(mag: resultMag);
-		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
-		formGeometricAlbedoAdjustedDiameter.TopMost = TopMost;
-		// Show the GeometricAlbedoAdjustedDiameterForm as a modal dialog
-		_ = formGeometricAlbedoAdjustedDiameter.ShowDialog(owner: this);
-	}
-
-	/// <summary>Checks and corrects saved bookmarks in all supported planetoid databases.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">Event data.</param>
-	/// <remarks>This method audits all saved bookmarks against the current state of the loaded databases. It attempts to relocate bookmarks that have moved, removes bookmarks that no longer exist, and reports any bookmarks that could not be verified due to missing databases. A summary report is displayed to the user after the audit.</remarks>
-	private void BookmarkAudit_Click(object? sender, EventArgs e)
-	{
-		// Log the start of the bookmark audit process
-		logger.Info(message: "Starting bookmark audit...");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		if (bookmarksMpcorbJson.Count > 0 && mpcorbJsonDatabase.Count == 0)
-		{
-			// If there are bookmarks for MPCORB.JSON but the database is not loaded, log the situation and load the database
-			logger.Info(message: "MPCORB.JSON bookmarks found but database not loaded. Loading MPCORB.JSON database...");
-			// Load the MPCORB.JSON database into memory
-			LoadMpcorbJsonDatabase();
-		}
-		if (bookmarksAstorbDat.Count > 0 && astorbDatabase.Count == 0)
-		{
-			// If there are bookmarks for ASTORB.DAT but the database is not loaded, log the situation and load the database
-			logger.Info(message: "ASTORB.DAT bookmarks found but database not loaded. Loading ASTORB.DAT database...");
-			// Load the ASTORB.DAT database into memory
-			LoadAstorbDatabase();
-		}
-		if (bookmarksAllnumCat.Count > 0 && allnumCatDatabase.Count == 0)
-		{
-			// If there are bookmarks for ALLNUM.CAT but the database is not loaded, log the situation and load the database
-			logger.Info(message: "ALLNUM.CAT bookmarks found but database not loaded. Loading ALLNUM.CAT database...");
-			// Load the ALLNUM.CAT database into memory
-			LoadAllnumCatDatabase();
-		}
-		if (bookmarksSingoppCat.Count > 0 && singoppCatDatabase.Count == 0)
-		{
-			// If there are bookmarks for SINGOPP.CAT but the database is not loaded, log the situation and load the database
-			logger.Info(message: "SINGOPP.CAT bookmarks found but database not loaded. Loading SINGOPP.CAT database...");
-			// Load the SINGOPP.CAT database into memory
-			LoadSingoppCatDatabase();
-		}
-		if (bookmarksUfitobsCat.Count > 0 && ufitobsCatDatabase.Count == 0)
-		{
-			// If there are bookmarks for UFITOBS.CAT but the database is not loaded, log the situation and load the database
-			logger.Info(message: "UFITOBS.CAT bookmarks found but database not loaded. Loading UFITOBS.CAT database...");
-			// Load the UFITOBS.CAT database into memory
-			LoadUfitobsCatDatabase();
-		}
-		// Calculate the total number of bookmarks across all databases
-		int totalBookmarks = bookmarksMpcorbDat.Count + bookmarksMpcorbJson.Count + bookmarksAstorbDat.Count
-			+ bookmarksAllnumCat.Count + bookmarksSingoppCat.Count + bookmarksUfitobsCat.Count;
-		// If there are no bookmarks to audit, inform the user and exit early
-		if (totalBookmarks == 0)
-		{
-			// Log that no bookmarks were found for auditing
-			logger.Info(message: "No bookmarks found for audit.");
-			// Show an informational message box to the user indicating that there are no bookmarks to audit
-			_ = KryptonMessageBox.Show(owner: this, text: I18nStrings.BookmarkAuditNoBookmarks, caption: I18nStrings.BookmarkAuditMenuItem, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
-			return;
-		}
-		// Log the total number of bookmarks that will be audited across all databases
-		logger.Info(message: $"Auditing {totalBookmarks} bookmarks across all databases...");
-		// Initialize the audit report and counters for relocated, removed, and unverifiable bookmarks
-		List<string> report = [];
-		int relocated = 0;
-		int removed = 0;
-		int unableToVerify = 0;
-		// Audit bookmarks for each database and collect the results
-		AuditBookmarkEntries(bookmarks: bookmarksMpcorbDat, databaseLabel: "MPCORB.DAT", databaseCount: planetoidsDatabase.Count, validate: ValidateMpcorbDatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
-		AuditBookmarkEntries(bookmarks: bookmarksMpcorbJson, databaseLabel: "MPCORB.JSON", databaseCount: mpcorbJsonDatabase.Count, validate: ValidateMpcorbJsonBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
-		AuditBookmarkEntries(bookmarks: bookmarksAstorbDat, databaseLabel: "ASTORB.DAT", databaseCount: astorbDatabase.Count, validate: ValidateAstorbDatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
-		AuditBookmarkEntries(bookmarks: bookmarksAllnumCat, databaseLabel: "ALLNUM.CAT", databaseCount: allnumCatDatabase.Count, validate: ValidateAllnumCatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
-		AuditBookmarkEntries(bookmarks: bookmarksSingoppCat, databaseLabel: "SINGOPP.CAT", databaseCount: singoppCatDatabase.Count, validate: ValidateSingoppCatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
-		AuditBookmarkEntries(bookmarks: bookmarksUfitobsCat, databaseLabel: "UFITOBS.CAT", databaseCount: ufitobsCatDatabase.Count, validate: ValidateUfitobsCatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
-		// Log the results of the audit
-		logger.Info(message: $"Bookmark audit completed. Relocated: {relocated}, Removed: {removed}, Unable to verify: {unableToVerify}.");
-		// Persist any changes to bookmarks back to disk
-		BookmarkStore.Save(databaseFilename: filenameMpcorbDat, entries: bookmarksMpcorbDat);
-		BookmarkStore.Save(databaseFilename: filenameMpcorbJson, entries: bookmarksMpcorbJson);
-		BookmarkStore.Save(databaseFilename: filenameAstorbDat, entries: bookmarksAstorbDat);
-		BookmarkStore.Save(databaseFilename: filenameAllnumCat, entries: bookmarksAllnumCat);
-		BookmarkStore.Save(databaseFilename: filenameSingoppCat, entries: bookmarksSingoppCat);
-		BookmarkStore.Save(databaseFilename: filenameUfitobsCat, entries: bookmarksUfitobsCat);
-		// Update the bookmark button state to reflect any changes made during the audit
-		UpdateBookmarkButtonState();
-		// Update the bookmark menu toggle state
-		UpdateBookmarkMenuToggleState();
-		// Prepare the summary message for the user, including counts of relocated, removed, and unverifiable bookmarks
-		string summary = string.Format(provider: CultureInfo.CurrentCulture, format: bookmarkAuditSummary, arg0: relocated, arg1: removed, arg2: unableToVerify);
-		string message = report.Count == 0 ? summary : $"{summary}{Environment.NewLine}{Environment.NewLine}{string.Join(separator: Environment.NewLine, values: report)}";
-		// Show the summary message to the user, using a warning icon if any bookmarks were removed, otherwise an information icon
-		_ = KryptonMessageBox.Show(owner: this, text: message, caption: I18nStrings.BookmarkAuditMenuItem, buttons: KryptonMessageBoxButtons.OK, icon: removed > 0 ? KryptonMessageBoxIcon.Warning : KryptonMessageBoxIcon.Information);
 	}
 
 	/// <summary>Opens the astronomical coordinate transformation form.</summary>
@@ -2638,21 +2212,231 @@ public partial class PlanetoidDbForm
 		_ = form.ShowDialog(owner: this);
 	}
 
-	/// <summary>Opens the angle measure form.</summary>
-	/// <param name="sender">The event source.</param>
+	/// <summary>Opens the Windows calculator.</summary>
+	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	/// <remarks>This method logs the action and opens the <see cref="DistanceConversionForm"/> as a modal dialog.</remarks>
-	private void NeaLists_Click(object sender, EventArgs e)
+	/// <remarks>Logs errors and displays an error message if the calculator cannot be started.</remarks>
+	private void Calculator_Click(object sender, EventArgs e)
 	{
-		// Log the action of opening the NeaListDownloadForm
-		logger.Info(message: "Opening NeaListDownloadForm...");
+		// Log the action of opening the calculator
+		logger.Info(message: "Opening calculator...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		// Open the NeaListDownloadForm as a modal dialog
-		using NeaListDownloadForm form = new();
-		_ = form.ShowDialog(owner: this);
+		string errorMessage;
+		try
+		{
+			_ = Process.Start(startInfo: new ProcessStartInfo
+			{
+				FileName = "calc.exe",
+				UseShellExecute = true
+			});
+		}
+		catch (System.ComponentModel.Win32Exception ex)
+		{
+			errorMessage = $"The calculator could not be started.\n\n{ex.Message}";
+			logger.Error(exception: ex, message: errorMessage);
+			ShowErrorMessage(message: errorMessage);
+		}
+		catch (InvalidOperationException ex)
+		{
+			errorMessage = $"An error occurred while starting the calculator.\n\n{ex.Message}";
+			logger.Error(exception: ex, message: errorMessage);
+			ShowErrorMessage(message: errorMessage);
+		}
+	}
+
+	#endregion
+
+	#region Derived Data ListView
+
+	/// <summary>Handles the Click event for the listViewDerivedData control. Shows a message box with the text of the first cell of the selected row.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method displays the content of the first column (sub-item 0) for the currently selected item in the list view.</remarks>
+	private void ListViewDerivedData_Click(object sender, EventArgs e)
+	{
+		// Log the action of clicking on the listViewDerivedData control
+		logger.Info(message: "ListViewDerivedData clicked.");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Check if any item in the ListView is selected
+		if (listViewDerivedData.SelectedItems.Count > 0)
+		{
+			// Get the first cell of the selected row; element
+			string firstCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 0].Text;
+			// Get the second cell of the selected row; unit
+			string secondCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 1].Text;
+			// Get the third cell of the selected row; value
+			string thirdCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 2].Text;
+			// Log the click action
+			logger.Info(message: $"ListViewDerivedData clicked. Cells content: {firstCellText}/{secondCellText}/{thirdCellText}/");
+			// Set the status bar with the information of the selected position
+			labelInformation.Text = $"{firstCellText}: {thirdCellText} {secondCellText}";
+		}
+	}
+
+	/// <summary>Copies the un-truncated raw MPCORB.DAT line of the selected row to the clipboard.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	private void CopyListViewRawLine_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the raw MPCORB.DAT line for the selected row
+		logger.Info(message: "Context menu: Copying raw MPCORB.DAT line for selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (listViewReadableDesignations.SelectedIndices.Count > 0)
+		{
+			int selectedIndex = listViewReadableDesignations.SelectedIndices[index: 0];
+			if (selectedIndex >= 0 && selectedIndex < planetoidsDatabase.Count)
+			{
+				string rawMpcorbLine = planetoidsDatabase[index: selectedIndex];
+				logger.Info(message: $"Context menu: Copying raw MPCORB.DAT line for index {selectedIndex + 1}.");
+				CopyToClipboard(text: rawMpcorbLine);
+			}
+		}
+	}
+
+	/// <summary>Copies only the readable designation of the selected row to the clipboard.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	private void CopyListViewDesignation_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the readable designation for the selected row
+		logger.Info(message: "Context menu: Copying readable designation for selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (listViewReadableDesignations.SelectedIndices.Count > 0)
+		{
+			int selectedIndex = listViewReadableDesignations.SelectedIndices[index: 0];
+			if (selectedIndex >= 0 && selectedIndex < planetoidsDatabase.Count)
+			{
+				string entryStr = planetoidsDatabase[index: selectedIndex];
+				string readableDesignation = entryStr.Length >= mpcorbDatReadableDesignationDelimiterEnd ? entryStr[mpcorbDatReadableDesignationDelimiterBegin..mpcorbDatReadableDesignationDelimiterEnd].Trim() : string.Empty;
+				logger.Info(message: $"Context menu: Copying designation '{readableDesignation}' for index {selectedIndex + 1}.");
+				CopyToClipboard(text: readableDesignation);
+			}
+		}
+	}
+
+	/// <summary>Copies a formatted overview (Index, MPC-ID, Designation) of the selected row to the clipboard.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	private void CopyListViewDesignationFormattedOverview_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying a formatted overview for the selected row
+		logger.Info(message: "Context menu: Copying formatted overview for selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (listViewReadableDesignations.SelectedIndices.Count > 0)
+		{
+			int selectedIndex = listViewReadableDesignations.SelectedIndices[index: 0];
+			if (selectedIndex >= 0 && selectedIndex < planetoidsDatabase.Count)
+			{
+				string entryStr = planetoidsDatabase[index: selectedIndex];
+				string mpcIndex = entryStr.Length >= mpcorbDatIndexDelimiterEnd ? entryStr[..mpcorbDatIndexDelimiterEnd].Trim() : (selectedIndex + 1).ToString(provider: CultureInfo.InvariantCulture);
+				string readableDesignation = entryStr.Length >= mpcorbDatReadableDesignationDelimiterEnd ? entryStr[mpcorbDatReadableDesignationDelimiterBegin..mpcorbDatReadableDesignationDelimiterEnd].Trim() : string.Empty;
+				string formattedText = $"{selectedIndex + 1}\t{mpcIndex}\t{readableDesignation}";
+
+				logger.Info(message: $"Context menu: Copying formatted row overview for index {selectedIndex + 1}.");
+				CopyToClipboard(text: formattedText);
+			}
+		}
+	}
+
+	/// <summary>Copies the derived data value for the selected list view row to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>If no row is selected, the operation has no effect.</remarks>
+	private void CopyListViewDerivedDataValue_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the derived data value for the selected row
+		logger.Info(message: "Context menu: Copying derived data value for selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (listViewDerivedData.SelectedIndices.Count > 0)
+		{
+			// Get the third cell of the selected row; value
+			string text = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 2].Text;
+			logger.Info(message: $"Context menu: Copying formatted row overview for index {text}.");
+			CopyToClipboard(text: text);
+		}
+	}
+
+	/// <summary>Copies the formatted overview of the first selected derived-data row to the clipboard.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>Copies the element, unit, and value columns separated by tab characters when a row is selected.</remarks>
+	private void CopyListViewDerivedDataFormattedOverview_Click(object sender, EventArgs e)
+	{
+		// Log the action of copying the formatted overview for the selected row
+		logger.Info(message: "Context menu: Copying formatted overview for selected row...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (listViewDerivedData.SelectedIndices.Count > 0)
+		{
+			// Get the first cell of the selected row; element
+			string firstCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 0].Text;
+			// Get the second cell of the selected row; unit
+			string secondCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 1].Text;
+			// Get the third cell of the selected row; value
+			string thirdCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 2].Text;
+			string formattedText = $"{firstCellText}\t{secondCellText}\t{thirdCellText}";
+			logger.Info(message: $"Context menu: Copying formatted row overview for index {formattedText}.");
+			CopyToClipboard(text: formattedText);
+		}
+	}
+
+	/// <summary>Builds the derived data context menu from the list view and displays a confirmation message.</summary>
+	/// <param name="sender">The object that raised the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method constructs a derived data context menu based on the current state of the list view and provides feedback to the user upon completion.</remarks>
+	private void MenuItemBuildDerivedDataContextMenuFromListView_Click(object sender, EventArgs e)
+	{
+		// Log the action of building the derived data context menu
+		logger.Info(message: "Building derived data context menu...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Build the derived data context menu from the list view
+		BuildDerivedDataContextMenuFromListView();
+		// Log the completion of building the derived data context menu and notify the user
+		logger.Info(message: "Built derived data context menu.");
+		// Show an informational message to the user indicating that the derived data context menu has been built
+		ShowInfoMessage(message: "Built derived data context menu.");
+	}
+
+	#endregion
+
+	#region Window Management
+
+	/// <summary>Handles the click event for the MenuItemStayOnTop. Checks if the form should stay on top of other windows.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to check if the form should stay on top of other windows.</remarks>
+	private void StayOnTop_Click(object sender, EventArgs e)
+	{
+		// Log the action of checking if the form should stay on top of other windows
+		logger.Info(message: "Checking if the form should stay on top of other windows");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		CheckStayOnTop();
 	}
 
 	/// <summary>Maximizes the window.</summary>
@@ -2823,203 +2607,536 @@ public partial class PlanetoidDbForm
 		SnapBottomRight();
 	}
 
-	/// <summary>Handles the Click event for the listViewDerivedData control. Shows a message box with the text of the first cell of the selected row.</summary>
+	#endregion
+
+	#region Settings and User Preferences
+
+	/// <summary>Handles the click event for the MenuItemSettings. Shows the settings form.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method displays the content of the first column (sub-item 0) for the currently selected item in the list view.</remarks>
-	private void ListViewDerivedData_Click(object sender, EventArgs e)
+	/// <remarks>This method is used to show the settings form.</remarks>
+	private void Settings_Click(object sender, EventArgs e)
 	{
-		// Log the action of clicking on the listViewDerivedData control
-		logger.Info(message: "ListViewDerivedData clicked.");
+		// Log the action of showing the settings form
+		logger.Info(message: "Showing settings form");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		// Check if any item in the ListView is selected
-		if (listViewDerivedData.SelectedItems.Count > 0)
-		{
-			// Get the first cell of the selected row; element
-			string firstCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 0].Text;
-			// Get the second cell of the selected row; unit
-			string secondCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 1].Text;
-			// Get the third cell of the selected row; value
-			string thirdCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 2].Text;
-			// Log the click action
-			logger.Info(message: $"ListViewDerivedData clicked. Cells content: {firstCellText}/{secondCellText}/{thirdCellText}/");
-			// Set the status bar with the information of the selected position
-			labelInformation.Text = $"{firstCellText}: {thirdCellText} {secondCellText}";
-		}
+		ShowSettings();
 	}
 
-	/// <summary>Copies the un-truncated raw MPCORB.DAT line of the selected row to the clipboard.</summary>
+	/// <summary>Handles the click event for the MenuItemExportSettings. Shows the settings export form.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	private void CopyListViewRawLine_Click(object sender, EventArgs e)
+	/// <remarks>This method is used to show the settings export form.</remarks>
+	private void ExportSettings_Click(object sender, EventArgs e)
 	{
-		// Log the action of copying the raw MPCORB.DAT line for the selected row
-		logger.Info(message: "Context menu: Copying raw MPCORB.DAT line for selected row...");
+		// Log the action of showing the settings export form
+		logger.Info(message: "Showing settings export form.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (listViewReadableDesignations.SelectedIndices.Count > 0)
-		{
-			int selectedIndex = listViewReadableDesignations.SelectedIndices[index: 0];
-			if (selectedIndex >= 0 && selectedIndex < planetoidsDatabase.Count)
-			{
-				string rawMpcorbLine = planetoidsDatabase[index: selectedIndex];
-				logger.Info(message: $"Context menu: Copying raw MPCORB.DAT line for index {selectedIndex + 1}.");
-				CopyToClipboard(text: rawMpcorbLine);
-			}
-		}
+		ShowSettingsExport();
 	}
 
-	/// <summary>Copies only the readable designation of the selected row to the clipboard.</summary>
+	/// <summary>Handles the click event for the MenuItemImportSettings. Shows the settings import form.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	private void CopyListViewDesignation_Click(object sender, EventArgs e)
+	/// <remarks>This method is used to show the settings import form.</remarks>
+	private void ImportSettings_Click(object sender, EventArgs e)
 	{
-		// Log the action of copying the readable designation for the selected row
-		logger.Info(message: "Context menu: Copying readable designation for selected row...");
+		// Log the action of showing the settings import form
+		logger.Info(message: "Showing settings import form.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (listViewReadableDesignations.SelectedIndices.Count > 0)
-		{
-			int selectedIndex = listViewReadableDesignations.SelectedIndices[index: 0];
-			if (selectedIndex >= 0 && selectedIndex < planetoidsDatabase.Count)
-			{
-				string entryStr = planetoidsDatabase[index: selectedIndex];
-				string readableDesignation = entryStr.Length >= mpcorbDatReadableDesignationDelimiterEnd ? entryStr[mpcorbDatReadableDesignationDelimiterBegin..mpcorbDatReadableDesignationDelimiterEnd].Trim() : string.Empty;
-				logger.Info(message: $"Context menu: Copying designation '{readableDesignation}' for index {selectedIndex + 1}.");
-				CopyToClipboard(text: readableDesignation);
-			}
-		}
+		ShowSettingsImport();
 	}
 
-	/// <summary>Copies a formatted overview (Index, MPC-ID, Designation) of the selected row to the clipboard.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	private void CopyListViewDesignationFormattedOverview_Click(object sender, EventArgs e)
+	/// <summary>Handles the click event for the "Load Database on Startup" menu item for MPCORB.JSON.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+	/// <remarks>This method toggles the visibility of the MPCORB.JSON tab and updates the user settings accordingly.</remarks>
+	private void MenuItemLoadDatabaseOnStartupMpcorbJson_Click(object sender, EventArgs e)
 	{
-		// Log the action of copying a formatted overview for the selected row
-		logger.Info(message: "Context menu: Copying formatted overview for selected row...");
+		// Log the click event and the current checked state of the MPCORB.JSON menu item
+		logger.Info(message: $"Load Database on Startup for MPCORB.JSON menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupMpcorbJson.Checked}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (listViewReadableDesignations.SelectedIndices.Count > 0)
-		{
-			int selectedIndex = listViewReadableDesignations.SelectedIndices[index: 0];
-			if (selectedIndex >= 0 && selectedIndex < planetoidsDatabase.Count)
-			{
-				string entryStr = planetoidsDatabase[index: selectedIndex];
-				string mpcIndex = entryStr.Length >= mpcorbDatIndexDelimiterEnd ? entryStr[..mpcorbDatIndexDelimiterEnd].Trim() : (selectedIndex + 1).ToString(provider: CultureInfo.InvariantCulture);
-				string readableDesignation = entryStr.Length >= mpcorbDatReadableDesignationDelimiterEnd ? entryStr[mpcorbDatReadableDesignationDelimiterBegin..mpcorbDatReadableDesignationDelimiterEnd].Trim() : string.Empty;
-				string formattedText = $"{selectedIndex + 1}\t{mpcIndex}\t{readableDesignation}";
+		// Toggle the visibility of the MPCORB.JSON tab based on the menu item checked state
+		kryptonPageMpcorbJson.Visible = menuItemLoadDatabaseOnStartupMpcorbJson.Checked;
+		// Update the user setting to reflect the new state
+		Settings.Default.userLoadAdditionalDatabaseOnStartupMpcorbJson = menuItemLoadDatabaseOnStartupMpcorbJson.Checked;
+		Settings.Default.Save();
+	}
 
-				logger.Info(message: $"Context menu: Copying formatted row overview for index {selectedIndex + 1}.");
-				CopyToClipboard(text: formattedText);
-			}
+	/// <summary>Handles the click event for the "Load Database on Startup" menu item for ASTORB.DAT.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+	/// <remarks>This method toggles the visibility of the ASTORB.DAT tab and updates the user settings accordingly.</remarks>
+	private void MenuItemLoadDatabaseOnStartupAstorbDat_Click(object sender, EventArgs e)
+	{
+		// Log the click event and the current checked state of the ASTORB.DAT menu item
+		logger.Info(message: $"Load Database on Startup for ASTORB.DAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAstorbDat.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Toggle the visibility of the ASTORB.DAT tab based on the menu item checked state
+		kryptonPageAstorbDat.Visible = menuItemLoadDatabaseOnStartupAstorbDat.Checked;
+		// Update the user setting to reflect the new state
+		Settings.Default.userLoadAdditionalDatabaseOnStartupAstorbDat = menuItemLoadDatabaseOnStartupAstorbDat.Checked;
+		Settings.Default.Save();
+	}
+
+	/// <summary>Handles the click event for the "Load Database on Startup" menu item for ALLNUM.CAT.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+	/// <remarks>This method toggles the visibility of the ALLNUM.CAT tab and updates the user settings accordingly.</remarks>
+	private void MenuItemLoadDatabaseOnStartupAllnumCat_Click(object sender, EventArgs e)
+	{
+		// Log the click event and the current checked state of the ALLNUM.CAT menu item
+		logger.Info(message: $"Load Database on Startup for ALLNUM.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupAllnumCat.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Toggle the visibility of the ALLNUM.CAT tab based on the menu item checked state
+		kryptonPageAllnumCat.Visible = menuItemLoadDatabaseOnStartupAllnumCat.Checked;
+		// Update the user setting to reflect the new state
+		Settings.Default.userLoadAdditionalDatabaseOnStartupAllnumCat = menuItemLoadDatabaseOnStartupAllnumCat.Checked;
+		Settings.Default.Save();
+	}
+
+	/// <summary>Handles the click event for the "Load Database on Startup" menu item for SINGOPP.CAT.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+	/// <remarks>This method toggles the visibility of the SINGOPP.CAT tab and updates the user settings accordingly.</remarks>
+	private void MenuItemLoadDatabaseOnStartupSingoppCat_Click(object sender, EventArgs e)
+	{
+		// Log the click event and the current checked state of the SINGOPP.CAT menu item
+		logger.Info(message: $"Load Database on Startup for SINGOPP.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupSingoppCat.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Toggle the visibility of the SINGOPP.CAT tab based on the menu item checked state
+		kryptonPageSingoppCat.Visible = menuItemLoadDatabaseOnStartupSingoppCat.Checked;
+		// Update the user setting to reflect the new state
+		Settings.Default.userLoadAdditionalDatabaseOnStartupSingoppCat = menuItemLoadDatabaseOnStartupSingoppCat.Checked;
+		Settings.Default.Save();
+	}
+
+	/// <summary>Handles the click event for the "Load Database on Startup" menu item for UFITOBS.CAT.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+	/// <remarks>This method toggles the visibility of the UFITOBS.CAT tab and updates the user settings accordingly.</remarks>
+	private void MenuItemLoadDatabaseOnStartupUfitobsCat_Click(object sender, EventArgs e)
+	{
+		// Log the click event and the current checked state of the UFITOBS.CAT menu item
+		logger.Info(message: $"Load Database on Startup for UFITOBS.CAT menu item clicked. Checked state: {menuItemLoadDatabaseOnStartupUfitobsCat.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Toggle the visibility of the UFITOBS.CAT tab based on the menu item checked state
+		kryptonPageUfitobsCat.Visible = menuItemLoadDatabaseOnStartupUfitobsCat.Checked;
+		// Update the user setting to reflect the new state
+		Settings.Default.userLoadAdditionalDatabaseOnStartupUfitobsCat = menuItemLoadDatabaseOnStartupUfitobsCat.Checked;
+		Settings.Default.Save();
+	}
+
+	/// <summary>Handles the click event for the "Checking Database Updates on Startup" menu item.</summary>
+	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
+	/// <param name="e">The event data associated with the click event.</param>
+	/// <remarks>This method updates the user setting for checking database updates on startup and saves the settings.</remarks>
+	private void MenuItemCheckingDatabaseUpdatesOnStartup_Click(object sender, EventArgs e)
+	{
+		// Log the action of toggling the setting and the new checked state
+		logger.Info(message: $"Toggling the 'Checking Database Updates on Startup' setting. Check state: {menuItemCheckingDatabaseUpdatesOnStartup.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Update the user setting based on the checked state of the menu item
+		Settings.Default.userCheckingDatabaseUpdatesOnStartup = menuItemCheckingDatabaseUpdatesOnStartup.Checked;
+		Settings.Default.Save();
+	}
+
+	/// <summary>Handles the click event for the Fatcow icon set menu item.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to set the icon set to Fatcow.</remarks>
+	private void IconSetFatcow_Click(object sender, EventArgs e)
+	{
+		// TODO: Implement icon set change to Fatcow
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		_ = KryptonMessageBox.Show(owner: this, text: "Fatcow icon set not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+	}
+
+	/// <summary>Handles the click event for the Silk icon set menu item.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to set the icon set to Silk.</remarks>
+	private void IconSetSilk_Click(object sender, EventArgs e)
+	{
+		// TODO: Implement icon set change to Silk
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		_ = KryptonMessageBox.Show(owner: this, text: "Silk icon set not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+	}
+
+	/// <summary>Handles the click event for the Fugue icon set menu item.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to set the icon set to Fugue.</remarks>
+	private void IconSetFugue_Click(object sender, EventArgs e)
+	{
+		// TODO: Implement icon set change to Fugue
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		_ = KryptonMessageBox.Show(owner: this, text: "Fugue icon set not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+	}
+
+	/// <summary>Handles the click event for enabling copying by double-clicking option.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method toggles the option to enable copying data by double-clicking on controls.</remarks>
+	private void EnableCopyingByDoubleClicking_Click(object sender, EventArgs e)
+	{
+		// TODO: Implement enable/disable copying by double-clicking
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		_ = KryptonMessageBox.Show(owner: this, text: "Enable copying by double-clicking not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+	}
+
+	/// <summary>Handles the click event for enabling linking to terminology option.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method toggles the option to enable linking to terminology.</remarks>
+	private void EnableLinkingToTerminology_Click(object sender, EventArgs e)
+	{
+		// TODO: Implement enable/disable linking to terminology
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		_ = KryptonMessageBox.Show(owner: this, text: "Enable linking to terminology not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+	}
+
+	/// <summary>Handles the click event for the MenuItemExperimentalFeatures. Toggles the experimental features on or off based on the current state.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method checks the checked state of the experimental features menu item and calls the appropriate method to enable or disable experimental features.</remarks>
+	private void MenuItemExperimentalFeatures_Click(object sender, EventArgs e)
+	{
+		// Log the click event and the current checked state of the experimental features menu item
+		logger.Info(message: $"Experimental Features menu item clicked. Checked state: {menuItemExperimentalFeatures.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Toggle experimental features based on the current checked state of the menu item
+		if (menuItemExperimentalFeatures.Checked)
+		{
+			// If the experimental features menu item is checked, enable experimental features
+			EnableExperimentalFeatures();
+		}
+		else
+		{
+			// If the experimental features menu item is not checked, disable experimental features
+			DisableExperimentalFeatures();
 		}
 	}
 
-	/// <summary>Copies the derived data value for the selected list view row to the clipboard.</summary>
-	/// <remarks>If no row is selected, the operation has no effect.</remarks>
+	/// <summary>Handles the click event for the UI Sound menu item and toggles UI sound on or off based on the current state.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method checks the checked state of the UI Sound menu item and calls the appropriate method to enable or disable UI sound.</remarks>
+	private void MenuItemOptionEnableUiSound_Click(object sender, EventArgs e)
+	{
+		// Log the click event and the current checked state of the UI sound menu item
+		logger.Info(message: $"UI Sound menu item clicked. Checked state: {menuItemOptionEnableUiSound.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Toggle UI sound based on the current checked state of the menu item
+		if (menuItemOptionEnableUiSound.Checked)
+		{
+			// If the UI sound menu item is checked, enable UI sound
+			EnableUiSound();
+		}
+		else
+		{
+			// If the UI sound menu item is not checked, disable UI sound
+			DisableUiSound();
+		}
+	}
+
+	#endregion
+
+	#region Diagnostics and Developer Tools
+
+	/// <summary>Handles the click event for the MenuItemLogging menu item. Toggles logging on or off based on the checked state of the menu item and updates user settings accordingly.</summary>
+	/// <param name="sender">The source of the event, typically the MenuItemLogging menu item.</param>
+	/// <param name="e">The event data associated with the click event.</param>
+	/// <remarks>This method enables or disables logging based on the checked state of the MenuItemLogging menu item. It also updates the user settings to reflect the current logging preference and enables or disables the logging level menu items accordingly.</remarks>
+	private void MenuItemLogging_Click(object sender, EventArgs e)
+	{
+		// Log the click event and the current checked state of the logging menu item
+		logger.Info(message: $"Logging menu item clicked. Checked state: {menuItemLogging.Checked}");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Enable or disable logging based on the checked state of the menu item
+		if (menuItemLogging.Checked)
+		{
+			// Enable logging
+			LogManager.ResumeLogging();
+			logger.Info(message: "Logging enabled");
+		}
+		else
+		{
+			// Disable logging
+			logger.Info(message: "Logging disabled");
+			logger.Log(level: LogLevel.Off, message: "Logging has been disabled.");
+			_ = LogManager.SuspendLogging();
+		}
+		// Save the logging preference to user settings
+		Settings.Default.userEnableLogging = menuItemLogging.Checked;
+		Settings.Default.Save();
+	}
+
+	/// <summary>Handles the Click event for the Log Viewer menu item and opens the <see cref="LogViewerForm"/>.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>Opens the <see cref="LogViewerForm"/> as a modal dialog to display all stored NLog log events.</remarks>
+	private void LogViewer_Click(object sender, EventArgs e)
+	{
+		// Log the action of opening the Log Viewer form
+		logger.Info(message: "Opening Log Viewer form");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Open the LogViewerForm as a modal dialog to display all stored NLog log events. The form is set to be topmost based on the current state of the main form to ensure it appears above other windows.
+		using LogViewerForm formLogViewer = new();
+		formLogViewer.TopMost = TopMost;
+		_ = formLogViewer.ShowDialog(owner: this);
+	}
+
+	/// <summary>Applies the double-buffering optimization used to reduce flicker in the table layout and logs the operation. </summary>
+	/// <remarks>The operation updates the table layout panel for reduced flicker and notifies the user that the optimization was applied.</remarks>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data associated with the click.</param>
+	private void MenuItemExecuteDoubleBuffering_Click(object sender, EventArgs e)
+	{
+		// Log the action of executing double-buffering optimization
+		logger.Info(message: "Execute double-buffering...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Apply the double-buffering optimization to the table layout panel to reduce flicker
+		OptimizeTableLayoutPanelForFlickerReduction();
+		// Log the completion of the double-buffering optimization and notify the user
+		logger.Info(message: "Executed double-buffering.");
+		// Show an informational message to the user indicating that the double-buffering optimization has been executed
+		ShowInfoMessage(message: "Executed double-buffering.");
+	}
+
+	/// <summary>Registers Enter event handlers for the form and all descendant controls.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void CopyListViewDerivedDataValue_Click(object sender, EventArgs e)
+	/// <remarks>This method registers Enter event handlers for the form and all descendant controls, allowing for consistent behavior when controls gain focus.</remarks>
+	private void MenuItemRegisterEnterEventHandler_Click(object sender, EventArgs e)
 	{
-		// Log the action of copying the derived data value for the selected row
-		logger.Info(message: "Context menu: Copying derived data value for selected row...");
+		// Log the action of registering the Enter event handler
+		logger.Info(message: "Registered Enter event handler...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (listViewDerivedData.SelectedIndices.Count > 0)
-		{
-			// Get the third cell of the selected row; value
-			string text = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 2].Text;
-			logger.Info(message: $"Context menu: Copying formatted row overview for index {text}.");
-			CopyToClipboard(text: text);
-		}
+		// Register the enter handler for the specified control and all its descendants
+		RegisterEnterRecursive(control: this);
+		// Log the successful registration of the Enter event handler
+		logger.Info(message: "Registered Enter event handler.");
+		// Display an informational message to the user indicating that the Enter event handler has been registered
+		ShowInfoMessage(message: "Registered Enter event handler.");
 	}
 
-	/// <summary>Copies the formatted overview of the first selected derived-data row to the clipboard.</summary>
-	/// <remarks>Copies the element, unit, and value columns separated by tab characters when a row is selected.</remarks>
+	/// <summary>Registers Mouse-Enter event handlers for the form and all descendant controls.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void CopyListViewDerivedDataFormattedOverview_Click(object sender, EventArgs e)
+	/// <remarks>This method registers Mouse-Enter event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer enters controls.</remarks>
+	private void MenuItemRegisterMouseEnterEventHandler_Click(object sender, EventArgs e)
 	{
-		// Log the action of copying the formatted overview for the selected row
-		logger.Info(message: "Context menu: Copying formatted overview for selected row...");
+		// Log the action of registering the Mouse-Enter event handler
+		logger.Info(message: "Registered Mouse-Enter event handler...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (listViewDerivedData.SelectedIndices.Count > 0)
-		{
-			// Get the first cell of the selected row; element
-			string firstCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 0].Text;
-			// Get the second cell of the selected row; unit
-			string secondCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 1].Text;
-			// Get the third cell of the selected row; value
-			string thirdCellText = listViewDerivedData.SelectedItems[index: 0].SubItems[index: 2].Text;
-			string formattedText = $"{firstCellText}\t{secondCellText}\t{thirdCellText}";
-			logger.Info(message: $"Context menu: Copying formatted row overview for index {formattedText}.");
-			CopyToClipboard(text: formattedText);
-		}
+		// Register the mouse-enter handler for the specified control and all its descendants
+		RegisterMouseEnterRecursive(control: this);
+		// Log the successful registration of the Mouse-Enter event handler
+		logger.Info(message: "Registered Mouse-Enter event handler.");
+		// Display an informational message to the user indicating that the Mouse-Enter event handler has been registered
+		ShowInfoMessage(message: "Registered Mouse-Enter event handler.");
 	}
 
-	/// <summary>Opens the Windows calculator.</summary>
-	/// <remarks>Logs errors and displays an error message if the calculator cannot be started.</remarks>
+	/// <summary>Registers Leave event handlers for the form and all descendant controls.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Leave event handlers for the form and all descendant controls, allowing for consistent behavior when controls lose focus.</remarks>
+	private void MenuItemRegisterLeaveEventHandler_Click(object sender, EventArgs e)
+	{
+		// Log the action of registering the Leave event handler
+		logger.Info(message: "Registered Leave event handler...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Register the leave handler for the specified control and all its descendants
+		RegisterLeaveRecursive(control: this);
+		// Log the successful registration of the Leave event handler
+		logger.Info(message: "Registered Leave event handler.");
+		// Display an informational message to the user indicating that the Leave event handler has been registered
+		ShowInfoMessage(message: "Registered Leave event handler.");
+	}
+
+	/// <summary>Registers Mouse-Leave event handlers for the form and all descendant controls.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Mouse-Leave event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer leaves controls.</remarks>
+	private void MenuItemRegisterMouseLeaveEventHandler_Click(object sender, EventArgs e)
+	{
+		// Log the action of registering the Mouse-Leave event handler
+		logger.Info(message: "Registered Mouse-Leave event handler...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Register the mouse-leave handler for the specified control and all its descendants
+		RegisterMouseLeaveRecursive(control: this);
+		// Log the successful registration of the Mouse-Leave event handler
+		logger.Info(message: "Registered Mouse-Leave event handler.");
+		// Display an informational message to the user indicating that the Mouse-Leave event handler has been registered
+		ShowInfoMessage(message: "Registered Mouse-Leave event handler.");
+	}
+
+	/// <summary>Registers Mouse-Move event handlers for the form and all descendant controls.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method registers Mouse-Move event handlers for the form and all descendant controls, allowing for consistent behavior when the mouse pointer moves over controls.</remarks>
+	private void MenuItemRegisterMouseMoveEventHandler_Click(object sender, EventArgs e)
+	{
+		// Log the action of registering the Mouse-Move event handler
+		logger.Info(message: "Registered Mouse-Move event handler...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Register the mouse-move handler for the specified control and all its descendants
+		RegisterMouseMoveRecursive(control: this);
+		// Log the successful registration of the Mouse-Move event handler
+		logger.Info(message: "Registered Mouse-Move event handler.");
+		// Display an informational message to the user indicating that the Mouse-Move event handler has been registered
+		ShowInfoMessage(message: "Registered Mouse-Move event handler.");
+	}
+
+	/// <summary>Registers tool strips for the form and all descendant controls.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void Calculator_Click(object sender, EventArgs e)
+	/// <remarks>This method registers tool strips for the form and all descendant controls, allowing for consistent behavior of tool strips throughout the application.</remarks>
+	private void MenuItemRegisterToolStripsRecursive_Click(object sender, EventArgs e)
 	{
-		// Log the action of opening the calculator
-		logger.Info(message: "Opening calculator...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		string errorMessage;
-		try
-		{
-			_ = Process.Start(startInfo: new ProcessStartInfo
-			{
-				FileName = "calc.exe",
-				UseShellExecute = true
-			});
-		}
-		catch (System.ComponentModel.Win32Exception ex)
-		{
-			errorMessage = $"The calculator could not be started.\n\n{ex.Message}";
-			logger.Error(exception: ex, message: errorMessage);
-			ShowErrorMessage(message: errorMessage);
-		}
-		catch (InvalidOperationException ex)
-		{
-			errorMessage = $"An error occurred while starting the calculator.\n\n{ex.Message}";
-			logger.Error(exception: ex, message: errorMessage);
-			ShowErrorMessage(message: errorMessage);
-		}
+		// Register the tool strips for the specified control and all its descendants
+		RegisterToolStripsRecursive(control: this);
+		// Log the successful registration of the tool strips
+		logger.Info(message: "Registered ToolStrips recursively.");
+		// Display an informational message to the user indicating that the ToolStrips have been registered
+		ShowInfoMessage(message: "Registered ToolStrips recursively.");
 	}
 
-	/// <summary>Handles the click event for the MenuAcknowledgements. Opens the acknowledgements.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to show the acknowledgements.</remarks>
-	private void MenuItemAcknowledgements_Click(object sender, EventArgs e)
+	/// <summary>Opens the theme test form as a modal dialog, matching the current form's topmost setting.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method opens the ThemeTestForm as a modal dialog, ensuring that it inherits the topmost setting of the current form for consistent window layering.</remarks>
+	private void TestThemes_Click(object sender, EventArgs e)
 	{
-		// Log the action of clicking on MenuItemAcknowledgements
-		logger.Info(message: "Showing acknowledgements");
+		// Log the action of opening the ThemeTestForm
+		logger.Info(message: "Opening ThemeTestForm...");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		ShowAcknowledgements();
+		// Create a new instance of the ThemeTestForm
+		using ThemeTestForm formThemeTest = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formThemeTest.TopMost = TopMost;
+		// Show the ThemeTestForm as a modal dialog
+		_ = formThemeTest.ShowDialog(owner: this);
+	}
+
+	/// <summary>Opens the sound test form as a modal dialog, matching the current form's topmost setting.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	/// <remarks>This method opens the SoundTestForm as a modal dialog, ensuring that it inherits the topmost setting of the current form for consistent window layering.</remarks>
+	private void TestSounds_Click(object sender, EventArgs e)
+	{
+		// Log the action of opening the SoundTestForm
+		logger.Info(message: "Opening SoundTestForm...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Create a new instance of the SoundTestForm
+		using SoundTestForm formSoundTest = new();
+		// Set the TopMost property to match the current form's TopMost value to maintain consistent window layering
+		formSoundTest.TopMost = TopMost;
+		// Show the SoundTestForm as a modal dialog
+		_ = formSoundTest.ShowDialog(owner: this);
+	}
+
+	#endregion
+
+	#region Status Bar and Information Labels
+
+	/// <summary>Handles the click event for the LabelDiskSizeUsage. Shows an information message box.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method is used to show an information message box.</remarks>
+	private void LabelDiskSizeUsage_Click(object sender, EventArgs e)
+	{
+		// Log the click action for the LabelDiskSizeUsage
+		logger.Info(message: "LabelDiskSizeUsage clicked");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Show an information message box with the specified message
+		ShowInfoMessage(message: "This label indicates the hard drive space occupied by the program.\n\nThe first value refers to the program directory, and the second value refers to the user directory.");
 	}
 
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
@@ -3166,7 +3283,102 @@ public partial class PlanetoidDbForm
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
 
+	#endregion
+
 	#region Bookmarks
+
+	/// <summary>Checks and corrects saved bookmarks in all supported planetoid databases.</summary>
+	/// <param name="sender">The event source.</param>
+	/// <param name="e">Event data.</param>
+	/// <remarks>This method audits all saved bookmarks against the current state of the loaded databases. It attempts to relocate bookmarks that have moved, removes bookmarks that no longer exist, and reports any bookmarks that could not be verified due to missing databases. A summary report is displayed to the user after the audit.</remarks>
+	private void BookmarkAudit_Click(object? sender, EventArgs e)
+	{
+		// Log the start of the bookmark audit process
+		logger.Info(message: "Starting bookmark audit...");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		if (bookmarksMpcorbJson.Count > 0 && mpcorbJsonDatabase.Count == 0)
+		{
+			// If there are bookmarks for MPCORB.JSON but the database is not loaded, log the situation and load the database
+			logger.Info(message: "MPCORB.JSON bookmarks found but database not loaded. Loading MPCORB.JSON database...");
+			// Load the MPCORB.JSON database into memory
+			LoadMpcorbJsonDatabase();
+		}
+		if (bookmarksAstorbDat.Count > 0 && astorbDatabase.Count == 0)
+		{
+			// If there are bookmarks for ASTORB.DAT but the database is not loaded, log the situation and load the database
+			logger.Info(message: "ASTORB.DAT bookmarks found but database not loaded. Loading ASTORB.DAT database...");
+			// Load the ASTORB.DAT database into memory
+			LoadAstorbDatabase();
+		}
+		if (bookmarksAllnumCat.Count > 0 && allnumCatDatabase.Count == 0)
+		{
+			// If there are bookmarks for ALLNUM.CAT but the database is not loaded, log the situation and load the database
+			logger.Info(message: "ALLNUM.CAT bookmarks found but database not loaded. Loading ALLNUM.CAT database...");
+			// Load the ALLNUM.CAT database into memory
+			LoadAllnumCatDatabase();
+		}
+		if (bookmarksSingoppCat.Count > 0 && singoppCatDatabase.Count == 0)
+		{
+			// If there are bookmarks for SINGOPP.CAT but the database is not loaded, log the situation and load the database
+			logger.Info(message: "SINGOPP.CAT bookmarks found but database not loaded. Loading SINGOPP.CAT database...");
+			// Load the SINGOPP.CAT database into memory
+			LoadSingoppCatDatabase();
+		}
+		if (bookmarksUfitobsCat.Count > 0 && ufitobsCatDatabase.Count == 0)
+		{
+			// If there are bookmarks for UFITOBS.CAT but the database is not loaded, log the situation and load the database
+			logger.Info(message: "UFITOBS.CAT bookmarks found but database not loaded. Loading UFITOBS.CAT database...");
+			// Load the UFITOBS.CAT database into memory
+			LoadUfitobsCatDatabase();
+		}
+		// Calculate the total number of bookmarks across all databases
+		int totalBookmarks = bookmarksMpcorbDat.Count + bookmarksMpcorbJson.Count + bookmarksAstorbDat.Count
+			+ bookmarksAllnumCat.Count + bookmarksSingoppCat.Count + bookmarksUfitobsCat.Count;
+		// If there are no bookmarks to audit, inform the user and exit early
+		if (totalBookmarks == 0)
+		{
+			// Log that no bookmarks were found for auditing
+			logger.Info(message: "No bookmarks found for audit.");
+			// Show an informational message box to the user indicating that there are no bookmarks to audit
+			_ = KryptonMessageBox.Show(owner: this, text: I18nStrings.BookmarkAuditNoBookmarks, caption: I18nStrings.BookmarkAuditMenuItem, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
+			return;
+		}
+		// Log the total number of bookmarks that will be audited across all databases
+		logger.Info(message: $"Auditing {totalBookmarks} bookmarks across all databases...");
+		// Initialize the audit report and counters for relocated, removed, and unverifiable bookmarks
+		List<string> report = [];
+		int relocated = 0;
+		int removed = 0;
+		int unableToVerify = 0;
+		// Audit bookmarks for each database and collect the results
+		AuditBookmarkEntries(bookmarks: bookmarksMpcorbDat, databaseLabel: "MPCORB.DAT", databaseCount: planetoidsDatabase.Count, validate: ValidateMpcorbDatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
+		AuditBookmarkEntries(bookmarks: bookmarksMpcorbJson, databaseLabel: "MPCORB.JSON", databaseCount: mpcorbJsonDatabase.Count, validate: ValidateMpcorbJsonBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
+		AuditBookmarkEntries(bookmarks: bookmarksAstorbDat, databaseLabel: "ASTORB.DAT", databaseCount: astorbDatabase.Count, validate: ValidateAstorbDatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
+		AuditBookmarkEntries(bookmarks: bookmarksAllnumCat, databaseLabel: "ALLNUM.CAT", databaseCount: allnumCatDatabase.Count, validate: ValidateAllnumCatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
+		AuditBookmarkEntries(bookmarks: bookmarksSingoppCat, databaseLabel: "SINGOPP.CAT", databaseCount: singoppCatDatabase.Count, validate: ValidateSingoppCatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
+		AuditBookmarkEntries(bookmarks: bookmarksUfitobsCat, databaseLabel: "UFITOBS.CAT", databaseCount: ufitobsCatDatabase.Count, validate: ValidateUfitobsCatBookmark, report: report, relocated: ref relocated, removed: ref removed, unableToVerify: ref unableToVerify);
+		// Log the results of the audit
+		logger.Info(message: $"Bookmark audit completed. Relocated: {relocated}, Removed: {removed}, Unable to verify: {unableToVerify}.");
+		// Persist any changes to bookmarks back to disk
+		BookmarkStore.Save(databaseFilename: filenameMpcorbDat, entries: bookmarksMpcorbDat);
+		BookmarkStore.Save(databaseFilename: filenameMpcorbJson, entries: bookmarksMpcorbJson);
+		BookmarkStore.Save(databaseFilename: filenameAstorbDat, entries: bookmarksAstorbDat);
+		BookmarkStore.Save(databaseFilename: filenameAllnumCat, entries: bookmarksAllnumCat);
+		BookmarkStore.Save(databaseFilename: filenameSingoppCat, entries: bookmarksSingoppCat);
+		BookmarkStore.Save(databaseFilename: filenameUfitobsCat, entries: bookmarksUfitobsCat);
+		// Update the bookmark button state to reflect any changes made during the audit
+		UpdateBookmarkButtonState();
+		// Update the bookmark menu toggle state
+		UpdateBookmarkMenuToggleState();
+		// Prepare the summary message for the user, including counts of relocated, removed, and unverifiable bookmarks
+		string summary = string.Format(provider: CultureInfo.CurrentCulture, format: bookmarkAuditSummary, arg0: relocated, arg1: removed, arg2: unableToVerify);
+		string message = report.Count == 0 ? summary : $"{summary}{Environment.NewLine}{Environment.NewLine}{string.Join(separator: Environment.NewLine, values: report)}";
+		// Show the summary message to the user, using a warning icon if any bookmarks were removed, otherwise an information icon
+		_ = KryptonMessageBox.Show(owner: this, text: message, caption: I18nStrings.BookmarkAuditMenuItem, buttons: KryptonMessageBoxButtons.OK, icon: removed > 0 ? KryptonMessageBoxIcon.Warning : KryptonMessageBoxIcon.Information);
+	}
 
 	/// <summary>Navigates to the MPCORB.DAT record stored in the clicked bookmark item.</summary>
 	/// <param name="sender">The clicked menu item whose <see cref="ToolStripItem.Tag"/> is a <see cref="BookmarkEntry"/>.</param>
@@ -3550,142 +3762,4 @@ public partial class PlanetoidDbForm
 	}
 
 	#endregion
-
-	/// <summary>Handles the click event for the Fatcow icon set menu item.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to set the icon set to Fatcow.</remarks>
-	private void IconSetFatcow_Click(object sender, EventArgs e)
-	{
-		// TODO: Implement icon set change to Fatcow
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = KryptonMessageBox.Show(owner: this, text: "Fatcow icon set not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
-	}
-
-	/// <summary>Handles the click event for the Silk icon set menu item.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to set the icon set to Silk.</remarks>
-	private void IconSetSilk_Click(object sender, EventArgs e)
-	{
-		// TODO: Implement icon set change to Silk
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = KryptonMessageBox.Show(owner: this, text: "Silk icon set not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
-	}
-
-	/// <summary>Handles the click event for the Fugue icon set menu item.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to set the icon set to Fugue.</remarks>
-	private void IconSetFugue_Click(object sender, EventArgs e)
-	{
-		// TODO: Implement icon set change to Fugue
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = KryptonMessageBox.Show(owner: this, text: "Fugue icon set not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
-	}
-
-	/// <summary>Handles the click event for enabling copying by double-clicking option.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method toggles the option to enable copying data by double-clicking on controls.</remarks>
-	private void EnableCopyingByDoubleClicking_Click(object sender, EventArgs e)
-	{
-		// TODO: Implement enable/disable copying by double-clicking
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = KryptonMessageBox.Show(owner: this, text: "Enable copying by double-clicking not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
-	}
-
-	/// <summary>Handles the click event for enabling linking to terminology option.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method toggles the option to enable linking to terminology.</remarks>
-	private void EnableLinkingToTerminology_Click(object sender, EventArgs e)
-	{
-		// TODO: Implement enable/disable linking to terminology
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = KryptonMessageBox.Show(owner: this, text: "Enable linking to terminology not implemented yet", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
-	}
-
-	/// <summary>Handles the click event for the MenuItemExperimentalFeatures. Toggles the experimental features on or off based on the current state.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method checks the checked state of the experimental features menu item and calls the appropriate method to enable or disable experimental features.</remarks>
-	private void MenuItemExperimentalFeatures_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the experimental features menu item
-		logger.Info(message: $"Experimental Features menu item clicked. Checked state: {menuItemExperimentalFeatures.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Toggle experimental features based on the current checked state of the menu item
-		if (menuItemExperimentalFeatures.Checked)
-		{
-			// If the experimental features menu item is checked, enable experimental features
-			EnableExperimentalFeatures();
-		}
-		else
-		{
-			// If the experimental features menu item is not checked, disable experimental features
-			DisableExperimentalFeatures();
-		}
-	}
-
-	/// <summary>Handles the click event for the UI Sound menu item and toggles UI sound on or off based on the current state.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method checks the checked state of the UI Sound menu item and calls the appropriate method to enable or disable UI sound.</remarks>
-	private void MenuItemOptionEnableUiSound_Click(object sender, EventArgs e)
-	{
-		// Log the click event and the current checked state of the UI sound menu item
-		logger.Info(message: $"UI Sound menu item clicked. Checked state: {menuItemOptionEnableUiSound.Checked}");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Toggle UI sound based on the current checked state of the menu item
-		if (menuItemOptionEnableUiSound.Checked)
-		{
-			// If the UI sound menu item is checked, enable UI sound
-			EnableUiSound();
-		}
-		else
-		{
-			// If the UI sound menu item is not checked, disable UI sound
-			DisableUiSound();
-		}
-	}
-
-	/// <summary>Handles the Click event for the Log Viewer menu item and opens the <see cref="LogViewerForm"/>.</summary>
-	/// <param name="sender">The event source.</param>
-	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>Opens the <see cref="LogViewerForm"/> as a modal dialog to display all stored NLog log events.</remarks>
-	private void LogViewer_Click(object sender, EventArgs e)
-	{
-		// Log the action of opening the Log Viewer form
-		logger.Info(message: "Opening Log Viewer form");
-		// Ensure that an event source was supplied
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		// Open the LogViewerForm as a modal dialog to display all stored NLog log events. The form is set to be topmost based on the current state of the main form to ensure it appears above other windows.
-		using LogViewerForm formLogViewer = new();
-		formLogViewer.TopMost = TopMost;
-		_ = formLogViewer.ShowDialog(owner: this);
-	}
 }
