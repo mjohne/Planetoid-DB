@@ -61,10 +61,10 @@ partial class PlanetoidDbForm
 		menuItemNavigateStep1000 = new ToolStripMenuItem();
 		menuItemNavigateStep10000 = new ToolStripMenuItem();
 		menuItemNavigateStep100000 = new ToolStripMenuItem();
-		splitButtonStepForward = new ToolStripSplitButton();
 		splitButtonStepBackward = new ToolStripSplitButton();
 		menuItemNavigateSomeDataBackward = new ToolStripMenuItem();
 		menuItemNavigateSomeDataForward = new ToolStripMenuItem();
+		splitButtonStepForward = new ToolStripSplitButton();
 		splitButtonHistoryBack = new ToolStripSplitButton();
 		contextMenuHistoryBack = new ContextMenuStrip(components);
 		menuItemHistoryBack = new ToolStripMenuItem();
@@ -130,8 +130,8 @@ partial class PlanetoidDbForm
 		menuItemRecordsNumberOfOppositions = new ToolStripMenuItem();
 		menuItemRecordsNumberOfObservations = new ToolStripMenuItem();
 		menuItemRecordsRmsResidual = new ToolStripMenuItem();
-		splitButtonTopTenRecords = new ToolStripSplitButton();
 		menuItemRecords = new ToolStripMenuItem();
+		splitButtonTopTenRecords = new ToolStripSplitButton();
 		menuItemDistributions = new ToolStripMenuItem();
 		contextMenuFullCopyToClipboardOrbitalElements = new ContextMenuStrip(components);
 		menuItemCopyToClipboardDerivedData = new ToolStripMenuItem();
@@ -156,10 +156,10 @@ partial class PlanetoidDbForm
 		menuItemCopyToClipboardComputerName = new ToolStripMenuItem();
 		menuItemCopyToClipboardFlags = new ToolStripMenuItem();
 		menuItemCopyToClipboardDateOfTheLastObservation = new ToolStripMenuItem();
-		menuItemCopySpecificValuesInDesignationListView = new ToolStripMenuItem();
 		dropDownButtonCopyToClipboard = new ToolStripDropDownButton();
 		menuItemCopySpecificValuesInDerivedDataListView = new ToolStripMenuItem();
 		menuItemCopyToClipboard = new ToolStripMenuItem();
+		menuItemCopySpecificValuesInDesignationListView = new ToolStripMenuItem();
 		menuStrip = new KryptonMenuStrip();
 		contextMenuSystemTools = new ContextMenuStrip(components);
 		menuItemExecuteDoubleBuffering = new ToolStripMenuItem();
@@ -222,21 +222,19 @@ partial class PlanetoidDbForm
 		menuItemDistanceConversion = new ToolStripMenuItem();
 		menuItemAngleMeasureConversion = new ToolStripMenuItem();
 		menuItemOrbitalDynamicsAndMetrics = new ToolStripMenuItem();
+		menuItemDerivedOrbitElements = new ToolStripMenuItem();
+		menuItemGeometricAlbedoAdjustedDiameter = new ToolStripMenuItem();
+		separator35 = new ToolStripSeparator();
 		menuItemOrbitVisualization = new ToolStripMenuItem();
 		contextMenuOrbit = new ContextMenuStrip(components);
 		menuItemOrbit2DTopView = new ToolStripMenuItem();
 		menuItemOrbit2DSideView = new ToolStripMenuItem();
 		menuItemOrbit3DView = new ToolStripMenuItem();
 		menuItemOrrery = new ToolStripMenuItem();
+		dropDownButtonOrbit = new ToolStripDropDownButton();
 		menuItemOrbitalResonances = new ToolStripMenuItem();
 		menuItemOrbitalResonancesOfOneMinorPlanet = new ToolStripMenuItem();
 		menuItemOrbitalResonancesOfAllMinorPlanets = new ToolStripMenuItem();
-		menuItemTisserandParameters = new ToolStripMenuItem();
-		menuItemTisserandParameterOfOneMinorPlanet = new ToolStripMenuItem();
-		menuItemTisserandParametersOfAllMinorPlanets = new ToolStripMenuItem();
-		menuItemEncounterVelocities = new ToolStripMenuItem();
-		menuItemEncounterVelocityOfOneMinorPlanet = new ToolStripMenuItem();
-		menuItemEncounterVelocitiesOfAllMinorPlanets = new ToolStripMenuItem();
 		menuItemMoids = new ToolStripMenuItem();
 		menuItemMoidsOfOneMinorPlanet = new ToolStripMenuItem();
 		menuItemMoidsOfAllMinorPlanets = new ToolStripMenuItem();
@@ -246,10 +244,15 @@ partial class PlanetoidDbForm
 		menuItemMaxoidsOfAllMinorPlanets = new ToolStripMenuItem();
 		menuItemMaxoidsRelativeToMinorPlanets = new ToolStripMenuItem();
 		menuItemMoidsAndMaxoidsOfOneMinorPlanet = new ToolStripMenuItem();
-		menuItemDerivedOrbitElements = new ToolStripMenuItem();
+		menuItemTisserandParameters = new ToolStripMenuItem();
+		menuItemTisserandParameterOfOneMinorPlanet = new ToolStripMenuItem();
+		menuItemTisserandParametersOfAllMinorPlanets = new ToolStripMenuItem();
+		menuItemEncounterVelocities = new ToolStripMenuItem();
+		menuItemEncounterVelocityOfOneMinorPlanet = new ToolStripMenuItem();
+		menuItemEncounterVelocitiesOfAllMinorPlanets = new ToolStripMenuItem();
+		separator36 = new ToolStripSeparator();
 		menuItemAsteroidFamiliesDetection = new ToolStripMenuItem();
 		menuItemOrbitElementsGrouping = new ToolStripMenuItem();
-		menuItemGeometricAlbedoAdjustedDiameter = new ToolStripMenuItem();
 		menuItemUtilities = new ToolStripMenuItem();
 		menuItemDataDecoders = new ToolStripMenuItem();
 		menuItemDataDecoderReadableDesignation = new ToolStripMenuItem();
@@ -273,7 +276,7 @@ partial class PlanetoidDbForm
 		menuItemExternalDataPageMp3CAtLe = new ToolStripMenuItem();
 		separator24 = new ToolStripSeparator();
 		menuItemAllExternalDataPages = new ToolStripMenuItem();
-		menuItemExternalDataPages2 = new ToolStripMenuItem();
+		dropDownButtonExternalDataPages = new ToolStripDropDownButton();
 		menuItemUpdate = new ToolStripMenuItem();
 		menuItemCheckDatabaseUpdates = new ToolStripMenuItem();
 		contextMenuCheckDatabaseUpdates = new ContextMenuStrip(components);
@@ -283,7 +286,6 @@ partial class PlanetoidDbForm
 		menuItemCheckAllnumCatUpdate = new ToolStripMenuItem();
 		menuItemCheckUfitobsCatUpdate = new ToolStripMenuItem();
 		menuItemCheckSingoppCatUpdate = new ToolStripMenuItem();
-		dropDownButtonCheckUpdates = new ToolStripDropDownButton();
 		menuItemDownloadDatabases = new ToolStripMenuItem();
 		contextMenuDownloadDatabases = new ContextMenuStrip(components);
 		menuItemDownloadMpcorbDatInContext = new ToolStripMenuItem();
@@ -292,7 +294,6 @@ partial class PlanetoidDbForm
 		menuItemDownloadAllnumCatInContext = new ToolStripMenuItem();
 		menuItemDownloadUfitobsCatInContext = new ToolStripMenuItem();
 		menuItemDownloadSingoppCatInContext = new ToolStripMenuItem();
-		dropDownButtonDownloadDatabases = new ToolStripDropDownButton();
 		separator18 = new ToolStripSeparator();
 		menuItemShowMpcorbDatUpdateIsAvailable = new ToolStripMenuItem();
 		menuItemShowMpcorbJsonUpdateIsAvailable = new ToolStripMenuItem();
@@ -368,8 +369,9 @@ partial class PlanetoidDbForm
 		menuItemOpenMPCORBWebsite = new ToolStripMenuItem();
 		separator2 = new ToolStripSeparator();
 		menuItemLogViewer = new ToolStripMenuItem();
-		dropDownButtonOrbit = new ToolStripDropDownButton();
-		dropDownButtonExternalDataPages = new ToolStripDropDownButton();
+		menuItemExternalDataPages2 = new ToolStripMenuItem();
+		dropDownButtonCheckUpdates = new ToolStripDropDownButton();
+		dropDownButtonDownloadDatabases = new ToolStripDropDownButton();
 		separator10 = new ToolStripSeparator();
 		separator16 = new ToolStripSeparator();
 		separator12 = new ToolStripSeparator();
@@ -447,6 +449,7 @@ partial class PlanetoidDbForm
 		menuItemSaveAsXps = new ToolStripMenuItem();
 		menuItemSaveAsFictionBook2 = new ToolStripMenuItem();
 		menuItemSaveAsChm = new ToolStripMenuItem();
+		menuItemSaveListDerivedData = new ToolStripMenuItem();
 		separator25 = new ToolStripSeparator();
 		menuItemToggleBookmark = new ToolStripMenuItem();
 		splitContainerContentInnerMiddleRight = new SplitContainer();
@@ -461,7 +464,6 @@ partial class PlanetoidDbForm
 		menuItemCopyDerivedDataValueFormattedOverview = new ToolStripMenuItem();
 		menuItemCopyRawLine3 = new ToolStripMenuItem();
 		separator28 = new ToolStripSeparator();
-		menuItemSaveListDerivedData = new ToolStripMenuItem();
 		kryptonPageMpcorbJson = new KryptonPage();
 		tableLayoutPanelMpcorbJsonData = new KryptonTableLayoutPanel();
 		labelMpcorbJsonMpcdesDesc = new KryptonLabel();
@@ -635,7 +637,7 @@ partial class PlanetoidDbForm
 		labelUfitobsCatSlopeParameterDesc = new KryptonLabel();
 		labelUfitobsCatSlopeParameterData = new KryptonLabel();
 		tableLayoutPanelRightSidebar = new KryptonTableLayoutPanel();
-		groupBoxMoidAndMax = new KryptonGroupBox();
+		groupBoxMoidAndMaxoid = new KryptonGroupBox();
 		tableLayoutPanelMoidAndMaxoid = new KryptonTableLayoutPanel();
 		labelPlanetHeader = new KryptonLabel();
 		labelMoidHeader = new KryptonLabel();
@@ -666,54 +668,54 @@ partial class PlanetoidDbForm
 		labelNeptuneMoidData = new KryptonLabel();
 		groupBoxTisserandParameter = new KryptonGroupBox();
 		tableLayoutPanelTisserandParameter = new KryptonTableLayoutPanel();
-		kryptonLabel1 = new KryptonLabel();
-		labelMercuryData = new KryptonLabel();
-		kryptonLabel2 = new KryptonLabel();
-		labelVenusData = new KryptonLabel();
-		kryptonLabel3 = new KryptonLabel();
-		labelEarthData = new KryptonLabel();
-		kryptonLabel4 = new KryptonLabel();
-		labelMarsData = new KryptonLabel();
-		kryptonLabel5 = new KryptonLabel();
-		labelJupiterData = new KryptonLabel();
-		kryptonLabel6 = new KryptonLabel();
-		labelSaturnData = new KryptonLabel();
-		kryptonLabel7 = new KryptonLabel();
-		labelUranusData = new KryptonLabel();
-		kryptonLabel8 = new KryptonLabel();
-		labelNeptuneData = new KryptonLabel();
+		labelMercuryTisserand = new KryptonLabel();
+		labelMercuryTisserandData = new KryptonLabel();
+		labelVenusTisserand = new KryptonLabel();
+		labelVenusTisserandData = new KryptonLabel();
+		labelEarthTisserand = new KryptonLabel();
+		labelEarthTisserandData = new KryptonLabel();
+		labelMarsTisserand = new KryptonLabel();
+		labelMarsTisserandData = new KryptonLabel();
+		labelJupiterTisserand = new KryptonLabel();
+		labelJupiterTisserandData = new KryptonLabel();
+		labelSaturnTisserand = new KryptonLabel();
+		labelSaturnTisserandData = new KryptonLabel();
+		labelUranusTisserand = new KryptonLabel();
+		labelUranusTisserandData = new KryptonLabel();
+		labelNeptuneTisserand = new KryptonLabel();
+		labelNeptuneTisserandData = new KryptonLabel();
 		groupBoxEncounterVelocity = new KryptonGroupBox();
-		tableLayoutPanel = new KryptonTableLayoutPanel();
-		kryptonLabel9 = new KryptonLabel();
-		kryptonLabel10 = new KryptonLabel();
-		kryptonLabel11 = new KryptonLabel();
-		kryptonLabel12 = new KryptonLabel();
-		kryptonLabel13 = new KryptonLabel();
-		kryptonLabel14 = new KryptonLabel();
-		kryptonLabel15 = new KryptonLabel();
-		kryptonLabel16 = new KryptonLabel();
-		kryptonLabel17 = new KryptonLabel();
-		kryptonLabel18 = new KryptonLabel();
-		kryptonLabel19 = new KryptonLabel();
-		kryptonLabel20 = new KryptonLabel();
-		kryptonLabel21 = new KryptonLabel();
-		kryptonLabel22 = new KryptonLabel();
-		kryptonLabel23 = new KryptonLabel();
-		kryptonLabel24 = new KryptonLabel();
+		tableLayoutPanelEncounterVelocity = new KryptonTableLayoutPanel();
+		labelMercuryEncounterVelocity = new KryptonLabel();
+		labelMercuryEncounterVelocityData = new KryptonLabel();
+		labelVenusEncounterVelocity = new KryptonLabel();
+		labelVenusEncounterVelocityData = new KryptonLabel();
+		labelEarthEncounterVelocity = new KryptonLabel();
+		labelEarthEncounterVelocityData = new KryptonLabel();
+		labelMarsEncounterVelocity = new KryptonLabel();
+		labelMarsEncounterVelocityData = new KryptonLabel();
+		labelJupiterEncounterVelocity = new KryptonLabel();
+		labelJupiterEncounterVelocityData = new KryptonLabel();
+		labelSaturnEncounterVelocity = new KryptonLabel();
+		labelSaturnEncounterVelocityData = new KryptonLabel();
+		labelUranusEncounterVelocity = new KryptonLabel();
+		labelUranusEncounterVelocityData = new KryptonLabel();
+		labelNeptuneEncounterVelocity = new KryptonLabel();
+		labelNeptuneEncounterVelocityData = new KryptonLabel();
 		groupBoxFlagsInformation = new KryptonGroupBox();
 		tableLayoutPanelFlagsInformation = new KryptonTableLayoutPanel();
-		kryptonLabel25 = new KryptonLabel();
-		kryptonLabel26 = new KryptonLabel();
-		kryptonLabel27 = new KryptonLabel();
-		kryptonLabel28 = new KryptonLabel();
-		kryptonLabel29 = new KryptonLabel();
-		kryptonLabel30 = new KryptonLabel();
-		kryptonLabel31 = new KryptonLabel();
-		kryptonLabel32 = new KryptonLabel();
-		kryptonLabel33 = new KryptonLabel();
-		kryptonLabel34 = new KryptonLabel();
-		kryptonLabel35 = new KryptonLabel();
-		kryptonLabel36 = new KryptonLabel();
+		labelOrbitClassification = new KryptonLabel();
+		labelOrbitClassificationData = new KryptonLabel();
+		labelIsANeo = new KryptonLabel();
+		labelIsAPha = new KryptonLabel();
+		labelIsAOneOppositionObject = new KryptonLabel();
+		labelIsACriticalListNumberedObject = new KryptonLabel();
+		labelIsANeoData = new KryptonLabel();
+		labelIsAPhaData = new KryptonLabel();
+		labelIsAOneOppositionObjectData = new KryptonLabel();
+		labelIsACriticalListNumberedObjectData = new KryptonLabel();
+		labelIsInnerMarsOrbit = new KryptonLabel();
+		labelIsInnerMarsOrbitData = new KryptonLabel();
 		kryptonToolStripIcons = new KryptonToolStrip();
 		buttonOpenLocalMpcorbDat = new ToolStripButton();
 		buttonExportEntry = new ToolStripButton();
@@ -769,6 +771,7 @@ partial class PlanetoidDbForm
 		fileSystemWatcherSystemDirectory = new FileSystemWatcher();
 		timerProcessorUsage = new Timer(components);
 		timerSelectionDebounce = new Timer(components);
+		separator37 = new ToolStripSeparator();
 		contextMenuNavigationStep.SuspendLayout();
 		tableLayoutPanelMpcorbData.SuspendLayout();
 		contextMenuCopyToClipboard.SuspendLayout();
@@ -819,10 +822,10 @@ partial class PlanetoidDbForm
 		kryptonPageUfitobsCat.SuspendLayout();
 		tableLayoutPanelUfitobsCatData.SuspendLayout();
 		tableLayoutPanelRightSidebar.SuspendLayout();
-		((ISupportInitialize)groupBoxMoidAndMax).BeginInit();
-		((ISupportInitialize)groupBoxMoidAndMax.Panel).BeginInit();
-		groupBoxMoidAndMax.Panel.SuspendLayout();
-		groupBoxMoidAndMax.SuspendLayout();
+		((ISupportInitialize)groupBoxMoidAndMaxoid).BeginInit();
+		((ISupportInitialize)groupBoxMoidAndMaxoid.Panel).BeginInit();
+		groupBoxMoidAndMaxoid.Panel.SuspendLayout();
+		groupBoxMoidAndMaxoid.SuspendLayout();
 		tableLayoutPanelMoidAndMaxoid.SuspendLayout();
 		((ISupportInitialize)groupBoxTisserandParameter).BeginInit();
 		((ISupportInitialize)groupBoxTisserandParameter.Panel).BeginInit();
@@ -833,7 +836,7 @@ partial class PlanetoidDbForm
 		((ISupportInitialize)groupBoxEncounterVelocity.Panel).BeginInit();
 		groupBoxEncounterVelocity.Panel.SuspendLayout();
 		groupBoxEncounterVelocity.SuspendLayout();
-		tableLayoutPanel.SuspendLayout();
+		tableLayoutPanelEncounterVelocity.SuspendLayout();
 		((ISupportInitialize)groupBoxFlagsInformation).BeginInit();
 		((ISupportInitialize)groupBoxFlagsInformation.Panel).BeginInit();
 		groupBoxFlagsInformation.Panel.SuspendLayout();
@@ -854,7 +857,7 @@ partial class PlanetoidDbForm
 		contextMenuNavigationStep.Font = new Font("Segoe UI", 9F);
 		contextMenuNavigationStep.Items.AddRange(new ToolStripItem[] { menuItemNavigateStep10, menuItemNavigateStep100, menuItemNavigateStep1000, menuItemNavigateStep10000, menuItemNavigateStep100000 });
 		contextMenuNavigationStep.Name = "contextMenu";
-		contextMenuNavigationStep.OwnerItem = menuItemNavigateSomeDataForward;
+		contextMenuNavigationStep.OwnerItem = splitButtonStepForward;
 		contextMenuNavigationStep.ShowCheckMargin = true;
 		contextMenuNavigationStep.ShowImageMargin = false;
 		contextMenuNavigationStep.Size = new Size(111, 114);
@@ -943,23 +946,6 @@ partial class PlanetoidDbForm
 		menuItemNavigateStep100000.MouseLeave += (this.Control_Leave);
 		menuItemNavigateStep100000.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// splitButtonStepForward
-		// 
-		splitButtonStepForward.AccessibleDescription = "Navigates some data forward";
-		splitButtonStepForward.AccessibleName = "Navigate some data forward";
-		splitButtonStepForward.AccessibleRole = AccessibleRole.SplitButton;
-		splitButtonStepForward.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		splitButtonStepForward.DropDown = contextMenuNavigationStep;
-		splitButtonStepForward.Image = FatcowIcons16px.fatcow_control_fastforward_blue_16px;
-		splitButtonStepForward.ImageTransparentColor = Color.Magenta;
-		splitButtonStepForward.Name = "splitButtonStepForward";
-		splitButtonStepForward.Size = new Size(32, 22);
-		splitButtonStepForward.Text = "Navigate some data forward";
-		splitButtonStepForward.ButtonClick += (this.NavigateSomeDataForward_Click);
-		splitButtonStepForward.MouseEnter += (this.Control_Enter);
-		splitButtonStepForward.MouseLeave += (this.Control_Leave);
-		splitButtonStepForward.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// splitButtonStepBackward
 		// 
 		splitButtonStepBackward.AccessibleDescription = "Navigates some data backward";
@@ -1009,6 +995,23 @@ partial class PlanetoidDbForm
 		menuItemNavigateSomeDataForward.MouseLeave += (this.Control_Leave);
 		menuItemNavigateSomeDataForward.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
+		// splitButtonStepForward
+		// 
+		splitButtonStepForward.AccessibleDescription = "Navigates some data forward";
+		splitButtonStepForward.AccessibleName = "Navigate some data forward";
+		splitButtonStepForward.AccessibleRole = AccessibleRole.SplitButton;
+		splitButtonStepForward.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		splitButtonStepForward.DropDown = contextMenuNavigationStep;
+		splitButtonStepForward.Image = FatcowIcons16px.fatcow_control_fastforward_blue_16px;
+		splitButtonStepForward.ImageTransparentColor = Color.Magenta;
+		splitButtonStepForward.Name = "splitButtonStepForward";
+		splitButtonStepForward.Size = new Size(32, 22);
+		splitButtonStepForward.Text = "Navigate some data forward";
+		splitButtonStepForward.ButtonClick += (this.NavigateSomeDataForward_Click);
+		splitButtonStepForward.MouseEnter += (this.Control_Enter);
+		splitButtonStepForward.MouseLeave += (this.Control_Leave);
+		splitButtonStepForward.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// splitButtonHistoryBack
 		// 
 		splitButtonHistoryBack.AccessibleDescription = "Navigates back in the planetoid history";
@@ -1036,7 +1039,7 @@ partial class PlanetoidDbForm
 		contextMenuHistoryBack.AllowClickThrough = true;
 		contextMenuHistoryBack.Font = new Font("Segoe UI", 9F);
 		contextMenuHistoryBack.Name = "contextMenuHistoryBack";
-		contextMenuHistoryBack.OwnerItem = menuItemHistoryBack;
+		contextMenuHistoryBack.OwnerItem = splitButtonHistoryBack;
 		contextMenuHistoryBack.Size = new Size(61, 4);
 		contextMenuHistoryBack.TabStop = true;
 		contextMenuHistoryBack.Text = "Navigate back in history";
@@ -1089,7 +1092,7 @@ partial class PlanetoidDbForm
 		contextMenuHistoryForward.AllowClickThrough = true;
 		contextMenuHistoryForward.Font = new Font("Segoe UI", 9F);
 		contextMenuHistoryForward.Name = "contextMenuHistoryForward";
-		contextMenuHistoryForward.OwnerItem = splitButtonHistoryForward;
+		contextMenuHistoryForward.OwnerItem = menuItemHistoryForward;
 		contextMenuHistoryForward.Size = new Size(61, 4);
 		contextMenuHistoryForward.TabStop = true;
 		contextMenuHistoryForward.Text = "Navigate forward in history";
@@ -1180,6 +1183,7 @@ partial class PlanetoidDbForm
 		tableLayoutPanelMpcorbData.Dock = DockStyle.Top;
 		tableLayoutPanelMpcorbData.Location = new Point(0, 0);
 		tableLayoutPanelMpcorbData.Name = "tableLayoutPanelMpcorbData";
+		tableLayoutPanelMpcorbData.PanelBackStyle = PaletteBackStyle.FormMain;
 		tableLayoutPanelMpcorbData.RowCount = 11;
 		tableLayoutPanelMpcorbData.RowStyles.Add(new RowStyle());
 		tableLayoutPanelMpcorbData.RowStyles.Add(new RowStyle());
@@ -2334,7 +2338,7 @@ partial class PlanetoidDbForm
 		contextMenuTopTenRecords.Font = new Font("Segoe UI", 9F);
 		contextMenuTopTenRecords.Items.AddRange(new ToolStripItem[] { menuItemRecordsMeanAnomalyAtTheEpoch, menuItemRecordsArgumentOfThePerihelion, menuItemRecordsLongitudeOfTheAscendingNode, menuItemRecordsInclination, menuItemRecordsOrbitalEccentricity, menuItemRecordsMeanDailyMotion, menuItemRecordsSemiMajorAxis, menuItemRecordsAbsoluteMagnitude, menuItemRecordsSlopeParameter, menuItemRecordsNumberOfOppositions, menuItemRecordsNumberOfObservations, menuItemRecordsRmsResidual });
 		contextMenuTopTenRecords.Name = "contextMenuTopTenRecords";
-		contextMenuTopTenRecords.OwnerItem = menuItemRecords;
+		contextMenuTopTenRecords.OwnerItem = splitButtonTopTenRecords;
 		contextMenuTopTenRecords.Size = new Size(250, 268);
 		contextMenuTopTenRecords.TabStop = true;
 		contextMenuTopTenRecords.Text = "Top ten records";
@@ -2524,23 +2528,6 @@ partial class PlanetoidDbForm
 		menuItemRecordsRmsResidual.MouseLeave += (this.Control_Leave);
 		menuItemRecordsRmsResidual.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// splitButtonTopTenRecords
-		// 
-		splitButtonTopTenRecords.AccessibleDescription = "Shows the top ten records";
-		splitButtonTopTenRecords.AccessibleName = "Top ten records";
-		splitButtonTopTenRecords.AccessibleRole = AccessibleRole.SplitButton;
-		splitButtonTopTenRecords.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		splitButtonTopTenRecords.DropDown = contextMenuTopTenRecords;
-		splitButtonTopTenRecords.Image = FatcowIcons16px.fatcow_text_list_numbers_16px;
-		splitButtonTopTenRecords.ImageTransparentColor = Color.Magenta;
-		splitButtonTopTenRecords.Name = "splitButtonTopTenRecords";
-		splitButtonTopTenRecords.Size = new Size(32, 22);
-		splitButtonTopTenRecords.Text = "Top ten records";
-		splitButtonTopTenRecords.ButtonClick += (this.Records_Click);
-		splitButtonTopTenRecords.MouseEnter += (this.Control_Enter);
-		splitButtonTopTenRecords.MouseLeave += (this.Control_Leave);
-		splitButtonTopTenRecords.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// menuItemRecords
 		// 
 		menuItemRecords.AccessibleDescription = "Shows some top ten records";
@@ -2557,6 +2544,23 @@ partial class PlanetoidDbForm
 		menuItemRecords.MouseEnter += (this.Control_Enter);
 		menuItemRecords.MouseLeave += (this.Control_Leave);
 		menuItemRecords.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// splitButtonTopTenRecords
+		// 
+		splitButtonTopTenRecords.AccessibleDescription = "Shows the top ten records";
+		splitButtonTopTenRecords.AccessibleName = "Top ten records";
+		splitButtonTopTenRecords.AccessibleRole = AccessibleRole.SplitButton;
+		splitButtonTopTenRecords.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		splitButtonTopTenRecords.DropDown = contextMenuTopTenRecords;
+		splitButtonTopTenRecords.Image = FatcowIcons16px.fatcow_text_list_numbers_16px;
+		splitButtonTopTenRecords.ImageTransparentColor = Color.Magenta;
+		splitButtonTopTenRecords.Name = "splitButtonTopTenRecords";
+		splitButtonTopTenRecords.Size = new Size(32, 22);
+		splitButtonTopTenRecords.Text = "Top ten records";
+		splitButtonTopTenRecords.ButtonClick += (this.Records_Click);
+		splitButtonTopTenRecords.MouseEnter += (this.Control_Enter);
+		splitButtonTopTenRecords.MouseLeave += (this.Control_Leave);
+		splitButtonTopTenRecords.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemDistributions
 		// 
@@ -2583,7 +2587,7 @@ partial class PlanetoidDbForm
 		contextMenuFullCopyToClipboardOrbitalElements.Font = new Font("Segoe UI", 9F);
 		contextMenuFullCopyToClipboardOrbitalElements.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardDerivedData, menuItemCopyToClipboardIndexNumber, menuItemCopyToClipboardReadableDesignation, menuItemCopyToClipboardEpoch, menuItemCopyToClipboardMeanAnomalyAtTheEpoch, menuItemCopyToClipboardArgumentOfThePerihelion, menuItemCopyToClipboardLongitudeOfTheAscendingNode, menuItemCopyToClipboardInclinationToTheEcliptic, menuItemCopyToClipboardOrbitalEccentricity, menuItemCopyToClipboardMeanDailyMotion, menuItemCopyToClipboardSemiMajorAxis, menuItemCopyToClipboardAbsoluteMagnitude, menuItemCopyToClipboardSlopeParameter, menuItemCopyToClipboardReference, menuItemCopyToClipboardNumberOfOppositions, menuItemCopyToClipboardNumberOfObservations, menuItemCopyToClipboardObservationSpan, menuItemCopyToClipboardRmsResidual, menuItemCopyToClipboardComputerName, menuItemCopyToClipboardFlags, menuItemCopyToClipboardDateOfTheLastObservation });
 		contextMenuFullCopyToClipboardOrbitalElements.Name = "Context menu of copying to clipboard of orbital elements";
-		contextMenuFullCopyToClipboardOrbitalElements.OwnerItem = menuItemCopyToClipboard;
+		contextMenuFullCopyToClipboardOrbitalElements.OwnerItem = menuItemCopySpecificValuesInDesignationListView;
 		contextMenuFullCopyToClipboardOrbitalElements.Size = new Size(309, 466);
 		contextMenuFullCopyToClipboardOrbitalElements.TabStop = true;
 		contextMenuFullCopyToClipboardOrbitalElements.Text = "Copy to clipboard";
@@ -2924,21 +2928,6 @@ partial class PlanetoidDbForm
 		menuItemCopyToClipboardDateOfTheLastObservation.MouseLeave += (this.Control_Leave);
 		menuItemCopyToClipboardDateOfTheLastObservation.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// menuItemCopySpecificValuesInDesignationListView
-		// 
-		menuItemCopySpecificValuesInDesignationListView.AccessibleDescription = "Copies specific values";
-		menuItemCopySpecificValuesInDesignationListView.AccessibleName = "Copy specific values";
-		menuItemCopySpecificValuesInDesignationListView.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemCopySpecificValuesInDesignationListView.AutoToolTip = true;
-		menuItemCopySpecificValuesInDesignationListView.DropDown = contextMenuFullCopyToClipboardOrbitalElements;
-		menuItemCopySpecificValuesInDesignationListView.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
-		menuItemCopySpecificValuesInDesignationListView.Name = "menuItemCopySpecificValuesInDesignationListView";
-		menuItemCopySpecificValuesInDesignationListView.Size = new Size(344, 22);
-		menuItemCopySpecificValuesInDesignationListView.Text = "Copy specific &values";
-		menuItemCopySpecificValuesInDesignationListView.MouseEnter += (this.Control_Enter);
-		menuItemCopySpecificValuesInDesignationListView.MouseLeave += (this.Control_Leave);
-		menuItemCopySpecificValuesInDesignationListView.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// dropDownButtonCopyToClipboard
 		// 
 		dropDownButtonCopyToClipboard.AccessibleDescription = "Copies to clipboard";
@@ -2984,6 +2973,21 @@ partial class PlanetoidDbForm
 		menuItemCopyToClipboard.MouseEnter += (this.Control_Enter);
 		menuItemCopyToClipboard.MouseLeave += (this.Control_Leave);
 		menuItemCopyToClipboard.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemCopySpecificValuesInDesignationListView
+		// 
+		menuItemCopySpecificValuesInDesignationListView.AccessibleDescription = "Copies specific values";
+		menuItemCopySpecificValuesInDesignationListView.AccessibleName = "Copy specific values";
+		menuItemCopySpecificValuesInDesignationListView.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopySpecificValuesInDesignationListView.AutoToolTip = true;
+		menuItemCopySpecificValuesInDesignationListView.DropDown = contextMenuFullCopyToClipboardOrbitalElements;
+		menuItemCopySpecificValuesInDesignationListView.Image = FatcowIcons16px.fatcow_page_white_copy_16px;
+		menuItemCopySpecificValuesInDesignationListView.Name = "menuItemCopySpecificValuesInDesignationListView";
+		menuItemCopySpecificValuesInDesignationListView.Size = new Size(344, 22);
+		menuItemCopySpecificValuesInDesignationListView.Text = "Copy specific &values";
+		menuItemCopySpecificValuesInDesignationListView.MouseEnter += (this.Control_Enter);
+		menuItemCopySpecificValuesInDesignationListView.MouseLeave += (this.Control_Leave);
+		menuItemCopySpecificValuesInDesignationListView.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuStrip
 		// 
@@ -3037,7 +3041,7 @@ partial class PlanetoidDbForm
 		menuItemExecuteDoubleBuffering.Name = "menuItemExecuteDoubleBuffering";
 		menuItemExecuteDoubleBuffering.Size = new Size(270, 22);
 		menuItemExecuteDoubleBuffering.Text = "Execute double-buffering";
-		menuItemExecuteDoubleBuffering.Click += (this.MenuItemExecuteDoubleBuffering_Click);
+		menuItemExecuteDoubleBuffering.Click += (this.ExecuteDoubleBuffering_Click);
 		menuItemExecuteDoubleBuffering.MouseEnter += (this.Control_Enter);
 		menuItemExecuteDoubleBuffering.MouseLeave += (this.Control_Leave);
 		menuItemExecuteDoubleBuffering.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3052,7 +3056,7 @@ partial class PlanetoidDbForm
 		menuItemBuildDerivedDataContextMenuFromListView.Name = "menuItemBuildDerivedDataContextMenuFromListView";
 		menuItemBuildDerivedDataContextMenuFromListView.Size = new Size(270, 22);
 		menuItemBuildDerivedDataContextMenuFromListView.Text = "Build derived data context menu";
-		menuItemBuildDerivedDataContextMenuFromListView.Click += (this.MenuItemBuildDerivedDataContextMenuFromListView_Click);
+		menuItemBuildDerivedDataContextMenuFromListView.Click += (this.BuildDerivedDataContextMenuFromListView_Click);
 		menuItemBuildDerivedDataContextMenuFromListView.MouseEnter += (this.Control_Enter);
 		menuItemBuildDerivedDataContextMenuFromListView.MouseLeave += (this.Control_Leave);
 		menuItemBuildDerivedDataContextMenuFromListView.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3078,7 +3082,7 @@ partial class PlanetoidDbForm
 		menuItemRegisterEnterEventHandler.Name = "menuItemRegisterEnterEventHandler";
 		menuItemRegisterEnterEventHandler.Size = new Size(270, 22);
 		menuItemRegisterEnterEventHandler.Text = "Register enter event handlers";
-		menuItemRegisterEnterEventHandler.Click += (this.MenuItemRegisterEnterEventHandler_Click);
+		menuItemRegisterEnterEventHandler.Click += (this.RegisterEnterEventHandler_Click);
 		menuItemRegisterEnterEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterEnterEventHandler.MouseLeave += (this.Control_Leave);
 		menuItemRegisterEnterEventHandler.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3093,7 +3097,7 @@ partial class PlanetoidDbForm
 		menuItemRegisterMouseEnterEventHandler.Name = "menuItemRegisterMouseEnterEventHandler";
 		menuItemRegisterMouseEnterEventHandler.Size = new Size(270, 22);
 		menuItemRegisterMouseEnterEventHandler.Text = "Register mouse-enter event handlers";
-		menuItemRegisterMouseEnterEventHandler.Click += (this.MenuItemRegisterMouseEnterEventHandler_Click);
+		menuItemRegisterMouseEnterEventHandler.Click += (this.RegisterMouseEnterEventHandler_Click);
 		menuItemRegisterMouseEnterEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterMouseEnterEventHandler.MouseLeave += (this.Control_Leave);
 		menuItemRegisterMouseEnterEventHandler.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3108,7 +3112,7 @@ partial class PlanetoidDbForm
 		menuItemRegisterLeaveEventHandler.Name = "menuItemRegisterLeaveEventHandler";
 		menuItemRegisterLeaveEventHandler.Size = new Size(270, 22);
 		menuItemRegisterLeaveEventHandler.Text = "Register leave event handlers";
-		menuItemRegisterLeaveEventHandler.Click += (this.MenuItemRegisterLeaveEventHandler_Click);
+		menuItemRegisterLeaveEventHandler.Click += (this.RegisterLeaveEventHandler_Click);
 		menuItemRegisterLeaveEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterLeaveEventHandler.MouseLeave += (this.Control_Leave);
 		menuItemRegisterLeaveEventHandler.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3123,7 +3127,7 @@ partial class PlanetoidDbForm
 		menuItemRegisterMouseLeaveEventHandler.Name = "menuItemRegisterMouseLeaveEventHandler";
 		menuItemRegisterMouseLeaveEventHandler.Size = new Size(270, 22);
 		menuItemRegisterMouseLeaveEventHandler.Text = "Register mouse-leave event handlers";
-		menuItemRegisterMouseLeaveEventHandler.Click += (this.MenuItemRegisterMouseLeaveEventHandler_Click);
+		menuItemRegisterMouseLeaveEventHandler.Click += (this.RegisterMouseLeaveEventHandler_Click);
 		menuItemRegisterMouseLeaveEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterMouseLeaveEventHandler.MouseLeave += (this.Control_Leave);
 		menuItemRegisterMouseLeaveEventHandler.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3138,7 +3142,7 @@ partial class PlanetoidDbForm
 		menuItemRegisterMouseMoveEventHandler.Name = "menuItemRegisterMouseMoveEventHandler";
 		menuItemRegisterMouseMoveEventHandler.Size = new Size(270, 22);
 		menuItemRegisterMouseMoveEventHandler.Text = "Register mouse-move event handlers";
-		menuItemRegisterMouseMoveEventHandler.Click += (this.MenuItemRegisterMouseMoveEventHandler_Click);
+		menuItemRegisterMouseMoveEventHandler.Click += (this.RegisterMouseMoveEventHandler_Click);
 		menuItemRegisterMouseMoveEventHandler.MouseEnter += (this.Control_Enter);
 		menuItemRegisterMouseMoveEventHandler.MouseLeave += (this.Control_Leave);
 		menuItemRegisterMouseMoveEventHandler.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3152,7 +3156,7 @@ partial class PlanetoidDbForm
 		menuItemRegisterToolStripsRecursive.Name = "menuItemRegisterToolStripsRecursive";
 		menuItemRegisterToolStripsRecursive.Size = new Size(270, 22);
 		menuItemRegisterToolStripsRecursive.Text = "Register status bar event handlers";
-		menuItemRegisterToolStripsRecursive.Click += (this.MenuItemRegisterToolStripsRecursive_Click);
+		menuItemRegisterToolStripsRecursive.Click += (this.RegisterToolStripsRecursive_Click);
 		menuItemRegisterToolStripsRecursive.MouseEnter += (this.Control_Enter);
 		menuItemRegisterToolStripsRecursive.MouseLeave += (this.Control_Leave);
 		menuItemRegisterToolStripsRecursive.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -3788,6 +3792,8 @@ partial class PlanetoidDbForm
 		menuItemWorldMap.Text = "&World map";
 		menuItemWorldMap.Click += (this.WorldMap_Click);
 		menuItemWorldMap.MouseMove += (this.MouseCoordinates_MouseMove);
+		menuItemWorldMap.MouseEnter += (this.Control_Enter);
+		menuItemWorldMap.MouseLeave += (this.Control_Leave);
 		// 
 		// menuItemCities
 		// 
@@ -3800,6 +3806,9 @@ partial class PlanetoidDbForm
 		menuItemCities.Size = new Size(259, 22);
 		menuItemCities.Text = "&Cities";
 		menuItemCities.Click += (this.Cities_Click);
+		menuItemCities.MouseEnter += (this.Control_Enter);
+		menuItemCities.MouseLeave += (this.Control_Leave);
+		menuItemCities.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// separator33
 		// 
@@ -3808,6 +3817,9 @@ partial class PlanetoidDbForm
 		separator33.AccessibleRole = AccessibleRole.Separator;
 		separator33.Name = "separator33";
 		separator33.Size = new Size(256, 6);
+		separator33.MouseEnter += (this.Control_Enter);
+		separator33.MouseLeave += (this.Control_Leave);
+		separator33.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemCoordinateTransformation
 		// 
@@ -3857,13 +3869,53 @@ partial class PlanetoidDbForm
 		menuItemOrbitalDynamicsAndMetrics.AccessibleName = "Dynamics";
 		menuItemOrbitalDynamicsAndMetrics.AccessibleRole = AccessibleRole.MenuItem;
 		menuItemOrbitalDynamicsAndMetrics.AutoToolTip = true;
-		menuItemOrbitalDynamicsAndMetrics.DropDownItems.AddRange(new ToolStripItem[] { menuItemOrbitVisualization, menuItemOrbitalResonances, menuItemTisserandParameters, menuItemEncounterVelocities, menuItemMoids, menuItemMaxoids, menuItemMoidsAndMaxoidsOfOneMinorPlanet, menuItemDerivedOrbitElements, menuItemAsteroidFamiliesDetection, menuItemOrbitElementsGrouping, menuItemGeometricAlbedoAdjustedDiameter });
+		menuItemOrbitalDynamicsAndMetrics.DropDownItems.AddRange(new ToolStripItem[] { menuItemDerivedOrbitElements, menuItemGeometricAlbedoAdjustedDiameter, separator35, menuItemOrbitVisualization, menuItemOrbitalResonances, separator37, menuItemMoids, menuItemMaxoids, menuItemMoidsAndMaxoidsOfOneMinorPlanet, menuItemTisserandParameters, menuItemEncounterVelocities, separator36, menuItemAsteroidFamiliesDetection, menuItemOrbitElementsGrouping });
 		menuItemOrbitalDynamicsAndMetrics.Name = "menuItemOrbitalDynamicsAndMetrics";
 		menuItemOrbitalDynamicsAndMetrics.Size = new Size(164, 24);
 		menuItemOrbitalDynamicsAndMetrics.Text = "Orbital &dynamics && metrics";
 		menuItemOrbitalDynamicsAndMetrics.MouseEnter += (this.Control_Enter);
 		menuItemOrbitalDynamicsAndMetrics.MouseLeave += (this.Control_Leave);
 		menuItemOrbitalDynamicsAndMetrics.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemDerivedOrbitElements
+		// 
+		menuItemDerivedOrbitElements.AccessibleDescription = "Calculates derived orbital elements";
+		menuItemDerivedOrbitElements.AccessibleName = "Derived orbital elements";
+		menuItemDerivedOrbitElements.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemDerivedOrbitElements.AutoToolTip = true;
+		menuItemDerivedOrbitElements.Image = FatcowIcons16px.fatcow_arrow_branch_16px;
+		menuItemDerivedOrbitElements.Name = "menuItemDerivedOrbitElements";
+		menuItemDerivedOrbitElements.Size = new Size(295, 22);
+		menuItemDerivedOrbitElements.Text = "&Derived orbital elements";
+		menuItemDerivedOrbitElements.Click += (this.DerivedOrbitElements_Click);
+		menuItemDerivedOrbitElements.MouseEnter += (this.Control_Enter);
+		menuItemDerivedOrbitElements.MouseLeave += (this.Control_Leave);
+		menuItemDerivedOrbitElements.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemGeometricAlbedoAdjustedDiameter
+		// 
+		menuItemGeometricAlbedoAdjustedDiameter.AccessibleDescription = "Calculates the geometric albedo-adjusted diameter";
+		menuItemGeometricAlbedoAdjustedDiameter.AccessibleName = "Geometric albedo-adjusted diameter";
+		menuItemGeometricAlbedoAdjustedDiameter.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemGeometricAlbedoAdjustedDiameter.AutoToolTip = true;
+		menuItemGeometricAlbedoAdjustedDiameter.Name = "menuItemGeometricAlbedoAdjustedDiameter";
+		menuItemGeometricAlbedoAdjustedDiameter.Size = new Size(295, 22);
+		menuItemGeometricAlbedoAdjustedDiameter.Text = "Geometri&c albedo-adjusted diameter";
+		menuItemGeometricAlbedoAdjustedDiameter.Click += (this.GeometricAlbedoAdjustedDiameter_Click);
+		menuItemGeometricAlbedoAdjustedDiameter.MouseEnter += (this.Control_Enter);
+		menuItemGeometricAlbedoAdjustedDiameter.MouseLeave += (this.Control_Leave);
+		menuItemGeometricAlbedoAdjustedDiameter.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// separator35
+		// 
+		separator35.AccessibleDescription = "Just a separator";
+		separator35.AccessibleName = "Just a separator";
+		separator35.AccessibleRole = AccessibleRole.Separator;
+		separator35.Name = "separator35";
+		separator35.Size = new Size(292, 6);
+		separator35.MouseEnter += (this.Control_Enter);
+		separator35.MouseLeave += (this.Control_Leave);
+		separator35.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemOrbitVisualization
 		// 
@@ -3890,7 +3942,7 @@ partial class PlanetoidDbForm
 		contextMenuOrbit.Font = new Font("Segoe UI", 9F);
 		contextMenuOrbit.Items.AddRange(new ToolStripItem[] { menuItemOrbit2DTopView, menuItemOrbit2DSideView, menuItemOrbit3DView, menuItemOrrery });
 		contextMenuOrbit.Name = "contextMenuOrbit";
-		contextMenuOrbit.OwnerItem = dropDownButtonOrbit;
+		contextMenuOrbit.OwnerItem = menuItemOrbitVisualization;
 		contextMenuOrbit.Size = new Size(140, 92);
 		contextMenuOrbit.TabStop = true;
 		contextMenuOrbit.Text = "Orbit";
@@ -3954,6 +4006,23 @@ partial class PlanetoidDbForm
 		menuItemOrrery.MouseLeave += (this.Control_Leave);
 		menuItemOrrery.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
+		// dropDownButtonOrbit
+		// 
+		dropDownButtonOrbit.AccessibleDescription = "Shows orbit visualization";
+		dropDownButtonOrbit.AccessibleName = "Orbit visualization";
+		dropDownButtonOrbit.AccessibleRole = AccessibleRole.DropList;
+		dropDownButtonOrbit.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonOrbit.DropDown = contextMenuOrbit;
+		dropDownButtonOrbit.Enabled = false;
+		dropDownButtonOrbit.Image = FatcowIcons16px.fatcow_orbit_16px;
+		dropDownButtonOrbit.ImageTransparentColor = Color.Magenta;
+		dropDownButtonOrbit.Name = "dropDownButtonOrbit";
+		dropDownButtonOrbit.Size = new Size(29, 22);
+		dropDownButtonOrbit.Text = "Orbit visualization";
+		dropDownButtonOrbit.MouseEnter += (this.Control_Enter);
+		dropDownButtonOrbit.MouseLeave += (this.Control_Leave);
+		dropDownButtonOrbit.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// menuItemOrbitalResonances
 		// 
 		menuItemOrbitalResonances.AccessibleDescription = "Shows the orbital resonances";
@@ -3997,90 +4066,6 @@ partial class PlanetoidDbForm
 		menuItemOrbitalResonancesOfAllMinorPlanets.MouseEnter += (this.Control_Enter);
 		menuItemOrbitalResonancesOfAllMinorPlanets.MouseLeave += (this.Control_Leave);
 		menuItemOrbitalResonancesOfAllMinorPlanets.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemTisserandParameters
-		// 
-		menuItemTisserandParameters.AccessibleDescription = "Shows the Tisserand parameters";
-		menuItemTisserandParameters.AccessibleName = "Tisserand parameters";
-		menuItemTisserandParameters.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemTisserandParameters.AutoToolTip = true;
-		menuItemTisserandParameters.DropDownItems.AddRange(new ToolStripItem[] { menuItemTisserandParameterOfOneMinorPlanet, menuItemTisserandParametersOfAllMinorPlanets });
-		menuItemTisserandParameters.Name = "menuItemTisserandParameters";
-		menuItemTisserandParameters.Size = new Size(295, 22);
-		menuItemTisserandParameters.Text = "&Tisserand parameters";
-		menuItemTisserandParameters.MouseEnter += (this.Control_Enter);
-		menuItemTisserandParameters.MouseLeave += (this.Control_Leave);
-		menuItemTisserandParameters.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemTisserandParameterOfOneMinorPlanet
-		// 
-		menuItemTisserandParameterOfOneMinorPlanet.AccessibleDescription = "Shows the Tisserand parameter of one minor planet";
-		menuItemTisserandParameterOfOneMinorPlanet.AccessibleName = "Tisserand parameter of one minor planet";
-		menuItemTisserandParameterOfOneMinorPlanet.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemTisserandParameterOfOneMinorPlanet.AutoToolTip = true;
-		menuItemTisserandParameterOfOneMinorPlanet.Name = "menuItemTisserandParameterOfOneMinorPlanet";
-		menuItemTisserandParameterOfOneMinorPlanet.Size = new Size(290, 22);
-		menuItemTisserandParameterOfOneMinorPlanet.Text = "Tisserand parameter of &one minor planet";
-		menuItemTisserandParameterOfOneMinorPlanet.Click += (this.TisserandParameters_Click);
-		menuItemTisserandParameterOfOneMinorPlanet.MouseEnter += (this.Control_Enter);
-		menuItemTisserandParameterOfOneMinorPlanet.MouseLeave += (this.Control_Leave);
-		menuItemTisserandParameterOfOneMinorPlanet.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemTisserandParametersOfAllMinorPlanets
-		// 
-		menuItemTisserandParametersOfAllMinorPlanets.AccessibleDescription = "Shows the Tisserand parameters of all minor planets";
-		menuItemTisserandParametersOfAllMinorPlanets.AccessibleName = "Tisserand parameters of all minor planets";
-		menuItemTisserandParametersOfAllMinorPlanets.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemTisserandParametersOfAllMinorPlanets.AutoToolTip = true;
-		menuItemTisserandParametersOfAllMinorPlanets.Name = "menuItemTisserandParametersOfAllMinorPlanets";
-		menuItemTisserandParametersOfAllMinorPlanets.Size = new Size(290, 22);
-		menuItemTisserandParametersOfAllMinorPlanets.Text = "Tisserand parameters of &all minor planets";
-		menuItemTisserandParametersOfAllMinorPlanets.Click += (this.TisserandParametersOfAllMinorPlanets_Click);
-		menuItemTisserandParametersOfAllMinorPlanets.MouseEnter += (this.Control_Enter);
-		menuItemTisserandParametersOfAllMinorPlanets.MouseLeave += (this.Control_Leave);
-		menuItemTisserandParametersOfAllMinorPlanets.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemEncounterVelocities
-		// 
-		menuItemEncounterVelocities.AccessibleDescription = "Shows the encounter velocities";
-		menuItemEncounterVelocities.AccessibleName = "Encounter velocities";
-		menuItemEncounterVelocities.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemEncounterVelocities.AutoToolTip = true;
-		menuItemEncounterVelocities.DropDownItems.AddRange(new ToolStripItem[] { menuItemEncounterVelocityOfOneMinorPlanet, menuItemEncounterVelocitiesOfAllMinorPlanets });
-		menuItemEncounterVelocities.Name = "menuItemEncounterVelocities";
-		menuItemEncounterVelocities.Size = new Size(295, 22);
-		menuItemEncounterVelocities.Text = "&Encounter velocities";
-		menuItemEncounterVelocities.MouseEnter += (this.Control_Enter);
-		menuItemEncounterVelocities.MouseLeave += (this.Control_Leave);
-		menuItemEncounterVelocities.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemEncounterVelocityOfOneMinorPlanet
-		// 
-		menuItemEncounterVelocityOfOneMinorPlanet.AccessibleDescription = "Shows the encounter velocity of one minor planet";
-		menuItemEncounterVelocityOfOneMinorPlanet.AccessibleName = "Encounter velocity of one minor planet";
-		menuItemEncounterVelocityOfOneMinorPlanet.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemEncounterVelocityOfOneMinorPlanet.AutoToolTip = true;
-		menuItemEncounterVelocityOfOneMinorPlanet.Name = "menuItemEncounterVelocityOfOneMinorPlanet";
-		menuItemEncounterVelocityOfOneMinorPlanet.Size = new Size(285, 22);
-		menuItemEncounterVelocityOfOneMinorPlanet.Text = "Encounter velocity of &one minor planet";
-		menuItemEncounterVelocityOfOneMinorPlanet.Click += (this.EncounterVelocity_Click);
-		menuItemEncounterVelocityOfOneMinorPlanet.MouseEnter += (this.Control_Enter);
-		menuItemEncounterVelocityOfOneMinorPlanet.MouseLeave += (this.Control_Leave);
-		menuItemEncounterVelocityOfOneMinorPlanet.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemEncounterVelocitiesOfAllMinorPlanets
-		// 
-		menuItemEncounterVelocitiesOfAllMinorPlanets.AccessibleDescription = "Shows the encounter velocities of &all minor planets";
-		menuItemEncounterVelocitiesOfAllMinorPlanets.AccessibleName = "Encounter velocities of all minor planets";
-		menuItemEncounterVelocitiesOfAllMinorPlanets.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemEncounterVelocitiesOfAllMinorPlanets.AutoToolTip = true;
-		menuItemEncounterVelocitiesOfAllMinorPlanets.Name = "menuItemEncounterVelocitiesOfAllMinorPlanets";
-		menuItemEncounterVelocitiesOfAllMinorPlanets.Size = new Size(285, 22);
-		menuItemEncounterVelocitiesOfAllMinorPlanets.Text = "Encounter velocities of &all minor planets";
-		menuItemEncounterVelocitiesOfAllMinorPlanets.Click += (this.EncounterVelocitiesOfAllMinorPlanets_Click);
-		menuItemEncounterVelocitiesOfAllMinorPlanets.MouseEnter += (this.Control_Enter);
-		menuItemEncounterVelocitiesOfAllMinorPlanets.MouseLeave += (this.Control_Leave);
-		menuItemEncounterVelocitiesOfAllMinorPlanets.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemMoids
 		// 
@@ -4215,20 +4200,100 @@ partial class PlanetoidDbForm
 		menuItemMoidsAndMaxoidsOfOneMinorPlanet.MouseLeave += (this.Control_Leave);
 		menuItemMoidsAndMaxoidsOfOneMinorPlanet.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// menuItemDerivedOrbitElements
+		// menuItemTisserandParameters
 		// 
-		menuItemDerivedOrbitElements.AccessibleDescription = "Calculates derived orbital elements";
-		menuItemDerivedOrbitElements.AccessibleName = "Derived orbital elements";
-		menuItemDerivedOrbitElements.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemDerivedOrbitElements.AutoToolTip = true;
-		menuItemDerivedOrbitElements.Image = FatcowIcons16px.fatcow_arrow_branch_16px;
-		menuItemDerivedOrbitElements.Name = "menuItemDerivedOrbitElements";
-		menuItemDerivedOrbitElements.Size = new Size(295, 22);
-		menuItemDerivedOrbitElements.Text = "&Derived orbital elements";
-		menuItemDerivedOrbitElements.Click += (this.DerivedOrbitElements_Click);
-		menuItemDerivedOrbitElements.MouseEnter += (this.Control_Enter);
-		menuItemDerivedOrbitElements.MouseLeave += (this.Control_Leave);
-		menuItemDerivedOrbitElements.MouseMove += (this.MouseCoordinates_MouseMove);
+		menuItemTisserandParameters.AccessibleDescription = "Shows the Tisserand parameters";
+		menuItemTisserandParameters.AccessibleName = "Tisserand parameters";
+		menuItemTisserandParameters.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemTisserandParameters.AutoToolTip = true;
+		menuItemTisserandParameters.DropDownItems.AddRange(new ToolStripItem[] { menuItemTisserandParameterOfOneMinorPlanet, menuItemTisserandParametersOfAllMinorPlanets });
+		menuItemTisserandParameters.Name = "menuItemTisserandParameters";
+		menuItemTisserandParameters.Size = new Size(295, 22);
+		menuItemTisserandParameters.Text = "&Tisserand parameters";
+		menuItemTisserandParameters.MouseEnter += (this.Control_Enter);
+		menuItemTisserandParameters.MouseLeave += (this.Control_Leave);
+		menuItemTisserandParameters.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemTisserandParameterOfOneMinorPlanet
+		// 
+		menuItemTisserandParameterOfOneMinorPlanet.AccessibleDescription = "Shows the Tisserand parameter of one minor planet";
+		menuItemTisserandParameterOfOneMinorPlanet.AccessibleName = "Tisserand parameter of one minor planet";
+		menuItemTisserandParameterOfOneMinorPlanet.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemTisserandParameterOfOneMinorPlanet.AutoToolTip = true;
+		menuItemTisserandParameterOfOneMinorPlanet.Name = "menuItemTisserandParameterOfOneMinorPlanet";
+		menuItemTisserandParameterOfOneMinorPlanet.Size = new Size(290, 22);
+		menuItemTisserandParameterOfOneMinorPlanet.Text = "Tisserand parameter of &one minor planet";
+		menuItemTisserandParameterOfOneMinorPlanet.Click += (this.TisserandParameters_Click);
+		menuItemTisserandParameterOfOneMinorPlanet.MouseEnter += (this.Control_Enter);
+		menuItemTisserandParameterOfOneMinorPlanet.MouseLeave += (this.Control_Leave);
+		menuItemTisserandParameterOfOneMinorPlanet.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemTisserandParametersOfAllMinorPlanets
+		// 
+		menuItemTisserandParametersOfAllMinorPlanets.AccessibleDescription = "Shows the Tisserand parameters of all minor planets";
+		menuItemTisserandParametersOfAllMinorPlanets.AccessibleName = "Tisserand parameters of all minor planets";
+		menuItemTisserandParametersOfAllMinorPlanets.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemTisserandParametersOfAllMinorPlanets.AutoToolTip = true;
+		menuItemTisserandParametersOfAllMinorPlanets.Name = "menuItemTisserandParametersOfAllMinorPlanets";
+		menuItemTisserandParametersOfAllMinorPlanets.Size = new Size(290, 22);
+		menuItemTisserandParametersOfAllMinorPlanets.Text = "Tisserand parameters of &all minor planets";
+		menuItemTisserandParametersOfAllMinorPlanets.Click += (this.TisserandParametersOfAllMinorPlanets_Click);
+		menuItemTisserandParametersOfAllMinorPlanets.MouseEnter += (this.Control_Enter);
+		menuItemTisserandParametersOfAllMinorPlanets.MouseLeave += (this.Control_Leave);
+		menuItemTisserandParametersOfAllMinorPlanets.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemEncounterVelocities
+		// 
+		menuItemEncounterVelocities.AccessibleDescription = "Shows the encounter velocities";
+		menuItemEncounterVelocities.AccessibleName = "Encounter velocities";
+		menuItemEncounterVelocities.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemEncounterVelocities.AutoToolTip = true;
+		menuItemEncounterVelocities.DropDownItems.AddRange(new ToolStripItem[] { menuItemEncounterVelocityOfOneMinorPlanet, menuItemEncounterVelocitiesOfAllMinorPlanets });
+		menuItemEncounterVelocities.Name = "menuItemEncounterVelocities";
+		menuItemEncounterVelocities.Size = new Size(295, 22);
+		menuItemEncounterVelocities.Text = "&Encounter velocities";
+		menuItemEncounterVelocities.MouseEnter += (this.Control_Enter);
+		menuItemEncounterVelocities.MouseLeave += (this.Control_Leave);
+		menuItemEncounterVelocities.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemEncounterVelocityOfOneMinorPlanet
+		// 
+		menuItemEncounterVelocityOfOneMinorPlanet.AccessibleDescription = "Shows the encounter velocity of one minor planet";
+		menuItemEncounterVelocityOfOneMinorPlanet.AccessibleName = "Encounter velocity of one minor planet";
+		menuItemEncounterVelocityOfOneMinorPlanet.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemEncounterVelocityOfOneMinorPlanet.AutoToolTip = true;
+		menuItemEncounterVelocityOfOneMinorPlanet.Name = "menuItemEncounterVelocityOfOneMinorPlanet";
+		menuItemEncounterVelocityOfOneMinorPlanet.Size = new Size(285, 22);
+		menuItemEncounterVelocityOfOneMinorPlanet.Text = "Encounter velocity of &one minor planet";
+		menuItemEncounterVelocityOfOneMinorPlanet.Click += (this.EncounterVelocity_Click);
+		menuItemEncounterVelocityOfOneMinorPlanet.MouseEnter += (this.Control_Enter);
+		menuItemEncounterVelocityOfOneMinorPlanet.MouseLeave += (this.Control_Leave);
+		menuItemEncounterVelocityOfOneMinorPlanet.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// menuItemEncounterVelocitiesOfAllMinorPlanets
+		// 
+		menuItemEncounterVelocitiesOfAllMinorPlanets.AccessibleDescription = "Shows the encounter velocities of &all minor planets";
+		menuItemEncounterVelocitiesOfAllMinorPlanets.AccessibleName = "Encounter velocities of all minor planets";
+		menuItemEncounterVelocitiesOfAllMinorPlanets.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemEncounterVelocitiesOfAllMinorPlanets.AutoToolTip = true;
+		menuItemEncounterVelocitiesOfAllMinorPlanets.Name = "menuItemEncounterVelocitiesOfAllMinorPlanets";
+		menuItemEncounterVelocitiesOfAllMinorPlanets.Size = new Size(285, 22);
+		menuItemEncounterVelocitiesOfAllMinorPlanets.Text = "Encounter velocities of &all minor planets";
+		menuItemEncounterVelocitiesOfAllMinorPlanets.Click += (this.EncounterVelocitiesOfAllMinorPlanets_Click);
+		menuItemEncounterVelocitiesOfAllMinorPlanets.MouseEnter += (this.Control_Enter);
+		menuItemEncounterVelocitiesOfAllMinorPlanets.MouseLeave += (this.Control_Leave);
+		menuItemEncounterVelocitiesOfAllMinorPlanets.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// separator36
+		// 
+		separator36.AccessibleDescription = "Just a separator";
+		separator36.AccessibleName = "Just a separator";
+		separator36.AccessibleRole = AccessibleRole.Separator;
+		separator36.Name = "separator36";
+		separator36.Size = new Size(292, 6);
+		separator32.MouseEnter += (this.Control_Enter);
+		separator32.MouseLeave += (this.Control_Leave);
+		separator32.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemAsteroidFamiliesDetection
 		// 
@@ -4259,20 +4324,6 @@ partial class PlanetoidDbForm
 		menuItemOrbitElementsGrouping.MouseEnter += (this.Control_Enter);
 		menuItemOrbitElementsGrouping.MouseLeave += (this.Control_Leave);
 		menuItemOrbitElementsGrouping.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemGeometricAlbedoAdjustedDiameter
-		// 
-		menuItemGeometricAlbedoAdjustedDiameter.AccessibleDescription = "Calculates the geometric albedo-adjusted diameter";
-		menuItemGeometricAlbedoAdjustedDiameter.AccessibleName = "Geometric albedo-adjusted diameter";
-		menuItemGeometricAlbedoAdjustedDiameter.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemGeometricAlbedoAdjustedDiameter.AutoToolTip = true;
-		menuItemGeometricAlbedoAdjustedDiameter.Name = "menuItemGeometricAlbedoAdjustedDiameter";
-		menuItemGeometricAlbedoAdjustedDiameter.Size = new Size(295, 22);
-		menuItemGeometricAlbedoAdjustedDiameter.Text = "Geometri&c albedo-adjusted diameter";
-		menuItemGeometricAlbedoAdjustedDiameter.Click += (this.MenuItemGeometricAlbedoAdjustedDiameter_Click);
-		menuItemGeometricAlbedoAdjustedDiameter.MouseEnter += (this.Control_Enter);
-		menuItemGeometricAlbedoAdjustedDiameter.MouseLeave += (this.Control_Leave);
-		menuItemGeometricAlbedoAdjustedDiameter.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemUtilities
 		// 
@@ -4425,7 +4476,7 @@ partial class PlanetoidDbForm
 		contextMenuExternalDataPages.Font = new Font("Segoe UI", 9F);
 		contextMenuExternalDataPages.Items.AddRange(new ToolStripItem[] { menuItemExternalDataPageMpcDatabase, menuItemExternalDataPageJplSmallBodyDatabase, menuItemExternalDataPageLowellMinorPlanetServices, menuItemExternalDataPageAsteroidsDynamicSite, menuItemExternalDataPageNearEarthObjectsDynamicSite, menuItemExternalDataPageNearEarthObjectCoordinationCentre, menuItemExternalDataPageSsoCard, menuItemExternalDataPageNeotoolsOrbitVisualisationTool, menuItemExternalDataPageMp3CAtOca, menuItemExternalDataPageMp3CAtLe, separator24, menuItemAllExternalDataPages });
 		contextMenuExternalDataPages.Name = "contextMenuStripExternalDataPages";
-		contextMenuExternalDataPages.OwnerItem = dropDownButtonExternalDataPages;
+		contextMenuExternalDataPages.OwnerItem = menuItemExternalDataPages2;
 		contextMenuExternalDataPages.Size = new Size(332, 252);
 		contextMenuExternalDataPages.TabStop = true;
 		contextMenuExternalDataPages.Text = "External data pages";
@@ -4609,20 +4660,21 @@ partial class PlanetoidDbForm
 		menuItemAllExternalDataPages.MouseLeave += (this.Control_Leave);
 		menuItemAllExternalDataPages.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// menuItemExternalDataPages2
+		// dropDownButtonExternalDataPages
 		// 
-		menuItemExternalDataPages2.AccessibleDescription = "Opens external data pages in the web browser";
-		menuItemExternalDataPages2.AccessibleName = "External data pages";
-		menuItemExternalDataPages2.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemExternalDataPages2.AutoToolTip = true;
-		menuItemExternalDataPages2.DropDown = contextMenuExternalDataPages;
-		menuItemExternalDataPages2.Image = FatcowIcons16px.fatcow_external_16px;
-		menuItemExternalDataPages2.Name = "menuItemExternalDataPages2";
-		menuItemExternalDataPages2.Size = new Size(344, 22);
-		menuItemExternalDataPages2.Text = "External data &pages";
-		menuItemExternalDataPages2.MouseEnter += (this.Control_Enter);
-		menuItemExternalDataPages2.MouseLeave += (this.Control_Leave);
-		menuItemExternalDataPages2.MouseMove += (this.MouseCoordinates_MouseMove);
+		dropDownButtonExternalDataPages.AccessibleDescription = "Show the tool bar button \"External data pages\"";
+		dropDownButtonExternalDataPages.AccessibleName = "External data pages";
+		dropDownButtonExternalDataPages.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonExternalDataPages.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonExternalDataPages.DropDown = contextMenuExternalDataPages;
+		dropDownButtonExternalDataPages.Image = FatcowIcons16px.fatcow_external_16px;
+		dropDownButtonExternalDataPages.ImageTransparentColor = Color.Magenta;
+		dropDownButtonExternalDataPages.Name = "dropDownButtonExternalDataPages";
+		dropDownButtonExternalDataPages.Size = new Size(29, 22);
+		dropDownButtonExternalDataPages.Text = "External data pages";
+		dropDownButtonExternalDataPages.MouseEnter += (this.Control_Enter);
+		dropDownButtonExternalDataPages.MouseLeave += (this.Control_Leave);
+		dropDownButtonExternalDataPages.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemUpdate
 		// 
@@ -4662,7 +4714,7 @@ partial class PlanetoidDbForm
 		contextMenuCheckDatabaseUpdates.Font = new Font("Segoe UI", 9F);
 		contextMenuCheckDatabaseUpdates.Items.AddRange(new ToolStripItem[] { menuItemCheckMpcorbDatUpdate, menuItemCheckMpcorbJsonUpdate, menuItemCheckAstorbDatUpdate, menuItemCheckAllnumCatUpdate, menuItemCheckUfitobsCatUpdate, menuItemCheckSingoppCatUpdate });
 		contextMenuCheckDatabaseUpdates.Name = "contextMenuStripCheckUpdates";
-		contextMenuCheckDatabaseUpdates.OwnerItem = menuItemCheckDatabaseUpdates;
+		contextMenuCheckDatabaseUpdates.OwnerItem = dropDownButtonCheckUpdates;
 		contextMenuCheckDatabaseUpdates.Size = new Size(191, 136);
 		contextMenuCheckDatabaseUpdates.TabStop = true;
 		contextMenuCheckDatabaseUpdates.Text = "Check database updates";
@@ -4760,22 +4812,6 @@ partial class PlanetoidDbForm
 		menuItemCheckSingoppCatUpdate.MouseLeave += (this.Control_Leave);
 		menuItemCheckSingoppCatUpdate.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// dropDownButtonCheckUpdates
-		// 
-		dropDownButtonCheckUpdates.AccessibleDescription = "Checks for updates of the databases";
-		dropDownButtonCheckUpdates.AccessibleName = "Check database updates";
-		dropDownButtonCheckUpdates.AccessibleRole = AccessibleRole.DropList;
-		dropDownButtonCheckUpdates.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonCheckUpdates.DropDown = contextMenuCheckDatabaseUpdates;
-		dropDownButtonCheckUpdates.Image = FatcowIcons16px.fatcow_database_lightning_16px;
-		dropDownButtonCheckUpdates.ImageTransparentColor = Color.Magenta;
-		dropDownButtonCheckUpdates.Name = "dropDownButtonCheckUpdates";
-		dropDownButtonCheckUpdates.Size = new Size(29, 22);
-		dropDownButtonCheckUpdates.Text = "Check database updates";
-		dropDownButtonCheckUpdates.MouseEnter += (this.Control_Enter);
-		dropDownButtonCheckUpdates.MouseLeave += (this.Control_Leave);
-		dropDownButtonCheckUpdates.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// menuItemDownloadDatabases
 		// 
 		menuItemDownloadDatabases.AccessibleDescription = "Shows the database downloads";
@@ -4800,7 +4836,7 @@ partial class PlanetoidDbForm
 		contextMenuDownloadDatabases.Font = new Font("Segoe UI", 9F);
 		contextMenuDownloadDatabases.Items.AddRange(new ToolStripItem[] { menuItemDownloadMpcorbDatInContext, menuItemDownloadMpcorbJsonInContext, menuItemDownloadAstorbDatInContext, menuItemDownloadAllnumCatInContext, menuItemDownloadUfitobsCatInContext, menuItemDownloadSingoppCatInContext });
 		contextMenuDownloadDatabases.Name = "contextMenuStripDownloadDatabases";
-		contextMenuDownloadDatabases.OwnerItem = menuItemDownloadDatabases;
+		contextMenuDownloadDatabases.OwnerItem = dropDownButtonDownloadDatabases;
 		contextMenuDownloadDatabases.Size = new Size(212, 136);
 		contextMenuDownloadDatabases.TabStop = true;
 		contextMenuDownloadDatabases.Text = "Database downloads";
@@ -4897,22 +4933,6 @@ partial class PlanetoidDbForm
 		menuItemDownloadSingoppCatInContext.MouseEnter += (this.Control_Enter);
 		menuItemDownloadSingoppCatInContext.MouseLeave += (this.Control_Leave);
 		menuItemDownloadSingoppCatInContext.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// dropDownButtonDownloadDatabases
-		// 
-		dropDownButtonDownloadDatabases.AccessibleDescription = "Downloads the databases";
-		dropDownButtonDownloadDatabases.AccessibleName = "Download databases";
-		dropDownButtonDownloadDatabases.AccessibleRole = AccessibleRole.SplitButton;
-		dropDownButtonDownloadDatabases.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonDownloadDatabases.DropDown = contextMenuDownloadDatabases;
-		dropDownButtonDownloadDatabases.Image = FatcowIcons16px.fatcow_package_go_16px;
-		dropDownButtonDownloadDatabases.ImageTransparentColor = Color.Magenta;
-		dropDownButtonDownloadDatabases.Name = "dropDownButtonDownloadDatabases";
-		dropDownButtonDownloadDatabases.Size = new Size(29, 22);
-		dropDownButtonDownloadDatabases.Text = "Download databases";
-		dropDownButtonDownloadDatabases.MouseEnter += (this.Control_Enter);
-		dropDownButtonDownloadDatabases.MouseLeave += (this.Control_Leave);
-		dropDownButtonDownloadDatabases.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// separator18
 		// 
@@ -5220,7 +5240,7 @@ partial class PlanetoidDbForm
 		menuItemOptionEnableUiSound.Name = "menuItemOptionEnableUiSound";
 		menuItemOptionEnableUiSound.Size = new Size(276, 22);
 		menuItemOptionEnableUiSound.Text = "Enable/disable UI sound";
-		menuItemOptionEnableUiSound.Click += (this.MenuItemOptionEnableUiSound_Click);
+		menuItemOptionEnableUiSound.Click += (this.OptionEnableUiSound_Click);
 		menuItemOptionEnableUiSound.MouseEnter += (this.Control_Enter);
 		menuItemOptionEnableUiSound.MouseLeave += (this.Control_Leave);
 		menuItemOptionEnableUiSound.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5236,7 +5256,7 @@ partial class PlanetoidDbForm
 		menuItemExperimentalFeatures.Name = "menuItemExperimentalFeatures";
 		menuItemExperimentalFeatures.Size = new Size(276, 22);
 		menuItemExperimentalFeatures.Text = "Enable/disable experimental &features";
-		menuItemExperimentalFeatures.Click += (this.MenuItemExperimentalFeatures_Click);
+		menuItemExperimentalFeatures.Click += (this.ExperimentalFeatures_Click);
 		menuItemExperimentalFeatures.MouseEnter += (this.Control_Enter);
 		menuItemExperimentalFeatures.MouseLeave += (this.Control_Leave);
 		menuItemExperimentalFeatures.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5252,7 +5272,7 @@ partial class PlanetoidDbForm
 		menuItemCheckingDatabaseUpdatesOnStartup.Name = "menuItemCheckingDatabaseUpdatesOnStartup";
 		menuItemCheckingDatabaseUpdatesOnStartup.Size = new Size(276, 22);
 		menuItemCheckingDatabaseUpdatesOnStartup.Text = "Checking &database updates on startup";
-		menuItemCheckingDatabaseUpdatesOnStartup.Click += (this.MenuItemCheckingDatabaseUpdatesOnStartup_Click);
+		menuItemCheckingDatabaseUpdatesOnStartup.Click += (this.CheckingDatabaseUpdatesOnStartup_Click);
 		menuItemCheckingDatabaseUpdatesOnStartup.MouseEnter += (this.Control_Enter);
 		menuItemCheckingDatabaseUpdatesOnStartup.MouseLeave += (this.Control_Leave);
 		menuItemCheckingDatabaseUpdatesOnStartup.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5304,7 +5324,7 @@ partial class PlanetoidDbForm
 		menuItemLoadDatabaseOnStartupMpcorbJson.Name = "menuItemLoadDatabaseOnStartupMpcorbJson";
 		menuItemLoadDatabaseOnStartupMpcorbJson.Size = new Size(154, 22);
 		menuItemLoadDatabaseOnStartupMpcorbJson.Text = "MPCORB.JSON";
-		menuItemLoadDatabaseOnStartupMpcorbJson.Click += (this.MenuItemLoadDatabaseOnStartupMpcorbJson_Click);
+		menuItemLoadDatabaseOnStartupMpcorbJson.Click += (this.LoadDatabaseOnStartupMpcorbJson_Click);
 		menuItemLoadDatabaseOnStartupMpcorbJson.MouseEnter += (this.Control_Enter);
 		menuItemLoadDatabaseOnStartupMpcorbJson.MouseLeave += (this.Control_Leave);
 		menuItemLoadDatabaseOnStartupMpcorbJson.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5320,7 +5340,7 @@ partial class PlanetoidDbForm
 		menuItemLoadDatabaseOnStartupAstorbDat.Name = "menuItemLoadDatabaseOnStartupAstorbDat";
 		menuItemLoadDatabaseOnStartupAstorbDat.Size = new Size(154, 22);
 		menuItemLoadDatabaseOnStartupAstorbDat.Text = "ASTORB.DAT";
-		menuItemLoadDatabaseOnStartupAstorbDat.Click += (this.MenuItemLoadDatabaseOnStartupAstorbDat_Click);
+		menuItemLoadDatabaseOnStartupAstorbDat.Click += (this.LoadDatabaseOnStartupAstorbDat_Click);
 		menuItemLoadDatabaseOnStartupAstorbDat.MouseEnter += (this.Control_Enter);
 		menuItemLoadDatabaseOnStartupAstorbDat.MouseLeave += (this.Control_Leave);
 		menuItemLoadDatabaseOnStartupAstorbDat.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5336,7 +5356,7 @@ partial class PlanetoidDbForm
 		menuItemLoadDatabaseOnStartupAllnumCat.Name = "menuItemLoadDatabaseOnStartupAllnumCat";
 		menuItemLoadDatabaseOnStartupAllnumCat.Size = new Size(154, 22);
 		menuItemLoadDatabaseOnStartupAllnumCat.Text = "ALLNUM.CAT";
-		menuItemLoadDatabaseOnStartupAllnumCat.Click += (this.MenuItemLoadDatabaseOnStartupAllnumCat_Click);
+		menuItemLoadDatabaseOnStartupAllnumCat.Click += (this.LoadDatabaseOnStartupAllnumCat_Click);
 		menuItemLoadDatabaseOnStartupAllnumCat.MouseEnter += (this.Control_Enter);
 		menuItemLoadDatabaseOnStartupAllnumCat.MouseLeave += (this.Control_Leave);
 		menuItemLoadDatabaseOnStartupAllnumCat.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5352,7 +5372,7 @@ partial class PlanetoidDbForm
 		menuItemLoadDatabaseOnStartupSingoppCat.Name = "menuItemLoadDatabaseOnStartupSingoppCat";
 		menuItemLoadDatabaseOnStartupSingoppCat.Size = new Size(154, 22);
 		menuItemLoadDatabaseOnStartupSingoppCat.Text = "SINGOPP.CAT";
-		menuItemLoadDatabaseOnStartupSingoppCat.Click += (this.MenuItemLoadDatabaseOnStartupSingoppCat_Click);
+		menuItemLoadDatabaseOnStartupSingoppCat.Click += (this.LoadDatabaseOnStartupSingoppCat_Click);
 		menuItemLoadDatabaseOnStartupSingoppCat.MouseEnter += (this.Control_Enter);
 		menuItemLoadDatabaseOnStartupSingoppCat.MouseLeave += (this.Control_Leave);
 		menuItemLoadDatabaseOnStartupSingoppCat.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5368,7 +5388,7 @@ partial class PlanetoidDbForm
 		menuItemLoadDatabaseOnStartupUfitobsCat.Name = "menuItemLoadDatabaseOnStartupUfitobsCat";
 		menuItemLoadDatabaseOnStartupUfitobsCat.Size = new Size(154, 22);
 		menuItemLoadDatabaseOnStartupUfitobsCat.Text = "UFITOBS.CAT";
-		menuItemLoadDatabaseOnStartupUfitobsCat.Click += (this.MenuItemLoadDatabaseOnStartupUfitobsCat_Click);
+		menuItemLoadDatabaseOnStartupUfitobsCat.Click += (this.LoadDatabaseOnStartupUfitobsCat_Click);
 		menuItemLoadDatabaseOnStartupUfitobsCat.MouseEnter += (this.Control_Enter);
 		menuItemLoadDatabaseOnStartupUfitobsCat.MouseLeave += (this.Control_Leave);
 		menuItemLoadDatabaseOnStartupUfitobsCat.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5384,7 +5404,7 @@ partial class PlanetoidDbForm
 		menuItemLogging.Name = "menuItemLogging";
 		menuItemLogging.Size = new Size(276, 22);
 		menuItemLogging.Text = "Enable lo&gging";
-		menuItemLogging.Click += (this.MenuItemLogging_Click);
+		menuItemLogging.Click += (this.Logging_Click);
 		menuItemLogging.MouseEnter += (this.Control_Enter);
 		menuItemLogging.MouseLeave += (this.Control_Leave);
 		menuItemLogging.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5690,7 +5710,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateMaximize.Name = "menuItemWindowStateMaximize";
 		menuItemWindowStateMaximize.Size = new Size(171, 22);
 		menuItemWindowStateMaximize.Text = "M&aximize";
-		menuItemWindowStateMaximize.Click += (this.MenuItemWindowStateMaximize_Click);
+		menuItemWindowStateMaximize.Click += (this.WindowStateMaximize_Click);
 		menuItemWindowStateMaximize.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateMaximize.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateMaximize.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5704,7 +5724,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateMinimize.Name = "menuItemWindowStateMinimize";
 		menuItemWindowStateMinimize.Size = new Size(171, 22);
 		menuItemWindowStateMinimize.Text = "M&inimize";
-		menuItemWindowStateMinimize.Click += (this.MenuItemWindowStateMinimize_Click);
+		menuItemWindowStateMinimize.Click += (this.WindowStateMinimize_Click);
 		menuItemWindowStateMinimize.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateMinimize.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateMinimize.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5718,7 +5738,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateNormal.Name = "menuItemWindowStateNormal";
 		menuItemWindowStateNormal.Size = new Size(171, 22);
 		menuItemWindowStateNormal.Text = "R&estore";
-		menuItemWindowStateNormal.Click += (this.MenuItemWindowStateNormal_Click);
+		menuItemWindowStateNormal.Click += (this.WindowStateNormal_Click);
 		menuItemWindowStateNormal.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateNormal.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateNormal.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5732,7 +5752,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateCenterToScreen.Name = "menuItemWindowStateCenterToScreen";
 		menuItemWindowStateCenterToScreen.Size = new Size(171, 22);
 		menuItemWindowStateCenterToScreen.Text = "&Center to screen";
-		menuItemWindowStateCenterToScreen.Click += (this.MenuItemWindowStateCenterToScreen_Click);
+		menuItemWindowStateCenterToScreen.Click += (this.WindowStateCenterToScreen_Click);
 		menuItemWindowStateCenterToScreen.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateCenterToScreen.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateCenterToScreen.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5757,7 +5777,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapLeft.Name = "menuItemWindowStateSnapLeft";
 		menuItemWindowStateSnapLeft.Size = new Size(171, 22);
 		menuItemWindowStateSnapLeft.Text = "Snap &left";
-		menuItemWindowStateSnapLeft.Click += (this.MenuItemWindowStateSnapLeft_Click);
+		menuItemWindowStateSnapLeft.Click += (this.WindowStateSnapLeft_Click);
 		menuItemWindowStateSnapLeft.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapLeft.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapLeft.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5771,7 +5791,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapRight.Name = "menuItemWindowStateSnapRight";
 		menuItemWindowStateSnapRight.Size = new Size(171, 22);
 		menuItemWindowStateSnapRight.Text = "Snap &right";
-		menuItemWindowStateSnapRight.Click += (this.MenuItemWindowStateSnapRight_Click);
+		menuItemWindowStateSnapRight.Click += (this.WindowStateSnapRight_Click);
 		menuItemWindowStateSnapRight.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapRight.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapRight.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5785,7 +5805,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapTop.Name = "menuItemWindowStateSnapTop";
 		menuItemWindowStateSnapTop.Size = new Size(171, 22);
 		menuItemWindowStateSnapTop.Text = "Snap &top";
-		menuItemWindowStateSnapTop.Click += (this.MenuItemWindowStateSnapTop_Click);
+		menuItemWindowStateSnapTop.Click += (this.WindowStateSnapTop_Click);
 		menuItemWindowStateSnapTop.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapTop.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapTop.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5799,7 +5819,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapBottom.Name = "menuItemWindowStateSnapBottom";
 		menuItemWindowStateSnapBottom.Size = new Size(171, 22);
 		menuItemWindowStateSnapBottom.Text = "Snap &bottom";
-		menuItemWindowStateSnapBottom.Click += (this.MenuItemWindowStateSnapBottom_Click);
+		menuItemWindowStateSnapBottom.Click += (this.WindowStateSnapBottom_Click);
 		menuItemWindowStateSnapBottom.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapBottom.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapBottom.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5824,7 +5844,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapTopLeft.Name = "menuItemWindowStateSnapTopLeft";
 		menuItemWindowStateSnapTopLeft.Size = new Size(171, 22);
 		menuItemWindowStateSnapTopLeft.Text = "Snap t&op left";
-		menuItemWindowStateSnapTopLeft.Click += (this.MenuItemWindowStateSnapTopLeft_Click);
+		menuItemWindowStateSnapTopLeft.Click += (this.WindowStateSnapTopLeft_Click);
 		menuItemWindowStateSnapTopLeft.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapTopLeft.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapTopLeft.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5838,7 +5858,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapTopRight.Name = "menuItemWindowStateSnapTopRight";
 		menuItemWindowStateSnapTopRight.Size = new Size(171, 22);
 		menuItemWindowStateSnapTopRight.Text = "Snap to&p right";
-		menuItemWindowStateSnapTopRight.Click += (this.MenuItemWindowStateSnapTopRight_Click);
+		menuItemWindowStateSnapTopRight.Click += (this.WindowStateSnapTopRight_Click);
 		menuItemWindowStateSnapTopRight.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapTopRight.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapTopRight.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5852,7 +5872,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapBottomLeft.Name = "menuItemWindowStateSnapBottomLeft";
 		menuItemWindowStateSnapBottomLeft.Size = new Size(171, 22);
 		menuItemWindowStateSnapBottomLeft.Text = "Snap bottom le&ft";
-		menuItemWindowStateSnapBottomLeft.Click += (this.MenuItemWindowStateSnapBottomLeft_Click);
+		menuItemWindowStateSnapBottomLeft.Click += (this.WindowStateSnapBottomLeft_Click);
 		menuItemWindowStateSnapBottomLeft.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapBottomLeft.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapBottomLeft.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5866,7 +5886,7 @@ partial class PlanetoidDbForm
 		menuItemWindowStateSnapBottomRight.Name = "menuItemWindowStateSnapBottomRight";
 		menuItemWindowStateSnapBottomRight.Size = new Size(171, 22);
 		menuItemWindowStateSnapBottomRight.Text = "Snap bottom rig&ht";
-		menuItemWindowStateSnapBottomRight.Click += (this.MenuItemWindowStateSnapBottomRight_Click);
+		menuItemWindowStateSnapBottomRight.Click += (this.WindowStateSnapBottomRight_Click);
 		menuItemWindowStateSnapBottomRight.MouseEnter += (this.Control_Enter);
 		menuItemWindowStateSnapBottomRight.MouseLeave += (this.Control_Leave);
 		menuItemWindowStateSnapBottomRight.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -5940,7 +5960,7 @@ partial class PlanetoidDbForm
 		menuItemAcknowledgements.Name = "menuItemAcknowledgements";
 		menuItemAcknowledgements.Size = new Size(236, 22);
 		menuItemAcknowledgements.Text = "A&cknowledgements";
-		menuItemAcknowledgements.Click += (this.MenuItemAcknowledgements_Click);
+		menuItemAcknowledgements.Click += (this.Acknowledgements_Click);
 		menuItemAcknowledgements.MouseEnter += (this.Control_Enter);
 		menuItemAcknowledgements.MouseLeave += (this.Control_Leave);
 		menuItemAcknowledgements.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6011,38 +6031,52 @@ partial class PlanetoidDbForm
 		menuItemLogViewer.MouseLeave += (this.Control_Leave);
 		menuItemLogViewer.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// dropDownButtonOrbit
+		// menuItemExternalDataPages2
 		// 
-		dropDownButtonOrbit.AccessibleDescription = "Shows orbit visualization";
-		dropDownButtonOrbit.AccessibleName = "Orbit visualization";
-		dropDownButtonOrbit.AccessibleRole = AccessibleRole.DropList;
-		dropDownButtonOrbit.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonOrbit.DropDown = contextMenuOrbit;
-		dropDownButtonOrbit.Enabled = false;
-		dropDownButtonOrbit.Image = FatcowIcons16px.fatcow_orbit_16px;
-		dropDownButtonOrbit.ImageTransparentColor = Color.Magenta;
-		dropDownButtonOrbit.Name = "dropDownButtonOrbit";
-		dropDownButtonOrbit.Size = new Size(29, 22);
-		dropDownButtonOrbit.Text = "Orbit visualization";
-		dropDownButtonOrbit.MouseEnter += (this.Control_Enter);
-		dropDownButtonOrbit.MouseLeave += (this.Control_Leave);
-		dropDownButtonOrbit.MouseMove += (this.MouseCoordinates_MouseMove);
+		menuItemExternalDataPages2.AccessibleDescription = "Opens external data pages in the web browser";
+		menuItemExternalDataPages2.AccessibleName = "External data pages";
+		menuItemExternalDataPages2.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemExternalDataPages2.AutoToolTip = true;
+		menuItemExternalDataPages2.DropDown = contextMenuExternalDataPages;
+		menuItemExternalDataPages2.Image = FatcowIcons16px.fatcow_external_16px;
+		menuItemExternalDataPages2.Name = "menuItemExternalDataPages2";
+		menuItemExternalDataPages2.Size = new Size(344, 22);
+		menuItemExternalDataPages2.Text = "External data &pages";
+		menuItemExternalDataPages2.MouseEnter += (this.Control_Enter);
+		menuItemExternalDataPages2.MouseLeave += (this.Control_Leave);
+		menuItemExternalDataPages2.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// dropDownButtonExternalDataPages
+		// dropDownButtonCheckUpdates
 		// 
-		dropDownButtonExternalDataPages.AccessibleDescription = "Show the tool bar button \"External data pages\"";
-		dropDownButtonExternalDataPages.AccessibleName = "External data pages";
-		dropDownButtonExternalDataPages.AccessibleRole = AccessibleRole.PushButton;
-		dropDownButtonExternalDataPages.DisplayStyle = ToolStripItemDisplayStyle.Image;
-		dropDownButtonExternalDataPages.DropDown = contextMenuExternalDataPages;
-		dropDownButtonExternalDataPages.Image = FatcowIcons16px.fatcow_external_16px;
-		dropDownButtonExternalDataPages.ImageTransparentColor = Color.Magenta;
-		dropDownButtonExternalDataPages.Name = "dropDownButtonExternalDataPages";
-		dropDownButtonExternalDataPages.Size = new Size(29, 22);
-		dropDownButtonExternalDataPages.Text = "External data pages";
-		dropDownButtonExternalDataPages.MouseEnter += (this.Control_Enter);
-		dropDownButtonExternalDataPages.MouseLeave += (this.Control_Leave);
-		dropDownButtonExternalDataPages.MouseMove += (this.MouseCoordinates_MouseMove);
+		dropDownButtonCheckUpdates.AccessibleDescription = "Checks for updates of the databases";
+		dropDownButtonCheckUpdates.AccessibleName = "Check database updates";
+		dropDownButtonCheckUpdates.AccessibleRole = AccessibleRole.DropList;
+		dropDownButtonCheckUpdates.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonCheckUpdates.DropDown = contextMenuCheckDatabaseUpdates;
+		dropDownButtonCheckUpdates.Image = FatcowIcons16px.fatcow_database_lightning_16px;
+		dropDownButtonCheckUpdates.ImageTransparentColor = Color.Magenta;
+		dropDownButtonCheckUpdates.Name = "dropDownButtonCheckUpdates";
+		dropDownButtonCheckUpdates.Size = new Size(29, 22);
+		dropDownButtonCheckUpdates.Text = "Check database updates";
+		dropDownButtonCheckUpdates.MouseEnter += (this.Control_Enter);
+		dropDownButtonCheckUpdates.MouseLeave += (this.Control_Leave);
+		dropDownButtonCheckUpdates.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
+		// dropDownButtonDownloadDatabases
+		// 
+		dropDownButtonDownloadDatabases.AccessibleDescription = "Downloads the databases";
+		dropDownButtonDownloadDatabases.AccessibleName = "Download databases";
+		dropDownButtonDownloadDatabases.AccessibleRole = AccessibleRole.SplitButton;
+		dropDownButtonDownloadDatabases.DisplayStyle = ToolStripItemDisplayStyle.Image;
+		dropDownButtonDownloadDatabases.DropDown = contextMenuDownloadDatabases;
+		dropDownButtonDownloadDatabases.Image = FatcowIcons16px.fatcow_package_go_16px;
+		dropDownButtonDownloadDatabases.ImageTransparentColor = Color.Magenta;
+		dropDownButtonDownloadDatabases.Name = "dropDownButtonDownloadDatabases";
+		dropDownButtonDownloadDatabases.Size = new Size(29, 22);
+		dropDownButtonDownloadDatabases.Text = "Download databases";
+		dropDownButtonDownloadDatabases.MouseEnter += (this.Control_Enter);
+		dropDownButtonDownloadDatabases.MouseLeave += (this.Control_Leave);
+		dropDownButtonDownloadDatabases.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// separator10
 		// 
@@ -6187,7 +6221,7 @@ partial class PlanetoidDbForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(219, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += (this.MenuItemShowInformationLabel_Click);
+		menuItemShowInformationLabel.Click += (this.ShowInformationLabel_Click);
 		menuItemShowInformationLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowInformationLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowInformationLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6204,7 +6238,7 @@ partial class PlanetoidDbForm
 		menuItemShowMpcorbDatUpdateLabel.Name = "menuItemShowMpcorbDatUpdateLabel";
 		menuItemShowMpcorbDatUpdateLabel.Size = new Size(219, 22);
 		menuItemShowMpcorbDatUpdateLabel.Text = "Show MPCORB.DAT update";
-		menuItemShowMpcorbDatUpdateLabel.Click += (this.MenuItemShowMpcorbDatUpdateLabel_Click);
+		menuItemShowMpcorbDatUpdateLabel.Click += (this.ShowMpcorbDatUpdateLabel_Click);
 		menuItemShowMpcorbDatUpdateLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowMpcorbDatUpdateLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowMpcorbDatUpdateLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6238,7 +6272,7 @@ partial class PlanetoidDbForm
 		menuItemShowMouseCoordinatesLabel.Name = "menuItemShowMouseCoordinatesLabel";
 		menuItemShowMouseCoordinatesLabel.Size = new Size(219, 22);
 		menuItemShowMouseCoordinatesLabel.Text = "Show mouse coordinates";
-		menuItemShowMouseCoordinatesLabel.Click += (this.MenuItemShowMouseCoordinatesLabel_Click);
+		menuItemShowMouseCoordinatesLabel.Click += (this.ShowMouseCoordinatesLabel_Click);
 		menuItemShowMouseCoordinatesLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowMouseCoordinatesLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowMouseCoordinatesLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6255,7 +6289,7 @@ partial class PlanetoidDbForm
 		menuItemShowWindowSizeLabel.Name = "menuItemShowWindowSizeLabel";
 		menuItemShowWindowSizeLabel.Size = new Size(219, 22);
 		menuItemShowWindowSizeLabel.Text = "Show window size";
-		menuItemShowWindowSizeLabel.Click += (this.MenuItemShowWindowSizeLabel_Click);
+		menuItemShowWindowSizeLabel.Click += (this.ShowWindowSizeLabel_Click);
 		menuItemShowWindowSizeLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowWindowSizeLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowWindowSizeLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6272,7 +6306,7 @@ partial class PlanetoidDbForm
 		menuItemShowTimeUsageLabel.Name = "menuItemShowTimeUsageLabel";
 		menuItemShowTimeUsageLabel.Size = new Size(219, 22);
 		menuItemShowTimeUsageLabel.Text = "Show time usage";
-		menuItemShowTimeUsageLabel.Click += (this.MenuItemShowTimeUsageLabel_Click);
+		menuItemShowTimeUsageLabel.Click += (this.ShowTimeUsageLabel_Click);
 		menuItemShowTimeUsageLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowTimeUsageLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowTimeUsageLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6289,7 +6323,7 @@ partial class PlanetoidDbForm
 		menuItemShowProcessorUsageLabel.Name = "menuItemShowProcessorUsageLabel";
 		menuItemShowProcessorUsageLabel.Size = new Size(219, 22);
 		menuItemShowProcessorUsageLabel.Text = "Show CPU usage";
-		menuItemShowProcessorUsageLabel.Click += (this.MenuItemShowProcessorUsageLabel_Click);
+		menuItemShowProcessorUsageLabel.Click += (this.ShowProcessorUsageLabel_Click);
 		menuItemShowProcessorUsageLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowProcessorUsageLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowProcessorUsageLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6306,7 +6340,7 @@ partial class PlanetoidDbForm
 		menuItemShowMemoryUsageLabel.Name = "menuItemShowMemoryUsageLabel";
 		menuItemShowMemoryUsageLabel.Size = new Size(219, 22);
 		menuItemShowMemoryUsageLabel.Text = "Show RAM usage";
-		menuItemShowMemoryUsageLabel.Click += (this.MenuItemShowMemoryUsageLabel_Click);
+		menuItemShowMemoryUsageLabel.Click += (this.ShowMemoryUsageLabel_Click);
 		menuItemShowMemoryUsageLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowMemoryUsageLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowMemoryUsageLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6323,7 +6357,7 @@ partial class PlanetoidDbForm
 		menuItemShowDiskSizeLabel.Name = "menuItemShowDiskSizeLabel";
 		menuItemShowDiskSizeLabel.Size = new Size(219, 22);
 		menuItemShowDiskSizeLabel.Text = "Show disk size";
-		menuItemShowDiskSizeLabel.Click += (this.MenuItemShowDiskSizeLabel_Click);
+		menuItemShowDiskSizeLabel.Click += (this.ShowDiskSizeLabel_Click);
 		menuItemShowDiskSizeLabel.MouseEnter += (this.Control_Enter);
 		menuItemShowDiskSizeLabel.MouseLeave += (this.Control_Leave);
 		menuItemShowDiskSizeLabel.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -6691,7 +6725,7 @@ partial class PlanetoidDbForm
 		contextMenuSaveToFile.Font = new Font("Segoe UI", 9F);
 		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { menuItemTextFiles, menuItemWriterDocuments, menuItemSpreadsheetDocuments, menuItemXmlDocuments, menuItemConfigurationFiles, menuItemDatabaseScripts, menuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
-		contextMenuSaveToFile.OwnerItem = menuItemSaveListDerivedData;
+		contextMenuSaveToFile.OwnerItem = menuItemSaveListReadableDesignations;
 		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
 		contextMenuSaveToFile.Text = "&Save list";
@@ -7260,6 +7294,21 @@ partial class PlanetoidDbForm
 		menuItemSaveAsChm.MouseEnter += (this.Control_Enter);
 		menuItemSaveAsChm.MouseLeave += (this.Control_Leave);
 		// 
+		// menuItemSaveListDerivedData
+		// 
+		menuItemSaveListDerivedData.AccessibleDescription = "Saves the list of readable designations";
+		menuItemSaveListDerivedData.AccessibleName = "Save the list of readable designations";
+		menuItemSaveListDerivedData.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveListDerivedData.AutoToolTip = true;
+		menuItemSaveListDerivedData.DropDown = contextMenuSaveToFile;
+		menuItemSaveListDerivedData.Image = FatcowIcons16px.fatcow_save_as_16px;
+		menuItemSaveListDerivedData.Name = "menuItemSaveListDerivedData";
+		menuItemSaveListDerivedData.Size = new Size(334, 22);
+		menuItemSaveListDerivedData.Text = "&Save list";
+		menuItemSaveListDerivedData.MouseEnter += (this.Control_Enter);
+		menuItemSaveListDerivedData.MouseLeave += (this.Control_Leave);
+		menuItemSaveListDerivedData.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// separator25
 		// 
 		separator25.AccessibleDescription = "Just a separator";
@@ -7525,21 +7574,6 @@ partial class PlanetoidDbForm
 		separator28.MouseEnter += (this.Control_Enter);
 		separator28.MouseLeave += (this.Control_Leave);
 		separator28.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
-		// menuItemSaveListDerivedData
-		// 
-		menuItemSaveListDerivedData.AccessibleDescription = "Saves the list of readable designations";
-		menuItemSaveListDerivedData.AccessibleName = "Save the list of readable designations";
-		menuItemSaveListDerivedData.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemSaveListDerivedData.AutoToolTip = true;
-		menuItemSaveListDerivedData.DropDown = contextMenuSaveToFile;
-		menuItemSaveListDerivedData.Image = FatcowIcons16px.fatcow_save_as_16px;
-		menuItemSaveListDerivedData.Name = "menuItemSaveListDerivedData";
-		menuItemSaveListDerivedData.Size = new Size(334, 22);
-		menuItemSaveListDerivedData.Text = "&Save list";
-		menuItemSaveListDerivedData.MouseEnter += (this.Control_Enter);
-		menuItemSaveListDerivedData.MouseLeave += (this.Control_Leave);
-		menuItemSaveListDerivedData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// kryptonPageMpcorbJson
 		// 
@@ -11842,7 +11876,7 @@ partial class PlanetoidDbForm
 		tableLayoutPanelRightSidebar.AutoScroll = true;
 		tableLayoutPanelRightSidebar.ColumnCount = 1;
 		tableLayoutPanelRightSidebar.ColumnStyles.Add(new ColumnStyle());
-		tableLayoutPanelRightSidebar.Controls.Add(groupBoxMoidAndMax, 0, 0);
+		tableLayoutPanelRightSidebar.Controls.Add(groupBoxMoidAndMaxoid, 0, 0);
 		tableLayoutPanelRightSidebar.Controls.Add(groupBoxTisserandParameter, 0, 1);
 		tableLayoutPanelRightSidebar.Controls.Add(groupBoxEncounterVelocity, 0, 2);
 		tableLayoutPanelRightSidebar.Controls.Add(groupBoxFlagsInformation, 0, 3);
@@ -11858,20 +11892,46 @@ partial class PlanetoidDbForm
 		tableLayoutPanelRightSidebar.Size = new Size(279, 825);
 		tableLayoutPanelRightSidebar.TabIndex = 0;
 		tableLayoutPanelRightSidebar.TabStop = true;
+		tableLayoutPanelRightSidebar.Enter += (this.Control_Enter);
+		tableLayoutPanelRightSidebar.Leave += (this.Control_Leave);
+		tableLayoutPanelRightSidebar.MouseEnter += (this.Control_Enter);
+		tableLayoutPanelRightSidebar.MouseLeave += (this.Control_Leave);
+		tableLayoutPanelRightSidebar.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// groupBoxMoidAndMax
+		// groupBoxMoidAndMaxoid
 		// 
-		groupBoxMoidAndMax.Dock = DockStyle.Fill;
-		groupBoxMoidAndMax.Location = new Point(0, 0);
-		groupBoxMoidAndMax.Margin = new Padding(0, 0, 0, 3);
+		groupBoxMoidAndMaxoid.AccessibleDescription = "Groups the MOID and MAXOID";
+		groupBoxMoidAndMaxoid.AccessibleName = "MOID & MAXOID";
+		groupBoxMoidAndMaxoid.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxMoidAndMaxoid.Dock = DockStyle.Fill;
+		groupBoxMoidAndMaxoid.Location = new Point(0, 0);
+		groupBoxMoidAndMaxoid.Margin = new Padding(0, 0, 0, 3);
 		// 
-		// groupBoxMoidAndMax.Panel
+		// groupBoxMoidAndMaxoid.Panel
 		// 
-		groupBoxMoidAndMax.Panel.Controls.Add(tableLayoutPanelMoidAndMaxoid);
-		groupBoxMoidAndMax.Size = new Size(279, 214);
-		groupBoxMoidAndMax.TabIndex = 0;
-		groupBoxMoidAndMax.UseKryptonScrollbars = true;
-		groupBoxMoidAndMax.Values.Heading = "MOID && MAXOID";
+		groupBoxMoidAndMaxoid.Panel.AccessibleDescription = "Groups the MOID and MAXOID";
+		groupBoxMoidAndMaxoid.Panel.AccessibleName = "MOID & MAXOID";
+		groupBoxMoidAndMaxoid.Panel.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxMoidAndMaxoid.Panel.Controls.Add(tableLayoutPanelMoidAndMaxoid);
+		groupBoxMoidAndMaxoid.Panel.UseKryptonScrollbars = true;
+		groupBoxMoidAndMaxoid.Panel.Enter += (this.Control_Enter);
+		groupBoxMoidAndMaxoid.Panel.Leave += (this.Control_Leave);
+		groupBoxMoidAndMaxoid.Panel.MouseEnter += (this.Control_Enter);
+		groupBoxMoidAndMaxoid.Panel.MouseLeave += (this.Control_Leave);
+		groupBoxMoidAndMaxoid.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
+		groupBoxMoidAndMaxoid.Size = new Size(279, 214);
+		groupBoxMoidAndMaxoid.TabIndex = 0;
+		groupBoxMoidAndMaxoid.ToolTipValues.Description = "Groups the MOID && MAXOID";
+		groupBoxMoidAndMaxoid.ToolTipValues.EnableToolTips = true;
+		groupBoxMoidAndMaxoid.ToolTipValues.Heading = "MOID && MAXOID";
+		groupBoxMoidAndMaxoid.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		groupBoxMoidAndMaxoid.UseKryptonScrollbars = true;
+		groupBoxMoidAndMaxoid.Values.Heading = "MOID && MAXOID";
+		groupBoxMoidAndMaxoid.Enter += (this.Control_Enter);
+		groupBoxMoidAndMaxoid.Leave += (this.Control_Leave);
+		groupBoxMoidAndMaxoid.MouseEnter += (this.Control_Enter);
+		groupBoxMoidAndMaxoid.MouseLeave += (this.Control_Leave);
+		groupBoxMoidAndMaxoid.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// tableLayoutPanelMoidAndMaxoid
 		// 
@@ -11929,6 +11989,11 @@ partial class PlanetoidDbForm
 		tableLayoutPanelMoidAndMaxoid.TabIndex = 5;
 		tableLayoutPanelMoidAndMaxoid.TabStop = true;
 		tableLayoutPanelMoidAndMaxoid.Tag = new Point(0, 0);
+		tableLayoutPanelMoidAndMaxoid.Enter += (this.Control_Enter);
+		tableLayoutPanelMoidAndMaxoid.Leave += (this.Control_Leave);
+		tableLayoutPanelMoidAndMaxoid.MouseEnter += (this.Control_Enter);
+		tableLayoutPanelMoidAndMaxoid.MouseLeave += (this.Control_Leave);
+		tableLayoutPanelMoidAndMaxoid.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelPlanetHeader
 		// 
@@ -11943,6 +12008,13 @@ partial class PlanetoidDbForm
 		labelPlanetHeader.Size = new Size(83, 20);
 		labelPlanetHeader.TabIndex = 0;
 		labelPlanetHeader.Values.Text = "Planet";
+		labelPlanetHeader.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelPlanetHeader.Enter += (this.Control_Enter);
+		labelPlanetHeader.Leave += (this.Control_Leave);
+		labelPlanetHeader.MouseDown += (this.Control_MouseDown);
+		labelPlanetHeader.MouseEnter += (this.Control_Enter);
+		labelPlanetHeader.MouseLeave += (this.Control_Leave);
+		labelPlanetHeader.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMoidHeader
 		// 
@@ -11957,6 +12029,13 @@ partial class PlanetoidDbForm
 		labelMoidHeader.Size = new Size(59, 20);
 		labelMoidHeader.TabIndex = 1;
 		labelMoidHeader.Values.Text = "MOID";
+		labelMoidHeader.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMoidHeader.Enter += (this.Control_Enter);
+		labelMoidHeader.Leave += (this.Control_Leave);
+		labelMoidHeader.MouseDown += (this.Control_MouseDown);
+		labelMoidHeader.MouseEnter += (this.Control_Enter);
+		labelMoidHeader.MouseLeave += (this.Control_Leave);
+		labelMoidHeader.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMaxoidHeader
 		// 
@@ -11971,6 +12050,13 @@ partial class PlanetoidDbForm
 		labelMaxoidHeader.Size = new Size(133, 20);
 		labelMaxoidHeader.TabIndex = 2;
 		labelMaxoidHeader.Values.Text = "MAXOID";
+		labelMaxoidHeader.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMaxoidHeader.Enter += (this.Control_Enter);
+		labelMaxoidHeader.Leave += (this.Control_Leave);
+		labelMaxoidHeader.MouseDown += (this.Control_MouseDown);
+		labelMaxoidHeader.MouseEnter += (this.Control_Enter);
+		labelMaxoidHeader.MouseLeave += (this.Control_Leave);
+		labelMaxoidHeader.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelNeptuneMaxoidData
 		// 
@@ -11989,6 +12075,13 @@ partial class PlanetoidDbForm
 		labelNeptuneMaxoidData.ToolTipValues.Heading = "MAXOID to Neptune (AU)";
 		labelNeptuneMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelNeptuneMaxoidData.Values.Text = "..................";
+		labelNeptuneMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelNeptuneMaxoidData.Enter += (this.Control_Enter);
+		labelNeptuneMaxoidData.Leave += (this.Control_Leave);
+		labelNeptuneMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelNeptuneMaxoidData.MouseEnter += (this.Control_Enter);
+		labelNeptuneMaxoidData.MouseLeave += (this.Control_Leave);
+		labelNeptuneMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelUranusMaxoidData
 		// 
@@ -12007,6 +12100,13 @@ partial class PlanetoidDbForm
 		labelUranusMaxoidData.ToolTipValues.Heading = "MAXOID to Uranus (AU)";
 		labelUranusMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelUranusMaxoidData.Values.Text = "..................";
+		labelUranusMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelUranusMaxoidData.Enter += (this.Control_Enter);
+		labelUranusMaxoidData.Leave += (this.Control_Leave);
+		labelUranusMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelUranusMaxoidData.MouseEnter += (this.Control_Enter);
+		labelUranusMaxoidData.MouseLeave += (this.Control_Leave);
+		labelUranusMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelSaturnMaxoidData
 		// 
@@ -12025,6 +12125,13 @@ partial class PlanetoidDbForm
 		labelSaturnMaxoidData.ToolTipValues.Heading = "MAXOID to Saturn (AU)";
 		labelSaturnMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelSaturnMaxoidData.Values.Text = "..................";
+		labelSaturnMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelSaturnMaxoidData.Enter += (this.Control_Enter);
+		labelSaturnMaxoidData.Leave += (this.Control_Leave);
+		labelSaturnMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelSaturnMaxoidData.MouseEnter += (this.Control_Enter);
+		labelSaturnMaxoidData.MouseLeave += (this.Control_Leave);
+		labelSaturnMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelJupiterMaxoidData
 		// 
@@ -12043,6 +12150,13 @@ partial class PlanetoidDbForm
 		labelJupiterMaxoidData.ToolTipValues.Heading = "MAXOID to Jupiter (AU)";
 		labelJupiterMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelJupiterMaxoidData.Values.Text = "..................";
+		labelJupiterMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelJupiterMaxoidData.Enter += (this.Control_Enter);
+		labelJupiterMaxoidData.Leave += (this.Control_Leave);
+		labelJupiterMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelJupiterMaxoidData.MouseEnter += (this.Control_Enter);
+		labelJupiterMaxoidData.MouseLeave += (this.Control_Leave);
+		labelJupiterMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMarsMaxoidData
 		// 
@@ -12061,6 +12175,13 @@ partial class PlanetoidDbForm
 		labelMarsMaxoidData.ToolTipValues.Heading = "MAXOID to Mars (AU)";
 		labelMarsMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelMarsMaxoidData.Values.Text = "..................";
+		labelMarsMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMarsMaxoidData.Enter += (this.Control_Enter);
+		labelMarsMaxoidData.Leave += (this.Control_Leave);
+		labelMarsMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelMarsMaxoidData.MouseEnter += (this.Control_Enter);
+		labelMarsMaxoidData.MouseLeave += (this.Control_Leave);
+		labelMarsMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelEarthMaxoidData
 		// 
@@ -12079,6 +12200,13 @@ partial class PlanetoidDbForm
 		labelEarthMaxoidData.ToolTipValues.Heading = "MAXOID to Earth (AU)";
 		labelEarthMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelEarthMaxoidData.Values.Text = "..................";
+		labelEarthMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelEarthMaxoidData.Enter += (this.Control_Enter);
+		labelEarthMaxoidData.Leave += (this.Control_Leave);
+		labelEarthMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelEarthMaxoidData.MouseEnter += (this.Control_Enter);
+		labelEarthMaxoidData.MouseLeave += (this.Control_Leave);
+		labelEarthMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelVenusMaxoidData
 		// 
@@ -12097,6 +12225,13 @@ partial class PlanetoidDbForm
 		labelVenusMaxoidData.ToolTipValues.Heading = "MAXOID to Venus (AU)";
 		labelVenusMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelVenusMaxoidData.Values.Text = "..................";
+		labelVenusMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelVenusMaxoidData.Enter += (this.Control_Enter);
+		labelVenusMaxoidData.Leave += (this.Control_Leave);
+		labelVenusMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelVenusMaxoidData.MouseEnter += (this.Control_Enter);
+		labelVenusMaxoidData.MouseLeave += (this.Control_Leave);
+		labelVenusMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMercuryMaxoidData
 		// 
@@ -12115,6 +12250,13 @@ partial class PlanetoidDbForm
 		labelMercuryMaxoidData.ToolTipValues.Heading = "MAXOID to Mercury (AU)";
 		labelMercuryMaxoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelMercuryMaxoidData.Values.Text = "..................";
+		labelMercuryMaxoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMercuryMaxoidData.Enter += (this.Control_Enter);
+		labelMercuryMaxoidData.Leave += (this.Control_Leave);
+		labelMercuryMaxoidData.MouseDown += (this.Control_MouseDown);
+		labelMercuryMaxoidData.MouseEnter += (this.Control_Enter);
+		labelMercuryMaxoidData.MouseLeave += (this.Control_Leave);
+		labelMercuryMaxoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMercuryDesc
 		// 
@@ -12135,6 +12277,13 @@ partial class PlanetoidDbForm
 		labelMercuryDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelMercuryDesc.Values.ExtraText = "AU";
 		labelMercuryDesc.Values.Text = "Mercury";
+		labelMercuryDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMercuryDesc.Enter += (this.Control_Enter);
+		labelMercuryDesc.Leave += (this.Control_Leave);
+		labelMercuryDesc.MouseDown += (this.Control_MouseDown);
+		labelMercuryDesc.MouseEnter += (this.Control_Enter);
+		labelMercuryDesc.MouseLeave += (this.Control_Leave);
+		labelMercuryDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMercuryMoidData
 		// 
@@ -12153,6 +12302,13 @@ partial class PlanetoidDbForm
 		labelMercuryMoidData.ToolTipValues.Heading = "MOID to Mercury (AU)";
 		labelMercuryMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelMercuryMoidData.Values.Text = "..................";
+		labelMercuryMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMercuryMoidData.Enter += (this.Control_Enter);
+		labelMercuryMoidData.Leave += (this.Control_Leave);
+		labelMercuryMoidData.MouseDown += (this.Control_MouseDown);
+		labelMercuryMoidData.MouseEnter += (this.Control_Enter);
+		labelMercuryMoidData.MouseLeave += (this.Control_Leave);
+		labelMercuryMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelVenusDesc
 		// 
@@ -12173,6 +12329,13 @@ partial class PlanetoidDbForm
 		labelVenusDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelVenusDesc.Values.ExtraText = "AU";
 		labelVenusDesc.Values.Text = "Venus";
+		labelVenusDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelVenusDesc.Enter += (this.Control_Enter);
+		labelVenusDesc.Leave += (this.Control_Leave);
+		labelVenusDesc.MouseDown += (this.Control_MouseDown);
+		labelVenusDesc.MouseEnter += (this.Control_Enter);
+		labelVenusDesc.MouseLeave += (this.Control_Leave);
+		labelVenusDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelVenusMoidData
 		// 
@@ -12191,6 +12354,13 @@ partial class PlanetoidDbForm
 		labelVenusMoidData.ToolTipValues.Heading = "MOID to Venus (AU)";
 		labelVenusMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelVenusMoidData.Values.Text = "..................";
+		labelVenusMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelVenusMoidData.Enter += (this.Control_Enter);
+		labelVenusMoidData.Leave += (this.Control_Leave);
+		labelVenusMoidData.MouseDown += (this.Control_MouseDown);
+		labelVenusMoidData.MouseEnter += (this.Control_Enter);
+		labelVenusMoidData.MouseLeave += (this.Control_Leave);
+		labelVenusMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelEarthDesc
 		// 
@@ -12211,6 +12381,13 @@ partial class PlanetoidDbForm
 		labelEarthDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelEarthDesc.Values.ExtraText = "AU";
 		labelEarthDesc.Values.Text = "Earth";
+		labelEarthDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelEarthDesc.Enter += (this.Control_Enter);
+		labelEarthDesc.Leave += (this.Control_Leave);
+		labelEarthDesc.MouseDown += (this.Control_MouseDown);
+		labelEarthDesc.MouseEnter += (this.Control_Enter);
+		labelEarthDesc.MouseLeave += (this.Control_Leave);
+		labelEarthDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelEarthMoidData
 		// 
@@ -12229,6 +12406,13 @@ partial class PlanetoidDbForm
 		labelEarthMoidData.ToolTipValues.Heading = "MOID to Earth (AU)";
 		labelEarthMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelEarthMoidData.Values.Text = "..................";
+		labelEarthMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelEarthMoidData.Enter += (this.Control_Enter);
+		labelEarthMoidData.Leave += (this.Control_Leave);
+		labelEarthMoidData.MouseDown += (this.Control_MouseDown);
+		labelEarthMoidData.MouseEnter += (this.Control_Enter);
+		labelEarthMoidData.MouseLeave += (this.Control_Leave);
+		labelEarthMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMarsDesc
 		// 
@@ -12249,6 +12433,13 @@ partial class PlanetoidDbForm
 		labelMarsDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelMarsDesc.Values.ExtraText = "AU";
 		labelMarsDesc.Values.Text = "Mars";
+		labelMarsDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMarsDesc.Enter += (this.Control_Enter);
+		labelMarsDesc.Leave += (this.Control_Leave);
+		labelMarsDesc.MouseDown += (this.Control_MouseDown);
+		labelMarsDesc.MouseEnter += (this.Control_Enter);
+		labelMarsDesc.MouseLeave += (this.Control_Leave);
+		labelMarsDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelMarsMoidData
 		// 
@@ -12267,6 +12458,13 @@ partial class PlanetoidDbForm
 		labelMarsMoidData.ToolTipValues.Heading = "MOID to Mars (AU)";
 		labelMarsMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelMarsMoidData.Values.Text = "..................";
+		labelMarsMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMarsMoidData.Enter += (this.Control_Enter);
+		labelMarsMoidData.Leave += (this.Control_Leave);
+		labelMarsMoidData.MouseDown += (this.Control_MouseDown);
+		labelMarsMoidData.MouseEnter += (this.Control_Enter);
+		labelMarsMoidData.MouseLeave += (this.Control_Leave);
+		labelMarsMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelJupiterDesc
 		// 
@@ -12287,6 +12485,13 @@ partial class PlanetoidDbForm
 		labelJupiterDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelJupiterDesc.Values.ExtraText = "AU";
 		labelJupiterDesc.Values.Text = "Jupiter";
+		labelJupiterDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelJupiterDesc.Enter += (this.Control_Enter);
+		labelJupiterDesc.Leave += (this.Control_Leave);
+		labelJupiterDesc.MouseDown += (this.Control_MouseDown);
+		labelJupiterDesc.MouseEnter += (this.Control_Enter);
+		labelJupiterDesc.MouseLeave += (this.Control_Leave);
+		labelJupiterDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelJupiterMoidData
 		// 
@@ -12305,6 +12510,13 @@ partial class PlanetoidDbForm
 		labelJupiterMoidData.ToolTipValues.Heading = "MOID to Jupiter (AU)";
 		labelJupiterMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelJupiterMoidData.Values.Text = "..................";
+		labelJupiterMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelJupiterMoidData.Enter += (this.Control_Enter);
+		labelJupiterMoidData.Leave += (this.Control_Leave);
+		labelJupiterMoidData.MouseDown += (this.Control_MouseDown);
+		labelJupiterMoidData.MouseEnter += (this.Control_Enter);
+		labelJupiterMoidData.MouseLeave += (this.Control_Leave);
+		labelJupiterMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelSaturnDesc
 		// 
@@ -12325,6 +12537,13 @@ partial class PlanetoidDbForm
 		labelSaturnDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelSaturnDesc.Values.ExtraText = "AU";
 		labelSaturnDesc.Values.Text = "Saturn";
+		labelSaturnDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelSaturnDesc.Enter += (this.Control_Enter);
+		labelSaturnDesc.Leave += (this.Control_Leave);
+		labelSaturnDesc.MouseDown += (this.Control_MouseDown);
+		labelSaturnDesc.MouseEnter += (this.Control_Enter);
+		labelSaturnDesc.MouseLeave += (this.Control_Leave);
+		labelSaturnDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelSaturnMoidData
 		// 
@@ -12343,6 +12562,13 @@ partial class PlanetoidDbForm
 		labelSaturnMoidData.ToolTipValues.Heading = "MOID to Saturn (AU)";
 		labelSaturnMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelSaturnMoidData.Values.Text = "..................";
+		labelSaturnMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelSaturnMoidData.Enter += (this.Control_Enter);
+		labelSaturnMoidData.Leave += (this.Control_Leave);
+		labelSaturnMoidData.MouseDown += (this.Control_MouseDown);
+		labelSaturnMoidData.MouseEnter += (this.Control_Enter);
+		labelSaturnMoidData.MouseLeave += (this.Control_Leave);
+		labelSaturnMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelUranusDesc
 		// 
@@ -12363,6 +12589,13 @@ partial class PlanetoidDbForm
 		labelUranusDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelUranusDesc.Values.ExtraText = "AU";
 		labelUranusDesc.Values.Text = "Uranus";
+		labelUranusDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelUranusDesc.Enter += (this.Control_Enter);
+		labelUranusDesc.Leave += (this.Control_Leave);
+		labelUranusDesc.MouseDown += (this.Control_MouseDown);
+		labelUranusDesc.MouseEnter += (this.Control_Enter);
+		labelUranusDesc.MouseLeave += (this.Control_Leave);
+		labelUranusDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelUranusMoidData
 		// 
@@ -12381,6 +12614,13 @@ partial class PlanetoidDbForm
 		labelUranusMoidData.ToolTipValues.Heading = "MOID to Uranus (AU)";
 		labelUranusMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelUranusMoidData.Values.Text = "..................";
+		labelUranusMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelUranusMoidData.Enter += (this.Control_Enter);
+		labelUranusMoidData.Leave += (this.Control_Leave);
+		labelUranusMoidData.MouseDown += (this.Control_MouseDown);
+		labelUranusMoidData.MouseEnter += (this.Control_Enter);
+		labelUranusMoidData.MouseLeave += (this.Control_Leave);
+		labelUranusMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelNeptuneDesc
 		// 
@@ -12401,6 +12641,13 @@ partial class PlanetoidDbForm
 		labelNeptuneDesc.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelNeptuneDesc.Values.ExtraText = "AU";
 		labelNeptuneDesc.Values.Text = "Neptune";
+		labelNeptuneDesc.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelNeptuneDesc.Enter += (this.Control_Enter);
+		labelNeptuneDesc.Leave += (this.Control_Leave);
+		labelNeptuneDesc.MouseDown += (this.Control_MouseDown);
+		labelNeptuneDesc.MouseEnter += (this.Control_Enter);
+		labelNeptuneDesc.MouseLeave += (this.Control_Leave);
+		labelNeptuneDesc.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// labelNeptuneMoidData
 		// 
@@ -12419,20 +12666,48 @@ partial class PlanetoidDbForm
 		labelNeptuneMoidData.ToolTipValues.Heading = "MOID to Neptune (AU)";
 		labelNeptuneMoidData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		labelNeptuneMoidData.Values.Text = "..................";
+		labelNeptuneMoidData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelNeptuneMoidData.Enter += (this.Control_Enter);
+		labelNeptuneMoidData.Leave += (this.Control_Leave);
+		labelNeptuneMoidData.MouseDown += (this.Control_MouseDown);
+		labelNeptuneMoidData.MouseEnter += (this.Control_Enter);
+		labelNeptuneMoidData.MouseLeave += (this.Control_Leave);
+		labelNeptuneMoidData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// groupBoxTisserandParameter
 		// 
+		groupBoxTisserandParameter.AccessibleDescription = "Groups the Tisserand parameters";
+		groupBoxTisserandParameter.AccessibleName = "Tisserand parameters";
+		groupBoxTisserandParameter.AccessibleRole = AccessibleRole.Grouping;
 		groupBoxTisserandParameter.Dock = DockStyle.Fill;
 		groupBoxTisserandParameter.Location = new Point(0, 217);
 		groupBoxTisserandParameter.Margin = new Padding(0);
 		// 
 		// groupBoxTisserandParameter.Panel
 		// 
+		groupBoxTisserandParameter.Panel.AccessibleDescription = "Groups the Tisserand parameters";
+		groupBoxTisserandParameter.Panel.AccessibleName = "Tisserand parameters";
+		groupBoxTisserandParameter.Panel.AccessibleRole = AccessibleRole.Grouping;
 		groupBoxTisserandParameter.Panel.Controls.Add(tableLayoutPanelTisserandParameter);
+		groupBoxTisserandParameter.Panel.UseKryptonScrollbars = true;
+		groupBoxTisserandParameter.Panel.Enter += (this.Control_Enter);
+		groupBoxTisserandParameter.Panel.Leave += (this.Control_Leave);
+		groupBoxTisserandParameter.Panel.MouseEnter += (this.Control_Enter);
+		groupBoxTisserandParameter.Panel.MouseLeave += (this.Control_Leave);
+		groupBoxTisserandParameter.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
 		groupBoxTisserandParameter.Size = new Size(279, 188);
 		groupBoxTisserandParameter.TabIndex = 1;
+		groupBoxTisserandParameter.ToolTipValues.Description = "Groups the Tisserand parameters";
+		groupBoxTisserandParameter.ToolTipValues.EnableToolTips = true;
+		groupBoxTisserandParameter.ToolTipValues.Heading = "Tisserand parameters";
+		groupBoxTisserandParameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		groupBoxTisserandParameter.UseKryptonScrollbars = true;
-		groupBoxTisserandParameter.Values.Heading = "Tisserrand parameters";
+		groupBoxTisserandParameter.Values.Heading = "Tisserand parameters";
+		groupBoxTisserandParameter.Enter += (this.Control_Enter);
+		groupBoxTisserandParameter.Leave += (this.Control_Leave);
+		groupBoxTisserandParameter.MouseEnter += (this.Control_Enter);
+		groupBoxTisserandParameter.MouseLeave += (this.Control_Leave);
+		groupBoxTisserandParameter.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// tableLayoutPanelTisserandParameter
 		// 
@@ -12444,22 +12719,22 @@ partial class PlanetoidDbForm
 		tableLayoutPanelTisserandParameter.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanelTisserandParameter.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanelTisserandParameter.ContextMenuStrip = contextMenuSaveToFile;
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel1, 0, 0);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelMercuryData, 1, 0);
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel2, 0, 1);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelVenusData, 1, 1);
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel3, 0, 2);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelEarthData, 1, 2);
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel4, 0, 3);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelMarsData, 1, 3);
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel5, 0, 4);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelJupiterData, 1, 4);
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel6, 0, 5);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelSaturnData, 1, 5);
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel7, 0, 6);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelUranusData, 1, 6);
-		tableLayoutPanelTisserandParameter.Controls.Add(kryptonLabel8, 0, 7);
-		tableLayoutPanelTisserandParameter.Controls.Add(labelNeptuneData, 1, 7);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelMercuryTisserand, 0, 0);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelMercuryTisserandData, 1, 0);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelVenusTisserand, 0, 1);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelVenusTisserandData, 1, 1);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelEarthTisserand, 0, 2);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelEarthTisserandData, 1, 2);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelMarsTisserand, 0, 3);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelMarsTisserandData, 1, 3);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelJupiterTisserand, 0, 4);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelJupiterTisserandData, 1, 4);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelSaturnTisserand, 0, 5);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelSaturnTisserandData, 1, 5);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelUranusTisserand, 0, 6);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelUranusTisserandData, 1, 6);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelNeptuneTisserand, 0, 7);
+		tableLayoutPanelTisserandParameter.Controls.Add(labelNeptuneTisserandData, 1, 7);
 		tableLayoutPanelTisserandParameter.Dock = DockStyle.Fill;
 		tableLayoutPanelTisserandParameter.Location = new Point(0, 0);
 		tableLayoutPanelTisserandParameter.Name = "tableLayoutPanelTisserandParameter";
@@ -12477,695 +12752,974 @@ partial class PlanetoidDbForm
 		tableLayoutPanelTisserandParameter.TabIndex = 5;
 		tableLayoutPanelTisserandParameter.TabStop = true;
 		tableLayoutPanelTisserandParameter.Tag = new Point(0, 0);
+		tableLayoutPanelTisserandParameter.Enter += (this.Control_Enter);
+		tableLayoutPanelTisserandParameter.Leave += (this.Control_Leave);
+		tableLayoutPanelTisserandParameter.MouseEnter += (this.Control_Enter);
+		tableLayoutPanelTisserandParameter.MouseLeave += (this.Control_Leave);
+		tableLayoutPanelTisserandParameter.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel1
+		// labelMercuryTisserand
 		// 
-		kryptonLabel1.AccessibleDescription = "Shows the name of the planet Mercury";
-		kryptonLabel1.AccessibleName = "Mercury";
-		kryptonLabel1.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel1.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel1.Dock = DockStyle.Top;
-		kryptonLabel1.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel1.Location = new Point(0, 0);
-		kryptonLabel1.Margin = new Padding(0);
-		kryptonLabel1.Name = "kryptonLabel1";
-		kryptonLabel1.Size = new Size(61, 20);
-		kryptonLabel1.TabIndex = 0;
-		kryptonLabel1.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel1.ToolTipValues.EnableToolTips = true;
-		kryptonLabel1.ToolTipValues.Heading = "Tisserand parameter relative to Mercury";
-		kryptonLabel1.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel1.Values.Text = "Mercury";
+		labelMercuryTisserand.AccessibleDescription = "Shows the name of the planet Mercury";
+		labelMercuryTisserand.AccessibleName = "Mercury";
+		labelMercuryTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelMercuryTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMercuryTisserand.Dock = DockStyle.Top;
+		labelMercuryTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelMercuryTisserand.Location = new Point(0, 0);
+		labelMercuryTisserand.Margin = new Padding(0);
+		labelMercuryTisserand.Name = "labelMercuryTisserand";
+		labelMercuryTisserand.Size = new Size(61, 20);
+		labelMercuryTisserand.TabIndex = 0;
+		labelMercuryTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMercuryTisserand.ToolTipValues.EnableToolTips = true;
+		labelMercuryTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Mercury";
+		labelMercuryTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMercuryTisserand.Values.Text = "Mercury";
+		labelMercuryTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMercuryTisserand.Enter += (this.Control_Enter);
+		labelMercuryTisserand.Leave += (this.Control_Leave);
+		labelMercuryTisserand.MouseDown += (this.Control_MouseDown);
+		labelMercuryTisserand.MouseEnter += (this.Control_Enter);
+		labelMercuryTisserand.MouseLeave += (this.Control_Leave);
+		labelMercuryTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelMercuryData
+		// labelMercuryTisserandData
 		// 
-		labelMercuryData.AccessibleDescription = "Shows the Tisserand parameter relative to Mercury";
-		labelMercuryData.AccessibleName = "Tisserand parameter relative to Mercury";
-		labelMercuryData.AccessibleRole = AccessibleRole.StaticText;
-		labelMercuryData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelMercuryData.Dock = DockStyle.Top;
-		labelMercuryData.Location = new Point(61, 0);
-		labelMercuryData.Margin = new Padding(0);
-		labelMercuryData.Name = "labelMercuryData";
-		labelMercuryData.Size = new Size(214, 20);
-		labelMercuryData.TabIndex = 1;
-		labelMercuryData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelMercuryData.ToolTipValues.EnableToolTips = true;
-		labelMercuryData.ToolTipValues.Heading = "Tisserand parameter relative to Mercury";
-		labelMercuryData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelMercuryData.Values.Text = "..................";
+		labelMercuryTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Mercury";
+		labelMercuryTisserandData.AccessibleName = "Tisserand parameter relative to Mercury";
+		labelMercuryTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelMercuryTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMercuryTisserandData.Dock = DockStyle.Top;
+		labelMercuryTisserandData.Location = new Point(61, 0);
+		labelMercuryTisserandData.Margin = new Padding(0);
+		labelMercuryTisserandData.Name = "labelMercuryTisserandData";
+		labelMercuryTisserandData.Size = new Size(214, 20);
+		labelMercuryTisserandData.TabIndex = 1;
+		labelMercuryTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMercuryTisserandData.ToolTipValues.EnableToolTips = true;
+		labelMercuryTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Mercury";
+		labelMercuryTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMercuryTisserandData.Values.Text = "..................";
+		labelMercuryTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMercuryTisserandData.Enter += (this.Control_Enter);
+		labelMercuryTisserandData.Leave += (this.Control_Leave);
+		labelMercuryTisserandData.MouseDown += (this.Control_MouseDown);
+		labelMercuryTisserandData.MouseEnter += (this.Control_Enter);
+		labelMercuryTisserandData.MouseLeave += (this.Control_Leave);
+		labelMercuryTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel2
+		// labelVenusTisserand
 		// 
-		kryptonLabel2.AccessibleDescription = "Shows the name of the planet Venus";
-		kryptonLabel2.AccessibleName = "Venus";
-		kryptonLabel2.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel2.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel2.Dock = DockStyle.Top;
-		kryptonLabel2.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel2.Location = new Point(0, 20);
-		kryptonLabel2.Margin = new Padding(0);
-		kryptonLabel2.Name = "kryptonLabel2";
-		kryptonLabel2.Size = new Size(61, 20);
-		kryptonLabel2.TabIndex = 2;
-		kryptonLabel2.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel2.ToolTipValues.EnableToolTips = true;
-		kryptonLabel2.ToolTipValues.Heading = "Tisserand parameter relative to Venus";
-		kryptonLabel2.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel2.Values.Text = "Venus";
+		labelVenusTisserand.AccessibleDescription = "Shows the name of the planet Venus";
+		labelVenusTisserand.AccessibleName = "Venus";
+		labelVenusTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelVenusTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVenusTisserand.Dock = DockStyle.Top;
+		labelVenusTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelVenusTisserand.Location = new Point(0, 20);
+		labelVenusTisserand.Margin = new Padding(0);
+		labelVenusTisserand.Name = "labelVenusTisserand";
+		labelVenusTisserand.Size = new Size(61, 20);
+		labelVenusTisserand.TabIndex = 2;
+		labelVenusTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelVenusTisserand.ToolTipValues.EnableToolTips = true;
+		labelVenusTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Venus";
+		labelVenusTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVenusTisserand.Values.Text = "Venus";
+		labelVenusTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelVenusTisserand.Enter += (this.Control_Enter);
+		labelVenusTisserand.Leave += (this.Control_Leave);
+		labelVenusTisserand.MouseDown += (this.Control_MouseDown);
+		labelVenusTisserand.MouseEnter += (this.Control_Enter);
+		labelVenusTisserand.MouseLeave += (this.Control_Leave);
+		labelVenusTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelVenusData
+		// labelVenusTisserandData
 		// 
-		labelVenusData.AccessibleDescription = "Shows the Tisserand parameter relative to Venus";
-		labelVenusData.AccessibleName = "Tisserand parameter relative to Venus";
-		labelVenusData.AccessibleRole = AccessibleRole.StaticText;
-		labelVenusData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelVenusData.Dock = DockStyle.Top;
-		labelVenusData.Location = new Point(61, 20);
-		labelVenusData.Margin = new Padding(0);
-		labelVenusData.Name = "labelVenusData";
-		labelVenusData.Size = new Size(214, 20);
-		labelVenusData.TabIndex = 3;
-		labelVenusData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelVenusData.ToolTipValues.EnableToolTips = true;
-		labelVenusData.ToolTipValues.Heading = "Tisserand parameter relative to Venus";
-		labelVenusData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelVenusData.Values.Text = "..................";
+		labelVenusTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Venus";
+		labelVenusTisserandData.AccessibleName = "Tisserand parameter relative to Venus";
+		labelVenusTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelVenusTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVenusTisserandData.Dock = DockStyle.Top;
+		labelVenusTisserandData.Location = new Point(61, 20);
+		labelVenusTisserandData.Margin = new Padding(0);
+		labelVenusTisserandData.Name = "labelVenusTisserandData";
+		labelVenusTisserandData.Size = new Size(214, 20);
+		labelVenusTisserandData.TabIndex = 3;
+		labelVenusTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelVenusTisserandData.ToolTipValues.EnableToolTips = true;
+		labelVenusTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Venus";
+		labelVenusTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVenusTisserandData.Values.Text = "..................";
+		labelVenusTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelVenusTisserandData.Enter += (this.Control_Enter);
+		labelVenusTisserandData.Leave += (this.Control_Leave);
+		labelVenusTisserandData.MouseDown += (this.Control_MouseDown);
+		labelVenusTisserandData.MouseEnter += (this.Control_Enter);
+		labelVenusTisserandData.MouseLeave += (this.Control_Leave);
+		labelVenusTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel3
+		// labelEarthTisserand
 		// 
-		kryptonLabel3.AccessibleDescription = "Shows the name of the planet Earth";
-		kryptonLabel3.AccessibleName = "Earth";
-		kryptonLabel3.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel3.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel3.Dock = DockStyle.Top;
-		kryptonLabel3.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel3.Location = new Point(0, 40);
-		kryptonLabel3.Margin = new Padding(0);
-		kryptonLabel3.Name = "kryptonLabel3";
-		kryptonLabel3.Size = new Size(61, 20);
-		kryptonLabel3.TabIndex = 4;
-		kryptonLabel3.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel3.ToolTipValues.EnableToolTips = true;
-		kryptonLabel3.ToolTipValues.Heading = "Tisserand parameter relative to Earth";
-		kryptonLabel3.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel3.Values.Text = "Earth";
+		labelEarthTisserand.AccessibleDescription = "Shows the name of the planet Earth";
+		labelEarthTisserand.AccessibleName = "Earth";
+		labelEarthTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelEarthTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelEarthTisserand.Dock = DockStyle.Top;
+		labelEarthTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelEarthTisserand.Location = new Point(0, 40);
+		labelEarthTisserand.Margin = new Padding(0);
+		labelEarthTisserand.Name = "labelEarthTisserand";
+		labelEarthTisserand.Size = new Size(61, 20);
+		labelEarthTisserand.TabIndex = 4;
+		labelEarthTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelEarthTisserand.ToolTipValues.EnableToolTips = true;
+		labelEarthTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Earth";
+		labelEarthTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelEarthTisserand.Values.Text = "Earth";
+		labelEarthTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelEarthTisserand.Enter += (this.Control_Enter);
+		labelEarthTisserand.Leave += (this.Control_Leave);
+		labelEarthTisserand.MouseDown += (this.Control_MouseDown);
+		labelEarthTisserand.MouseEnter += (this.Control_Enter);
+		labelEarthTisserand.MouseLeave += (this.Control_Leave);
+		labelEarthTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelEarthData
+		// labelEarthTisserandData
 		// 
-		labelEarthData.AccessibleDescription = "Shows the Tisserand parameter relative to Earth";
-		labelEarthData.AccessibleName = "Tisserand parameter relative to Earth";
-		labelEarthData.AccessibleRole = AccessibleRole.StaticText;
-		labelEarthData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelEarthData.Dock = DockStyle.Top;
-		labelEarthData.Location = new Point(61, 40);
-		labelEarthData.Margin = new Padding(0);
-		labelEarthData.Name = "labelEarthData";
-		labelEarthData.Size = new Size(214, 20);
-		labelEarthData.TabIndex = 5;
-		labelEarthData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelEarthData.ToolTipValues.EnableToolTips = true;
-		labelEarthData.ToolTipValues.Heading = "Tisserand parameter relative to Earth";
-		labelEarthData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelEarthData.Values.Text = "..................";
+		labelEarthTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Earth";
+		labelEarthTisserandData.AccessibleName = "Tisserand parameter relative to Earth";
+		labelEarthTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelEarthTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelEarthTisserandData.Dock = DockStyle.Top;
+		labelEarthTisserandData.Location = new Point(61, 40);
+		labelEarthTisserandData.Margin = new Padding(0);
+		labelEarthTisserandData.Name = "labelEarthTisserandData";
+		labelEarthTisserandData.Size = new Size(214, 20);
+		labelEarthTisserandData.TabIndex = 5;
+		labelEarthTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelEarthTisserandData.ToolTipValues.EnableToolTips = true;
+		labelEarthTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Earth";
+		labelEarthTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelEarthTisserandData.Values.Text = "..................";
+		labelEarthTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelEarthTisserandData.Enter += (this.Control_Enter);
+		labelEarthTisserandData.Leave += (this.Control_Leave);
+		labelEarthTisserandData.MouseDown += (this.Control_MouseDown);
+		labelEarthTisserandData.MouseEnter += (this.Control_Enter);
+		labelEarthTisserandData.MouseLeave += (this.Control_Leave);
+		labelEarthTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel4
+		// labelMarsTisserand
 		// 
-		kryptonLabel4.AccessibleDescription = "Shows the name of the planet Mars";
-		kryptonLabel4.AccessibleName = "Mars";
-		kryptonLabel4.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel4.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel4.Dock = DockStyle.Top;
-		kryptonLabel4.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel4.Location = new Point(0, 60);
-		kryptonLabel4.Margin = new Padding(0);
-		kryptonLabel4.Name = "kryptonLabel4";
-		kryptonLabel4.Size = new Size(61, 20);
-		kryptonLabel4.TabIndex = 6;
-		kryptonLabel4.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel4.ToolTipValues.EnableToolTips = true;
-		kryptonLabel4.ToolTipValues.Heading = "Tisserand parameter relative to Mars";
-		kryptonLabel4.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel4.Values.Text = "Mars";
+		labelMarsTisserand.AccessibleDescription = "Shows the name of the planet Mars";
+		labelMarsTisserand.AccessibleName = "Mars";
+		labelMarsTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelMarsTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMarsTisserand.Dock = DockStyle.Top;
+		labelMarsTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelMarsTisserand.Location = new Point(0, 60);
+		labelMarsTisserand.Margin = new Padding(0);
+		labelMarsTisserand.Name = "labelMarsTisserand";
+		labelMarsTisserand.Size = new Size(61, 20);
+		labelMarsTisserand.TabIndex = 6;
+		labelMarsTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMarsTisserand.ToolTipValues.EnableToolTips = true;
+		labelMarsTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Mars";
+		labelMarsTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMarsTisserand.Values.Text = "Mars";
+		labelMarsTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMarsTisserand.Enter += (this.Control_Enter);
+		labelMarsTisserand.Leave += (this.Control_Leave);
+		labelMarsTisserand.MouseDown += (this.Control_MouseDown);
+		labelMarsTisserand.MouseEnter += (this.Control_Enter);
+		labelMarsTisserand.MouseLeave += (this.Control_Leave);
+		labelMarsTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelMarsData
+		// labelMarsTisserandData
 		// 
-		labelMarsData.AccessibleDescription = "Shows the Tisserand parameter relative to Mars";
-		labelMarsData.AccessibleName = "Tisserand parameter relative to Mars";
-		labelMarsData.AccessibleRole = AccessibleRole.StaticText;
-		labelMarsData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelMarsData.Dock = DockStyle.Top;
-		labelMarsData.Location = new Point(61, 60);
-		labelMarsData.Margin = new Padding(0);
-		labelMarsData.Name = "labelMarsData";
-		labelMarsData.Size = new Size(214, 20);
-		labelMarsData.TabIndex = 7;
-		labelMarsData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelMarsData.ToolTipValues.EnableToolTips = true;
-		labelMarsData.ToolTipValues.Heading = "Tisserand parameter relative to Mars";
-		labelMarsData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelMarsData.Values.Text = "..................";
+		labelMarsTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Mars";
+		labelMarsTisserandData.AccessibleName = "Tisserand parameter relative to Mars";
+		labelMarsTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelMarsTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMarsTisserandData.Dock = DockStyle.Top;
+		labelMarsTisserandData.Location = new Point(61, 60);
+		labelMarsTisserandData.Margin = new Padding(0);
+		labelMarsTisserandData.Name = "labelMarsTisserandData";
+		labelMarsTisserandData.Size = new Size(214, 20);
+		labelMarsTisserandData.TabIndex = 7;
+		labelMarsTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMarsTisserandData.ToolTipValues.EnableToolTips = true;
+		labelMarsTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Mars";
+		labelMarsTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMarsTisserandData.Values.Text = "..................";
+		labelMarsTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMarsTisserandData.Enter += (this.Control_Enter);
+		labelMarsTisserandData.Leave += (this.Control_Leave);
+		labelMarsTisserandData.MouseDown += (this.Control_MouseDown);
+		labelMarsTisserandData.MouseEnter += (this.Control_Enter);
+		labelMarsTisserandData.MouseLeave += (this.Control_Leave);
+		labelMarsTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel5
+		// labelJupiterTisserand
 		// 
-		kryptonLabel5.AccessibleDescription = "Shows the name of the planet Jupiter";
-		kryptonLabel5.AccessibleName = "Jupiter";
-		kryptonLabel5.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel5.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel5.Dock = DockStyle.Top;
-		kryptonLabel5.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel5.Location = new Point(0, 80);
-		kryptonLabel5.Margin = new Padding(0);
-		kryptonLabel5.Name = "kryptonLabel5";
-		kryptonLabel5.Size = new Size(61, 20);
-		kryptonLabel5.TabIndex = 8;
-		kryptonLabel5.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel5.ToolTipValues.EnableToolTips = true;
-		kryptonLabel5.ToolTipValues.Heading = "Tisserand parameter relative to Jupiter";
-		kryptonLabel5.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel5.Values.Text = "Jupiter";
+		labelJupiterTisserand.AccessibleDescription = "Shows the name of the planet Jupiter";
+		labelJupiterTisserand.AccessibleName = "Jupiter";
+		labelJupiterTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelJupiterTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelJupiterTisserand.Dock = DockStyle.Top;
+		labelJupiterTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelJupiterTisserand.Location = new Point(0, 80);
+		labelJupiterTisserand.Margin = new Padding(0);
+		labelJupiterTisserand.Name = "labelJupiterTisserand";
+		labelJupiterTisserand.Size = new Size(61, 20);
+		labelJupiterTisserand.TabIndex = 8;
+		labelJupiterTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelJupiterTisserand.ToolTipValues.EnableToolTips = true;
+		labelJupiterTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Jupiter";
+		labelJupiterTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelJupiterTisserand.Values.Text = "Jupiter";
+		labelJupiterTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelJupiterTisserand.Enter += (this.Control_Enter);
+		labelJupiterTisserand.Leave += (this.Control_Leave);
+		labelJupiterTisserand.MouseDown += (this.Control_MouseDown);
+		labelJupiterTisserand.MouseEnter += (this.Control_Enter);
+		labelJupiterTisserand.MouseLeave += (this.Control_Leave);
+		labelJupiterTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelJupiterData
+		// labelJupiterTisserandData
 		// 
-		labelJupiterData.AccessibleDescription = "Shows the Tisserand parameter relative to Jupiter";
-		labelJupiterData.AccessibleName = "Tisserand parameter relative to Jupiter";
-		labelJupiterData.AccessibleRole = AccessibleRole.StaticText;
-		labelJupiterData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelJupiterData.Dock = DockStyle.Top;
-		labelJupiterData.Location = new Point(61, 80);
-		labelJupiterData.Margin = new Padding(0);
-		labelJupiterData.Name = "labelJupiterData";
-		labelJupiterData.Size = new Size(214, 20);
-		labelJupiterData.TabIndex = 9;
-		labelJupiterData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelJupiterData.ToolTipValues.EnableToolTips = true;
-		labelJupiterData.ToolTipValues.Heading = "Tisserand parameter relative to Jupiter";
-		labelJupiterData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelJupiterData.Values.Text = "..................";
+		labelJupiterTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Jupiter";
+		labelJupiterTisserandData.AccessibleName = "Tisserand parameter relative to Jupiter";
+		labelJupiterTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelJupiterTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelJupiterTisserandData.Dock = DockStyle.Top;
+		labelJupiterTisserandData.Location = new Point(61, 80);
+		labelJupiterTisserandData.Margin = new Padding(0);
+		labelJupiterTisserandData.Name = "labelJupiterTisserandData";
+		labelJupiterTisserandData.Size = new Size(214, 20);
+		labelJupiterTisserandData.TabIndex = 9;
+		labelJupiterTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelJupiterTisserandData.ToolTipValues.EnableToolTips = true;
+		labelJupiterTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Jupiter";
+		labelJupiterTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelJupiterTisserandData.Values.Text = "..................";
+		labelJupiterTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelJupiterTisserandData.Enter += (this.Control_Enter);
+		labelJupiterTisserandData.Leave += (this.Control_Leave);
+		labelJupiterTisserandData.MouseDown += (this.Control_MouseDown);
+		labelJupiterTisserandData.MouseEnter += (this.Control_Enter);
+		labelJupiterTisserandData.MouseLeave += (this.Control_Leave);
+		labelJupiterTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel6
+		// labelSaturnTisserand
 		// 
-		kryptonLabel6.AccessibleDescription = "Shows the name of the planet Saturn";
-		kryptonLabel6.AccessibleName = "Saturn";
-		kryptonLabel6.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel6.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel6.Dock = DockStyle.Top;
-		kryptonLabel6.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel6.Location = new Point(0, 100);
-		kryptonLabel6.Margin = new Padding(0);
-		kryptonLabel6.Name = "kryptonLabel6";
-		kryptonLabel6.Size = new Size(61, 20);
-		kryptonLabel6.TabIndex = 10;
-		kryptonLabel6.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel6.ToolTipValues.EnableToolTips = true;
-		kryptonLabel6.ToolTipValues.Heading = "Tisserand parameter relative to Saturn";
-		kryptonLabel6.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel6.Values.Text = "Saturn";
+		labelSaturnTisserand.AccessibleDescription = "Shows the name of the planet Saturn";
+		labelSaturnTisserand.AccessibleName = "Saturn";
+		labelSaturnTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelSaturnTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelSaturnTisserand.Dock = DockStyle.Top;
+		labelSaturnTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelSaturnTisserand.Location = new Point(0, 100);
+		labelSaturnTisserand.Margin = new Padding(0);
+		labelSaturnTisserand.Name = "labelSaturnTisserand";
+		labelSaturnTisserand.Size = new Size(61, 20);
+		labelSaturnTisserand.TabIndex = 10;
+		labelSaturnTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelSaturnTisserand.ToolTipValues.EnableToolTips = true;
+		labelSaturnTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Saturn";
+		labelSaturnTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelSaturnTisserand.Values.Text = "Saturn";
+		labelSaturnTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelSaturnTisserand.Enter += (this.Control_Enter);
+		labelSaturnTisserand.Leave += (this.Control_Leave);
+		labelSaturnTisserand.MouseDown += (this.Control_MouseDown);
+		labelSaturnTisserand.MouseEnter += (this.Control_Enter);
+		labelSaturnTisserand.MouseLeave += (this.Control_Leave);
+		labelSaturnTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelSaturnData
+		// labelSaturnTisserandData
 		// 
-		labelSaturnData.AccessibleDescription = "Shows the Tisserand parameter relative to Saturn";
-		labelSaturnData.AccessibleName = "Tisserand parameter relative to Saturn";
-		labelSaturnData.AccessibleRole = AccessibleRole.StaticText;
-		labelSaturnData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelSaturnData.Dock = DockStyle.Top;
-		labelSaturnData.Location = new Point(61, 100);
-		labelSaturnData.Margin = new Padding(0);
-		labelSaturnData.Name = "labelSaturnData";
-		labelSaturnData.Size = new Size(214, 20);
-		labelSaturnData.TabIndex = 11;
-		labelSaturnData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelSaturnData.ToolTipValues.EnableToolTips = true;
-		labelSaturnData.ToolTipValues.Heading = "Tisserand parameter relative to Saturn";
-		labelSaturnData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelSaturnData.Values.Text = "..................";
+		labelSaturnTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Saturn";
+		labelSaturnTisserandData.AccessibleName = "Tisserand parameter relative to Saturn";
+		labelSaturnTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelSaturnTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelSaturnTisserandData.Dock = DockStyle.Top;
+		labelSaturnTisserandData.Location = new Point(61, 100);
+		labelSaturnTisserandData.Margin = new Padding(0);
+		labelSaturnTisserandData.Name = "labelSaturnTisserandData";
+		labelSaturnTisserandData.Size = new Size(214, 20);
+		labelSaturnTisserandData.TabIndex = 11;
+		labelSaturnTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelSaturnTisserandData.ToolTipValues.EnableToolTips = true;
+		labelSaturnTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Saturn";
+		labelSaturnTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelSaturnTisserandData.Values.Text = "..................";
+		labelSaturnTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelSaturnTisserandData.Enter += (this.Control_Enter);
+		labelSaturnTisserandData.Leave += (this.Control_Leave);
+		labelSaturnTisserandData.MouseDown += (this.Control_MouseDown);
+		labelSaturnTisserandData.MouseEnter += (this.Control_Enter);
+		labelSaturnTisserandData.MouseLeave += (this.Control_Leave);
+		labelSaturnTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel7
+		// labelUranusTisserand
 		// 
-		kryptonLabel7.AccessibleDescription = "Shows the name of the planet Uranus";
-		kryptonLabel7.AccessibleName = "Uranus";
-		kryptonLabel7.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel7.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel7.Dock = DockStyle.Top;
-		kryptonLabel7.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel7.Location = new Point(0, 120);
-		kryptonLabel7.Margin = new Padding(0);
-		kryptonLabel7.Name = "kryptonLabel7";
-		kryptonLabel7.Size = new Size(61, 20);
-		kryptonLabel7.TabIndex = 12;
-		kryptonLabel7.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel7.ToolTipValues.EnableToolTips = true;
-		kryptonLabel7.ToolTipValues.Heading = "Tisserand parameter relative to Uranus";
-		kryptonLabel7.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel7.Values.Text = "Uranus";
+		labelUranusTisserand.AccessibleDescription = "Shows the name of the planet Uranus";
+		labelUranusTisserand.AccessibleName = "Uranus";
+		labelUranusTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelUranusTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelUranusTisserand.Dock = DockStyle.Top;
+		labelUranusTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelUranusTisserand.Location = new Point(0, 120);
+		labelUranusTisserand.Margin = new Padding(0);
+		labelUranusTisserand.Name = "labelUranusTisserand";
+		labelUranusTisserand.Size = new Size(61, 20);
+		labelUranusTisserand.TabIndex = 12;
+		labelUranusTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelUranusTisserand.ToolTipValues.EnableToolTips = true;
+		labelUranusTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Uranus";
+		labelUranusTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelUranusTisserand.Values.Text = "Uranus";
+		labelUranusTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelUranusTisserand.Enter += (this.Control_Enter);
+		labelUranusTisserand.Leave += (this.Control_Leave);
+		labelUranusTisserand.MouseDown += (this.Control_MouseDown);
+		labelUranusTisserand.MouseEnter += (this.Control_Enter);
+		labelUranusTisserand.MouseLeave += (this.Control_Leave);
+		labelUranusTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelUranusData
+		// labelUranusTisserandData
 		// 
-		labelUranusData.AccessibleDescription = "Shows the Tisserand parameter relative to Uranus";
-		labelUranusData.AccessibleName = "Tisserand parameter relative to Uranus";
-		labelUranusData.AccessibleRole = AccessibleRole.StaticText;
-		labelUranusData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelUranusData.Dock = DockStyle.Top;
-		labelUranusData.Location = new Point(61, 120);
-		labelUranusData.Margin = new Padding(0);
-		labelUranusData.Name = "labelUranusData";
-		labelUranusData.Size = new Size(214, 20);
-		labelUranusData.TabIndex = 13;
-		labelUranusData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelUranusData.ToolTipValues.EnableToolTips = true;
-		labelUranusData.ToolTipValues.Heading = "Tisserand parameter relative to Uranus";
-		labelUranusData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelUranusData.Values.Text = "..................";
+		labelUranusTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Uranus";
+		labelUranusTisserandData.AccessibleName = "Tisserand parameter relative to Uranus";
+		labelUranusTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelUranusTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelUranusTisserandData.Dock = DockStyle.Top;
+		labelUranusTisserandData.Location = new Point(61, 120);
+		labelUranusTisserandData.Margin = new Padding(0);
+		labelUranusTisserandData.Name = "labelUranusTisserandData";
+		labelUranusTisserandData.Size = new Size(214, 20);
+		labelUranusTisserandData.TabIndex = 13;
+		labelUranusTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelUranusTisserandData.ToolTipValues.EnableToolTips = true;
+		labelUranusTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Uranus";
+		labelUranusTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelUranusTisserandData.Values.Text = "..................";
+		labelUranusTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelUranusTisserandData.Enter += (this.Control_Enter);
+		labelUranusTisserandData.Leave += (this.Control_Leave);
+		labelUranusTisserandData.MouseDown += (this.Control_MouseDown);
+		labelUranusTisserandData.MouseEnter += (this.Control_Enter);
+		labelUranusTisserandData.MouseLeave += (this.Control_Leave);
+		labelUranusTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel8
+		// labelNeptuneTisserand
 		// 
-		kryptonLabel8.AccessibleDescription = "Shows the name of the planet Neptune";
-		kryptonLabel8.AccessibleName = "Neptune";
-		kryptonLabel8.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel8.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel8.Dock = DockStyle.Top;
-		kryptonLabel8.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel8.Location = new Point(0, 140);
-		kryptonLabel8.Margin = new Padding(0);
-		kryptonLabel8.Name = "kryptonLabel8";
-		kryptonLabel8.Size = new Size(61, 20);
-		kryptonLabel8.TabIndex = 14;
-		kryptonLabel8.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel8.ToolTipValues.EnableToolTips = true;
-		kryptonLabel8.ToolTipValues.Heading = "Tisserand parameter relative to Neptune";
-		kryptonLabel8.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel8.Values.Text = "Neptune";
+		labelNeptuneTisserand.AccessibleDescription = "Shows the name of the planet Neptune";
+		labelNeptuneTisserand.AccessibleName = "Neptune";
+		labelNeptuneTisserand.AccessibleRole = AccessibleRole.StaticText;
+		labelNeptuneTisserand.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelNeptuneTisserand.Dock = DockStyle.Top;
+		labelNeptuneTisserand.LabelStyle = LabelStyle.BoldPanel;
+		labelNeptuneTisserand.Location = new Point(0, 140);
+		labelNeptuneTisserand.Margin = new Padding(0);
+		labelNeptuneTisserand.Name = "labelNeptuneTisserand";
+		labelNeptuneTisserand.Size = new Size(61, 20);
+		labelNeptuneTisserand.TabIndex = 14;
+		labelNeptuneTisserand.ToolTipValues.Description = "Tisserand parameter of the minor planet relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelNeptuneTisserand.ToolTipValues.EnableToolTips = true;
+		labelNeptuneTisserand.ToolTipValues.Heading = "Tisserand parameter relative to Neptune";
+		labelNeptuneTisserand.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelNeptuneTisserand.Values.Text = "Neptune";
+		labelNeptuneTisserand.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelNeptuneTisserand.Enter += (this.Control_Enter);
+		labelNeptuneTisserand.Leave += (this.Control_Leave);
+		labelNeptuneTisserand.MouseDown += (this.Control_MouseDown);
+		labelNeptuneTisserand.MouseEnter += (this.Control_Enter);
+		labelNeptuneTisserand.MouseLeave += (this.Control_Leave);
+		labelNeptuneTisserand.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// labelNeptuneData
+		// labelNeptuneTisserandData
 		// 
-		labelNeptuneData.AccessibleDescription = "Shows the Tisserand parameter relative to Neptune";
-		labelNeptuneData.AccessibleName = "Tisserand parameter relative to Neptune";
-		labelNeptuneData.AccessibleRole = AccessibleRole.StaticText;
-		labelNeptuneData.ContextMenuStrip = contextMenuCopyToClipboard;
-		labelNeptuneData.Dock = DockStyle.Top;
-		labelNeptuneData.Location = new Point(61, 140);
-		labelNeptuneData.Margin = new Padding(0);
-		labelNeptuneData.Name = "labelNeptuneData";
-		labelNeptuneData.Size = new Size(214, 20);
-		labelNeptuneData.TabIndex = 15;
-		labelNeptuneData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		labelNeptuneData.ToolTipValues.EnableToolTips = true;
-		labelNeptuneData.ToolTipValues.Heading = "Tisserand parameter relative to Neptune";
-		labelNeptuneData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		labelNeptuneData.Values.Text = "..................";
+		labelNeptuneTisserandData.AccessibleDescription = "Shows the Tisserand parameter relative to Neptune";
+		labelNeptuneTisserandData.AccessibleName = "Tisserand parameter relative to Neptune";
+		labelNeptuneTisserandData.AccessibleRole = AccessibleRole.StaticText;
+		labelNeptuneTisserandData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelNeptuneTisserandData.Dock = DockStyle.Top;
+		labelNeptuneTisserandData.Location = new Point(61, 140);
+		labelNeptuneTisserandData.Margin = new Padding(0);
+		labelNeptuneTisserandData.Name = "labelNeptuneTisserandData";
+		labelNeptuneTisserandData.Size = new Size(214, 20);
+		labelNeptuneTisserandData.TabIndex = 15;
+		labelNeptuneTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelNeptuneTisserandData.ToolTipValues.EnableToolTips = true;
+		labelNeptuneTisserandData.ToolTipValues.Heading = "Tisserand parameter relative to Neptune";
+		labelNeptuneTisserandData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelNeptuneTisserandData.Values.Text = "..................";
+		labelNeptuneTisserandData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelNeptuneTisserandData.Enter += (this.Control_Enter);
+		labelNeptuneTisserandData.Leave += (this.Control_Leave);
+		labelNeptuneTisserandData.MouseDown += (this.Control_MouseDown);
+		labelNeptuneTisserandData.MouseEnter += (this.Control_Enter);
+		labelNeptuneTisserandData.MouseLeave += (this.Control_Leave);
+		labelNeptuneTisserandData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// groupBoxEncounterVelocity
 		// 
+		groupBoxEncounterVelocity.AccessibleDescription = "Groups the encounter velocities";
+		groupBoxEncounterVelocity.AccessibleName = "Encounter velocities";
+		groupBoxEncounterVelocity.AccessibleRole = AccessibleRole.Grouping;
 		groupBoxEncounterVelocity.Dock = DockStyle.Fill;
 		groupBoxEncounterVelocity.Location = new Point(3, 408);
 		// 
 		// groupBoxEncounterVelocity.Panel
 		// 
-		groupBoxEncounterVelocity.Panel.Controls.Add(tableLayoutPanel);
+		groupBoxEncounterVelocity.Panel.AccessibleDescription = "Groups the encounter velocities";
+		groupBoxEncounterVelocity.Panel.AccessibleName = "Encounter velocities";
+		groupBoxEncounterVelocity.Panel.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxEncounterVelocity.Panel.Controls.Add(tableLayoutPanelEncounterVelocity);
+		groupBoxEncounterVelocity.Panel.UseKryptonScrollbars = true;
+		groupBoxEncounterVelocity.Panel.Enter += (this.Control_Enter);
+		groupBoxEncounterVelocity.Panel.Leave += (this.Control_Leave);
+		groupBoxEncounterVelocity.Panel.MouseEnter += (this.Control_Enter);
+		groupBoxEncounterVelocity.Panel.MouseLeave += (this.Control_Leave);
+		groupBoxEncounterVelocity.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
 		groupBoxEncounterVelocity.Size = new Size(273, 184);
 		groupBoxEncounterVelocity.TabIndex = 3;
+		groupBoxEncounterVelocity.ToolTipValues.Description = "Groups the encounter velocities";
+		groupBoxEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		groupBoxEncounterVelocity.ToolTipValues.Heading = "Encounter velocities";
+		groupBoxEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		groupBoxEncounterVelocity.UseKryptonScrollbars = true;
 		groupBoxEncounterVelocity.Values.Heading = "Encounter velocities";
+		groupBoxEncounterVelocity.Enter += (this.Control_Enter);
+		groupBoxEncounterVelocity.Leave += (this.Control_Leave);
+		groupBoxEncounterVelocity.MouseEnter += (this.Control_Enter);
+		groupBoxEncounterVelocity.MouseLeave += (this.Control_Leave);
+		groupBoxEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// tableLayoutPanel
+		// tableLayoutPanelEncounterVelocity
 		// 
-		tableLayoutPanel.AccessibleDescription = "Table showing encounter velocity values per planet";
-		tableLayoutPanel.AccessibleName = "Encounter velocity table";
-		tableLayoutPanel.AccessibleRole = AccessibleRole.Grouping;
-		tableLayoutPanel.AutoScroll = true;
-		tableLayoutPanel.ColumnCount = 2;
-		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
-		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
-		tableLayoutPanel.ContextMenuStrip = contextMenuSaveToFile;
-		tableLayoutPanel.Controls.Add(kryptonLabel9, 0, 0);
-		tableLayoutPanel.Controls.Add(kryptonLabel10, 1, 0);
-		tableLayoutPanel.Controls.Add(kryptonLabel11, 0, 1);
-		tableLayoutPanel.Controls.Add(kryptonLabel12, 1, 1);
-		tableLayoutPanel.Controls.Add(kryptonLabel13, 0, 2);
-		tableLayoutPanel.Controls.Add(kryptonLabel14, 1, 2);
-		tableLayoutPanel.Controls.Add(kryptonLabel15, 0, 3);
-		tableLayoutPanel.Controls.Add(kryptonLabel16, 1, 3);
-		tableLayoutPanel.Controls.Add(kryptonLabel17, 0, 4);
-		tableLayoutPanel.Controls.Add(kryptonLabel18, 1, 4);
-		tableLayoutPanel.Controls.Add(kryptonLabel19, 0, 5);
-		tableLayoutPanel.Controls.Add(kryptonLabel20, 1, 5);
-		tableLayoutPanel.Controls.Add(kryptonLabel21, 0, 6);
-		tableLayoutPanel.Controls.Add(kryptonLabel22, 1, 6);
-		tableLayoutPanel.Controls.Add(kryptonLabel23, 0, 7);
-		tableLayoutPanel.Controls.Add(kryptonLabel24, 1, 7);
-		tableLayoutPanel.Dock = DockStyle.Fill;
-		tableLayoutPanel.Location = new Point(0, 0);
-		tableLayoutPanel.Name = "tableLayoutPanel";
-		tableLayoutPanel.PanelBackStyle = PaletteBackStyle.FormMain;
-		tableLayoutPanel.RowCount = 8;
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.Size = new Size(269, 160);
-		tableLayoutPanel.TabIndex = 5;
-		tableLayoutPanel.TabStop = true;
-		tableLayoutPanel.Tag = new Point(0, 0);
+		tableLayoutPanelEncounterVelocity.AccessibleDescription = "Table showing encounter velocity values per planet";
+		tableLayoutPanelEncounterVelocity.AccessibleName = "Encounter velocity table";
+		tableLayoutPanelEncounterVelocity.AccessibleRole = AccessibleRole.Grouping;
+		tableLayoutPanelEncounterVelocity.AutoScroll = true;
+		tableLayoutPanelEncounterVelocity.ColumnCount = 2;
+		tableLayoutPanelEncounterVelocity.ColumnStyles.Add(new ColumnStyle());
+		tableLayoutPanelEncounterVelocity.ColumnStyles.Add(new ColumnStyle());
+		tableLayoutPanelEncounterVelocity.ContextMenuStrip = contextMenuSaveToFile;
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelMercuryEncounterVelocity, 0, 0);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelMercuryEncounterVelocityData, 1, 0);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelVenusEncounterVelocity, 0, 1);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelVenusEncounterVelocityData, 1, 1);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelEarthEncounterVelocity, 0, 2);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelEarthEncounterVelocityData, 1, 2);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelMarsEncounterVelocity, 0, 3);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelMarsEncounterVelocityData, 1, 3);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelJupiterEncounterVelocity, 0, 4);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelJupiterEncounterVelocityData, 1, 4);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelSaturnEncounterVelocity, 0, 5);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelSaturnEncounterVelocityData, 1, 5);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelUranusEncounterVelocity, 0, 6);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelUranusEncounterVelocityData, 1, 6);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelNeptuneEncounterVelocity, 0, 7);
+		tableLayoutPanelEncounterVelocity.Controls.Add(labelNeptuneEncounterVelocityData, 1, 7);
+		tableLayoutPanelEncounterVelocity.Dock = DockStyle.Fill;
+		tableLayoutPanelEncounterVelocity.Location = new Point(0, 0);
+		tableLayoutPanelEncounterVelocity.Name = "tableLayoutPanelEncounterVelocity";
+		tableLayoutPanelEncounterVelocity.PanelBackStyle = PaletteBackStyle.FormMain;
+		tableLayoutPanelEncounterVelocity.RowCount = 8;
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
+		tableLayoutPanelEncounterVelocity.Size = new Size(269, 160);
+		tableLayoutPanelEncounterVelocity.TabIndex = 5;
+		tableLayoutPanelEncounterVelocity.TabStop = true;
+		tableLayoutPanelEncounterVelocity.Tag = new Point(0, 0);
+		tableLayoutPanelEncounterVelocity.Enter += (this.Control_Enter);
+		tableLayoutPanelEncounterVelocity.Leave += (this.Control_Leave);
+		tableLayoutPanelEncounterVelocity.MouseEnter += (this.Control_Enter);
+		tableLayoutPanelEncounterVelocity.MouseLeave += (this.Control_Leave);
+		tableLayoutPanelEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel9
+		// labelMercuryEncounterVelocity
 		// 
-		kryptonLabel9.AccessibleDescription = "Shows the name of the planet Mercury";
-		kryptonLabel9.AccessibleName = "Mercury";
-		kryptonLabel9.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel9.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel9.Dock = DockStyle.Top;
-		kryptonLabel9.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel9.Location = new Point(0, 0);
-		kryptonLabel9.Margin = new Padding(0);
-		kryptonLabel9.Name = "kryptonLabel9";
-		kryptonLabel9.Size = new Size(93, 20);
-		kryptonLabel9.TabIndex = 0;
-		kryptonLabel9.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel9.ToolTipValues.EnableToolTips = true;
-		kryptonLabel9.ToolTipValues.Heading = "Encounter velocity relative to Mercury";
-		kryptonLabel9.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel9.Values.ExtraText = "km/s";
-		kryptonLabel9.Values.Text = "Mercury";
+		labelMercuryEncounterVelocity.AccessibleDescription = "Shows the name of the planet Mercury";
+		labelMercuryEncounterVelocity.AccessibleName = "Mercury";
+		labelMercuryEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelMercuryEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMercuryEncounterVelocity.Dock = DockStyle.Top;
+		labelMercuryEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelMercuryEncounterVelocity.Location = new Point(0, 0);
+		labelMercuryEncounterVelocity.Margin = new Padding(0);
+		labelMercuryEncounterVelocity.Name = "labelMercuryEncounterVelocity";
+		labelMercuryEncounterVelocity.Size = new Size(93, 20);
+		labelMercuryEncounterVelocity.TabIndex = 0;
+		labelMercuryEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMercuryEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelMercuryEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Mercury";
+		labelMercuryEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMercuryEncounterVelocity.Values.ExtraText = "km/s";
+		labelMercuryEncounterVelocity.Values.Text = "Mercury";
+		labelMercuryEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMercuryEncounterVelocity.Enter += (this.Control_Enter);
+		labelMercuryEncounterVelocity.Leave += (this.Control_Leave);
+		labelMercuryEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelMercuryEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelMercuryEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelMercuryEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel10
+		// labelMercuryEncounterVelocityData
 		// 
-		kryptonLabel10.AccessibleDescription = "Shows the encounter velocity relative to Mercury";
-		kryptonLabel10.AccessibleName = "Encounter velocity relative to Mercury";
-		kryptonLabel10.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel10.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel10.Dock = DockStyle.Top;
-		kryptonLabel10.Location = new Point(93, 0);
-		kryptonLabel10.Margin = new Padding(0);
-		kryptonLabel10.Name = "kryptonLabel10";
-		kryptonLabel10.Size = new Size(176, 20);
-		kryptonLabel10.TabIndex = 1;
-		kryptonLabel10.ToolTipValues.Description = "Shows the encounter velocity relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel10.ToolTipValues.EnableToolTips = true;
-		kryptonLabel10.ToolTipValues.Heading = "Encounter velocity relative to Mercury";
-		kryptonLabel10.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel10.Values.Text = "..................";
+		labelMercuryEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Mercury";
+		labelMercuryEncounterVelocityData.AccessibleName = "Encounter velocity relative to Mercury";
+		labelMercuryEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelMercuryEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMercuryEncounterVelocityData.Dock = DockStyle.Top;
+		labelMercuryEncounterVelocityData.Location = new Point(93, 0);
+		labelMercuryEncounterVelocityData.Margin = new Padding(0);
+		labelMercuryEncounterVelocityData.Name = "labelMercuryEncounterVelocityData";
+		labelMercuryEncounterVelocityData.Size = new Size(176, 20);
+		labelMercuryEncounterVelocityData.TabIndex = 1;
+		labelMercuryEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMercuryEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelMercuryEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Mercury";
+		labelMercuryEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMercuryEncounterVelocityData.Values.Text = "..................";
+		labelMercuryEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMercuryEncounterVelocityData.Enter += (this.Control_Enter);
+		labelMercuryEncounterVelocityData.Leave += (this.Control_Leave);
+		labelMercuryEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelMercuryEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelMercuryEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelMercuryEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel11
+		// labelVenusEncounterVelocity
 		// 
-		kryptonLabel11.AccessibleDescription = "Shows the name of the planet Venus";
-		kryptonLabel11.AccessibleName = "Venus";
-		kryptonLabel11.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel11.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel11.Dock = DockStyle.Top;
-		kryptonLabel11.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel11.Location = new Point(0, 20);
-		kryptonLabel11.Margin = new Padding(0);
-		kryptonLabel11.Name = "kryptonLabel11";
-		kryptonLabel11.Size = new Size(93, 20);
-		kryptonLabel11.TabIndex = 2;
-		kryptonLabel11.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel11.ToolTipValues.EnableToolTips = true;
-		kryptonLabel11.ToolTipValues.Heading = "Encounter velocity relative to Venus";
-		kryptonLabel11.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel11.Values.ExtraText = "km/s";
-		kryptonLabel11.Values.Text = "Venus";
+		labelVenusEncounterVelocity.AccessibleDescription = "Shows the name of the planet Venus";
+		labelVenusEncounterVelocity.AccessibleName = "Venus";
+		labelVenusEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelVenusEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVenusEncounterVelocity.Dock = DockStyle.Top;
+		labelVenusEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelVenusEncounterVelocity.Location = new Point(0, 20);
+		labelVenusEncounterVelocity.Margin = new Padding(0);
+		labelVenusEncounterVelocity.Name = "labelVenusEncounterVelocity";
+		labelVenusEncounterVelocity.Size = new Size(93, 20);
+		labelVenusEncounterVelocity.TabIndex = 2;
+		labelVenusEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelVenusEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelVenusEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Venus";
+		labelVenusEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVenusEncounterVelocity.Values.ExtraText = "km/s";
+		labelVenusEncounterVelocity.Values.Text = "Venus";
+		labelVenusEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelVenusEncounterVelocity.Enter += (this.Control_Enter);
+		labelVenusEncounterVelocity.Leave += (this.Control_Leave);
+		labelVenusEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelVenusEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelVenusEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelVenusEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel12
+		// labelVenusEncounterVelocityData
 		// 
-		kryptonLabel12.AccessibleDescription = "Shows the encounter velocity relative to Venus";
-		kryptonLabel12.AccessibleName = "Encounter velocity relative to Venus";
-		kryptonLabel12.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel12.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel12.Dock = DockStyle.Top;
-		kryptonLabel12.Location = new Point(93, 20);
-		kryptonLabel12.Margin = new Padding(0);
-		kryptonLabel12.Name = "kryptonLabel12";
-		kryptonLabel12.Size = new Size(176, 20);
-		kryptonLabel12.TabIndex = 3;
-		kryptonLabel12.ToolTipValues.Description = "Shows the encounter velocity relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel12.ToolTipValues.EnableToolTips = true;
-		kryptonLabel12.ToolTipValues.Heading = "Encounter velocity relative to Venus";
-		kryptonLabel12.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel12.Values.Text = "..................";
+		labelVenusEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Venus";
+		labelVenusEncounterVelocityData.AccessibleName = "Encounter velocity relative to Venus";
+		labelVenusEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelVenusEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelVenusEncounterVelocityData.Dock = DockStyle.Top;
+		labelVenusEncounterVelocityData.Location = new Point(93, 20);
+		labelVenusEncounterVelocityData.Margin = new Padding(0);
+		labelVenusEncounterVelocityData.Name = "labelVenusEncounterVelocityData";
+		labelVenusEncounterVelocityData.Size = new Size(176, 20);
+		labelVenusEncounterVelocityData.TabIndex = 3;
+		labelVenusEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelVenusEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelVenusEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Venus";
+		labelVenusEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelVenusEncounterVelocityData.Values.Text = "..................";
+		labelVenusEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelVenusEncounterVelocityData.Enter += (this.Control_Enter);
+		labelVenusEncounterVelocityData.Leave += (this.Control_Leave);
+		labelVenusEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelVenusEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelVenusEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelVenusEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel13
+		// labelEarthEncounterVelocity
 		// 
-		kryptonLabel13.AccessibleDescription = "Shows the name of the planet Earth";
-		kryptonLabel13.AccessibleName = "Earth";
-		kryptonLabel13.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel13.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel13.Dock = DockStyle.Top;
-		kryptonLabel13.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel13.Location = new Point(0, 40);
-		kryptonLabel13.Margin = new Padding(0);
-		kryptonLabel13.Name = "kryptonLabel13";
-		kryptonLabel13.Size = new Size(93, 20);
-		kryptonLabel13.TabIndex = 4;
-		kryptonLabel13.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel13.ToolTipValues.EnableToolTips = true;
-		kryptonLabel13.ToolTipValues.Heading = "Encounter velocity relative to Earth";
-		kryptonLabel13.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel13.Values.ExtraText = "km/s";
-		kryptonLabel13.Values.Text = "Earth";
+		labelEarthEncounterVelocity.AccessibleDescription = "Shows the name of the planet Earth";
+		labelEarthEncounterVelocity.AccessibleName = "Earth";
+		labelEarthEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelEarthEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelEarthEncounterVelocity.Dock = DockStyle.Top;
+		labelEarthEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelEarthEncounterVelocity.Location = new Point(0, 40);
+		labelEarthEncounterVelocity.Margin = new Padding(0);
+		labelEarthEncounterVelocity.Name = "labelEarthEncounterVelocity";
+		labelEarthEncounterVelocity.Size = new Size(93, 20);
+		labelEarthEncounterVelocity.TabIndex = 4;
+		labelEarthEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelEarthEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelEarthEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Earth";
+		labelEarthEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelEarthEncounterVelocity.Values.ExtraText = "km/s";
+		labelEarthEncounterVelocity.Values.Text = "Earth";
+		labelEarthEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelEarthEncounterVelocity.Enter += (this.Control_Enter);
+		labelEarthEncounterVelocity.Leave += (this.Control_Leave);
+		labelEarthEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelEarthEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelEarthEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelEarthEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel14
+		// labelEarthEncounterVelocityData
 		// 
-		kryptonLabel14.AccessibleDescription = "Shows the encounter velocity relative to Earth";
-		kryptonLabel14.AccessibleName = "Encounter velocity relative to Earth";
-		kryptonLabel14.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel14.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel14.Dock = DockStyle.Top;
-		kryptonLabel14.Location = new Point(93, 40);
-		kryptonLabel14.Margin = new Padding(0);
-		kryptonLabel14.Name = "kryptonLabel14";
-		kryptonLabel14.Size = new Size(176, 20);
-		kryptonLabel14.TabIndex = 5;
-		kryptonLabel14.ToolTipValues.Description = "Shows the encounter velocity relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel14.ToolTipValues.EnableToolTips = true;
-		kryptonLabel14.ToolTipValues.Heading = "Encounter velocity relative to Earth";
-		kryptonLabel14.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel14.Values.Text = "..................";
+		labelEarthEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Earth";
+		labelEarthEncounterVelocityData.AccessibleName = "Encounter velocity relative to Earth";
+		labelEarthEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelEarthEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelEarthEncounterVelocityData.Dock = DockStyle.Top;
+		labelEarthEncounterVelocityData.Location = new Point(93, 40);
+		labelEarthEncounterVelocityData.Margin = new Padding(0);
+		labelEarthEncounterVelocityData.Name = "labelEarthEncounterVelocityData";
+		labelEarthEncounterVelocityData.Size = new Size(176, 20);
+		labelEarthEncounterVelocityData.TabIndex = 5;
+		labelEarthEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelEarthEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelEarthEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Earth";
+		labelEarthEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelEarthEncounterVelocityData.Values.Text = "..................";
+		labelEarthEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelEarthEncounterVelocityData.Enter += (this.Control_Enter);
+		labelEarthEncounterVelocityData.Leave += (this.Control_Leave);
+		labelEarthEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelEarthEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelEarthEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelEarthEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel15
+		// labelMarsEncounterVelocity
 		// 
-		kryptonLabel15.AccessibleDescription = "Shows the name of the planet Mars";
-		kryptonLabel15.AccessibleName = "Mars";
-		kryptonLabel15.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel15.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel15.Dock = DockStyle.Top;
-		kryptonLabel15.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel15.Location = new Point(0, 60);
-		kryptonLabel15.Margin = new Padding(0);
-		kryptonLabel15.Name = "kryptonLabel15";
-		kryptonLabel15.Size = new Size(93, 20);
-		kryptonLabel15.TabIndex = 6;
-		kryptonLabel15.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel15.ToolTipValues.EnableToolTips = true;
-		kryptonLabel15.ToolTipValues.Heading = "Encounter velocity relative to Mars";
-		kryptonLabel15.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel15.Values.ExtraText = "km/s";
-		kryptonLabel15.Values.Text = "Mars";
+		labelMarsEncounterVelocity.AccessibleDescription = "Shows the name of the planet Mars";
+		labelMarsEncounterVelocity.AccessibleName = "Mars";
+		labelMarsEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelMarsEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMarsEncounterVelocity.Dock = DockStyle.Top;
+		labelMarsEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelMarsEncounterVelocity.Location = new Point(0, 60);
+		labelMarsEncounterVelocity.Margin = new Padding(0);
+		labelMarsEncounterVelocity.Name = "labelMarsEncounterVelocity";
+		labelMarsEncounterVelocity.Size = new Size(93, 20);
+		labelMarsEncounterVelocity.TabIndex = 6;
+		labelMarsEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMarsEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelMarsEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Mars";
+		labelMarsEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMarsEncounterVelocity.Values.ExtraText = "km/s";
+		labelMarsEncounterVelocity.Values.Text = "Mars";
+		labelMarsEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMarsEncounterVelocity.Enter += (this.Control_Enter);
+		labelMarsEncounterVelocity.Leave += (this.Control_Leave);
+		labelMarsEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelMarsEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelMarsEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelMarsEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel16
+		// labelMarsEncounterVelocityData
 		// 
-		kryptonLabel16.AccessibleDescription = "Shows the encounter velocity relative to Mars";
-		kryptonLabel16.AccessibleName = "Encounter velocity relative to Mars";
-		kryptonLabel16.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel16.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel16.Dock = DockStyle.Top;
-		kryptonLabel16.Location = new Point(93, 60);
-		kryptonLabel16.Margin = new Padding(0);
-		kryptonLabel16.Name = "kryptonLabel16";
-		kryptonLabel16.Size = new Size(176, 20);
-		kryptonLabel16.TabIndex = 7;
-		kryptonLabel16.ToolTipValues.Description = "Shows the encounter velocity relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel16.ToolTipValues.EnableToolTips = true;
-		kryptonLabel16.ToolTipValues.Heading = "Encounter velocity relative to Mars";
-		kryptonLabel16.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel16.Values.Text = "..................";
+		labelMarsEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Mars";
+		labelMarsEncounterVelocityData.AccessibleName = "Encounter velocity relative to Mars";
+		labelMarsEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelMarsEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelMarsEncounterVelocityData.Dock = DockStyle.Top;
+		labelMarsEncounterVelocityData.Location = new Point(93, 60);
+		labelMarsEncounterVelocityData.Margin = new Padding(0);
+		labelMarsEncounterVelocityData.Name = "labelMarsEncounterVelocityData";
+		labelMarsEncounterVelocityData.Size = new Size(176, 20);
+		labelMarsEncounterVelocityData.TabIndex = 7;
+		labelMarsEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelMarsEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelMarsEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Mars";
+		labelMarsEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelMarsEncounterVelocityData.Values.Text = "..................";
+		labelMarsEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelMarsEncounterVelocityData.Enter += (this.Control_Enter);
+		labelMarsEncounterVelocityData.Leave += (this.Control_Leave);
+		labelMarsEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelMarsEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelMarsEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelMarsEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel17
+		// labelJupiterEncounterVelocity
 		// 
-		kryptonLabel17.AccessibleDescription = "Shows the name of the planet Jupiter";
-		kryptonLabel17.AccessibleName = "Jupiter";
-		kryptonLabel17.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel17.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel17.Dock = DockStyle.Top;
-		kryptonLabel17.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel17.Location = new Point(0, 80);
-		kryptonLabel17.Margin = new Padding(0);
-		kryptonLabel17.Name = "kryptonLabel17";
-		kryptonLabel17.Size = new Size(93, 20);
-		kryptonLabel17.TabIndex = 8;
-		kryptonLabel17.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel17.ToolTipValues.EnableToolTips = true;
-		kryptonLabel17.ToolTipValues.Heading = "Encounter velocity relative to Jupiter";
-		kryptonLabel17.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel17.Values.ExtraText = "km/s";
-		kryptonLabel17.Values.Text = "Jupiter";
+		labelJupiterEncounterVelocity.AccessibleDescription = "Shows the name of the planet Jupiter";
+		labelJupiterEncounterVelocity.AccessibleName = "Jupiter";
+		labelJupiterEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelJupiterEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelJupiterEncounterVelocity.Dock = DockStyle.Top;
+		labelJupiterEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelJupiterEncounterVelocity.Location = new Point(0, 80);
+		labelJupiterEncounterVelocity.Margin = new Padding(0);
+		labelJupiterEncounterVelocity.Name = "labelJupiterEncounterVelocity";
+		labelJupiterEncounterVelocity.Size = new Size(93, 20);
+		labelJupiterEncounterVelocity.TabIndex = 8;
+		labelJupiterEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelJupiterEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelJupiterEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Jupiter";
+		labelJupiterEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelJupiterEncounterVelocity.Values.ExtraText = "km/s";
+		labelJupiterEncounterVelocity.Values.Text = "Jupiter";
+		labelJupiterEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelJupiterEncounterVelocity.Enter += (this.Control_Enter);
+		labelJupiterEncounterVelocity.Leave += (this.Control_Leave);
+		labelJupiterEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelJupiterEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelJupiterEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelJupiterEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel18
+		// labelJupiterEncounterVelocityData
 		// 
-		kryptonLabel18.AccessibleDescription = "Shows the encounter velocity relative to Jupiter";
-		kryptonLabel18.AccessibleName = "Encounter velocity relative to Jupiter";
-		kryptonLabel18.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel18.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel18.Dock = DockStyle.Top;
-		kryptonLabel18.Location = new Point(93, 80);
-		kryptonLabel18.Margin = new Padding(0);
-		kryptonLabel18.Name = "kryptonLabel18";
-		kryptonLabel18.Size = new Size(176, 20);
-		kryptonLabel18.TabIndex = 9;
-		kryptonLabel18.ToolTipValues.Description = "Shows the encounter velocity relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel18.ToolTipValues.EnableToolTips = true;
-		kryptonLabel18.ToolTipValues.Heading = "Encounter velocity relative to Jupiter";
-		kryptonLabel18.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel18.Values.Text = "..................";
+		labelJupiterEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Jupiter";
+		labelJupiterEncounterVelocityData.AccessibleName = "Encounter velocity relative to Jupiter";
+		labelJupiterEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelJupiterEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelJupiterEncounterVelocityData.Dock = DockStyle.Top;
+		labelJupiterEncounterVelocityData.Location = new Point(93, 80);
+		labelJupiterEncounterVelocityData.Margin = new Padding(0);
+		labelJupiterEncounterVelocityData.Name = "labelJupiterEncounterVelocityData";
+		labelJupiterEncounterVelocityData.Size = new Size(176, 20);
+		labelJupiterEncounterVelocityData.TabIndex = 9;
+		labelJupiterEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelJupiterEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelJupiterEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Jupiter";
+		labelJupiterEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelJupiterEncounterVelocityData.Values.Text = "..................";
+		labelJupiterEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelJupiterEncounterVelocityData.Enter += (this.Control_Enter);
+		labelJupiterEncounterVelocityData.Leave += (this.Control_Leave);
+		labelJupiterEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelJupiterEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelJupiterEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelJupiterEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel19
+		// labelSaturnEncounterVelocity
 		// 
-		kryptonLabel19.AccessibleDescription = "Shows the name of the planet Saturn";
-		kryptonLabel19.AccessibleName = "Saturn";
-		kryptonLabel19.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel19.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel19.Dock = DockStyle.Top;
-		kryptonLabel19.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel19.Location = new Point(0, 100);
-		kryptonLabel19.Margin = new Padding(0);
-		kryptonLabel19.Name = "kryptonLabel19";
-		kryptonLabel19.Size = new Size(93, 20);
-		kryptonLabel19.TabIndex = 10;
-		kryptonLabel19.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel19.ToolTipValues.EnableToolTips = true;
-		kryptonLabel19.ToolTipValues.Heading = "Encounter velocity relative to Saturn";
-		kryptonLabel19.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel19.Values.ExtraText = "km/s";
-		kryptonLabel19.Values.Text = "Saturn";
+		labelSaturnEncounterVelocity.AccessibleDescription = "Shows the name of the planet Saturn";
+		labelSaturnEncounterVelocity.AccessibleName = "Saturn";
+		labelSaturnEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelSaturnEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelSaturnEncounterVelocity.Dock = DockStyle.Top;
+		labelSaturnEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelSaturnEncounterVelocity.Location = new Point(0, 100);
+		labelSaturnEncounterVelocity.Margin = new Padding(0);
+		labelSaturnEncounterVelocity.Name = "labelSaturnEncounterVelocity";
+		labelSaturnEncounterVelocity.Size = new Size(93, 20);
+		labelSaturnEncounterVelocity.TabIndex = 10;
+		labelSaturnEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelSaturnEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelSaturnEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Saturn";
+		labelSaturnEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelSaturnEncounterVelocity.Values.ExtraText = "km/s";
+		labelSaturnEncounterVelocity.Values.Text = "Saturn";
+		labelSaturnEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelSaturnEncounterVelocity.Enter += (this.Control_Enter);
+		labelSaturnEncounterVelocity.Leave += (this.Control_Leave);
+		labelSaturnEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelSaturnEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelSaturnEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelSaturnEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel20
+		// labelSaturnEncounterVelocityData
 		// 
-		kryptonLabel20.AccessibleDescription = "Shows the encounter velocity relative to Saturn";
-		kryptonLabel20.AccessibleName = "Encounter velocity relative to Saturn";
-		kryptonLabel20.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel20.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel20.Dock = DockStyle.Top;
-		kryptonLabel20.Location = new Point(93, 100);
-		kryptonLabel20.Margin = new Padding(0);
-		kryptonLabel20.Name = "kryptonLabel20";
-		kryptonLabel20.Size = new Size(176, 20);
-		kryptonLabel20.TabIndex = 11;
-		kryptonLabel20.ToolTipValues.Description = "Shows the encounter velocity relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel20.ToolTipValues.EnableToolTips = true;
-		kryptonLabel20.ToolTipValues.Heading = "Encounter velocity relative to Saturn";
-		kryptonLabel20.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel20.Values.Text = "..................";
+		labelSaturnEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Saturn";
+		labelSaturnEncounterVelocityData.AccessibleName = "Encounter velocity relative to Saturn";
+		labelSaturnEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelSaturnEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelSaturnEncounterVelocityData.Dock = DockStyle.Top;
+		labelSaturnEncounterVelocityData.Location = new Point(93, 100);
+		labelSaturnEncounterVelocityData.Margin = new Padding(0);
+		labelSaturnEncounterVelocityData.Name = "labelSaturnEncounterVelocityData";
+		labelSaturnEncounterVelocityData.Size = new Size(176, 20);
+		labelSaturnEncounterVelocityData.TabIndex = 11;
+		labelSaturnEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelSaturnEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelSaturnEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Saturn";
+		labelSaturnEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelSaturnEncounterVelocityData.Values.Text = "..................";
+		labelSaturnEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelSaturnEncounterVelocityData.Enter += (this.Control_Enter);
+		labelSaturnEncounterVelocityData.Leave += (this.Control_Leave);
+		labelSaturnEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelSaturnEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelSaturnEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelSaturnEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel21
+		// labelUranusEncounterVelocity
 		// 
-		kryptonLabel21.AccessibleDescription = "Shows the name of the planet Uranus";
-		kryptonLabel21.AccessibleName = "Uranus";
-		kryptonLabel21.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel21.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel21.Dock = DockStyle.Top;
-		kryptonLabel21.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel21.Location = new Point(0, 120);
-		kryptonLabel21.Margin = new Padding(0);
-		kryptonLabel21.Name = "kryptonLabel21";
-		kryptonLabel21.Size = new Size(93, 20);
-		kryptonLabel21.TabIndex = 12;
-		kryptonLabel21.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel21.ToolTipValues.EnableToolTips = true;
-		kryptonLabel21.ToolTipValues.Heading = "Encounter velocity relative to Uranus";
-		kryptonLabel21.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel21.Values.ExtraText = "km/s";
-		kryptonLabel21.Values.Text = "Uranus";
+		labelUranusEncounterVelocity.AccessibleDescription = "Shows the name of the planet Uranus";
+		labelUranusEncounterVelocity.AccessibleName = "Uranus";
+		labelUranusEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelUranusEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelUranusEncounterVelocity.Dock = DockStyle.Top;
+		labelUranusEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelUranusEncounterVelocity.Location = new Point(0, 120);
+		labelUranusEncounterVelocity.Margin = new Padding(0);
+		labelUranusEncounterVelocity.Name = "labelUranusEncounterVelocity";
+		labelUranusEncounterVelocity.Size = new Size(93, 20);
+		labelUranusEncounterVelocity.TabIndex = 12;
+		labelUranusEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelUranusEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelUranusEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Uranus";
+		labelUranusEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelUranusEncounterVelocity.Values.ExtraText = "km/s";
+		labelUranusEncounterVelocity.Values.Text = "Uranus";
+		labelUranusEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelUranusEncounterVelocity.Enter += (this.Control_Enter);
+		labelUranusEncounterVelocity.Leave += (this.Control_Leave);
+		labelUranusEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelUranusEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelUranusEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelUranusEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel22
+		// labelUranusEncounterVelocityData
 		// 
-		kryptonLabel22.AccessibleDescription = "Shows the encounter velocity relative to Uranus";
-		kryptonLabel22.AccessibleName = "Encounter velocity relative to Uranus";
-		kryptonLabel22.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel22.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel22.Dock = DockStyle.Top;
-		kryptonLabel22.Location = new Point(93, 120);
-		kryptonLabel22.Margin = new Padding(0);
-		kryptonLabel22.Name = "kryptonLabel22";
-		kryptonLabel22.Size = new Size(176, 20);
-		kryptonLabel22.TabIndex = 13;
-		kryptonLabel22.ToolTipValues.Description = "Shows the encounter velocity relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel22.ToolTipValues.EnableToolTips = true;
-		kryptonLabel22.ToolTipValues.Heading = "Encounter velocity relative to Uranus";
-		kryptonLabel22.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel22.Values.Text = "..................";
+		labelUranusEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Uranus";
+		labelUranusEncounterVelocityData.AccessibleName = "Encounter velocity relative to Uranus";
+		labelUranusEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelUranusEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelUranusEncounterVelocityData.Dock = DockStyle.Top;
+		labelUranusEncounterVelocityData.Location = new Point(93, 120);
+		labelUranusEncounterVelocityData.Margin = new Padding(0);
+		labelUranusEncounterVelocityData.Name = "labelUranusEncounterVelocityData";
+		labelUranusEncounterVelocityData.Size = new Size(176, 20);
+		labelUranusEncounterVelocityData.TabIndex = 13;
+		labelUranusEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelUranusEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelUranusEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Uranus";
+		labelUranusEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelUranusEncounterVelocityData.Values.Text = "..................";
+		labelUranusEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelUranusEncounterVelocityData.Enter += (this.Control_Enter);
+		labelUranusEncounterVelocityData.Leave += (this.Control_Leave);
+		labelUranusEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelUranusEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelUranusEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelUranusEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel23
+		// labelNeptuneEncounterVelocity
 		// 
-		kryptonLabel23.AccessibleDescription = "Shows the name of the planet Neptune";
-		kryptonLabel23.AccessibleName = "Neptune";
-		kryptonLabel23.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel23.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel23.Dock = DockStyle.Top;
-		kryptonLabel23.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel23.Location = new Point(0, 140);
-		kryptonLabel23.Margin = new Padding(0);
-		kryptonLabel23.Name = "kryptonLabel23";
-		kryptonLabel23.Size = new Size(93, 20);
-		kryptonLabel23.TabIndex = 14;
-		kryptonLabel23.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel23.ToolTipValues.EnableToolTips = true;
-		kryptonLabel23.ToolTipValues.Heading = "Encounter velocity relative to Neptune";
-		kryptonLabel23.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel23.Values.ExtraText = "km/s";
-		kryptonLabel23.Values.Text = "Neptune";
+		labelNeptuneEncounterVelocity.AccessibleDescription = "Shows the name of the planet Neptune";
+		labelNeptuneEncounterVelocity.AccessibleName = "Neptune";
+		labelNeptuneEncounterVelocity.AccessibleRole = AccessibleRole.StaticText;
+		labelNeptuneEncounterVelocity.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelNeptuneEncounterVelocity.Dock = DockStyle.Top;
+		labelNeptuneEncounterVelocity.LabelStyle = LabelStyle.BoldPanel;
+		labelNeptuneEncounterVelocity.Location = new Point(0, 140);
+		labelNeptuneEncounterVelocity.Margin = new Padding(0);
+		labelNeptuneEncounterVelocity.Name = "labelNeptuneEncounterVelocity";
+		labelNeptuneEncounterVelocity.Size = new Size(93, 20);
+		labelNeptuneEncounterVelocity.TabIndex = 14;
+		labelNeptuneEncounterVelocity.ToolTipValues.Description = "Encounter velocity of the minor planet relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelNeptuneEncounterVelocity.ToolTipValues.EnableToolTips = true;
+		labelNeptuneEncounterVelocity.ToolTipValues.Heading = "Encounter velocity relative to Neptune";
+		labelNeptuneEncounterVelocity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelNeptuneEncounterVelocity.Values.ExtraText = "km/s";
+		labelNeptuneEncounterVelocity.Values.Text = "Neptune";
+		labelNeptuneEncounterVelocity.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelNeptuneEncounterVelocity.Enter += (this.Control_Enter);
+		labelNeptuneEncounterVelocity.Leave += (this.Control_Leave);
+		labelNeptuneEncounterVelocity.MouseDown += (this.Control_MouseDown);
+		labelNeptuneEncounterVelocity.MouseEnter += (this.Control_Enter);
+		labelNeptuneEncounterVelocity.MouseLeave += (this.Control_Leave);
+		labelNeptuneEncounterVelocity.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel24
+		// labelNeptuneEncounterVelocityData
 		// 
-		kryptonLabel24.AccessibleDescription = "Shows the encounter velocity relative to Neptune";
-		kryptonLabel24.AccessibleName = "Encounter velocity relative to Neptune";
-		kryptonLabel24.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabel24.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabel24.Dock = DockStyle.Top;
-		kryptonLabel24.Location = new Point(93, 140);
-		kryptonLabel24.Margin = new Padding(0);
-		kryptonLabel24.Name = "kryptonLabel24";
-		kryptonLabel24.Size = new Size(176, 20);
-		kryptonLabel24.TabIndex = 15;
-		kryptonLabel24.ToolTipValues.Description = "Shows the Encounter velocity relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
-		kryptonLabel24.ToolTipValues.EnableToolTips = true;
-		kryptonLabel24.ToolTipValues.Heading = "Encounter velocity relative to Neptune";
-		kryptonLabel24.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabel24.Values.Text = "..................";
+		labelNeptuneEncounterVelocityData.AccessibleDescription = "Shows the encounter velocity relative to Neptune";
+		labelNeptuneEncounterVelocityData.AccessibleName = "Encounter velocity relative to Neptune";
+		labelNeptuneEncounterVelocityData.AccessibleRole = AccessibleRole.StaticText;
+		labelNeptuneEncounterVelocityData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelNeptuneEncounterVelocityData.Dock = DockStyle.Top;
+		labelNeptuneEncounterVelocityData.Location = new Point(93, 140);
+		labelNeptuneEncounterVelocityData.Margin = new Padding(0);
+		labelNeptuneEncounterVelocityData.Name = "labelNeptuneEncounterVelocityData";
+		labelNeptuneEncounterVelocityData.Size = new Size(176, 20);
+		labelNeptuneEncounterVelocityData.TabIndex = 15;
+		labelNeptuneEncounterVelocityData.ToolTipValues.Description = "Shows the Encounter velocity relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
+		labelNeptuneEncounterVelocityData.ToolTipValues.EnableToolTips = true;
+		labelNeptuneEncounterVelocityData.ToolTipValues.Heading = "Encounter velocity relative to Neptune";
+		labelNeptuneEncounterVelocityData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelNeptuneEncounterVelocityData.Values.Text = "..................";
+		labelNeptuneEncounterVelocityData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelNeptuneEncounterVelocityData.Enter += (this.Control_Enter);
+		labelNeptuneEncounterVelocityData.Leave += (this.Control_Leave);
+		labelNeptuneEncounterVelocityData.MouseDown += (this.Control_MouseDown);
+		labelNeptuneEncounterVelocityData.MouseEnter += (this.Control_Enter);
+		labelNeptuneEncounterVelocityData.MouseLeave += (this.Control_Leave);
+		labelNeptuneEncounterVelocityData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// groupBoxFlagsInformation
 		// 
+		groupBoxFlagsInformation.AccessibleDescription = "Groups the flags information";
+		groupBoxFlagsInformation.AccessibleName = "Flags information";
+		groupBoxFlagsInformation.AccessibleRole = AccessibleRole.Grouping;
 		groupBoxFlagsInformation.Dock = DockStyle.Fill;
 		groupBoxFlagsInformation.Location = new Point(3, 598);
 		// 
 		// groupBoxFlagsInformation.Panel
 		// 
+		groupBoxFlagsInformation.Panel.AccessibleDescription = "Groups the flags information";
+		groupBoxFlagsInformation.Panel.AccessibleName = "Flags information";
+		groupBoxFlagsInformation.Panel.AccessibleRole = AccessibleRole.Grouping;
 		groupBoxFlagsInformation.Panel.Controls.Add(tableLayoutPanelFlagsInformation);
+		groupBoxFlagsInformation.Panel.UseKryptonScrollbars = true;
+		groupBoxFlagsInformation.Panel.Enter += (this.Control_Enter);
+		groupBoxFlagsInformation.Panel.Leave += (this.Control_Leave);
+		groupBoxFlagsInformation.Panel.MouseEnter += (this.Control_Enter);
+		groupBoxFlagsInformation.Panel.MouseLeave += (this.Control_Leave);
+		groupBoxFlagsInformation.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
 		groupBoxFlagsInformation.Size = new Size(273, 150);
 		groupBoxFlagsInformation.TabIndex = 4;
+		groupBoxFlagsInformation.ToolTipValues.Description = "Groups the flags information";
+		groupBoxFlagsInformation.ToolTipValues.EnableToolTips = true;
+		groupBoxFlagsInformation.ToolTipValues.Heading = "Flags information";
+		groupBoxFlagsInformation.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		groupBoxFlagsInformation.UseKryptonScrollbars = true;
 		groupBoxFlagsInformation.Values.Heading = "Flags information";
+		groupBoxFlagsInformation.Enter += (this.Control_Enter);
+		groupBoxFlagsInformation.Leave += (this.Control_Leave);
+		groupBoxFlagsInformation.MouseEnter += (this.Control_Enter);
+		groupBoxFlagsInformation.MouseLeave += (this.Control_Leave);
+		groupBoxFlagsInformation.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// tableLayoutPanelFlagsInformation
 		// 
+		tableLayoutPanelFlagsInformation.AccessibleDescription = "Table showing flags information";
+		tableLayoutPanelFlagsInformation.AccessibleName = "Flags information table";
+		tableLayoutPanelFlagsInformation.AccessibleRole = AccessibleRole.Grouping;
 		tableLayoutPanelFlagsInformation.AutoScroll = true;
 		tableLayoutPanelFlagsInformation.ColumnCount = 2;
 		tableLayoutPanelFlagsInformation.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanelFlagsInformation.ColumnStyles.Add(new ColumnStyle());
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel25, 0, 0);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel26, 1, 0);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel27, 0, 1);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel28, 0, 2);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel29, 0, 3);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel30, 0, 4);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel31, 1, 1);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel32, 1, 2);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel33, 1, 3);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel34, 1, 4);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel35, 0, 5);
-		tableLayoutPanelFlagsInformation.Controls.Add(kryptonLabel36, 1, 5);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelOrbitClassification, 0, 0);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelOrbitClassificationData, 1, 0);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsANeo, 0, 1);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsAPha, 0, 2);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsAOneOppositionObject, 0, 3);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsACriticalListNumberedObject, 0, 4);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsANeoData, 1, 1);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsAPhaData, 1, 2);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsAOneOppositionObjectData, 1, 3);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsACriticalListNumberedObjectData, 1, 4);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsInnerMarsOrbit, 0, 5);
+		tableLayoutPanelFlagsInformation.Controls.Add(labelIsInnerMarsOrbitData, 1, 5);
 		tableLayoutPanelFlagsInformation.Dock = DockStyle.Fill;
 		tableLayoutPanelFlagsInformation.Location = new Point(0, 0);
 		tableLayoutPanelFlagsInformation.Name = "tableLayoutPanelFlagsInformation";
@@ -13180,132 +13734,317 @@ partial class PlanetoidDbForm
 		tableLayoutPanelFlagsInformation.TabIndex = 0;
 		tableLayoutPanelFlagsInformation.TabStop = true;
 		tableLayoutPanelFlagsInformation.Tag = new Point(0, 0);
+		tableLayoutPanelFlagsInformation.Enter += (this.Control_Enter);
+		tableLayoutPanelFlagsInformation.Leave += (this.Control_Leave);
+		tableLayoutPanelFlagsInformation.MouseEnter += (this.Control_Enter);
+		tableLayoutPanelFlagsInformation.MouseLeave += (this.Control_Leave);
+		tableLayoutPanelFlagsInformation.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel25
+		// labelOrbitClassification
 		// 
-		kryptonLabel25.Dock = DockStyle.Top;
-		kryptonLabel25.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel25.Location = new Point(0, 0);
-		kryptonLabel25.Margin = new Padding(0);
-		kryptonLabel25.Name = "kryptonLabel25";
-		kryptonLabel25.Size = new Size(160, 20);
-		kryptonLabel25.TabIndex = 0;
-		kryptonLabel25.Values.Text = "Orbit classification";
+		labelOrbitClassification.AccessibleDescription = "Shows the orbit classification";
+		labelOrbitClassification.AccessibleName = "Orbit classification";
+		labelOrbitClassification.AccessibleRole = AccessibleRole.StaticText;
+		labelOrbitClassification.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelOrbitClassification.Dock = DockStyle.Top;
+		labelOrbitClassification.LabelStyle = LabelStyle.BoldPanel;
+		labelOrbitClassification.Location = new Point(0, 0);
+		labelOrbitClassification.Margin = new Padding(0);
+		labelOrbitClassification.Name = "labelOrbitClassification";
+		labelOrbitClassification.Size = new Size(160, 20);
+		labelOrbitClassification.TabIndex = 0;
+		labelOrbitClassification.ToolTipValues.Description = "Shows the orbit classification";
+		labelOrbitClassification.ToolTipValues.EnableToolTips = true;
+		labelOrbitClassification.ToolTipValues.Heading = "Orbit classification";
+		labelOrbitClassification.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelOrbitClassification.Values.Text = "Orbit classification";
+		labelOrbitClassification.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelOrbitClassification.Enter += (this.Control_Enter);
+		labelOrbitClassification.Leave += (this.Control_Leave);
+		labelOrbitClassification.MouseDown += (this.Control_MouseDown);
+		labelOrbitClassification.MouseEnter += (this.Control_Enter);
+		labelOrbitClassification.MouseLeave += (this.Control_Leave);
+		labelOrbitClassification.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel26
+		// labelOrbitClassificationData
 		// 
-		kryptonLabel26.Dock = DockStyle.Top;
-		kryptonLabel26.Location = new Point(160, 0);
-		kryptonLabel26.Margin = new Padding(0);
-		kryptonLabel26.Name = "kryptonLabel26";
-		kryptonLabel26.Size = new Size(109, 20);
-		kryptonLabel26.TabIndex = 1;
-		kryptonLabel26.Values.Text = "..................";
+		labelOrbitClassificationData.AccessibleDescription = "Shows the orbit classification";
+		labelOrbitClassificationData.AccessibleName = "Orbit classification";
+		labelOrbitClassificationData.AccessibleRole = AccessibleRole.StaticText;
+		labelOrbitClassificationData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelOrbitClassificationData.Dock = DockStyle.Top;
+		labelOrbitClassificationData.Location = new Point(160, 0);
+		labelOrbitClassificationData.Margin = new Padding(0);
+		labelOrbitClassificationData.Name = "labelOrbitClassificationData";
+		labelOrbitClassificationData.Size = new Size(109, 20);
+		labelOrbitClassificationData.TabIndex = 1;
+		labelOrbitClassificationData.ToolTipValues.Description = "Shows the orbit classification";
+		labelOrbitClassificationData.ToolTipValues.EnableToolTips = true;
+		labelOrbitClassificationData.ToolTipValues.Heading = "Orbit classification";
+		labelOrbitClassificationData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelOrbitClassificationData.Values.Text = "..................";
+		labelOrbitClassificationData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelOrbitClassificationData.Enter += (this.Control_Enter);
+		labelOrbitClassificationData.Leave += (this.Control_Leave);
+		labelOrbitClassificationData.MouseDown += (this.Control_MouseDown);
+		labelOrbitClassificationData.MouseEnter += (this.Control_Enter);
+		labelOrbitClassificationData.MouseLeave += (this.Control_Leave);
+		labelOrbitClassificationData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel27
+		// labelIsANeo
 		// 
-		kryptonLabel27.Dock = DockStyle.Top;
-		kryptonLabel27.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel27.Location = new Point(0, 20);
-		kryptonLabel27.Margin = new Padding(0);
-		kryptonLabel27.Name = "kryptonLabel27";
-		kryptonLabel27.Size = new Size(160, 20);
-		kryptonLabel27.TabIndex = 2;
-		kryptonLabel27.Values.Text = "Is a NEO?";
+		labelIsANeo.AccessibleDescription = "Shows whether is a near Earth object";
+		labelIsANeo.AccessibleName = "Is a NEO?";
+		labelIsANeo.AccessibleRole = AccessibleRole.StaticText;
+		labelIsANeo.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsANeo.Dock = DockStyle.Top;
+		labelIsANeo.LabelStyle = LabelStyle.BoldPanel;
+		labelIsANeo.Location = new Point(0, 20);
+		labelIsANeo.Margin = new Padding(0);
+		labelIsANeo.Name = "labelIsANeo";
+		labelIsANeo.Size = new Size(160, 20);
+		labelIsANeo.TabIndex = 2;
+		labelIsANeo.ToolTipValues.Description = "Shows whether is a near Earth object";
+		labelIsANeo.ToolTipValues.EnableToolTips = true;
+		labelIsANeo.ToolTipValues.Heading = "Is a NEO?";
+		labelIsANeo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsANeo.Values.Text = "Is a NEO?";
+		labelIsANeo.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsANeo.Enter += (this.Control_Enter);
+		labelIsANeo.Leave += (this.Control_Leave);
+		labelIsANeo.MouseDown += (this.Control_MouseDown);
+		labelIsANeo.MouseEnter += (this.Control_Enter);
+		labelIsANeo.MouseLeave += (this.Control_Leave);
+		labelIsANeo.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel28
+		// labelIsAPha
 		// 
-		kryptonLabel28.Dock = DockStyle.Top;
-		kryptonLabel28.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel28.Location = new Point(0, 40);
-		kryptonLabel28.Margin = new Padding(0);
-		kryptonLabel28.Name = "kryptonLabel28";
-		kryptonLabel28.Size = new Size(160, 20);
-		kryptonLabel28.TabIndex = 3;
-		kryptonLabel28.Values.Text = "Is a PHA?";
+		labelIsAPha.AccessibleDescription = "Shows whether is a potentially hazardous asteroid (PHA)";
+		labelIsAPha.AccessibleName = "Is a PHA?";
+		labelIsAPha.AccessibleRole = AccessibleRole.StaticText;
+		labelIsAPha.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsAPha.Dock = DockStyle.Top;
+		labelIsAPha.LabelStyle = LabelStyle.BoldPanel;
+		labelIsAPha.Location = new Point(0, 40);
+		labelIsAPha.Margin = new Padding(0);
+		labelIsAPha.Name = "labelIsAPha";
+		labelIsAPha.Size = new Size(160, 20);
+		labelIsAPha.TabIndex = 3;
+		labelIsAPha.ToolTipValues.Description = "Shows whether is a potentially hazardous asteroid (PHA)";
+		labelIsAPha.ToolTipValues.EnableToolTips = true;
+		labelIsAPha.ToolTipValues.Heading = "Is a PHA?";
+		labelIsAPha.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsAPha.Values.Text = "Is a PHA?";
+		labelIsAPha.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsAPha.Enter += (this.Control_Enter);
+		labelIsAPha.Leave += (this.Control_Leave);
+		labelIsAPha.MouseDown += (this.Control_MouseDown);
+		labelIsAPha.MouseEnter += (this.Control_Enter);
+		labelIsAPha.MouseLeave += (this.Control_Leave);
+		labelIsAPha.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel29
+		// labelIsAOneOppositionObject
 		// 
-		kryptonLabel29.Dock = DockStyle.Top;
-		kryptonLabel29.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel29.Location = new Point(0, 60);
-		kryptonLabel29.Margin = new Padding(0);
-		kryptonLabel29.Name = "kryptonLabel29";
-		kryptonLabel29.Size = new Size(160, 20);
-		kryptonLabel29.TabIndex = 4;
-		kryptonLabel29.Values.Text = "Is a 1-opposition-object?";
+		labelIsAOneOppositionObject.AccessibleDescription = "Shows whether is a 1-opposition-object";
+		labelIsAOneOppositionObject.AccessibleName = "Is a 1-opposition-object?";
+		labelIsAOneOppositionObject.AccessibleRole = AccessibleRole.StaticText;
+		labelIsAOneOppositionObject.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsAOneOppositionObject.Dock = DockStyle.Top;
+		labelIsAOneOppositionObject.LabelStyle = LabelStyle.BoldPanel;
+		labelIsAOneOppositionObject.Location = new Point(0, 60);
+		labelIsAOneOppositionObject.Margin = new Padding(0);
+		labelIsAOneOppositionObject.Name = "labelIsAOneOppositionObject";
+		labelIsAOneOppositionObject.Size = new Size(160, 20);
+		labelIsAOneOppositionObject.TabIndex = 4;
+		labelIsAOneOppositionObject.ToolTipValues.Description = "Shows whether is a 1-opposition-object";
+		labelIsAOneOppositionObject.ToolTipValues.EnableToolTips = true;
+		labelIsAOneOppositionObject.ToolTipValues.Heading = "Is a 1-opposition-object?";
+		labelIsAOneOppositionObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsAOneOppositionObject.Values.Text = "Is a 1-opposition-object?";
+		labelIsAOneOppositionObject.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsAOneOppositionObject.Enter += (this.Control_Enter);
+		labelIsAOneOppositionObject.Leave += (this.Control_Leave);
+		labelIsAOneOppositionObject.MouseDown += (this.Control_MouseDown);
+		labelIsAOneOppositionObject.MouseEnter += (this.Control_Enter);
+		labelIsAOneOppositionObject.MouseLeave += (this.Control_Leave);
+		labelIsAOneOppositionObject.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel30
+		// labelIsACriticalListNumberedObject
 		// 
-		kryptonLabel30.Dock = DockStyle.Top;
-		kryptonLabel30.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel30.Location = new Point(0, 80);
-		kryptonLabel30.Margin = new Padding(0);
-		kryptonLabel30.Name = "kryptonLabel30";
-		kryptonLabel30.Size = new Size(160, 20);
-		kryptonLabel30.TabIndex = 5;
-		kryptonLabel30.Values.Text = "Is a critical list no. object?";
+		labelIsACriticalListNumberedObject.AccessibleDescription = "Shows whether is a critical list numbered object";
+		labelIsACriticalListNumberedObject.AccessibleName = "Is a critical list numbered object?";
+		labelIsACriticalListNumberedObject.AccessibleRole = AccessibleRole.StaticText;
+		labelIsACriticalListNumberedObject.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsACriticalListNumberedObject.Dock = DockStyle.Top;
+		labelIsACriticalListNumberedObject.LabelStyle = LabelStyle.BoldPanel;
+		labelIsACriticalListNumberedObject.Location = new Point(0, 80);
+		labelIsACriticalListNumberedObject.Margin = new Padding(0);
+		labelIsACriticalListNumberedObject.Name = "labelIsACriticalListNumberedObject";
+		labelIsACriticalListNumberedObject.Size = new Size(160, 20);
+		labelIsACriticalListNumberedObject.TabIndex = 5;
+		labelIsACriticalListNumberedObject.ToolTipValues.Description = "Shows whether is a critical list numbered object";
+		labelIsACriticalListNumberedObject.ToolTipValues.EnableToolTips = true;
+		labelIsACriticalListNumberedObject.ToolTipValues.Heading = "Is a critical list numbered object?";
+		labelIsACriticalListNumberedObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsACriticalListNumberedObject.Values.Text = "Is a critical list no. object?";
+		labelIsACriticalListNumberedObject.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsACriticalListNumberedObject.Enter += (this.Control_Enter);
+		labelIsACriticalListNumberedObject.Leave += (this.Control_Leave);
+		labelIsACriticalListNumberedObject.MouseDown += (this.Control_MouseDown);
+		labelIsACriticalListNumberedObject.MouseEnter += (this.Control_Enter);
+		labelIsACriticalListNumberedObject.MouseLeave += (this.Control_Leave);
+		labelIsACriticalListNumberedObject.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel31
+		// labelIsANeoData
 		// 
-		kryptonLabel31.Dock = DockStyle.Top;
-		kryptonLabel31.Location = new Point(160, 20);
-		kryptonLabel31.Margin = new Padding(0);
-		kryptonLabel31.Name = "kryptonLabel31";
-		kryptonLabel31.Size = new Size(109, 20);
-		kryptonLabel31.TabIndex = 6;
-		kryptonLabel31.Values.Text = "..................";
+		labelIsANeoData.AccessibleDescription = "Shows whether is a near Earth object";
+		labelIsANeoData.AccessibleName = "Is a NEO?";
+		labelIsANeoData.AccessibleRole = AccessibleRole.StaticText;
+		labelIsANeoData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsANeoData.Dock = DockStyle.Top;
+		labelIsANeoData.Location = new Point(160, 20);
+		labelIsANeoData.Margin = new Padding(0);
+		labelIsANeoData.Name = "labelIsANeoData";
+		labelIsANeoData.Size = new Size(109, 20);
+		labelIsANeoData.TabIndex = 6;
+		labelIsANeoData.ToolTipValues.Description = "Shows whether is a near Earth object";
+		labelIsANeoData.ToolTipValues.EnableToolTips = true;
+		labelIsANeoData.ToolTipValues.Heading = "Is a NEO?";
+		labelIsANeoData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsANeoData.Values.Text = "..................";
+		labelIsANeoData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsANeoData.Enter += (this.Control_Enter);
+		labelIsANeoData.Leave += (this.Control_Leave);
+		labelIsANeoData.MouseDown += (this.Control_MouseDown);
+		labelIsANeoData.MouseEnter += (this.Control_Enter);
+		labelIsANeoData.MouseLeave += (this.Control_Leave);
+		labelIsANeoData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel32
+		// labelIsAPhaData
 		// 
-		kryptonLabel32.Dock = DockStyle.Top;
-		kryptonLabel32.Location = new Point(160, 40);
-		kryptonLabel32.Margin = new Padding(0);
-		kryptonLabel32.Name = "kryptonLabel32";
-		kryptonLabel32.Size = new Size(109, 20);
-		kryptonLabel32.TabIndex = 7;
-		kryptonLabel32.Values.Text = "..................";
+		labelIsAPhaData.AccessibleDescription = "Shows whether is a potentially hazardous asteroid (PHA)";
+		labelIsAPhaData.AccessibleName = "Is a PHA?";
+		labelIsAPhaData.AccessibleRole = AccessibleRole.StaticText;
+		labelIsAPhaData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsAPhaData.Dock = DockStyle.Top;
+		labelIsAPhaData.Location = new Point(160, 40);
+		labelIsAPhaData.Margin = new Padding(0);
+		labelIsAPhaData.Name = "labelIsAPhaData";
+		labelIsAPhaData.Size = new Size(109, 20);
+		labelIsAPhaData.TabIndex = 7;
+		labelIsAPhaData.ToolTipValues.Description = "Shows whether is a potentially hazardous asteroid (PHA)";
+		labelIsAPhaData.ToolTipValues.EnableToolTips = true;
+		labelIsAPhaData.ToolTipValues.Heading = "Is a PHA?";
+		labelIsAPhaData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsAPhaData.Values.Text = "..................";
+		labelIsAPhaData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsAPhaData.Enter += (this.Control_Enter);
+		labelIsAPhaData.Leave += (this.Control_Leave);
+		labelIsAPhaData.MouseDown += (this.Control_MouseDown);
+		labelIsAPhaData.MouseEnter += (this.Control_Enter);
+		labelIsAPhaData.MouseLeave += (this.Control_Leave);
+		labelIsAPhaData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel33
+		// labelIsAOneOppositionObjectData
 		// 
-		kryptonLabel33.Dock = DockStyle.Top;
-		kryptonLabel33.Location = new Point(160, 60);
-		kryptonLabel33.Margin = new Padding(0);
-		kryptonLabel33.Name = "kryptonLabel33";
-		kryptonLabel33.Size = new Size(109, 20);
-		kryptonLabel33.TabIndex = 8;
-		kryptonLabel33.Values.Text = "..................";
+		labelIsAOneOppositionObjectData.AccessibleDescription = "Shows whether is a 1-opposition-object";
+		labelIsAOneOppositionObjectData.AccessibleName = "Is a 1-opposition-object?";
+		labelIsAOneOppositionObjectData.AccessibleRole = AccessibleRole.StaticText;
+		labelIsAOneOppositionObjectData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsAOneOppositionObjectData.Dock = DockStyle.Top;
+		labelIsAOneOppositionObjectData.Location = new Point(160, 60);
+		labelIsAOneOppositionObjectData.Margin = new Padding(0);
+		labelIsAOneOppositionObjectData.Name = "labelIsAOneOppositionObjectData";
+		labelIsAOneOppositionObjectData.Size = new Size(109, 20);
+		labelIsAOneOppositionObjectData.TabIndex = 8;
+		labelIsAOneOppositionObjectData.ToolTipValues.Description = "Shows whether is a 1-opposition-object";
+		labelIsAOneOppositionObjectData.ToolTipValues.EnableToolTips = true;
+		labelIsAOneOppositionObjectData.ToolTipValues.Heading = "Is a 1-opposition-object?";
+		labelIsAOneOppositionObjectData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsAOneOppositionObjectData.Values.Text = "..................";
+		labelIsAOneOppositionObjectData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsAOneOppositionObjectData.Enter += (this.Control_Enter);
+		labelIsAOneOppositionObjectData.Leave += (this.Control_Leave);
+		labelIsAOneOppositionObjectData.MouseDown += (this.Control_MouseDown);
+		labelIsAOneOppositionObjectData.MouseEnter += (this.Control_Enter);
+		labelIsAOneOppositionObjectData.MouseLeave += (this.Control_Leave);
+		labelIsAOneOppositionObjectData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel34
+		// labelIsACriticalListNumberedObjectData
 		// 
-		kryptonLabel34.Dock = DockStyle.Top;
-		kryptonLabel34.Location = new Point(160, 80);
-		kryptonLabel34.Margin = new Padding(0);
-		kryptonLabel34.Name = "kryptonLabel34";
-		kryptonLabel34.Size = new Size(109, 20);
-		kryptonLabel34.TabIndex = 9;
-		kryptonLabel34.Values.Text = "..................";
+		labelIsACriticalListNumberedObjectData.AccessibleDescription = "Shows whether is a critical list numbered object";
+		labelIsACriticalListNumberedObjectData.AccessibleName = "Is a critical list numbered object?";
+		labelIsACriticalListNumberedObjectData.AccessibleRole = AccessibleRole.StaticText;
+		labelIsACriticalListNumberedObjectData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsACriticalListNumberedObjectData.Dock = DockStyle.Top;
+		labelIsACriticalListNumberedObjectData.Location = new Point(160, 80);
+		labelIsACriticalListNumberedObjectData.Margin = new Padding(0);
+		labelIsACriticalListNumberedObjectData.Name = "labelIsACriticalListNumberedObjectData";
+		labelIsACriticalListNumberedObjectData.Size = new Size(109, 20);
+		labelIsACriticalListNumberedObjectData.TabIndex = 9;
+		labelIsACriticalListNumberedObjectData.ToolTipValues.Description = "Shows whether is a critical list numbered object";
+		labelIsACriticalListNumberedObjectData.ToolTipValues.EnableToolTips = true;
+		labelIsACriticalListNumberedObjectData.ToolTipValues.Heading = "Is a critical list numbered object?";
+		labelIsACriticalListNumberedObjectData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsACriticalListNumberedObjectData.Values.Text = "..................";
+		labelIsACriticalListNumberedObjectData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsACriticalListNumberedObjectData.Enter += (this.Control_Enter);
+		labelIsACriticalListNumberedObjectData.Leave += (this.Control_Leave);
+		labelIsACriticalListNumberedObjectData.MouseDown += (this.Control_MouseDown);
+		labelIsACriticalListNumberedObjectData.MouseEnter += (this.Control_Enter);
+		labelIsACriticalListNumberedObjectData.MouseLeave += (this.Control_Leave);
+		labelIsACriticalListNumberedObjectData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel35
+		// labelIsInnerMarsOrbit
 		// 
-		kryptonLabel35.Dock = DockStyle.Top;
-		kryptonLabel35.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabel35.Location = new Point(0, 100);
-		kryptonLabel35.Margin = new Padding(0);
-		kryptonLabel35.Name = "kryptonLabel35";
-		kryptonLabel35.Size = new Size(160, 20);
-		kryptonLabel35.TabIndex = 10;
-		kryptonLabel35.Values.Text = "Is inner Mars orbit?";
+		labelIsInnerMarsOrbit.AccessibleDescription = "Shows whether is inner the Mars orbit";
+		labelIsInnerMarsOrbit.AccessibleName = "Is inner Mars orbit?";
+		labelIsInnerMarsOrbit.AccessibleRole = AccessibleRole.StaticText;
+		labelIsInnerMarsOrbit.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsInnerMarsOrbit.Dock = DockStyle.Top;
+		labelIsInnerMarsOrbit.LabelStyle = LabelStyle.BoldPanel;
+		labelIsInnerMarsOrbit.Location = new Point(0, 100);
+		labelIsInnerMarsOrbit.Margin = new Padding(0);
+		labelIsInnerMarsOrbit.Name = "labelIsInnerMarsOrbit";
+		labelIsInnerMarsOrbit.Size = new Size(160, 20);
+		labelIsInnerMarsOrbit.TabIndex = 10;
+		labelIsInnerMarsOrbit.ToolTipValues.Description = "Shows whether is inner the Mars orbit";
+		labelIsInnerMarsOrbit.ToolTipValues.EnableToolTips = true;
+		labelIsInnerMarsOrbit.ToolTipValues.Heading = "Is inner Mars orbit?";
+		labelIsInnerMarsOrbit.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsInnerMarsOrbit.Values.Text = "Is inner Mars orbit?";
+		labelIsInnerMarsOrbit.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsInnerMarsOrbit.Enter += (this.Control_Enter);
+		labelIsInnerMarsOrbit.Leave += (this.Control_Leave);
+		labelIsInnerMarsOrbit.MouseDown += (this.Control_MouseDown);
+		labelIsInnerMarsOrbit.MouseEnter += (this.Control_Enter);
+		labelIsInnerMarsOrbit.MouseLeave += (this.Control_Leave);
+		labelIsInnerMarsOrbit.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonLabel36
+		// labelIsInnerMarsOrbitData
 		// 
-		kryptonLabel36.Dock = DockStyle.Top;
-		kryptonLabel36.Location = new Point(160, 100);
-		kryptonLabel36.Margin = new Padding(0);
-		kryptonLabel36.Name = "kryptonLabel36";
-		kryptonLabel36.Size = new Size(109, 20);
-		kryptonLabel36.TabIndex = 11;
-		kryptonLabel36.Values.Text = "..................";
+		labelIsInnerMarsOrbitData.AccessibleDescription = "Shows whether is inner the Mars orbit";
+		labelIsInnerMarsOrbitData.AccessibleName = "Is inner Mars orbit?";
+		labelIsInnerMarsOrbitData.AccessibleRole = AccessibleRole.StaticText;
+		labelIsInnerMarsOrbitData.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelIsInnerMarsOrbitData.Dock = DockStyle.Top;
+		labelIsInnerMarsOrbitData.Location = new Point(160, 100);
+		labelIsInnerMarsOrbitData.Margin = new Padding(0);
+		labelIsInnerMarsOrbitData.Name = "labelIsInnerMarsOrbitData";
+		labelIsInnerMarsOrbitData.Size = new Size(109, 20);
+		labelIsInnerMarsOrbitData.TabIndex = 11;
+		labelIsInnerMarsOrbitData.ToolTipValues.Description = "Shows whether is inner the Mars orbit";
+		labelIsInnerMarsOrbitData.ToolTipValues.EnableToolTips = true;
+		labelIsInnerMarsOrbitData.ToolTipValues.Heading = "Is inner Mars orbit?";
+		labelIsInnerMarsOrbitData.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelIsInnerMarsOrbitData.Values.Text = "..................";
+		labelIsInnerMarsOrbitData.DoubleClick += (this.CopyToClipboard_DoubleClick);
+		labelIsInnerMarsOrbitData.Enter += (this.Control_Enter);
+		labelIsInnerMarsOrbitData.Leave += (this.Control_Leave);
+		labelIsInnerMarsOrbitData.MouseDown += (this.Control_MouseDown);
+		labelIsInnerMarsOrbitData.MouseEnter += (this.Control_Enter);
+		labelIsInnerMarsOrbitData.MouseLeave += (this.Control_Leave);
+		labelIsInnerMarsOrbitData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// kryptonToolStripIcons
 		// 
@@ -13645,7 +14384,7 @@ partial class PlanetoidDbForm
 		buttonAcknowledgements.Name = "buttonAcknowledgements";
 		buttonAcknowledgements.Size = new Size(23, 22);
 		buttonAcknowledgements.Text = "A&cknowledgements";
-		buttonAcknowledgements.Click += (this.MenuItemAcknowledgements_Click);
+		buttonAcknowledgements.Click += (this.Acknowledgements_Click);
 		buttonAcknowledgements.MouseEnter += (this.Control_Enter);
 		buttonAcknowledgements.MouseLeave += (this.Control_Leave);
 		buttonAcknowledgements.MouseMove += (this.MouseCoordinates_MouseMove);
@@ -14026,6 +14765,17 @@ partial class PlanetoidDbForm
 		timerSelectionDebounce.Interval = 75;
 		timerSelectionDebounce.Tick += (this.TimerSelectionDebounce_Tick);
 		// 
+		// separator37
+		// 
+		separator37.AccessibleDescription = "Just a separator";
+		separator37.AccessibleName = "Just a separator";
+		separator37.AccessibleRole = AccessibleRole.Separator;
+		separator37.Name = "separator37";
+		separator37.Size = new Size(6, 6);
+		separator37.MouseEnter += (this.Control_Enter);
+		separator37.MouseLeave += (this.Control_Leave);
+		separator37.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// PlanetoidDbForm
 		// 
 		this.AccessibleDescription = "Viewer for the MPC Orbit (MPCORB) Database";
@@ -14114,10 +14864,10 @@ partial class PlanetoidDbForm
 		tableLayoutPanelUfitobsCatData.ResumeLayout(false);
 		tableLayoutPanelUfitobsCatData.PerformLayout();
 		tableLayoutPanelRightSidebar.ResumeLayout(false);
-		((ISupportInitialize)groupBoxMoidAndMax.Panel).EndInit();
-		groupBoxMoidAndMax.Panel.ResumeLayout(false);
-		((ISupportInitialize)groupBoxMoidAndMax).EndInit();
-		groupBoxMoidAndMax.ResumeLayout(false);
+		((ISupportInitialize)groupBoxMoidAndMaxoid.Panel).EndInit();
+		groupBoxMoidAndMaxoid.Panel.ResumeLayout(false);
+		((ISupportInitialize)groupBoxMoidAndMaxoid).EndInit();
+		groupBoxMoidAndMaxoid.ResumeLayout(false);
 		tableLayoutPanelMoidAndMaxoid.ResumeLayout(false);
 		tableLayoutPanelMoidAndMaxoid.PerformLayout();
 		((ISupportInitialize)groupBoxTisserandParameter.Panel).EndInit();
@@ -14130,8 +14880,8 @@ partial class PlanetoidDbForm
 		groupBoxEncounterVelocity.Panel.ResumeLayout(false);
 		((ISupportInitialize)groupBoxEncounterVelocity).EndInit();
 		groupBoxEncounterVelocity.ResumeLayout(false);
-		tableLayoutPanel.ResumeLayout(false);
-		tableLayoutPanel.PerformLayout();
+		tableLayoutPanelEncounterVelocity.ResumeLayout(false);
+		tableLayoutPanelEncounterVelocity.PerformLayout();
 		((ISupportInitialize)groupBoxFlagsInformation.Panel).EndInit();
 		groupBoxFlagsInformation.Panel.ResumeLayout(false);
 		((ISupportInitialize)groupBoxFlagsInformation).EndInit();
@@ -14783,7 +15533,7 @@ partial class PlanetoidDbForm
 	private ContextMenuStrip contextMenuHistoryForward;
 	private ToolStripMenuItem menuItemRegisterToolStripsRecursive;
 	private KryptonTableLayoutPanel tableLayoutPanelRightSidebar;
-	private KryptonGroupBox groupBoxMoidAndMax;
+	private KryptonGroupBox groupBoxMoidAndMaxoid;
 	private KryptonGroupBox groupBoxTisserandParameter;
 	private KryptonTableLayoutPanel tableLayoutPanelMoidAndMaxoid;
 	private KryptonLabel labelPlanetHeader;
@@ -14814,52 +15564,55 @@ partial class PlanetoidDbForm
 	private KryptonLabel labelNeptuneDesc;
 	private KryptonLabel labelNeptuneMoidData;
 	private KryptonTableLayoutPanel tableLayoutPanelTisserandParameter;
-	private KryptonLabel kryptonLabel1;
-	private KryptonLabel labelMercuryData;
-	private KryptonLabel kryptonLabel2;
-	private KryptonLabel labelVenusData;
-	private KryptonLabel kryptonLabel3;
-	private KryptonLabel labelEarthData;
-	private KryptonLabel kryptonLabel4;
-	private KryptonLabel labelMarsData;
-	private KryptonLabel kryptonLabel5;
-	private KryptonLabel labelJupiterData;
-	private KryptonLabel kryptonLabel6;
-	private KryptonLabel labelSaturnData;
-	private KryptonLabel kryptonLabel7;
-	private KryptonLabel labelUranusData;
-	private KryptonLabel kryptonLabel8;
-	private KryptonLabel labelNeptuneData;
+	private KryptonLabel labelMercuryTisserand;
+	private KryptonLabel labelMercuryTisserandData;
+	private KryptonLabel labelVenusTisserand;
+	private KryptonLabel labelVenusTisserandData;
+	private KryptonLabel labelEarthTisserand;
+	private KryptonLabel labelEarthTisserandData;
+	private KryptonLabel labelMarsTisserand;
+	private KryptonLabel labelMarsTisserandData;
+	private KryptonLabel labelJupiterTisserand;
+	private KryptonLabel labelJupiterTisserandData;
+	private KryptonLabel labelSaturnTisserand;
+	private KryptonLabel labelSaturnTisserandData;
+	private KryptonLabel labelUranusTisserand;
+	private KryptonLabel labelUranusTisserandData;
+	private KryptonLabel labelNeptuneTisserand;
+	private KryptonLabel labelNeptuneTisserandData;
 	private KryptonGroupBox groupBoxEncounterVelocity;
-	private KryptonTableLayoutPanel tableLayoutPanel;
-	private KryptonLabel kryptonLabel9;
-	private KryptonLabel kryptonLabel10;
-	private KryptonLabel kryptonLabel11;
-	private KryptonLabel kryptonLabel12;
-	private KryptonLabel kryptonLabel13;
-	private KryptonLabel kryptonLabel14;
-	private KryptonLabel kryptonLabel15;
-	private KryptonLabel kryptonLabel16;
-	private KryptonLabel kryptonLabel17;
-	private KryptonLabel kryptonLabel18;
-	private KryptonLabel kryptonLabel19;
-	private KryptonLabel kryptonLabel20;
-	private KryptonLabel kryptonLabel21;
-	private KryptonLabel kryptonLabel22;
-	private KryptonLabel kryptonLabel23;
-	private KryptonLabel kryptonLabel24;
+	private KryptonTableLayoutPanel tableLayoutPanelEncounterVelocity;
+	private KryptonLabel labelMercuryEncounterVelocity;
+	private KryptonLabel labelMercuryEncounterVelocityData;
+	private KryptonLabel labelVenusEncounterVelocity;
+	private KryptonLabel labelVenusEncounterVelocityData;
+	private KryptonLabel labelEarthEncounterVelocity;
+	private KryptonLabel labelEarthEncounterVelocityData;
+	private KryptonLabel labelMarsEncounterVelocity;
+	private KryptonLabel labelMarsEncounterVelocityData;
+	private KryptonLabel labelJupiterEncounterVelocity;
+	private KryptonLabel labelJupiterEncounterVelocityData;
+	private KryptonLabel labelSaturnEncounterVelocity;
+	private KryptonLabel labelSaturnEncounterVelocityData;
+	private KryptonLabel labelUranusEncounterVelocity;
+	private KryptonLabel labelUranusEncounterVelocityData;
+	private KryptonLabel labelNeptuneEncounterVelocity;
+	private KryptonLabel labelNeptuneEncounterVelocityData;
 	private KryptonGroupBox groupBoxFlagsInformation;
 	private KryptonTableLayoutPanel tableLayoutPanelFlagsInformation;
-	private KryptonLabel kryptonLabel25;
-	private KryptonLabel kryptonLabel26;
-	private KryptonLabel kryptonLabel27;
-	private KryptonLabel kryptonLabel28;
-	private KryptonLabel kryptonLabel29;
-	private KryptonLabel kryptonLabel30;
-	private KryptonLabel kryptonLabel31;
-	private KryptonLabel kryptonLabel32;
-	private KryptonLabel kryptonLabel33;
-	private KryptonLabel kryptonLabel34;
-	private KryptonLabel kryptonLabel35;
-	private KryptonLabel kryptonLabel36;
+	private KryptonLabel labelOrbitClassification;
+	private KryptonLabel labelOrbitClassificationData;
+	private KryptonLabel labelIsANeo;
+	private KryptonLabel labelIsAPha;
+	private KryptonLabel labelIsAOneOppositionObject;
+	private KryptonLabel labelIsACriticalListNumberedObject;
+	private KryptonLabel labelIsANeoData;
+	private KryptonLabel labelIsAPhaData;
+	private KryptonLabel labelIsAOneOppositionObjectData;
+	private KryptonLabel labelIsACriticalListNumberedObjectData;
+	private KryptonLabel labelIsInnerMarsOrbit;
+	private KryptonLabel labelIsInnerMarsOrbitData;
+	private ToolStripSeparator separator35;
+	private ToolStripSeparator separator36;
+	private ToolStripSeparator separator37;
 }
