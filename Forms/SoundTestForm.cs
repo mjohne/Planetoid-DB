@@ -27,13 +27,21 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 public partial class SoundTestForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the application to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
+	#endregion
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -60,7 +68,7 @@ public partial class SoundTestForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Fired when the preload form has finished loading. Clears the status area so no message is shown on startup.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -103,7 +111,7 @@ public partial class SoundTestForm : BaseKryptonForm
 	/// <summary>Logs the button activation and plays the start sound.</summary>
 	/// <param name="sender">The source of the click event.</param>
 	/// <param name="e">The event data associated with the click.</param>
-	private void KryptonButtonPlayStartSound_Click(object sender, EventArgs e)
+	private void PlayStartSound_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "KryptonButtonPlayStartSound clicked.");
 		// Ensure that an event source was supplied
@@ -117,7 +125,7 @@ public partial class SoundTestForm : BaseKryptonForm
 	/// <summary>Logs the button activation and plays the send data sound.</summary>
 	/// <param name="sender">The source of the click event.</param>
 	/// <param name="e">The event data associated with the click.</param>
-	private void KryptonButtonPlaySendDataSound_Click(object sender, EventArgs e)
+	private void PlaySendDataSound_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "KryptonButtonPlaySenDataSound clicked.");
 		// Ensure that an event source was supplied
@@ -131,7 +139,7 @@ public partial class SoundTestForm : BaseKryptonForm
 	/// <summary>Logs the button activation and plays the shut down sound.</summary>
 	/// <param name="sender">The source of the click event.</param>
 	/// <param name="e">The event data associated with the click.</param>
-	private void KryptonButtonPlayShutDownSound_Click(object sender, EventArgs e)
+	private void PlayShutDownSound_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "KryptonButtonPlayShutDownSound clicked.");
 		// Ensure that an event source was supplied
@@ -145,7 +153,7 @@ public partial class SoundTestForm : BaseKryptonForm
 	/// <summary>Logs the button activation and plays the open sound.</summary>
 	/// <param name="sender">The source of the click event.</param>
 	/// <param name="e">The event data associated with the click.</param>
-	private void KryptonButtonPlayOpenSound_Click(object sender, EventArgs e)
+	private void PlayOpenSound_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "KryptonButtonPlayOpenSound clicked.");
 		// Ensure that an event source was supplied
@@ -159,7 +167,7 @@ public partial class SoundTestForm : BaseKryptonForm
 	/// <summary>Logs the button activation and plays the close sound.</summary>
 	/// <param name="sender">The source of the click event.</param>
 	/// <param name="e">The event data associated with the click.</param>
-	private void KryptonButtonPlayCloseSound_Click(object sender, EventArgs e)
+	private void PlayCloseSound_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "KryptonButtonPlayCloseSound clicked.");
 		// Ensure that an event source was supplied
@@ -173,7 +181,7 @@ public partial class SoundTestForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -181,7 +189,7 @@ public partial class SoundTestForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
