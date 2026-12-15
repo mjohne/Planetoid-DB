@@ -25,13 +25,14 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
-using BlendingFactor = OpenTK.Graphics.OpenGL.BlendingFactor;  // Explicit alias to resolve ambiguity
-using EnableCap = OpenTK.Graphics.OpenGL.EnableCap;  // Explicit alias to resolve ambiguity
-using GL = OpenTK.Graphics.OpenGL.GL;  // Explicit alias to resolve ambiguity
-using HintMode = OpenTK.Graphics.OpenGL.HintMode;  // Explicit alias to resolve ambiguity
-using HintTarget = OpenTK.Graphics.OpenGL.HintTarget;  // Explicit alias to resolve ambiguity
-using MatrixMode = OpenTK.Graphics.OpenGL.MatrixMode;  // Explicit alias to resolve ambiguity
-using PrimitiveType = OpenTK.Graphics.OpenGL.PrimitiveType;  // Explicit alias to resolve ambiguity
+// Explicit aliases to resolve ambiguity
+using BlendingFactor = OpenTK.Graphics.OpenGL.BlendingFactor;
+using EnableCap = OpenTK.Graphics.OpenGL.EnableCap;
+using GL = OpenTK.Graphics.OpenGL.GL;
+using HintMode = OpenTK.Graphics.OpenGL.HintMode;
+using HintTarget = OpenTK.Graphics.OpenGL.HintTarget;
+using MatrixMode = OpenTK.Graphics.OpenGL.MatrixMode;
+using PrimitiveType = OpenTK.Graphics.OpenGL.PrimitiveType;
 
 namespace Planetoid_DB.Forms;
 
@@ -43,15 +44,7 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class OrreryForm : BaseKryptonForm
 {
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used for logging informational messages and debugging output from the form.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>This property overrides the base class to return the specific <see cref="ToolStripStatusLabel"/> instance used in this form.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
-	// ---- Constants ----
+	#region Constants
 
 	/// <summary>Number of orbit path segments computed per orbit (higher = smoother ellipse).</summary>
 	/// <remarks>This constant defines the number of segments used to approximate the orbit paths when rendering.</remarks>
@@ -85,14 +78,14 @@ internal partial class OrreryForm : BaseKryptonForm
 	/// <summary>Planetary gravitational parameters in AU³/day², using the JPL DE440 system GM values.</summary>
 	private static readonly double[] PlanetMuAu3PerDay2 =
 	[
-		4.9125001948001294e-11,  // Mercury
-		7.2434523326441190e-10,  // Venus
-		8.8876924467066020e-10,  // Earth-Moon system
-		9.5495488297801950e-11,  // Mars system
-		2.8253458252257923e-07,  // Jupiter system
-		8.4597059933762900e-08,  // Saturn system
-		1.2920265649682404e-08,  // Uranus system
-		1.5243573478851052e-08,  // Neptune system
+		4.9125001948001294e-11, // Mercury
+		7.2434523326441190e-10, // Venus
+		8.8876924467066020e-10, // Earth-Moon system
+		9.5495488297801950e-11, // Mars system
+		2.8253458252257923e-07, // Jupiter system
+		8.4597059933762900e-08, // Saturn system
+		1.2920265649682404e-08, // Uranus system
+		1.5243573478851052e-08, // Neptune system
 	];
 
 	/// <summary>Maximum number of planetoids whose full orbit path is cached and drawn to keep rendering responsive.</summary>
@@ -103,7 +96,9 @@ internal partial class OrreryForm : BaseKryptonForm
 	/// <remarks>This separate cap keeps per-frame position updates and hover detection responsive for very large catalog selections.</remarks>
 	private const int MaxRenderedPlanetoids = 2000;
 
-	// ---- Orbital element source ----
+	/// <summary>Simulated days advanced per animation tick per slider unit.</summary>
+	/// <remarks>The effective step is this value multiplied by the current slider value each timer tick.</remarks>
+	private const double DaysPerTickPerUnit = 0.5;
 
 	/// <summary>MPCORB column offsets and lengths used for fixed-width parsing.</summary>
 	/// <remarks>These values match the offsets used elsewhere in the application for reading the MPCORB.DAT records.</remarks>
@@ -116,6 +111,12 @@ internal partial class OrreryForm : BaseKryptonForm
 	private const int MeanMotionStart = 80, MeanMotionLen = 11;
 	private const int SemiMajorAxisStart = 92, SemiMajorAxisLen = 11;
 	private const int DesignationStart = 166, DesignationLen = 28;
+
+	#endregion
+
+	#region Fields
+
+	#region Orbital element source
 
 	/// <summary>Planet orbital elements at J2000.0 from the Astronomical Almanac / NASA Horizons. Fields: Name, SemiMajorAxis (AU), Eccentricity, Inclination (°), LongAscNode (°), ArgPeri (°), MeanAnomaly0 (°), OpenGL color.</summary>
 	/// <remarks>The argument of perihelion and mean anomaly values are derived from the standard longitude-of-perihelion and mean-longitude elements for J2000.0.</remarks>
@@ -132,129 +133,145 @@ internal partial class OrreryForm : BaseKryptonForm
 	];
 
 	/// <summary>The raw MPCORB record lines supplied to the form.</summary>
-	/// <remarks>These lines are parsed on load into <see cref="_planetoids"/>.</remarks>
-	private readonly IReadOnlyList<string> _sourceLines;
+	/// <remarks>These lines are parsed on load into <see cref="planetoids"/>.</remarks>
+	private readonly IReadOnlyList<string> sourceLines;
 
 	/// <summary>The parsed planetoid orbital elements for the currently selected index range.</summary>
 	/// <remarks>This list is rebuilt whenever the start or end index changes.</remarks>
-	private readonly List<PlanetoidElements> _planetoids = [];
+	private readonly List<PlanetoidElements> planetoids = [];
 
 	/// <summary>Cached orbit point arrays for each of the eight solar system planets, computed once on load.</summary>
 	/// <remarks>Each entry corresponds to the planet at the same index in <see cref="Planets"/>.</remarks>
-	private (double X, double Y, double Z)[][]? _cachedPlanetOrbits;
+	private (double X, double Y, double Z)[][]? cachedPlanetOrbits;
 
 	/// <summary>Cached orbit point arrays for the currently selected planetoids.</summary>
 	/// <remarks>Only populated when the selected count does not exceed <see cref="MaxOrbitLines"/>.</remarks>
-	private (double X, double Y, double Z)[][]? _cachedPlanetoidOrbits;
+	private (double X, double Y, double Z)[][]? cachedPlanetoidOrbits;
 
 	/// <summary>Cached current-position markers for the eight planets at the active simulation time.</summary>
 	/// <remarks>These markers are updated each frame and used for rendering and hover detection.</remarks>
-	private RenderedBody[] _cachedPlanetBodies = [];
+	private RenderedBody[] cachedPlanetBodies = [];
 
 	/// <summary>Cached current-position markers for the rendered subset of planetoids at the active simulation time.</summary>
 	/// <remarks>These markers are updated each frame and used for rendering and hover detection.</remarks>
-	private RenderedBody[] _cachedPlanetoidBodies = [];
+	private RenderedBody[] cachedPlanetoidBodies = [];
 
 	/// <summary>Numerically propagated heliocentric states for the currently rendered planetoids.</summary>
 	/// <remarks>These states are computed on demand when the simulation time changes and are used for rendering and hover detection.</remarks>
-	private StateVector[] _propagatedPlanetoidStates = [];
+	private StateVector[] propagatedPlanetoidStates = [];
 
-	/// <summary>Julian Date (TT) corresponding to <see cref="_propagatedPlanetoidStates"/>.</summary>
+	/// <summary>Julian Date (TT) corresponding to <see cref="propagatedPlanetoidStates"/>.</summary>
 	/// <remarks>This value is used to determine whether the propagated states need to be recomputed when the simulation time changes.</remarks>
-	private double _propagatedPlanetoidStatesJdTt = double.NaN;
+	private double propagatedPlanetoidStatesJdTt = double.NaN;
 
 	/// <summary>Julian Date corresponding to the currently cached marker positions.</summary>
 	/// <remarks>This value is used to determine whether the cached marker positions need to be recomputed when the simulation time changes.</remarks>
-	private double _cachedBodyPositionsJd = double.NaN;
+	private double cachedBodyPositionsJd = double.NaN;
 
-	// ---- Simulation state ----
+	#endregion
+
+	#region Simulation state
 
 	/// <summary>The current simulated instant of the orrery (UTC).</summary>
 	/// <remarks>This value is advanced by the animation timer according to the time-speed slider and can be set directly with the date/time control.</remarks>
-	private DateTime _simulationTime = DateTime.UtcNow;
-
-	/// <summary>Simulated days advanced per animation tick per slider unit.</summary>
-	/// <remarks>The effective step is this value multiplied by the current slider value each timer tick.</remarks>
-	private const double DaysPerTickPerUnit = 0.5;
+	private DateTime simulationTime = DateTime.UtcNow;
 
 	/// <summary>The animation timer that advances the simulation clock.</summary>
 	/// <remarks>Ticks roughly 30 times per second while the animation is playing.</remarks>
-	private readonly System.Windows.Forms.Timer _animationTimer;
+	private readonly System.Windows.Forms.Timer animationTimer;
 
 	/// <summary>Whether the animation is currently playing.</summary>
 	/// <remarks>Toggled by the play/pause button.</remarks>
-	private bool _isPlaying;
+	private bool isPlaying;
 
 	/// <summary>Guard flag to suppress feedback loops when programmatically updating the date/time control.</summary>
 	/// <remarks>Set while the simulation clock updates the control so the control's ValueChanged handler does not re-apply the value.</remarks>
-	private bool _suppressDateTimeEvent;
+	private bool suppressDateTimeEvent;
 
 	/// <summary>Guard flag preventing range rebuilds before the form has finished loading.</summary>
 	/// <remarks>Set to true once the initial load completes so spinner ValueChanged events rebuild the range.</remarks>
-	private bool _initialized;
+	private bool initialized;
 
-	// ---- Camera state ----
+	#endregion
+
+	#region Camera state
 
 	/// <summary>Horizontal rotation angle of the camera in degrees.</summary>
 	/// <remarks>This angle is measured around the vertical axis, with 0° looking along the +X axis and increasing clockwise when viewed from above.</remarks>
-	private float _yaw = 25f;
+	private float yaw = 25f;
 
 	/// <summary>Vertical rotation angle of the camera in degrees.</summary>
 	/// <remarks>This angle is measured from the horizontal plane, with 0° looking along the horizontal and positive values looking down.</remarks>
-	private float _pitch = 20f;
+	private float pitch = 20f;
 
 	/// <summary>Camera distance from the scene origin (zoom level) in AU.</summary>
 	/// <remarks>This value is used to compute the camera's position along its forward vector, effectively zooming in and out of the scene.</remarks>
-	private float _zoom = 35f;
+	private float zoom = 35f;
 
 	/// <summary>Horizontal camera pan offset.</summary>
 	/// <remarks>This offset is applied to the camera's position in the horizontal plane, allowing the user to pan the view left and right.</remarks>
-	private float _panX;
+	private float panX;
 
 	/// <summary>Vertical camera pan offset.</summary>
 	/// <remarks>This offset is applied to the camera's position in the vertical plane, allowing the user to pan the view up and down.</remarks>
-	private float _panY;
+	private float panY;
 
 	/// <summary>Last recorded mouse cursor position for delta computation.</summary>
 	/// <remarks>This point is updated on every mouse-move event and used to compute the change in position for camera rotation and panning.</remarks>
-	private Point _lastMousePos;
+	private Point lastMousePos;
 
 	/// <summary>Whether the left mouse button is currently held down.</summary>
 	/// <remarks>This flag is used to determine whether mouse movements should rotate the camera view.</remarks>
-	private bool _leftDown;
+	private bool leftDown;
 
 	/// <summary>Whether the right mouse button is currently held down.</summary>
 	/// <remarks>This flag is used to determine whether mouse movements should pan the camera view.</remarks>
-	private bool _rightDown;
+	private bool rightDown;
 
 	/// <summary>Whether the OpenGL context is initialized and ready for rendering.</summary>
 	/// <remarks>This flag is set to true after the GLControl has been created and its context is made current, allowing OpenGL calls to be made safely.</remarks>
-	private bool _glReady;
+	private bool glReady;
 
 	/// <summary>Whether the initial range selection has finished loading and can be rendered.</summary>
 	/// <remarks>This flag is set to true after the initial range rebuild completes, allowing the orrery to be drawn with the selected planetoids.</remarks>
-	private bool _rangeSelectionReady;
+	private bool rangeSelectionReady;
 
 	/// <summary>Monotonic version used to discard outdated background range rebuild results.</summary>
 	/// <remarks>This integer is incremented each time a new range rebuild is requested. When the background task completes, it checks whether its version matches the current version to determine if its results are still valid.</remarks>
-	private int _rangeBuildVersion;
+	private int rangeBuildVersion;
 
 	/// <summary>The embedded OpenTK GLControl that provides the OpenGL rendering surface.</summary>
 	/// <remarks>Its lifetime is owned by <c>panelGl.Controls</c>, which disposes child controls when the form is disposed.</remarks>
 	[SuppressMessage(category: "Usage", checkId: "CA2213:Disposable fields should be disposed", Justification = "The GLControl is owned and disposed by panelGl.Controls.")]
-	private GLControl _glControl = null!;
+	private GLControl glControl = null!;
 
 	/// <summary>Font used to draw the hover tooltip overlay text.</summary>
 	/// <remarks>This font is disposed when the form is disposed.</remarks>
-	private readonly Font _overlayFont = new(familyName: "Segoe UI", emSize: 9f, style: FontStyle.Bold);
+	private readonly Font overlayFont = new(familyName: "Segoe UI", emSize: 9f, style: FontStyle.Bold);
 
 	/// <summary>The name of the body currently under the mouse cursor, or <see langword="null"/> when none.</summary>
 	/// <remarks>Displayed as an overlay tooltip near the cursor.</remarks>
-	private string? _hoverName;
+	private string? hoverName;
 
 	/// <summary>The last known mouse cursor position within the GL control, used to place the hover tooltip.</summary>
 	/// <remarks>Updated on every mouse-move event.</remarks>
-	private Point _hoverPoint;
+	private Point hoverPoint;
+
+	#endregion
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used for logging informational messages and debugging output from the form.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>This property overrides the base class to return the specific <see cref="ToolStripStatusLabel"/> instance used in this form.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -266,17 +283,17 @@ internal partial class OrreryForm : BaseKryptonForm
 		// Log the number of source planetoid records provided to the constructor for debugging purposes.
 		logger.Info(message: "Initializing OrreryForm with {0} source planetoid records...", args: planetoids?.Count ?? 0);
 		// Store the source lines for later parsing; if null, use an empty list to avoid null reference issues.
-		_sourceLines = planetoids ?? [];
+		sourceLines = planetoids ?? [];
 		// Initialize the form's components (designer-generated code).
 		InitializeComponent();
 		// Set the text of the play/pause button to the localized "Play" string.
 		buttonPlayPause.Text = I18nStrings.PlayButtonText;
 		// Create the animation timer with a 33ms interval (approximately 30 frames per second).
-		_animationTimer = new System.Windows.Forms.Timer(container: components!) { Interval = 33 };
+		animationTimer = new System.Windows.Forms.Timer(container: components!) { Interval = 33 };
 		// Wire up the Tick event of the animation timer to the handler that advances the simulation clock.
-		_animationTimer.Tick += AnimationTimer_Tick;
+		animationTimer.Tick += AnimationTimer_Tick;
 		// Log the successful initialization of the OrreryForm with the count of source planetoid records.
-		logger.Info(message: "OrreryForm initialized with {0} source planetoid records.", args: _sourceLines.Count);
+		logger.Info(message: "OrreryForm initialized with {0} source planetoid records.", args: sourceLines.Count);
 	}
 
 	#endregion
@@ -298,24 +315,24 @@ internal partial class OrreryForm : BaseKryptonForm
 			Profile = ContextProfile.Any,
 			APIVersion = new Version(major: 2, minor: 1),
 		};
-		_glControl = new GLControl(glControlSettings: settings)
+		glControl = new GLControl(glControlSettings: settings)
 		{
 			Dock = DockStyle.Fill,
 			AccessibleDescription = I18nStrings.OrreryCanvasAccessibleDescription,
 			AccessibleName = I18nStrings.OrreryCanvasAccessibleName,
 			AccessibleRole = AccessibleRole.Client,
 		};
-		_glControl.Paint += GlControl_Paint;
-		_glControl.Resize += GlControl_Resize;
-		_glControl.MouseDown += GlControl_MouseDown;
-		_glControl.MouseUp += GlControl_MouseUp;
-		_glControl.MouseMove += GlControl_MouseMove;
-		_glControl.MouseWheel += GlControl_MouseWheel;
-		_glControl.MouseLeave += GlControl_MouseLeave;
-		_glControl.Enter += Control_Enter;
-		_glControl.Leave += Control_Leave;
-		_glControl.MouseEnter += Control_Enter;
-		panelGl.Controls.Add(value: _glControl);
+		glControl.Paint += GlControl_Paint;
+		glControl.Resize += GlControl_Resize;
+		glControl.MouseDown += GlControl_MouseDown;
+		glControl.MouseUp += GlControl_MouseUp;
+		glControl.MouseMove += GlControl_MouseMove;
+		glControl.MouseWheel += GlControl_MouseWheel;
+		glControl.MouseLeave += GlControl_MouseLeave;
+		glControl.Enter += Control_Enter;
+		glControl.Leave += Control_Leave;
+		glControl.MouseEnter += Control_Enter;
+		panelGl.Controls.Add(value: glControl);
 	}
 
 	/// <summary>Configures a range spinner control with the given value and one-based maximum.</summary>
@@ -338,7 +355,7 @@ internal partial class OrreryForm : BaseKryptonForm
 		control.ValueChanged += NumericIndex_ValueChanged;
 	}
 
-	// ---- Parsing ----
+	#region Parsing
 
 	/// <summary>Attempts to parse a fixed-width double value from an MPCORB record line.</summary>
 	/// <param name="line">The record line.</param>
@@ -403,18 +420,18 @@ internal partial class OrreryForm : BaseKryptonForm
 		return true;
 	}
 
-	/// <summary>Rebuilds <see cref="_planetoids"/> and their cached orbit paths for the currently selected index range.</summary>
+	/// <summary>Rebuilds <see cref="planetoids"/> and their cached orbit paths for the currently selected index range.</summary>
 	/// <remarks>The start and end index values are one-based and clamped to the available record count. Parsing runs on a background thread so large MPCORB selections do not block the UI thread.</remarks>
 	private async Task RebuildRangeAsync()
 	{
-		int total = _sourceLines.Count;
+		int total = sourceLines.Count;
 		if (total == 0)
 		{
-			_planetoids.Clear();
-			_cachedPlanetoidOrbits = null;
+			planetoids.Clear();
+			cachedPlanetoidOrbits = null;
 			InvalidateBodyCache();
 			ClearHoverTarget(redraw: false);
-			_rangeSelectionReady = true;
+			rangeSelectionReady = true;
 			UpdateStatusLabel();
 			return;
 		}
@@ -424,37 +441,37 @@ internal partial class OrreryForm : BaseKryptonForm
 		{
 			(start, end) = (end, start);
 		}
-		int rangeBuildVersion = ++_rangeBuildVersion;
-		if (!_initialized)
+		int rangeBuildVersion = ++this.rangeBuildVersion;
+		if (!initialized)
 		{
-			_rangeSelectionReady = false;
+			rangeSelectionReady = false;
 		}
 		SetRangeControlsEnabled(isEnabled: false);
 		SetStatusBar(label: labelInformation, text: $"Loading planetoids {start:N0}-{end:N0}…");
 		try
 		{
 			RangeBuildResult result = await Task.Run(function: () => BuildRange(start: start, end: end)).ConfigureAwait(continueOnCapturedContext: true);
-			if (rangeBuildVersion != _rangeBuildVersion || IsDisposed)
+			if (rangeBuildVersion != this.rangeBuildVersion || IsDisposed)
 			{
 				return;
 			}
-			_planetoids.Clear();
-			_planetoids.AddRange(collection: result.Planetoids);
-			_cachedPlanetoidOrbits = result.CachedPlanetoidOrbits;
-			_propagatedPlanetoidStates = [];
-			_propagatedPlanetoidStatesJdTt = double.NaN;
+			planetoids.Clear();
+			planetoids.AddRange(collection: result.Planetoids);
+			cachedPlanetoidOrbits = result.CachedPlanetoidOrbits;
+			propagatedPlanetoidStates = [];
+			propagatedPlanetoidStatesJdTt = double.NaN;
 			InvalidateBodyCache();
 			ClearHoverTarget(redraw: false);
-			_rangeSelectionReady = true;
+			rangeSelectionReady = true;
 			UpdateStatusLabel();
-			if (_glReady)
+			if (glReady)
 			{
-				_glControl.Invalidate();
+				glControl.Invalidate();
 			}
 		}
 		finally
 		{
-			if (rangeBuildVersion == _rangeBuildVersion && !IsDisposed)
+			if (rangeBuildVersion == this.rangeBuildVersion && !IsDisposed)
 			{
 				SetRangeControlsEnabled(isEnabled: true);
 			}
@@ -472,7 +489,7 @@ internal partial class OrreryForm : BaseKryptonForm
 		List<PlanetoidElements> planetoids = [with(capacity: end - start + 1)];
 		for (int idx = start - 1; idx < end; idx++)
 		{
-			if (TryParsePlanetoid(line: _sourceLines[index: idx], out PlanetoidElements elements))
+			if (TryParsePlanetoid(line: sourceLines[index: idx], out PlanetoidElements elements))
 			{
 				planetoids.Add(item: elements);
 			}
@@ -498,7 +515,9 @@ internal partial class OrreryForm : BaseKryptonForm
 		numericEndIndex.Enabled = isEnabled;
 	}
 
-	// ---- Orbital mechanics ----
+	#endregion
+
+	#region Orbital mechanics
 
 	/// <summary>Solves Kepler's equation <c>M = E − e·sin(E)</c> for the eccentric anomaly <c>E</c> using a safeguarded Newton iteration.</summary>
 	/// <param name="meanAnomalyRad">Mean anomaly in radians.</param>
@@ -818,7 +837,9 @@ internal partial class OrreryForm : BaseKryptonForm
 		return (int)(365.25 * (y + 4716)) + (int)(30.6001 * (mo + 1)) + d + b - 1524.5;
 	}
 
-	// ---- OpenGL coordinate mapping ----
+	#endregion
+
+	#region OpenGL coordinate mapping
 
 	/// <summary>Maps heliocentric ecliptic coordinates to OpenGL scene coordinates.</summary>
 	/// <param name="ex">Ecliptic X in AU.</param>
@@ -833,23 +854,23 @@ internal partial class OrreryForm : BaseKryptonForm
 	/// <summary>Invalidates the cached current body positions so they are recomputed for the next render or hover lookup.</summary>
 	private void InvalidateBodyCache()
 	{
-		_cachedPlanetBodies = [];
-		_cachedPlanetoidBodies = [];
-		_cachedBodyPositionsJd = double.NaN;
+		cachedPlanetBodies = [];
+		cachedPlanetoidBodies = [];
+		cachedBodyPositionsJd = double.NaN;
 	}
 
 	/// <summary>Clears the hover target and optionally redraws the OpenGL control.</summary>
 	/// <param name="redraw"><see langword="true"/> to invalidate the control when the hover text changed; otherwise <see langword="false"/>.</param>
 	private void ClearHoverTarget(bool redraw = true)
 	{
-		if (_hoverName is null)
+		if (hoverName is null)
 		{
 			return;
 		}
-		_hoverName = null;
-		if (redraw && _glReady)
+		hoverName = null;
+		if (redraw && glReady)
 		{
-			_glControl.Invalidate();
+			glControl.Invalidate();
 		}
 	}
 
@@ -858,91 +879,93 @@ internal partial class OrreryForm : BaseKryptonForm
 	private void EnsureBodyCache(double nowJd)
 	{
 		double nowJdTt = nowJd + (TtMinusUtcSeconds / SecondsPerDay);
-		int renderedPlanetoidCount = Math.Min(val1: _planetoids.Count, val2: MaxRenderedPlanetoids);
-		if (_cachedPlanetBodies.Length == Planets.Length && _cachedPlanetoidBodies.Length == renderedPlanetoidCount && Math.Abs(value: _cachedBodyPositionsJd - nowJd) < 1e-12)
+		int renderedPlanetoidCount = Math.Min(val1: planetoids.Count, val2: MaxRenderedPlanetoids);
+		if (cachedPlanetBodies.Length == Planets.Length && cachedPlanetoidBodies.Length == renderedPlanetoidCount && Math.Abs(value: cachedBodyPositionsJd - nowJd) < 1e-12)
 		{
 			return;
 		}
 
-		_cachedPlanetBodies = new RenderedBody[Planets.Length];
+		cachedPlanetBodies = new RenderedBody[Planets.Length];
 		for (int idx = 0; idx < Planets.Length; idx++)
 		{
 			(string name, double a, double e, double i, double om, double peri, double m0, Color color) = Planets[idx];
 			double mNow = CurrentMeanAnomaly(m0Deg: m0, semiMajorAxisAu: a, epochJd: J2000Jd, nowJd: nowJdTt);
 			(double ex, double ey, double ez) = OrbElemToEcliptic(a: a, e: e, iDeg: i, omDeg: om, periDeg: peri, mDeg: mNow);
-			_cachedPlanetBodies[idx] = new RenderedBody(Name: name, Color: color, Ex: ex, Ey: ey, Ez: ez);
+			cachedPlanetBodies[idx] = new RenderedBody(Name: name, Color: color, Ex: ex, Ey: ey, Ez: ez);
 		}
 
-		_cachedPlanetoidBodies = new RenderedBody[renderedPlanetoidCount];
+		cachedPlanetoidBodies = new RenderedBody[renderedPlanetoidCount];
 
-		if (_propagatedPlanetoidStates.Length != renderedPlanetoidCount || !double.IsFinite(d: _propagatedPlanetoidStatesJdTt))
+		if (propagatedPlanetoidStates.Length != renderedPlanetoidCount || !double.IsFinite(d: propagatedPlanetoidStatesJdTt))
 		{
-			_propagatedPlanetoidStates = new StateVector[renderedPlanetoidCount];
-			_propagatedPlanetoidStatesJdTt = double.NaN;
+			propagatedPlanetoidStates = new StateVector[renderedPlanetoidCount];
+			propagatedPlanetoidStatesJdTt = double.NaN;
 			for (int idx = 0; idx < renderedPlanetoidCount; idx++)
 			{
-				PlanetoidElements p = _planetoids[index: idx];
+				PlanetoidElements p = planetoids[index: idx];
 				StateVector initial = OrbElemToStateVector(a: p.A, e: p.E, iDeg: p.I, omDeg: p.Om, periDeg: p.Peri, mDeg: p.M0);
 				double periodDays = p.MeanMotion.HasValue && p.MeanMotion.Value > 0.0
 					? 360.0 / p.MeanMotion.Value
 					: 2.0 * Math.PI * Math.Sqrt(d: p.A * p.A * p.A / SolarMuAu3PerDay2);
-				_propagatedPlanetoidStates[idx] = PropagatePerturbedState(
+				propagatedPlanetoidStates[idx] = PropagatePerturbedState(
 					initialState: initial,
 					startJdTt: p.EpochJd,
 					endJdTt: nowJdTt,
 					orbitalPeriodDays: periodDays);
 			}
-			_propagatedPlanetoidStatesJdTt = nowJdTt;
+			propagatedPlanetoidStatesJdTt = nowJdTt;
 		}
-		else if (Math.Abs(value: _propagatedPlanetoidStatesJdTt - nowJdTt) >= 1e-12)
+		else if (Math.Abs(value: propagatedPlanetoidStatesJdTt - nowJdTt) >= 1e-12)
 		{
-			double deltaT = nowJdTt - _propagatedPlanetoidStatesJdTt;
+			double deltaT = nowJdTt - propagatedPlanetoidStatesJdTt;
 			for (int idx = 0; idx < renderedPlanetoidCount; idx++)
 			{
-				PlanetoidElements p = _planetoids[index: idx];
+				PlanetoidElements p = planetoids[index: idx];
 				double periodDays = p.MeanMotion.HasValue && p.MeanMotion.Value > 0.0
 					? 360.0 / p.MeanMotion.Value
 					: 2.0 * Math.PI * Math.Sqrt(d: p.A * p.A * p.A / SolarMuAu3PerDay2);
-				_propagatedPlanetoidStates[idx] = PropagatePerturbedState(
-					initialState: _propagatedPlanetoidStates[idx],
-					startJdTt: _propagatedPlanetoidStatesJdTt,
-					endJdTt: _propagatedPlanetoidStatesJdTt + deltaT,
+				propagatedPlanetoidStates[idx] = PropagatePerturbedState(
+					initialState: propagatedPlanetoidStates[idx],
+					startJdTt: propagatedPlanetoidStatesJdTt,
+					endJdTt: propagatedPlanetoidStatesJdTt + deltaT,
 					orbitalPeriodDays: periodDays);
 			}
-			_propagatedPlanetoidStatesJdTt = nowJdTt;
+			propagatedPlanetoidStatesJdTt = nowJdTt;
 		}
 
 		for (int idx = 0; idx < renderedPlanetoidCount; idx++)
 		{
-			PlanetoidElements p = _planetoids[index: idx];
-			StateVector state = _propagatedPlanetoidStates[idx];
-			_cachedPlanetoidBodies[idx] = new RenderedBody(Name: p.Name, Color: Color.Orange, Ex: state.X, Ey: state.Y, Ez: state.Z);
+			PlanetoidElements p = planetoids[index: idx];
+			StateVector state = propagatedPlanetoidStates[idx];
+			cachedPlanetoidBodies[idx] = new RenderedBody(Name: p.Name, Color: Color.Orange, Ex: state.X, Ey: state.Y, Ez: state.Z);
 		}
-		_cachedBodyPositionsJd = nowJd;
+		cachedBodyPositionsJd = nowJd;
 	}
 
-	// ---- OpenGL rendering ----
+	#endregion
+
+	#region OpenGL rendering
 
 	/// <summary>Sets up the OpenGL viewport and perspective projection matrix for the current control size.</summary>
 	/// <remarks>The projection is a perspective with a 45° vertical field of view and near/far planes at 0.1 AU and 2000 AU.</remarks>
 	private void SetupProjection()
 	{
-		int w = _glControl.Width;
-		int h = Math.Max(val1: _glControl.Height, val2: 1);
+		int w = glControl.Width;
+		int h = Math.Max(val1: glControl.Height, val2: 1);
 		GL.Viewport(x: 0, y: 0, width: w, height: h);
 		GL.MatrixMode(mode: MatrixMode.Projection);
 		GL.LoadIdentity();
 		double aspect = (double)w / h;
 		double fovY = 45.0 * Math.PI / 180.0;
 		double f = 1.0 / Math.Tan(a: fovY / 2.0);
-		double[] proj =
+		double[] projection =
 		[
 			f / aspect, 0.0,   0.0,                           0.0,
 			0.0,        f,     0.0,                           0.0,
 			0.0,        0.0,  (2000.0 + 0.1) / (0.1 - 2000.0), -1.0,
 			0.0,        0.0,   2.0 * 2000.0 * 0.1 / (0.1 - 2000.0), 0.0,
 		];
-		GL.LoadMatrix(m: ref proj[0]);
+		GL.LoadMatrix(m: ref projection[0]);
 		GL.MatrixMode(mode: MatrixMode.Modelview);
 	}
 
@@ -951,21 +974,21 @@ internal partial class OrreryForm : BaseKryptonForm
 	private void ApplyCameraTransform()
 	{
 		GL.LoadIdentity();
-		GL.Translate(x: _panX, y: _panY, z: -_zoom);
-		GL.Rotate(angle: _pitch, x: 1f, y: 0f, z: 0f);
-		GL.Rotate(angle: _yaw, x: 0f, y: 1f, z: 0f);
+		GL.Translate(x: panX, y: panY, z: -zoom);
+		GL.Rotate(angle: pitch, x: 1f, y: 0f, z: 0f);
+		GL.Rotate(angle: yaw, x: 0f, y: 1f, z: 0f);
 	}
 
 	/// <summary>Renders the full 3D scene to the OpenGL surface.</summary>
 	/// <param name="overlayGraphics">Optional GDI+ graphics used to draw the hover tooltip overlay.</param>
 	private void RenderScene(Graphics? overlayGraphics = null)
 	{
-		if (!_glReady)
+		if (!glReady)
 		{
 			logger.Error(message: "OpenGL context is not ready; skipping render.");
 			return;
 		}
-		_glControl.MakeCurrent();
+		glControl.MakeCurrent();
 		GL.ClearColor(red: 0.04f, green: 0.04f, blue: 0.10f, alpha: 1f);
 		GL.Clear(mask: ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 		GL.Enable(cap: EnableCap.DepthTest);
@@ -974,23 +997,23 @@ internal partial class OrreryForm : BaseKryptonForm
 		GL.Enable(cap: EnableCap.LineSmooth);
 		GL.Hint(target: HintTarget.LineSmoothHint, mode: HintMode.Nicest);
 		GL.Enable(cap: EnableCap.PointSmooth);
-		if (!_rangeSelectionReady)
+		if (!rangeSelectionReady)
 		{
-			_glControl.SwapBuffers();
+			glControl.SwapBuffers();
 			return;
 		}
 		SetupProjection();
 		ApplyCameraTransform();
-		double nowJd = DateTimeToJd(dt: _simulationTime);
+		double nowJd = DateTimeToJd(dt: simulationTime);
 		EnsureBodyCache(nowJd: nowJd);
 		DrawEclipticGrid();
-		DrawPlanetOrbits(cachedOrbits: _cachedPlanetOrbits!);
+		DrawPlanetOrbits(cachedOrbits: cachedPlanetOrbits!);
 		DrawPlanetoidOrbits();
 		DrawSun();
 		DrawPlanetCurrentPositions();
 		DrawPlanetoidCurrentPositions();
-		_glControl.SwapBuffers();
-		if (overlayGraphics is not null && _hoverName is not null)
+		glControl.SwapBuffers();
+		if (overlayGraphics is not null && hoverName is not null)
 		{
 			DrawHoverTooltip(g: overlayGraphics);
 		}
@@ -1025,10 +1048,10 @@ internal partial class OrreryForm : BaseKryptonForm
 	{
 		ArgumentNullException.ThrowIfNull(argument: cachedOrbits);
 		GL.LineWidth(width: 1.5f);
-		for (int idx = 0; idx < Planets.Length; idx++)
+		for (int index = 0; index < Planets.Length; index++)
 		{
-			Color col = Planets[idx].Col;
-			(double X, double Y, double Z)[] pts = cachedOrbits[idx];
+			Color col = Planets[index].Col;
+			(double X, double Y, double Z)[] pts = cachedOrbits[index];
 			GL.Color3(red: col.R / 255f * 0.6f, green: col.G / 255f * 0.6f, blue: col.B / 255f * 0.6f);
 			GL.Begin(mode: PrimitiveType.LineStrip);
 			foreach ((double ex, double ey, double ez) in pts)
@@ -1045,13 +1068,13 @@ internal partial class OrreryForm : BaseKryptonForm
 	/// <remarks>Orbit lines are drawn in a dim orange color. When more planetoids are selected than <see cref="MaxOrbitLines"/>, orbit lines are skipped and only current positions are drawn.</remarks>
 	private void DrawPlanetoidOrbits()
 	{
-		if (_cachedPlanetoidOrbits is null)
+		if (cachedPlanetoidOrbits is null)
 		{
 			return;
 		}
 		GL.LineWidth(width: 1f);
 		GL.Color4(red: 1.0f, green: 0.55f, blue: 0.15f, alpha: 0.30f);
-		foreach ((double X, double Y, double Z)[] pts in _cachedPlanetoidOrbits)
+		foreach ((double X, double Y, double Z)[] pts in cachedPlanetoidOrbits)
 		{
 			GL.Begin(mode: PrimitiveType.LineStrip);
 			foreach ((double ex, double ey, double ez) in pts)
@@ -1088,7 +1111,7 @@ internal partial class OrreryForm : BaseKryptonForm
 	private void DrawPlanetCurrentPositions()
 	{
 		GL.PointSize(size: 6f);
-		foreach (RenderedBody body in _cachedPlanetBodies)
+		foreach (RenderedBody body in cachedPlanetBodies)
 		{
 			(float gx, float gy, float gz) = EclToGl(ex: body.Ex, ey: body.Ey, ez: body.Ez);
 			GL.Color3(red: body.Color.R / 255f, green: body.Color.G / 255f, blue: body.Color.B / 255f);
@@ -1105,7 +1128,7 @@ internal partial class OrreryForm : BaseKryptonForm
 		GL.PointSize(size: 4f);
 		GL.Color3(red: 1.0f, green: 0.45f, blue: 0.10f);
 		GL.Begin(mode: PrimitiveType.Points);
-		foreach (RenderedBody body in _cachedPlanetoidBodies)
+		foreach (RenderedBody body in cachedPlanetoidBodies)
 		{
 			(float gx, float gy, float gz) = EclToGl(ex: body.Ex, ey: body.Ey, ez: body.Ez);
 			GL.Vertex3(x: gx, y: gy, z: gz);
@@ -1120,20 +1143,22 @@ internal partial class OrreryForm : BaseKryptonForm
 	private void DrawHoverTooltip(Graphics g)
 	{
 		ArgumentNullException.ThrowIfNull(argument: g);
-		if (_hoverName is null)
+		if (hoverName is null)
 		{
 			return;
 		}
-		SizeF size = g.MeasureString(text: _hoverName, font: _overlayFont);
-		float x = _hoverPoint.X + 12;
-		float y = _hoverPoint.Y + 12;
+		SizeF size = g.MeasureString(text: hoverName, font: overlayFont);
+		float x = hoverPoint.X + 12;
+		float y = hoverPoint.Y + 12;
 		using SolidBrush back = new(color: Color.FromArgb(alpha: 190, red: 0, green: 0, blue: 0));
 		g.FillRectangle(brush: back, x: x - 2, y: y - 1, width: size.Width + 4, height: size.Height + 2);
 		using SolidBrush fore = new(color: Color.White);
-		g.DrawString(s: _hoverName, font: _overlayFont, brush: fore, x: x, y: y);
+		g.DrawString(s: hoverName, font: overlayFont, brush: fore, x: x, y: y);
 	}
 
-	// ---- Hover detection ----
+	#endregion
+
+	#region Hover detection
 
 	/// <summary>Projects a heliocentric ecliptic position to GL-control client pixel coordinates using the current camera.</summary>
 	/// <param name="ex">Ecliptic X in AU.</param>
@@ -1145,8 +1170,8 @@ internal partial class OrreryForm : BaseKryptonForm
 	{
 		screen = default;
 		(float gx, float gy, float gz) = EclToGl(ex: ex, ey: ey, ez: ez);
-		float yawRad = _yaw * (float)Math.PI / 180f;
-		float pitchRad = _pitch * (float)Math.PI / 180f;
+		float yawRad = yaw * (float)Math.PI / 180f;
+		float pitchRad = pitch * (float)Math.PI / 180f;
 		// Rotate about Y (yaw), then about X (pitch), matching GL.Rotate(pitch) then GL.Rotate(yaw) order applied to the point.
 		float cosY = (float)Math.Cos(d: yawRad), sinY = (float)Math.Sin(a: yawRad);
 		float x1 = (gx * cosY) + (gz * sinY);
@@ -1157,15 +1182,15 @@ internal partial class OrreryForm : BaseKryptonForm
 		float z2 = (y1 * sinP) + (z1 * cosP);
 		float x2 = x1;
 		// Translate by camera
-		float camX = x2 + _panX;
-		float camY = y2 + _panY;
-		float camZ = z2 - _zoom;
+		float camX = x2 + panX;
+		float camY = y2 + panY;
+		float camZ = z2 - zoom;
 		if (camZ >= -0.01f)
 		{
 			return false;
 		}
-		int w = _glControl.Width;
-		int h = Math.Max(val1: _glControl.Height, val2: 1);
+		int w = glControl.Width;
+		int h = Math.Max(val1: glControl.Height, val2: 1);
 		double aspect = (double)w / h;
 		double fovY = 45.0 * Math.PI / 180.0;
 		double f = 1.0 / Math.Tan(a: fovY / 2.0);
@@ -1180,16 +1205,16 @@ internal partial class OrreryForm : BaseKryptonForm
 	/// <returns>The name of the closest body under the cursor, or <see langword="null"/> when none is within the pick radius.</returns>
 	private string? PickBodyAt(Point cursor)
 	{
-		if (!_rangeSelectionReady)
+		if (!rangeSelectionReady)
 		{
 			return null;
 		}
 		const float pickRadius = 8f;
 		float bestDistSq = pickRadius * pickRadius;
 		string? best = null;
-		double nowJd = DateTimeToJd(dt: _simulationTime);
+		double nowJd = DateTimeToJd(dt: simulationTime);
 		EnsureBodyCache(nowJd: nowJd);
-		foreach (RenderedBody body in _cachedPlanetBodies)
+		foreach (RenderedBody body in cachedPlanetBodies)
 		{
 			if (ProjectToScreen(ex: body.Ex, ey: body.Ey, ez: body.Ez, out PointF s))
 			{
@@ -1201,7 +1226,7 @@ internal partial class OrreryForm : BaseKryptonForm
 				}
 			}
 		}
-		foreach (RenderedBody body in _cachedPlanetoidBodies)
+		foreach (RenderedBody body in cachedPlanetoidBodies)
 		{
 			if (ProjectToScreen(ex: body.Ex, ey: body.Ey, ez: body.Ez, out PointF s))
 			{
@@ -1221,8 +1246,8 @@ internal partial class OrreryForm : BaseKryptonForm
 	private void UpdateStatusLabel()
 	{
 		SetStatusBar(label: labelInformation, text:
-			$"Orrery — {_planetoids.Count} planetoids + 8 planets · " +
-			$"{_simulationTime.ToString(format: "yyyy-MM-dd HH:mm:ss", provider: CultureInfo.CurrentCulture)} UTC · " +
+			$"Orrery — {planetoids.Count} planetoids + 8 planets · " +
+			$"{simulationTime.ToString(format: "yyyy-MM-dd HH:mm:ss", provider: CultureInfo.CurrentCulture)} UTC · " +
 			$"Left-drag: rotate · Right-drag: pan · Scroll: zoom");
 	}
 
@@ -1230,10 +1255,10 @@ internal partial class OrreryForm : BaseKryptonForm
 	/// <remarks>The picker is set to the local-kind equivalent so the control displays the same wall-clock digits as the simulated UTC instant.</remarks>
 	private void SyncDateTimePicker()
 	{
-		_suppressDateTimeEvent = true;
+		suppressDateTimeEvent = true;
 		try
 		{
-			DateTime asLocal = DateTime.SpecifyKind(value: _simulationTime, kind: DateTimeKind.Unspecified);
+			DateTime asLocal = DateTime.SpecifyKind(value: simulationTime, kind: DateTimeKind.Unspecified);
 			if (asLocal >= dateTimePicker.MinDate && asLocal <= dateTimePicker.MaxDate)
 			{
 				dateTimePicker.Value = asLocal;
@@ -1241,9 +1266,11 @@ internal partial class OrreryForm : BaseKryptonForm
 		}
 		finally
 		{
-			_suppressDateTimeEvent = false;
+			suppressDateTimeEvent = false;
 		}
 	}
+
+	#endregion
 
 	#endregion
 
@@ -1266,7 +1293,7 @@ internal partial class OrreryForm : BaseKryptonForm
 		// Clear the status bar to remove any previous messages
 		ClearStatusBar(label: labelInformation);
 		// Configure the numeric range controls based on the number of source lines
-		int total = _sourceLines.Count;
+		int total = sourceLines.Count;
 		ConfigureIndexControl(control: numericStartIndex, value: total == 0 ? 0 : 1, max: total);
 		ConfigureIndexControl(control: numericEndIndex, value: total, max: total);
 		// Set the initial simulation time to the current UTC instant
@@ -1276,16 +1303,16 @@ internal partial class OrreryForm : BaseKryptonForm
 			logger.Info(message: "Initializing OpenGL context...");
 			// Initialize the OpenGL context and compute the cached planet orbits
 			CreateGlControl();
-			_cachedPlanetOrbits = new (double X, double Y, double Z)[Planets.Length][];
+			cachedPlanetOrbits = new (double X, double Y, double Z)[Planets.Length][];
 			for (int idx = 0; idx < Planets.Length; idx++)
 			{
 				(_, double a, double ecc, double i, double om, double peri, _, _) = Planets[idx];
-				_cachedPlanetOrbits[idx] = ComputeOrbitPoints(a: a, e: ecc, iDeg: i, omDeg: om, periDeg: peri);
+				cachedPlanetOrbits[idx] = ComputeOrbitPoints(a: a, e: ecc, iDeg: i, omDeg: om, periDeg: peri);
 			}
-			_glControl.MakeCurrent();
+			glControl.MakeCurrent();
 			GL.Enable(cap: EnableCap.DepthTest);
-			_glReady = true;
-			_simulationTime = DateTime.UtcNow;
+			glReady = true;
+			simulationTime = DateTime.UtcNow;
 			SyncDateTimePicker();
 			await RebuildRangeAsync().ConfigureAwait(continueOnCapturedContext: true);
 			// Trigger the first render of the scene
@@ -1296,8 +1323,8 @@ internal partial class OrreryForm : BaseKryptonForm
 				return;
 			}
 			// Mark the form as initialized and invalidate the GL control to trigger the first render
-			_initialized = true;
-			_glControl.Invalidate();
+			initialized = true;
+			glControl.Invalidate();
 			// Log that the form has loaded successfully and the OpenGL context is ready
 			logger.Info(message: "OrreryForm loaded successfully and OpenGL context initialized.");
 		}
@@ -1339,7 +1366,7 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (!_initialized)
+		if (!initialized)
 		{
 			return;
 		}
@@ -1356,16 +1383,16 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_isPlaying = !_isPlaying;
-		if (_isPlaying)
+		isPlaying = !isPlaying;
+		if (isPlaying)
 		{
-			_animationTimer.Start();
+			animationTimer.Start();
 			buttonPlayPause.Text = I18nStrings.PauseButtonText;
 			buttonPlayPause.Image = Resources.FatcowIcons16px.fatcow_control_pause_blue_16px;
 		}
 		else
 		{
-			_animationTimer.Stop();
+			animationTimer.Stop();
 			buttonPlayPause.Text = I18nStrings.PlayButtonText;
 			buttonPlayPause.Image = Resources.FatcowIcons16px.fatcow_control_play_blue_16px;
 		}
@@ -1381,19 +1408,19 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_simulationTime = DateTime.UtcNow;
+		simulationTime = DateTime.UtcNow;
 		InvalidateBodyCache();
 		ClearHoverTarget(redraw: false);
 		trackBarSpeed.Value = 0;
-		if (_isPlaying)
+		if (isPlaying)
 		{
 			ButtonPlayPause_Click(sender: this, e: EventArgs.Empty);
 		}
 		SyncDateTimePicker();
 		UpdateStatusLabel();
-		if (_glReady)
+		if (glReady)
 		{
-			_glControl.Invalidate();
+			glControl.Invalidate();
 		}
 	}
 
@@ -1420,17 +1447,17 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_suppressDateTimeEvent)
+		if (suppressDateTimeEvent)
 		{
 			return;
 		}
-		_simulationTime = DateTime.SpecifyKind(value: dateTimePicker.Value, kind: DateTimeKind.Utc);
+		simulationTime = DateTime.SpecifyKind(value: dateTimePicker.Value, kind: DateTimeKind.Utc);
 		InvalidateBodyCache();
 		ClearHoverTarget(redraw: false);
 		UpdateStatusLabel();
-		if (_glReady)
+		if (glReady)
 		{
-			_glControl.Invalidate();
+			glControl.Invalidate();
 		}
 	}
 
@@ -1452,7 +1479,7 @@ internal partial class OrreryForm : BaseKryptonForm
 		double deltaDays = speed * DaysPerTickPerUnit;
 		try
 		{
-			_simulationTime = _simulationTime.AddDays(value: deltaDays);
+			simulationTime = simulationTime.AddDays(value: deltaDays);
 		}
 		catch (ArgumentOutOfRangeException)
 		{
@@ -1464,9 +1491,9 @@ internal partial class OrreryForm : BaseKryptonForm
 		ClearHoverTarget(redraw: false);
 		SyncDateTimePicker();
 		UpdateStatusLabel();
-		if (_glReady)
+		if (glReady)
 		{
-			_glControl.Invalidate();
+			glControl.Invalidate();
 		}
 	}
 
@@ -1484,7 +1511,7 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (!_glReady)
+		if (!glReady)
 		{
 			logger.Warn(message: "OpenGL context is not ready; skipping paint event.");
 			return;
@@ -1502,14 +1529,14 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (!_glReady)
+		if (!glReady)
 		{
 			return;
 		}
 		ClearHoverTarget(redraw: false);
-		_glControl.MakeCurrent();
+		glControl.MakeCurrent();
 		SetupProjection();
-		_glControl.Invalidate();
+		glControl.Invalidate();
 	}
 
 	/// <summary>Handles mouse-button-down events on the GL control to begin camera interaction.</summary>
@@ -1522,14 +1549,14 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_lastMousePos = e.Location;
+		lastMousePos = e.Location;
 		if (e.Button == MouseButtons.Left)
 		{
-			_leftDown = true;
+			leftDown = true;
 		}
 		if (e.Button == MouseButtons.Right)
 		{
-			_rightDown = true;
+			rightDown = true;
 		}
 	}
 
@@ -1545,11 +1572,11 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		if (e.Button == MouseButtons.Left)
 		{
-			_leftDown = false;
+			leftDown = false;
 		}
 		if (e.Button == MouseButtons.Right)
 		{
-			_rightDown = false;
+			rightDown = false;
 		}
 	}
 
@@ -1563,32 +1590,32 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		int dx = e.X - _lastMousePos.X;
-		int dy = e.Y - _lastMousePos.Y;
-		_lastMousePos = e.Location;
-		_hoverPoint = e.Location;
-		if (_leftDown)
+		int dx = e.X - lastMousePos.X;
+		int dy = e.Y - lastMousePos.Y;
+		lastMousePos = e.Location;
+		hoverPoint = e.Location;
+		if (leftDown)
 		{
-			_yaw += dx * 0.5f;
-			_pitch += dy * 0.5f;
-			_pitch = Math.Clamp(value: _pitch, min: -89f, max: 89f);
+			yaw += dx * 0.5f;
+			pitch += dy * 0.5f;
+			pitch = Math.Clamp(value: pitch, min: -89f, max: 89f);
 			ClearHoverTarget(redraw: false);
-			_glControl.Invalidate();
+			glControl.Invalidate();
 		}
-		else if (_rightDown)
+		else if (rightDown)
 		{
-			_panX += dx * _zoom * 0.001f;
-			_panY -= dy * _zoom * 0.001f;
+			panX += dx * zoom * 0.001f;
+			panY -= dy * zoom * 0.001f;
 			ClearHoverTarget(redraw: false);
-			_glControl.Invalidate();
+			glControl.Invalidate();
 		}
 		else
 		{
-			string? previous = _hoverName;
-			_hoverName = PickBodyAt(cursor: e.Location);
-			if (_hoverName != previous)
+			string? previous = hoverName;
+			hoverName = PickBodyAt(cursor: e.Location);
+			if (hoverName != previous)
 			{
-				_glControl.Invalidate();
+				glControl.Invalidate();
 			}
 		}
 	}
@@ -1603,10 +1630,10 @@ internal partial class OrreryForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_zoom -= e.Delta * 0.02f;
-		_zoom = Math.Clamp(value: _zoom, min: 0.5f, max: 200f);
+		zoom -= e.Delta * 0.02f;
+		zoom = Math.Clamp(value: zoom, min: 0.5f, max: 200f);
 		ClearHoverTarget(redraw: false);
-		_glControl.Invalidate();
+		glControl.Invalidate();
 	}
 
 	/// <summary>Clears the hover tooltip when the cursor leaves the GL control.</summary>

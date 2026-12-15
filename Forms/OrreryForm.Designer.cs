@@ -39,8 +39,8 @@ partial class OrreryForm
 		if (disposing)
 		{
 			components?.Dispose();
-			_animationTimer?.Dispose();
-			_overlayFont?.Dispose();
+			animationTimer?.Dispose();
+			overlayFont?.Dispose();
 		}
 		base.Dispose(disposing: disposing);
 	}
@@ -52,10 +52,10 @@ partial class OrreryForm
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(OrreryForm));
 		toolStripContainer = new ToolStripContainer();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		statusStrip = new KryptonStatusStrip();
 		labelInformation = new ToolStripStatusLabel();
-		kryptonPanelMain = new KryptonPanel();
-		panelGl = new Panel();
+		panelMain = new KryptonPanel();
+		panelGl = new KryptonPanel();
 		toolStripControls = new KryptonToolStrip();
 		buttonPlayPause = new ToolStripButton();
 		buttonReset = new ToolStripButton();
@@ -76,9 +76,9 @@ partial class OrreryForm
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		statusStrip.SuspendLayout();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		toolStripControls.SuspendLayout();
 		((ISupportInitialize)trackBarSpeed).BeginInit();
 		SuspendLayout();
@@ -91,11 +91,11 @@ partial class OrreryForm
 		//
 		// toolStripContainer.BottomToolStripPanel
 		//
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		//
 		// toolStripContainer.ContentPanel
 		//
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Size = new Size(980, 578);
 		toolStripContainer.Dock = DockStyle.Fill;
 		toolStripContainer.Location = new Point(0, 0);
@@ -110,23 +110,27 @@ partial class OrreryForm
 		//
 		// statusStrip
 		//
-		kryptonStatusStrip.AccessibleDescription = "Shows information for the orrery";
-		kryptonStatusStrip.AccessibleName = "Status bar with orrery information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.ProgressBars = null;
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(980, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
+		statusStrip.AccessibleDescription = "Shows information for the orrery";
+		statusStrip.AccessibleName = "Status bar with orrery information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.ProgressBars = null;
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(980, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		//
 		// labelInformation
 		//
@@ -144,18 +148,22 @@ partial class OrreryForm
 		//
 		// panelMain
 		//
-		kryptonPanelMain.AccessibleDescription = "Contains the orrery visualization";
-		kryptonPanelMain.AccessibleName = "Main panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.Controls.Add(panelGl);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(980, 578);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Text = "Main panel";
+		panelMain.AccessibleDescription = "Contains the orrery visualization";
+		panelMain.AccessibleName = "Main panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.Controls.Add(panelGl);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(980, 578);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Text = "Main panel";
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		//
 		// panelGl
 		//
@@ -168,6 +176,10 @@ partial class OrreryForm
 		panelGl.Name = "panelGl";
 		panelGl.Size = new Size(980, 578);
 		panelGl.TabIndex = 0;
+		panelGl.Enter += Control_Enter;
+		panelGl.Leave += Control_Leave;
+		panelGl.MouseEnter += Control_Enter;
+		panelGl.MouseLeave += Control_Leave;
 		//
 		// toolStripControls
 		//
@@ -217,12 +229,16 @@ partial class OrreryForm
 		//
 		separatorRange.Name = "separatorRange";
 		separatorRange.Size = new Size(6, 48);
+		separatorRange.MouseEnter += Control_Enter;
+		separatorRange.MouseLeave += Control_Leave;
 		//
 		// labelStart
 		//
 		labelStart.Name = "labelStart";
 		labelStart.Size = new Size(33, 45);
 		labelStart.Text = "Start";
+		labelStart.MouseEnter += Control_Enter;
+		labelStart.MouseLeave += Control_Leave;
 		//
 		// numericStartIndex
 		//
@@ -232,12 +248,18 @@ partial class OrreryForm
 		numericStartIndex.Name = "numericStartIndex";
 		numericStartIndex.Size = new Size(80, 22);
 		numericStartIndex.Text = "1";
+		numericStartIndex.Enter += Control_Enter;
+		numericStartIndex.Leave += Control_Leave;
+		numericStartIndex.MouseEnter += Control_Enter;
+		numericStartIndex.MouseLeave += Control_Leave;
 		//
 		// labelEnd
 		//
 		labelEnd.Name = "labelEnd";
 		labelEnd.Size = new Size(27, 45);
 		labelEnd.Text = "End";
+		labelEnd.MouseEnter += Control_Enter;
+		labelEnd.MouseLeave += Control_Leave;
 		//
 		// numericEndIndex
 		//
@@ -247,17 +269,25 @@ partial class OrreryForm
 		numericEndIndex.Name = "numericEndIndex";
 		numericEndIndex.Size = new Size(80, 22);
 		numericEndIndex.Text = "1";
+		numericEndIndex.Enter += Control_Enter;
+		numericEndIndex.Leave += Control_Leave;
+		numericEndIndex.MouseEnter += Control_Enter;
+		numericEndIndex.MouseLeave += Control_Leave;
 		//
 		// separatorTime
 		//
 		separatorTime.Name = "separatorTime";
 		separatorTime.Size = new Size(6, 48);
+		separatorTime.MouseEnter += Control_Enter;
+		separatorTime.MouseLeave += Control_Leave;
 		//
 		// labelSpeed
 		//
 		labelSpeed.Name = "labelSpeed";
 		labelSpeed.Size = new Size(39, 45);
 		labelSpeed.Text = "Speed";
+		labelSpeed.MouseEnter += Control_Enter;
+		labelSpeed.MouseLeave += Control_Leave;
 		//
 		// trackBarSpeed
 		//
@@ -273,17 +303,27 @@ partial class OrreryForm
 		trackBarSpeed.TickFrequency = 10;
 		trackBarSpeed.Value = 0;
 		trackBarSpeed.ValueChanged += TrackBarSpeed_ValueChanged;
+		trackBarSpeed.Enter += Control_Enter;
+		trackBarSpeed.Leave += Control_Leave;
+		trackBarSpeed.MouseEnter += Control_Enter;
+		trackBarSpeed.MouseLeave += Control_Leave;
 		//
 		// hostTrackBarSpeed
 		//
 		hostTrackBarSpeed.Name = "hostTrackBarSpeed";
 		hostTrackBarSpeed.Size = new Size(180, 45);
+		hostTrackBarSpeed.Enter += Control_Enter;
+		hostTrackBarSpeed.Leave += Control_Leave;
+		hostTrackBarSpeed.MouseEnter += Control_Enter;
+		hostTrackBarSpeed.MouseLeave += Control_Leave;
 		//
 		// labelDateTime
 		//
 		labelDateTime.Name = "labelDateTime";
 		labelDateTime.Size = new Size(30, 45);
 		labelDateTime.Text = "Time";
+		labelDateTime.MouseEnter += Control_Enter;
+		labelDateTime.MouseLeave += Control_Leave;
 		//
 		// dateTimePicker
 		//
@@ -297,11 +337,19 @@ partial class OrreryForm
 		dateTimePicker.Size = new Size(160, 23);
 		dateTimePicker.TabIndex = 0;
 		dateTimePicker.ValueChanged += DateTimePicker_ValueChanged;
+		dateTimePicker.Enter += Control_Enter;
+		dateTimePicker.Leave += Control_Leave;
+		dateTimePicker.MouseEnter += Control_Enter;
+		dateTimePicker.MouseLeave += Control_Leave;
 		//
 		// hostDateTimePicker
 		//
 		hostDateTimePicker.Name = "hostDateTimePicker";
 		hostDateTimePicker.Size = new Size(160, 23);
+		hostDateTimePicker.Enter += Control_Enter;
+		hostDateTimePicker.Leave += Control_Leave;
+		hostDateTimePicker.MouseEnter += Control_Enter;
+		hostDateTimePicker.MouseLeave += Control_Leave;
 		//
 		// kryptonManager
 		//
@@ -314,6 +362,7 @@ partial class OrreryForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(980, 650);
 		Controls.Add(toolStripContainer);
 		FormBorderStyle = FormBorderStyle.SizableToolWindow;
@@ -325,6 +374,10 @@ partial class OrreryForm
 		StartPosition = FormStartPosition.CenterScreen;
 		Text = "Orrery";
 		Load += OrreryForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		FormClosing += OrreryForm_FormClosing;
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
@@ -333,35 +386,76 @@ partial class OrreryForm
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
 		toolStripControls.ResumeLayout(false);
 		toolStripControls.PerformLayout();
 		((ISupportInitialize)trackBarSpeed).EndInit();
 		ResumeLayout(false);
 	}
 
-	private ToolStripContainer toolStripContainer;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonPanel kryptonPanelMain;
-	private Panel panelGl;
-	private KryptonToolStrip toolStripControls;
-	private ToolStripButton buttonPlayPause;
-	private ToolStripButton buttonReset;
-	private ToolStripSeparator separatorRange;
-	private ToolStripLabel labelStart;
-	private ToolStripNumericUpDown numericStartIndex;
-	private ToolStripLabel labelEnd;
-	private ToolStripNumericUpDown numericEndIndex;
-	private ToolStripSeparator separatorTime;
-	private ToolStripLabel labelSpeed;
-	private TrackBar trackBarSpeed;
-	private ToolStripControlHost hostTrackBarSpeed;
-	private ToolStripLabel labelDateTime;
+	/// <summary>Gets or sets the date and time picker control.</summary>
 	private DateTimePicker dateTimePicker;
-	private ToolStripControlHost hostDateTimePicker;
+
+	/// <summary>Manages the Krypton visual theme settings for the form.</summary>
 	private KryptonManager kryptonManager;
+
+	/// <summary>The main Krypton panel for the form.</summary>
+	private KryptonPanel panelMain;
+
+	/// <summary>Gets or sets the Krypton panel used to host the OpenGL view.</summary>
+	private KryptonPanel panelGl;
+
+	/// <summary>Gets or sets the status strip displayed in the form.</summary>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>The tool strip that contains controls for manipulating the orrery view.</summary>
+	private KryptonToolStrip toolStripControls;
+
+	/// <summary>Represents the track bar used to control playback speed.</summary>
+	private TrackBar trackBarSpeed;
+
+	/// <summary>Gets or sets the toolbar button that toggles playback between play and pause.</summary>
+	private ToolStripButton buttonPlayPause;
+
+	/// <summary>Represents the button that resets the Orrery view.</summary>
+	private ToolStripButton buttonReset;
+
+	/// <summary>Contains the tool strip elements and their docked hosting areas for the form.</summary>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Hosts a track bar control for adjusting playback speed.</summary>
+	private ToolStripControlHost hostTrackBarSpeed;
+
+	/// <summary>Hosts the date and time picker control within a tool strip.</summary>
+	private ToolStripControlHost hostDateTimePicker;
+
+	/// <summary>Gets or sets the label that identifies the starting position.</summary>
+	private ToolStripLabel labelStart;
+
+	/// <summary>Gets or sets the label that identifies the end point.</summary>
+	private ToolStripLabel labelEnd;
+
+	/// <summary>Displays the current simulation speed.</summary>
+	private ToolStripLabel labelSpeed;
+
+	/// <summary>Displays the current date and time in the tool strip.</summary>
+	private ToolStripLabel labelDateTime;
+
+	/// <summary>Gets or sets the numeric control for the starting index.</summary>
+	private ToolStripNumericUpDown numericStartIndex;
+
+	/// <summary>Gets or sets the numeric up-down control used to specify the end index.</summary>
+	private ToolStripNumericUpDown numericEndIndex;
+
+	/// <summary>Displays informational text in the status bar.</summary>
+	private ToolStripStatusLabel labelInformation;
+
+	/// <summary>A separator used to visually divide the range controls in the tool strip.</summary>
+	private ToolStripSeparator separatorRange;
+
+	/// <summary>Separates time-related tool strip items.</summary>
+	private ToolStripSeparator separatorTime;
 }
