@@ -54,13 +54,11 @@ internal partial class LogViewerForm : BaseKryptonForm
 
 	#endregion
 
+	#region Fields
+
 	/// <summary>NLog logger instance for this form.</summary>
 	/// <remarks>This logger is used to log events and errors that occur within this form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>In-memory snapshot of <see cref="LogEventInfo"/> objects currently shown in the ListView.</summary>
 	/// <remarks>This list is the backing store for virtual-mode item retrieval.</remarks>
@@ -83,6 +81,16 @@ internal partial class LogViewerForm : BaseKryptonForm
 	/// <summary>Stores the sorted indices for virtual mode to maintain sorting order.</summary>
 	/// <remarks>This list maps the virtual list view indices to the actual <see cref="_displayCache"/> indices based on the current sort criteria.</remarks>
 	private List<int>? sortedIndices;
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -144,9 +152,9 @@ internal partial class LogViewerForm : BaseKryptonForm
 	private void UpdateButtonStates()
 	{
 		// Enable the "Delete All" button if there are any items in the display cache
-		toolStripButtonDeleteAll.Enabled = _displayCache.Count > 0;
+		buttonDeleteAllItems.Enabled = _displayCache.Count > 0;
 		// Enable the "Delete Selected" button if there are any selected items in the list view
-		toolStripButtonDeleteSelected.Enabled = listView.SelectedIndices.Count > 0;
+		buttonDeleteSelectedItems.Enabled = listView.SelectedIndices.Count > 0;
 	}
 
 	/// <summary>Asynchronously loads all log events from <see cref="LogEventStore"/> into the ListView, reporting progress via the toolbar progress bar.</summary>
@@ -157,13 +165,13 @@ internal partial class LogViewerForm : BaseKryptonForm
 		// Reset the ListView and progress bar
 		listView.VirtualListSize = 0;
 		_displayCache.Clear();
-		kryptonProgressBar.Value = 0;
-		kryptonProgressBar.Values.Text = "0%";
+		progressBar.Value = 0;
+		progressBar.Values.Text = "0%";
 		ClearStatusBar(label: labelInformation);
 		SetStatusBar(label: labelInformation, text: "Loading log events…");
 		// Disable delete buttons during loading
-		toolStripButtonDeleteSelected.Enabled = false;
-		toolStripButtonDeleteAll.Enabled = false;
+		buttonDeleteSelectedItems.Enabled = false;
+		buttonDeleteAllItems.Enabled = false;
 		// Start a stopwatch to measure loading time
 		Stopwatch stopwatch = Stopwatch.StartNew();
 		// Log the start of the loading process
@@ -176,8 +184,8 @@ internal partial class LogViewerForm : BaseKryptonForm
 				if (percentage is >= 0 and <= 100)
 				{
 					// Update the progress bar value and text
-					kryptonProgressBar.Value = percentage;
-					kryptonProgressBar.Values.Text = $"{percentage}%";
+					progressBar.Value = percentage;
+					progressBar.Values.Text = $"{percentage}%";
 				}
 			});
 			// Run the snapshot retrieval on a background thread to avoid blocking the UI
@@ -238,8 +246,8 @@ internal partial class LogViewerForm : BaseKryptonForm
 		finally
 		{
 			// Ensure progress bar reaches 100% and buttons are updated
-			kryptonProgressBar.Value = 100;
-			kryptonProgressBar.Values.Text = "100%";
+			progressBar.Value = 100;
+			progressBar.Values.Text = "100%";
 			UpdateButtonStates();
 		}
 	}
@@ -333,7 +341,7 @@ internal partial class LogViewerForm : BaseKryptonForm
 	{
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		toolStripButtonDeleteSelected.Enabled = listView.SelectedIndices.Count > 0;
+		buttonDeleteSelectedItems.Enabled = listView.SelectedIndices.Count > 0;
 	}
 
 	/// <summary>Handles the ColumnClick event for the ListView to sort columns alphanumerically.</summary>
@@ -439,7 +447,7 @@ internal partial class LogViewerForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>Removes all currently selected entries from both the <see cref="ListView"/> display cache and the underlying <see cref="LogEventStore"/>.</remarks>
-	private void ToolStripButtonDeleteSelected_Click(object sender, EventArgs e)
+	private void DeleteSelectedItems_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Delete Selected button clicked.");
 		// Ensure that an event source was supplied
@@ -487,7 +495,7 @@ internal partial class LogViewerForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>Clears all entries from both the <see cref="ListView"/> display cache and the underlying <see cref="LogEventStore"/>.</remarks>
-	private void ToolStripButtonDeleteAll_Click(object sender, EventArgs e)
+	private void DeleteAllItems_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Delete All button clicked.");
 		// Ensure that an event source was supplied
@@ -508,7 +516,7 @@ internal partial class LogViewerForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -516,7 +524,7 @@ internal partial class LogViewerForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}

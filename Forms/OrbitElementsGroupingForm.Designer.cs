@@ -413,7 +413,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		toolStripSeparator2.MouseEnter += Control_Enter;
 		toolStripSeparator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripDropDownButtonSaveList
+		// dropDownButtonSaveList
 		// 
 		toolStripDropDownButtonSaveList.AccessibleDescription = "Saves the list as file";
 		toolStripDropDownButtonSaveList.AccessibleName = "Save list";
@@ -421,7 +421,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		toolStripDropDownButtonSaveList.DropDown = contextMenuSaveToFile;
 		toolStripDropDownButtonSaveList.Image = Resources.FatcowIcons16px.fatcow_diskette_16px;
 		toolStripDropDownButtonSaveList.ImageTransparentColor = Color.Magenta;
-		toolStripDropDownButtonSaveList.Name = "toolStripDropDownButtonSaveList";
+		toolStripDropDownButtonSaveList.Name = "dropDownButtonSaveList";
 		toolStripDropDownButtonSaveList.Size = new Size(78, 23);
 		toolStripDropDownButtonSaveList.Text = "&Save list";
 		toolStripDropDownButtonSaveList.MouseEnter += Control_Enter;

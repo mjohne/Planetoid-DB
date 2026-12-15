@@ -810,7 +810,7 @@ partial class ListReadableDesignationsForm
 		toolStripMenuItemSaveAsChm.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsChm.MouseLeave += Control_Leave;
 		// 
-		// toolStripDropDownButtonSaveList
+		// dropDownButtonSaveList
 		// 
 		toolStripDropDownButtonSaveList.AccessibleDescription = "Saves the list as file";
 		toolStripDropDownButtonSaveList.AccessibleName = "Save list";
@@ -818,7 +818,7 @@ partial class ListReadableDesignationsForm
 		toolStripDropDownButtonSaveList.DropDown = contextMenuSaveToFile;
 		toolStripDropDownButtonSaveList.Image = FatcowIcons16px.fatcow_diskette_16px;
 		toolStripDropDownButtonSaveList.ImageTransparentColor = Color.Magenta;
-		toolStripDropDownButtonSaveList.Name = "toolStripDropDownButtonSaveList";
+		toolStripDropDownButtonSaveList.Name = "dropDownButtonSaveList";
 		toolStripDropDownButtonSaveList.Size = new Size(78, 22);
 		toolStripDropDownButtonSaveList.Text = "&Save list";
 		toolStripDropDownButtonSaveList.MouseEnter += Control_Enter;
