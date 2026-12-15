@@ -995,7 +995,7 @@ partial class AverageAsteroidForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStripMain
+		// toolStripMain
 		// 
 		kryptonToolStripMain.AccessibleDescription = "Toolbar for the average asteroid form";
 		kryptonToolStripMain.AccessibleName = "Toolbar";
@@ -1006,7 +1006,7 @@ partial class AverageAsteroidForm
 		kryptonToolStripMain.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripMain.Items.AddRange(new ToolStripItem[] { toolStripButtonStart, toolStripButtonCancel, toolStripSeparator2, toolStripDropDownButtonSaveToFile, toolStripMenuItemCopyToClipboard, toolStripSeparator1, toolStripLabelProgress, kryptonProgressBar });
 		kryptonToolStripMain.Location = new Point(0, 0);
-		kryptonToolStripMain.Name = "kryptonToolStripMain";
+		kryptonToolStripMain.Name = "toolStripMain";
 		kryptonToolStripMain.Size = new Size(732, 26);
 		kryptonToolStripMain.Stretch = true;
 		kryptonToolStripMain.TabIndex = 0;
