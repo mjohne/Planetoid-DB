@@ -69,7 +69,7 @@ public partial class PlanetoidDbForm
 				// Variable to store the percentage of the file read
 				float percent = 100 * fileSizeRead / fileSize;
 				// Report progress to the background worker
-				formSplashScreen.SetProgressbar(value: (int)percent);
+				formSplashScreen.SetProgressBar(value: (int)percent);
 				lineNum++;
 				// Check if the line number is greater than or equal to 44
 				if ((lineNum >= 44) && (!string.IsNullOrEmpty(value: readLine)))
