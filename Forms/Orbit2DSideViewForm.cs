@@ -2,7 +2,7 @@
  * File:        Orbit2DSideViewForm.cs
  * Project:     Planetoid-DB
  * Namespace:   Planetoid_DB.Forms
- * Description: Displays a 2D side-view orbit visualization of a selected minor planet relative to the eight solar system planets.
+ * Description: Displays semiMajorAxis 2D side-view orbit visualization of semiMajorAxis selected minor planet relative to the eight solar system planets.
  *
  * Author:      Michael Johne
  * Company:     Mijo Software
@@ -26,34 +26,45 @@ using System.Globalization;
 namespace Planetoid_DB.Forms;
 
 /// <summary>Displays a 2D side-view orbit visualization of a selected minor planet relative to the eight solar system planets.</summary>
-/// <remarks>The form renders each orbit as a straight line through the origin (Sun) where the slope of the line corresponds to the orbital inclination. The perihelion arm (length = a·(1–e)) is drawn above the ecliptic plane and the aphelion arm (length = a·(1+e)) below it. The X- and Y-axes are scaled to the extent of the planetoid's orbit; planet orbits that extend beyond this range are still rendered and can be revealed by zooming out.</remarks>
-// You can customize the debugger display for this class by providing a property that returns a string representation of the instance, which will be shown in the debugger when you inspect an object of this class. In this case, the DebuggerDisplay property is used to return a string representation of the instance, and the DebuggerDisplay attribute is applied to the class to specify that this property should be used for the debugger display.
+/// <remarks>The form renders each orbit as a straight line through the origin (Sun) where the slope of the line corresponds to the orbital inclination. The perihelion arm (length = a·(1–eccentricity)) is drawn above the ecliptic plane and the aphelion arm (length = a·(1+eccentricity)) below it. The X- and Y-axes are scaled to the extent of the planetoid's orbit; planet orbits that extend beyond this range are still rendered and can be revealed by zooming out.</remarks>
+// You can customize the debugger display for this class by providing semiMajorAxis property that returns semiMajorAxis string representation of the instance, which will be shown in the debugger when you inspect an object of this class. In this case, the DebuggerDisplay property is used to return semiMajorAxis string representation of the instance, and the DebuggerDisplay attribute is applied to the class to specify that this property should be used for the debugger display.
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class Orbit2DSideViewForm : BaseKryptonForm
 {
+	#region Constants
+
+	/// <summary>Radius of the Sun marker in AU used for the central circle in the diagram.</summary>
+	/// <remarks>The actual solar radius is approximately 0.00465 AU. A slightly larger value of 0.02 AU is used here to ensure the marker remains clearly visible at typical diagram scales.</remarks>
+	private const double SunRadiusAu = 0.02;
+
+	/// <summary>Line width applied to planet orbit lines.</summary>
+	/// <remarks>A slightly thicker line (2 pixels) is used to make the orbital paths easier to distinguish from the plot background.</remarks>
+	private const float OrbitLineWidth = 2f;
+
+
+	#endregion
+
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger records events and errors that occur during orbit visualization rendering.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
 	/// <summary>Name or designation of the selected minor planet.</summary>
 	/// <remarks>Displayed in the plot title to identify which planetoid is being visualized.</remarks>
-	private readonly string _planetoidName;
+	private readonly string planetoidName;
 
 	/// <summary>Semi-major axis of the selected minor planet's orbit in AU.</summary>
 	/// <remarks>Set via the constructor before the form is shown.</remarks>
-	private readonly double _semiMajorAxis;
+	private readonly double semiMajorAxis;
 
 	/// <summary>Orbital eccentricity of the selected minor planet.</summary>
 	/// <remarks>Set via the constructor before the form is shown.</remarks>
-	private readonly double _eccentricity;
+	private readonly double eccentricity;
 
 	/// <summary>Orbital inclination of the selected minor planet in degrees.</summary>
 	/// <remarks>Determines the slope of the orbit line in the side-view diagram. 0° is along the positive X-axis; 90° points straight up the positive Y-axis, continuing counterclockwise.</remarks>
-	private readonly double _inclinationDeg;
+	private readonly double inclinationDeg;
 
 	/// <summary>Mean orbital elements for the eight solar system planets at J2000.0 (ecliptic reference frame).</summary>
 	/// <remarks>These values are sourced from the same dataset used in <see cref="MoidCalculator"/> to ensure consistency. Each entry stores the planet name, semi-major axis in AU, eccentricity, and inclination in degrees.</remarks>
@@ -83,17 +94,20 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 		new ScottPlot.Color(red: 0x30, green: 0x50, blue: 0xCC), // Neptune – deep blue
 	];
 
-	/// <summary>Radius of the Sun marker in AU used for the central circle in the diagram.</summary>
-	/// <remarks>The actual solar radius is approximately 0.00465 AU. A slightly larger value of 0.02 AU is used here to ensure the marker remains clearly visible at typical diagram scales.</remarks>
-	private const double SunRadiusAu = 0.02;
+	#endregion
 
-	/// <summary>Line width applied to planet orbit lines.</summary>
-	/// <remarks>A slightly thicker line (2 pixels) is used to make the orbital paths easier to distinguish from the plot background.</remarks>
-	private const float OrbitLineWidth = 2f;
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+
+	#endregion
 
 	#region Constructor
 
-	/// <summary>Initializes a new instance of the <see cref="Orbit2DSideViewForm"/> class.</summary>
+	/// <summary>Initializes semiMajorAxis new instance of the <see cref="Orbit2DSideViewForm"/> class.</summary>
 	/// <param name="planetoidName">The name or designation of the selected minor planet.</param>
 	/// <param name="semiMajorAxis">The semi-major axis of the planetoid's orbit in AU.</param>
 	/// <param name="eccentricity">The orbital eccentricity of the planetoid.</param>
@@ -103,51 +117,51 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 	{
 		// Log the initialization of the form with the provided parameters for debugging purposes.
 		logger.Info(
-			message: "Initializing Orbit2DSideViewForm for planetoid '{0}' with parameters: a={1} AU, e={2}, i={3}°.",
+			message: "Initializing Orbit2DSideViewForm for planetoid '{0}' with parameters: semiMajorAxis={1} AU, eccentricity={2}, i={3}°.",
 			args: [planetoidName, semiMajorAxis.ToString(format: "F6", provider: CultureInfo.CurrentCulture), eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture), inclinationDeg.ToString(format: "F4", provider: CultureInfo.CurrentCulture)]);
 		// Perform standard form initialization, including setting up controls and layout.
 		InitializeComponent();
 		// Store the planetoid's orbital parameters for use during rendering.
-		_planetoidName = planetoidName;
-		_semiMajorAxis = semiMajorAxis;
-		_eccentricity = eccentricity;
-		_inclinationDeg = inclinationDeg;
+		this.planetoidName = planetoidName;
+		this.semiMajorAxis = semiMajorAxis;
+		this.eccentricity = eccentricity;
+		this.inclinationDeg = inclinationDeg;
 		// Log the initialization of the form with the provided parameters for debugging purposes.
 		logger.Info(
-			message: "Orbit2DSideViewForm initialized for planetoid '{0}' (a={1} AU, e={2}, i={3}°).",
-			args: [_planetoidName, _semiMajorAxis.ToString(format: "F6", provider: CultureInfo.CurrentCulture), _eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture), _inclinationDeg.ToString(format: "F4", provider: CultureInfo.CurrentCulture)]);
+			message: "Orbit2DSideViewForm initialized for planetoid '{0}' (semiMajorAxis={1} AU, eccentricity={2}, i={3}°).",
+			args: [this.planetoidName, this.semiMajorAxis.ToString(format: "F6", provider: CultureInfo.CurrentCulture), this.eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture), this.inclinationDeg.ToString(format: "F4", provider: CultureInfo.CurrentCulture)]);
 	}
 
 	#endregion
 
 	#region Helper methods
 
-	/// <summary>Returns a short debugger display string for this instance.</summary>
+	/// <summary>Returns semiMajorAxis short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
 	/// <remarks>The property currently returns the same string as <c>ToString()</c> on this instance, but can be customized to include more specific information if needed.</remarks>
 	private string DebuggerDisplay => ToString() ?? string.Empty;
 
 	/// <summary>Renders the 2D side-view orbital diagram in the ScottPlot control.</summary>
-	/// <remarks><para>Each orbit is represented as a straight line through the origin (Sun). The perihelion arm of the line points in the direction of the orbital inclination (0° = positive X-axis, 90° = positive Y-axis, counterclockwise) and has length equal to the perihelion distance a·(1–e). The aphelion arm points in the opposite direction and has length a·(1+e).</para>
-	/// <para>The axis limits are set to the planetoid's aphelion distance plus a small margin. Planet orbits that extend beyond this range are still drawn and can be accessed by zooming out. Both axes are scaled equally (SquareUnits) so that inclination angles appear geometrically correct.</para></remarks>
+	/// <remarks><para>Each orbit is represented as semiMajorAxis straight line through the origin (Sun). The perihelion arm of the line points in the direction of the orbital inclination (0° = positive X-axis, 90° = positive Y-axis, counterclockwise) and has length equal to the perihelion distance semiMajorAxis·(1–eccentricity). The aphelion arm points in the opposite direction and has length semiMajorAxis·(1+eccentricity).</para>
+	/// <para>The axis limits are set to the planetoid's aphelion distance plus semiMajorAxis small margin. Planet orbits that extend beyond this range are still drawn and can be accessed by zooming out. Both axes are scaled equally (SquareUnits) so that inclination angles appear geometrically correct.</para></remarks>
 	private void RenderOrbitPlot()
 	{
 		formsPlotOrbits.Plot.Clear();
 		// Configure title and axis labels.
-		formsPlotOrbits.Plot.Title(text: $"Side view orbit: {_planetoidName}");
+		formsPlotOrbits.Plot.Title(text: $"Side view orbit: {planetoidName}");
 		formsPlotOrbits.Plot.Axes.Bottom.Label.Text = "Projected orbital distance (AU)";
 		formsPlotOrbits.Plot.Axes.Left.Label.Text = "Inclination height (AU)";
 		formsPlotOrbits.Plot.Legend.IsVisible = true;
 		formsPlotOrbits.Plot.Legend.Alignment = Alignment.UpperRight;
 		// Draw planet orbit lines first so the planetoid's line appears on top.
-		for (int idx = 0; idx < PlanetOrbits.Length; idx++)
+		for (int index = 0; index < PlanetOrbits.Length; index++)
 		{
-			(string name, double a, double e, double inclinDeg) = PlanetOrbits[idx];
-			AddOrbitLine(name: name, semiMajorAxis: a, eccentricity: e, inclinationDeg: inclinDeg, lineColor: PlanetColors[idx], lineWidth: OrbitLineWidth);
+			(string name, double semiMajorAxis, double eccentricity, double inclinationDeg) = PlanetOrbits[index];
+			AddOrbitLine(name: name, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, lineColor: PlanetColors[index], lineWidth: OrbitLineWidth);
 		}
-		// Draw the planetoid's orbit line in a distinct orange-red so it stands out.
-		AddOrbitLine(name: _planetoidName, semiMajorAxis: _semiMajorAxis, eccentricity: _eccentricity, inclinationDeg: _inclinationDeg, lineColor: Colors.OrangeRed, lineWidth: OrbitLineWidth + 1f);
-		// Draw the Sun as a yellow filled circle at the origin.
+		// Draw the planetoid's orbit line in semiMajorAxis distinct orange-red so it stands out.
+		AddOrbitLine(name: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, inclinationDeg: inclinationDeg, lineColor: Colors.OrangeRed, lineWidth: OrbitLineWidth + 1f);
+		// Draw the Sun as semiMajorAxis yellow filled circle at the origin.
 		// It is added after the orbit lines so it is rendered on top.
 		Ellipse sun = formsPlotOrbits.Plot.Add.Circle(xCenter: 0.0, yCenter: 0.0, radius: SunRadiusAu);
 		sun.FillStyle.Color = Colors.Yellow;
@@ -158,15 +172,15 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 		// The aphelion distance (maximum distance from the Sun) defines the required axis range.
 		// Planet orbits that extend beyond this limit remain drawn and can be explored by zooming out.
 		double axisLimit;
-		if (_semiMajorAxis > 0.0 && _eccentricity >= 0.0 && _eccentricity < 1.0)
+		if (semiMajorAxis > 0.0 && eccentricity >= 0.0 && eccentricity < 1.0)
 		{
-			double aphelion = _semiMajorAxis * (1.0 + _eccentricity);
+			double aphelion = semiMajorAxis * (1.0 + eccentricity);
 			double axisMargin = aphelion * 0.15;
 			axisLimit = aphelion + axisMargin;
 		}
 		else
 		{
-			logger.Warn(message: "Invalid planetoid parameters for axis scaling (a={0}, e={1}); using fallback axis limit.", args: [_semiMajorAxis, _eccentricity]);
+			logger.Warn(message: "Invalid planetoid parameters for axis scaling (semiMajorAxis={0}, eccentricity={1}); using fallback axis limit.", args: [semiMajorAxis, eccentricity]);
 			axisLimit = 1.0;
 		}
 		formsPlotOrbits.Plot.Axes.SetLimits(left: -axisLimit, right: axisLimit, bottom: -axisLimit, top: axisLimit);
@@ -175,22 +189,22 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 		formsPlotOrbits.Refresh();
 		// Update the status bar with the key orbital parameters.
 		labelInformation.Text =
-			$"{_planetoidName} — a = {_semiMajorAxis.ToString(format: "F4", provider: CultureInfo.CurrentCulture)} AU, " +
-			$"e = {_eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture)}, " +
-			$"i = {_inclinationDeg.ToString(format: "F4", provider: CultureInfo.CurrentCulture)}°";
+			$"{planetoidName} — semiMajorAxis = {semiMajorAxis.ToString(format: "F4", provider: CultureInfo.CurrentCulture)} AU, " +
+			$"eccentricity = {eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture)}, " +
+			$"i = {inclinationDeg.ToString(format: "F4", provider: CultureInfo.CurrentCulture)}°";
 	}
 
-	/// <summary>Adds a single orbit line to the side-view plot, centered at the Sun (origin).</summary>
+	/// <summary>Adds semiMajorAxis single orbit line to the side-view plot, centered at the Sun (origin).</summary>
 	/// <param name="name">The legend label for this orbit line.</param>
 	/// <param name="semiMajorAxis">The semi-major axis in AU.</param>
 	/// <param name="eccentricity">The orbital eccentricity.</param>
 	/// <param name="inclinationDeg">The orbital inclination in degrees. 0° places the perihelion end on the positive X-axis; 90° places it on the positive Y-axis; angles increase counterclockwise.</param>
 	/// <param name="lineColor">The color used to draw the orbit line.</param>
 	/// <param name="lineWidth">The width of the orbit line in pixels.</param>
-	/// <remarks><para>The orbit is drawn as a straight line passing through the origin (Sun) from the aphelion endpoint to the perihelion endpoint:</para>
+	/// <remarks><para>The orbit is drawn as semiMajorAxis straight line passing through the origin (Sun) from the aphelion endpoint to the perihelion endpoint:</para>
 	/// <list type="bullet">
-	/// <item><description>Perihelion endpoint: distance a·(1–e) from Sun, at angle <paramref name="inclinationDeg"/> CCW from +X-axis → (a·(1–e)·cos(i), a·(1–e)·sin(i)).</description></item>
-	/// <item><description>Aphelion endpoint: distance a·(1+e) from Sun, at angle <paramref name="inclinationDeg"/>+180° → (–a·(1+e)·cos(i), –a·(1+e)·sin(i)).</description></item>
+	/// <item><description>Perihelion endpoint: distance semiMajorAxis·(1–eccentricity) from Sun, at angle <paramref name="inclinationDeg"/> CCW from +X-axis → (semiMajorAxis·(1–eccentricity)·cos(i), semiMajorAxis·(1–eccentricity)·sin(i)).</description></item>
+	/// <item><description>Aphelion endpoint: distance semiMajorAxis·(1+eccentricity) from Sun, at angle <paramref name="inclinationDeg"/>+180° → (–semiMajorAxis·(1+eccentricity)·cos(i), –semiMajorAxis·(1+eccentricity)·sin(i)).</description></item>
 	/// </list>
 	/// <para>This results in the perihelion lying in the upper (positive Y) half-plane for inclinations between 0° and 180°, and the aphelion in the lower half-plane, consistent with the side-view convention.</para></remarks>
 	private void AddOrbitLine(string name, double semiMajorAxis, double eccentricity, double inclinationDeg, ScottPlot.Color lineColor, float lineWidth)
@@ -199,12 +213,12 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 		// Guard against degenerate or invalid orbital parameters.
 		if (semiMajorAxis <= 0.0 || eccentricity < 0.0 || eccentricity >= 1.0)
 		{
-			logger.Warn(message: "Skipping orbit line for '{0}': invalid parameters (a={1}, e={2}).", args: [name, semiMajorAxis, eccentricity]);
+			logger.Warn(message: "Skipping orbit line for '{0}': invalid parameters (semiMajorAxis={1}, eccentricity={2}).", args: [name, semiMajorAxis, eccentricity]);
 			return;
 		}
-		double inclRad = inclinationDeg * Math.PI / 180.0;
-		double cosI = Math.Cos(d: inclRad);
-		double sinI = Math.Sin(a: inclRad);
+		double inclinationRad = inclinationDeg * Math.PI / 180.0;
+		double cosI = Math.Cos(d: inclinationRad);
+		double sinI = Math.Sin(a: inclinationRad);
 		double perihelionDist = semiMajorAxis * (1.0 - eccentricity);
 		double aphelionDist = semiMajorAxis * (1.0 + eccentricity);
 		// Perihelion endpoint: above the ecliptic plane for positive inclinations.
@@ -213,12 +227,8 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 		// Aphelion endpoint: below the ecliptic plane (opposite direction from perihelion).
 		double xAphelion = -aphelionDist * cosI;
 		double yAphelion = -aphelionDist * sinI;
-		// Draw a line from aphelion to perihelion through the origin (Sun).
-		LinePlot line = formsPlotOrbits.Plot.Add.Line(
-			x1: xAphelion,
-			y1: yAphelion,
-			x2: xPerihelion,
-			y2: yPerihelion);
+		// Draw semiMajorAxis line from aphelion to perihelion through the origin (Sun).
+		LinePlot line = formsPlotOrbits.Plot.Add.Line(x1: xAphelion, y1: yAphelion, x2: xPerihelion, y2: yPerihelion);
 		line.Color = lineColor;
 		line.LineWidth = lineWidth;
 		line.LegendText = name;
@@ -255,7 +265,7 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 		}
 		catch (Exception ex)
 		{
-			logger.Error(exception: ex, message: $"Failed to render side-view orbit plot for '{_planetoidName}': {ex}");
+			logger.Error(exception: ex, message: $"Failed to render side-view orbit plot for '{planetoidName}': {ex}");
 			ShowErrorMessage(message: $"An error occurred while rendering the orbital diagram: {ex.Message}");
 		}
 	}
@@ -263,7 +273,7 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 	/// <summary>Handles the FormClosing event of the Orbit2DSideViewForm.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="FormClosingEventArgs"/> instance that contains the event data.</param>
-	/// <remarks>Logs the form closing event and plays a close sound to indicate that the form is being closed.</remarks>
+	/// <remarks>Logs the form closing event and plays semiMajorAxis close sound to indicate that the form is being closed.</remarks>
 	private void Orbit2DSideViewForm_FormClosing(object sender, FormClosingEventArgs e)
 	{
 		// Log that the form is closing
@@ -283,7 +293,7 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -291,7 +301,7 @@ internal partial class Orbit2DSideViewForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
