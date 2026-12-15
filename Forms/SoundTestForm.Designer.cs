@@ -45,169 +45,169 @@ partial class SoundTestForm
 	{
 		components = new System.ComponentModel.Container();
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SoundTestForm));
-		kryptonPanelMain = new KryptonPanel();
-		kryptonButtonPlayCloseSound = new KryptonButton();
-		kryptonButtonPlayOpenSound = new KryptonButton();
-		kryptonButtonPlayShutDownSound = new KryptonButton();
-		kryptonButtonPlaySendDataSound = new KryptonButton();
-		kryptonButtonPlayStartSound = new KryptonButton();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		panelMain = new KryptonPanel();
+		buttonPlayCloseSound = new KryptonButton();
+		buttonPlayOpenSound = new KryptonButton();
+		buttonPlayShutDownSound = new KryptonButton();
+		buttonPlaySendDataSound = new KryptonButton();
+		buttonPlayStartSound = new KryptonButton();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonManager = new KryptonManager(components);
-		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(kryptonButtonPlayCloseSound);
-		kryptonPanelMain.Controls.Add(kryptonButtonPlayOpenSound);
-		kryptonPanelMain.Controls.Add(kryptonButtonPlayShutDownSound);
-		kryptonPanelMain.Controls.Add(kryptonButtonPlaySendDataSound);
-		kryptonPanelMain.Controls.Add(kryptonButtonPlayStartSound);
-		kryptonPanelMain.Controls.Add(kryptonStatusStrip);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(190, 187);
-		kryptonPanelMain.TabIndex = 1;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Leave;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Leave;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(buttonPlayCloseSound);
+		panelMain.Controls.Add(buttonPlayOpenSound);
+		panelMain.Controls.Add(buttonPlayShutDownSound);
+		panelMain.Controls.Add(buttonPlaySendDataSound);
+		panelMain.Controls.Add(buttonPlayStartSound);
+		panelMain.Controls.Add(statusStrip);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(193, 192);
+		panelMain.TabIndex = 1;
+		panelMain.TabStop = true;
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
-		// kryptonButtonPlayCloseSound
+		// buttonPlayCloseSound
 		// 
-		kryptonButtonPlayCloseSound.AccessibleDescription = "Plays the close sound";
-		kryptonButtonPlayCloseSound.AccessibleName = "Close sound";
-		kryptonButtonPlayCloseSound.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonPlayCloseSound.Location = new Point(12, 127);
-		kryptonButtonPlayCloseSound.Name = "kryptonButtonPlayCloseSound";
-		kryptonButtonPlayCloseSound.Size = new Size(166, 25);
-		kryptonButtonPlayCloseSound.TabIndex = 9;
-		kryptonButtonPlayCloseSound.ToolTipValues.Description = "Plays the close sound";
-		kryptonButtonPlayCloseSound.ToolTipValues.EnableToolTips = true;
-		kryptonButtonPlayCloseSound.ToolTipValues.Heading = "Close sound";
-		kryptonButtonPlayCloseSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
-		kryptonButtonPlayCloseSound.Values.Text = "&Close";
-		kryptonButtonPlayCloseSound.Click += KryptonButtonPlayCloseSound_Click;
-		kryptonButtonPlayCloseSound.Enter += Control_Enter;
-		kryptonButtonPlayCloseSound.Leave += Control_Leave;
-		kryptonButtonPlayCloseSound.MouseEnter += Control_Enter;
-		kryptonButtonPlayCloseSound.MouseLeave += Control_Leave;
+		buttonPlayCloseSound.AccessibleDescription = "Plays the close sound";
+		buttonPlayCloseSound.AccessibleName = "Close sound";
+		buttonPlayCloseSound.AccessibleRole = AccessibleRole.PushButton;
+		buttonPlayCloseSound.Location = new Point(12, 136);
+		buttonPlayCloseSound.Name = "buttonPlayCloseSound";
+		buttonPlayCloseSound.Size = new Size(166, 25);
+		buttonPlayCloseSound.TabIndex = 9;
+		buttonPlayCloseSound.ToolTipValues.Description = "Plays the close sound";
+		buttonPlayCloseSound.ToolTipValues.EnableToolTips = true;
+		buttonPlayCloseSound.ToolTipValues.Heading = "Close sound";
+		buttonPlayCloseSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
+		buttonPlayCloseSound.Values.Text = "&Close";
+		buttonPlayCloseSound.Click += PlayCloseSound_Click;
+		buttonPlayCloseSound.Enter += Control_Enter;
+		buttonPlayCloseSound.Leave += Control_Leave;
+		buttonPlayCloseSound.MouseEnter += Control_Enter;
+		buttonPlayCloseSound.MouseLeave += Control_Leave;
 		// 
-		// kryptonButtonPlayOpenSound
+		// buttonPlayOpenSound
 		// 
-		kryptonButtonPlayOpenSound.AccessibleDescription = "Plays the open sound";
-		kryptonButtonPlayOpenSound.AccessibleName = "Open sound";
-		kryptonButtonPlayOpenSound.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonPlayOpenSound.Location = new Point(12, 96);
-		kryptonButtonPlayOpenSound.Name = "kryptonButtonPlayOpenSound";
-		kryptonButtonPlayOpenSound.Size = new Size(166, 25);
-		kryptonButtonPlayOpenSound.TabIndex = 8;
-		kryptonButtonPlayOpenSound.ToolTipValues.Description = "Plays the open sound";
-		kryptonButtonPlayOpenSound.ToolTipValues.EnableToolTips = true;
-		kryptonButtonPlayOpenSound.ToolTipValues.Heading = "Open sound";
-		kryptonButtonPlayOpenSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
-		kryptonButtonPlayOpenSound.Values.Text = "&Open";
-		kryptonButtonPlayOpenSound.Click += KryptonButtonPlayOpenSound_Click;
-		kryptonButtonPlayOpenSound.Enter += Control_Enter;
-		kryptonButtonPlayOpenSound.Leave += Control_Leave;
-		kryptonButtonPlayOpenSound.MouseEnter += Control_Enter;
-		kryptonButtonPlayOpenSound.MouseLeave += Control_Leave;
+		buttonPlayOpenSound.AccessibleDescription = "Plays the open sound";
+		buttonPlayOpenSound.AccessibleName = "Open sound";
+		buttonPlayOpenSound.AccessibleRole = AccessibleRole.PushButton;
+		buttonPlayOpenSound.Location = new Point(12, 105);
+		buttonPlayOpenSound.Name = "buttonPlayOpenSound";
+		buttonPlayOpenSound.Size = new Size(166, 25);
+		buttonPlayOpenSound.TabIndex = 8;
+		buttonPlayOpenSound.ToolTipValues.Description = "Plays the open sound";
+		buttonPlayOpenSound.ToolTipValues.EnableToolTips = true;
+		buttonPlayOpenSound.ToolTipValues.Heading = "Open sound";
+		buttonPlayOpenSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
+		buttonPlayOpenSound.Values.Text = "&Open";
+		buttonPlayOpenSound.Click += PlayOpenSound_Click;
+		buttonPlayOpenSound.Enter += Control_Enter;
+		buttonPlayOpenSound.Leave += Control_Leave;
+		buttonPlayOpenSound.MouseEnter += Control_Enter;
+		buttonPlayOpenSound.MouseLeave += Control_Leave;
 		// 
-		// kryptonButtonPlayShutDownSound
+		// buttonPlayShutDownSound
 		// 
-		kryptonButtonPlayShutDownSound.AccessibleDescription = "Plays the shut down sound";
-		kryptonButtonPlayShutDownSound.AccessibleName = "Shut down sound";
-		kryptonButtonPlayShutDownSound.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonPlayShutDownSound.Location = new Point(12, 65);
-		kryptonButtonPlayShutDownSound.Name = "kryptonButtonPlayShutDownSound";
-		kryptonButtonPlayShutDownSound.Size = new Size(166, 25);
-		kryptonButtonPlayShutDownSound.TabIndex = 7;
-		kryptonButtonPlayShutDownSound.ToolTipValues.Description = "Plays the shut down sound";
-		kryptonButtonPlayShutDownSound.ToolTipValues.EnableToolTips = true;
-		kryptonButtonPlayShutDownSound.ToolTipValues.Heading = "Shut down sound";
-		kryptonButtonPlayShutDownSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
-		kryptonButtonPlayShutDownSound.Values.Text = "Shut do&wn";
-		kryptonButtonPlayShutDownSound.Click += KryptonButtonPlayShutDownSound_Click;
-		kryptonButtonPlayShutDownSound.Enter += Control_Enter;
-		kryptonButtonPlayShutDownSound.Leave += Control_Leave;
-		kryptonButtonPlayShutDownSound.MouseEnter += Control_Enter;
-		kryptonButtonPlayShutDownSound.MouseLeave += Control_Leave;
+		buttonPlayShutDownSound.AccessibleDescription = "Plays the shut down sound";
+		buttonPlayShutDownSound.AccessibleName = "Shut down sound";
+		buttonPlayShutDownSound.AccessibleRole = AccessibleRole.PushButton;
+		buttonPlayShutDownSound.Location = new Point(12, 74);
+		buttonPlayShutDownSound.Name = "buttonPlayShutDownSound";
+		buttonPlayShutDownSound.Size = new Size(166, 25);
+		buttonPlayShutDownSound.TabIndex = 7;
+		buttonPlayShutDownSound.ToolTipValues.Description = "Plays the shut down sound";
+		buttonPlayShutDownSound.ToolTipValues.EnableToolTips = true;
+		buttonPlayShutDownSound.ToolTipValues.Heading = "Shut down sound";
+		buttonPlayShutDownSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
+		buttonPlayShutDownSound.Values.Text = "Shut do&wn";
+		buttonPlayShutDownSound.Click += PlayShutDownSound_Click;
+		buttonPlayShutDownSound.Enter += Control_Enter;
+		buttonPlayShutDownSound.Leave += Control_Leave;
+		buttonPlayShutDownSound.MouseEnter += Control_Enter;
+		buttonPlayShutDownSound.MouseLeave += Control_Leave;
 		// 
-		// kryptonButtonPlaySendDataSound
+		// buttonPlaySendDataSound
 		// 
-		kryptonButtonPlaySendDataSound.AccessibleDescription = "Plays the send data sound";
-		kryptonButtonPlaySendDataSound.AccessibleName = "Send data sound";
-		kryptonButtonPlaySendDataSound.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonPlaySendDataSound.Location = new Point(12, 34);
-		kryptonButtonPlaySendDataSound.Name = "kryptonButtonPlaySendDataSound";
-		kryptonButtonPlaySendDataSound.Size = new Size(166, 25);
-		kryptonButtonPlaySendDataSound.TabIndex = 6;
-		kryptonButtonPlaySendDataSound.ToolTipValues.Description = "Plays the send data sound";
-		kryptonButtonPlaySendDataSound.ToolTipValues.EnableToolTips = true;
-		kryptonButtonPlaySendDataSound.ToolTipValues.Heading = "Send data sound";
-		kryptonButtonPlaySendDataSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
-		kryptonButtonPlaySendDataSound.Values.Text = "Send &data";
-		kryptonButtonPlaySendDataSound.Click += KryptonButtonPlaySendDataSound_Click;
-		kryptonButtonPlaySendDataSound.Enter += Control_Enter;
-		kryptonButtonPlaySendDataSound.Leave += Control_Leave;
-		kryptonButtonPlaySendDataSound.MouseEnter += Control_Enter;
-		kryptonButtonPlaySendDataSound.MouseLeave += Control_Leave;
+		buttonPlaySendDataSound.AccessibleDescription = "Plays the send data sound";
+		buttonPlaySendDataSound.AccessibleName = "Send data sound";
+		buttonPlaySendDataSound.AccessibleRole = AccessibleRole.PushButton;
+		buttonPlaySendDataSound.Location = new Point(12, 43);
+		buttonPlaySendDataSound.Name = "buttonPlaySendDataSound";
+		buttonPlaySendDataSound.Size = new Size(166, 25);
+		buttonPlaySendDataSound.TabIndex = 6;
+		buttonPlaySendDataSound.ToolTipValues.Description = "Plays the send data sound";
+		buttonPlaySendDataSound.ToolTipValues.EnableToolTips = true;
+		buttonPlaySendDataSound.ToolTipValues.Heading = "Send data sound";
+		buttonPlaySendDataSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
+		buttonPlaySendDataSound.Values.Text = "Send &data";
+		buttonPlaySendDataSound.Click += PlaySendDataSound_Click;
+		buttonPlaySendDataSound.Enter += Control_Enter;
+		buttonPlaySendDataSound.Leave += Control_Leave;
+		buttonPlaySendDataSound.MouseEnter += Control_Enter;
+		buttonPlaySendDataSound.MouseLeave += Control_Leave;
 		// 
-		// kryptonButtonPlayStartSound
+		// buttonPlayStartSound
 		// 
-		kryptonButtonPlayStartSound.AccessibleDescription = "Plays the start sound";
-		kryptonButtonPlayStartSound.AccessibleName = "Start sound";
-		kryptonButtonPlayStartSound.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonPlayStartSound.Location = new Point(12, 3);
-		kryptonButtonPlayStartSound.Name = "kryptonButtonPlayStartSound";
-		kryptonButtonPlayStartSound.Size = new Size(166, 25);
-		kryptonButtonPlayStartSound.TabIndex = 5;
-		kryptonButtonPlayStartSound.ToolTipValues.Description = "Plays the start sound";
-		kryptonButtonPlayStartSound.ToolTipValues.EnableToolTips = true;
-		kryptonButtonPlayStartSound.ToolTipValues.Heading = "Start sound";
-		kryptonButtonPlayStartSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
-		kryptonButtonPlayStartSound.Values.Text = "&Start";
-		kryptonButtonPlayStartSound.Click += KryptonButtonPlayStartSound_Click;
-		kryptonButtonPlayStartSound.Enter += Control_Enter;
-		kryptonButtonPlayStartSound.Leave += Control_Leave;
-		kryptonButtonPlayStartSound.MouseEnter += Control_Enter;
-		kryptonButtonPlayStartSound.MouseLeave += Control_Leave;
+		buttonPlayStartSound.AccessibleDescription = "Plays the start sound";
+		buttonPlayStartSound.AccessibleName = "Start sound";
+		buttonPlayStartSound.AccessibleRole = AccessibleRole.PushButton;
+		buttonPlayStartSound.Location = new Point(12, 12);
+		buttonPlayStartSound.Name = "buttonPlayStartSound";
+		buttonPlayStartSound.Size = new Size(166, 25);
+		buttonPlayStartSound.TabIndex = 5;
+		buttonPlayStartSound.ToolTipValues.Description = "Plays the start sound";
+		buttonPlayStartSound.ToolTipValues.EnableToolTips = true;
+		buttonPlayStartSound.ToolTipValues.Heading = "Start sound";
+		buttonPlayStartSound.Values.Image = Resources.FatcowIcons16px.fatcow_control_play_16px;
+		buttonPlayStartSound.Values.Text = "&Start";
+		buttonPlayStartSound.Click += PlayStartSound_Click;
+		buttonPlayStartSound.Enter += Control_Enter;
+		buttonPlayStartSound.Leave += Control_Leave;
+		buttonPlayStartSound.MouseEnter += Control_Enter;
+		buttonPlayStartSound.MouseLeave += Control_Leave;
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 165);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(190, 22);
-		kryptonStatusStrip.TabIndex = 4;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 170);
+		statusStrip.Name = "statusStrip";
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(193, 22);
+		statusStrip.TabIndex = 4;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -216,7 +216,7 @@ partial class SoundTestForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -226,20 +226,20 @@ partial class SoundTestForm
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -265,8 +265,8 @@ partial class SoundTestForm
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(190, 187);
-		Controls.Add(kryptonPanelMain);
+		ClientSize = new Size(193, 192);
+		Controls.Add(panelMain);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Name = "SoundTestForm";
 		SizeGripStyle = SizeGripStyle.Hide;
@@ -278,47 +278,47 @@ partial class SoundTestForm
 		Leave += Control_Leave;
 		MouseEnter += Control_Enter;
 		MouseLeave += Control_Leave;
-		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
-		kryptonPanelMain.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		((System.ComponentModel.ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
+		panelMain.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
 	#endregion
 
-	/// <summary>Gets or sets the main Krypton panel.</summary>
-	private KryptonPanel kryptonPanelMain;
+	/// <summary>Provides a context menu for selecting controls shown in the status bar.</summary>
+	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 
-	/// <summary>Gets or sets the status strip used in the form.</summary>
-	private KryptonStatusStrip kryptonStatusStrip;
-
-	/// <summary>The status bar label that displays application information.</summary>
-	private ToolStripStatusLabel labelInformation;
-	
 	/// <summary>The button that starts sound playback.</summary>
-	private KryptonButton kryptonButtonPlayStartSound;
+	private KryptonButton buttonPlayStartSound;
 
 	/// <summary>The button that starts close playback.</summary>
-	private KryptonButton kryptonButtonPlayCloseSound;
+	private KryptonButton buttonPlayCloseSound;
 
 	/// <summary>The button that starts open playback.</summary>
-	private KryptonButton kryptonButtonPlayOpenSound;
+	private KryptonButton buttonPlayOpenSound;
 
 	/// <summary>The button that starts shut down playback.</summary>
-	private KryptonButton kryptonButtonPlayShutDownSound;
+	private KryptonButton buttonPlayShutDownSound;
 
 	/// <summary>The button that starts send data playback.</summary>
-	private KryptonButton kryptonButtonPlaySendDataSound;
+	private KryptonButton buttonPlaySendDataSound;
 
 	/// <summary>Manages Krypton theme and palette settings for the form.</summary>
 	private KryptonManager kryptonManager;
-	
-	/// <summary>Provides a context menu for selecting controls shown in the status bar.</summary>
-	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	
+
+	/// <summary>Gets or sets the main Krypton panel.</summary>
+	private KryptonPanel panelMain;
+
+	/// <summary>Gets or sets the status strip used in the form.</summary>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>The status bar label that displays application information.</summary>
+	private ToolStripStatusLabel labelInformation;
+
 	/// <summary>Gets or sets the menu item that displays the information label.</summary>
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	private ToolStripMenuItem menuItemShowInformationLabel;
 }
