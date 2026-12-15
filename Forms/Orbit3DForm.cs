@@ -25,13 +25,14 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
-using BlendingFactor = OpenTK.Graphics.OpenGL.BlendingFactor;  // Explicit alias to resolve ambiguity
-using EnableCap = OpenTK.Graphics.OpenGL.EnableCap;  // Explicit alias to resolve ambiguity
-using GL = OpenTK.Graphics.OpenGL.GL;  // Explicit alias to resolve ambiguity
-using HintMode = OpenTK.Graphics.OpenGL.HintMode;  // Explicit alias to resolve ambiguity
-using HintTarget = OpenTK.Graphics.OpenGL.HintTarget;  // Explicit alias to resolve ambiguity
-using MatrixMode = OpenTK.Graphics.OpenGL.MatrixMode;  // Explicit alias to resolve ambiguity
-using PrimitiveType = OpenTK.Graphics.OpenGL.PrimitiveType;  // Explicit alias to resolve ambiguity
+// Explicit aliases to resolve ambiguity
+using BlendingFactor = OpenTK.Graphics.OpenGL.BlendingFactor;
+using EnableCap = OpenTK.Graphics.OpenGL.EnableCap;
+using GL = OpenTK.Graphics.OpenGL.GL;
+using HintMode = OpenTK.Graphics.OpenGL.HintMode;
+using HintTarget = OpenTK.Graphics.OpenGL.HintTarget;
+using MatrixMode = OpenTK.Graphics.OpenGL.MatrixMode;
+using PrimitiveType = OpenTK.Graphics.OpenGL.PrimitiveType;
 
 namespace Planetoid_DB.Forms;
 
@@ -44,98 +45,7 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class Orbit3DForm : BaseKryptonForm
 {
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used for logging informational messages and debugging output from the form.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>This property overrides the base class to return the specific <see cref="ToolStripStatusLabel"/> instance used in this form.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
-	// ---- Orbital elements of the selected planetoid ----
-
-	/// <summary>Name or designation of the selected minor planet.</summary>
-	/// <remarks>This field stores the name or designation of the planetoid being visualized, which is displayed in the form's title and used for logging.</remarks>
-	private readonly string _planetoidName;
-
-	/// <summary>Semi-major axis of the planetoid's orbit in AU.</summary>
-	/// <remarks>This field stores the semi-major axis of the planetoid's orbit in astronomical units (AU).</remarks>
-	private readonly double _semiMajorAxis;
-
-	/// <summary>Orbital eccentricity of the planetoid.</summary>
-	/// <remarks>This field stores the orbital eccentricity of the planetoid.</remarks>
-	private readonly double _eccentricity;
-
-	/// <summary>Orbital inclination of the planetoid in degrees.</summary>
-	/// <remarks>This field stores the orbital inclination of the planetoid in degrees.</remarks>
-	private readonly double _inclinationDeg;
-
-	/// <summary>Longitude of the ascending node of the planetoid in degrees.</summary>
-	/// <remarks>This field stores the longitude of the ascending node of the planetoid in degrees.</remarks>
-	private readonly double _longitudeAscendingNodeDeg;
-
-	/// <summary>Argument of perihelion of the planetoid in degrees.</summary>
-	/// <remarks>This field stores the argument of perihelion of the planetoid in degrees.</remarks>
-	private readonly double _argumentPerihelionDeg;
-
-	/// <summary>Mean anomaly of the planetoid at the reference epoch in degrees.</summary>
-	/// <remarks>This field stores the mean anomaly of the planetoid at the reference epoch in degrees.</remarks>
-	private readonly double _meanAnomalyDeg;
-
-	/// <summary>MPCORB packed epoch string (e.g. "K254Q" for 2025-Apr-26).</summary>
-	/// <remarks>This field stores the MPCORB packed epoch string for the planetoid.</remarks>
-	private readonly string _epochMpcorb;
-
-	// ---- Camera state ----
-
-	/// <summary>Horizontal rotation angle of the camera in degrees.</summary>
-	/// <remarks>This field stores the horizontal rotation angle (yaw) of the camera in degrees, which is updated based on user interaction and applied during rendering.</remarks>
-	private float _yaw = 25f;
-
-	/// <summary>Vertical rotation angle of the camera in degrees.</summary>
-	/// <remarks>This field stores the vertical rotation angle (pitch) of the camera in degrees, which is updated based on user interaction and applied during rendering.</remarks>
-	private float _pitch = 20f;
-
-	/// <summary>Camera distance from the scene origin (zoom level) in AU.</summary>
-	/// <remarks>This field stores the camera distance from the scene origin (zoom level) in astronomical units (AU), which is updated based on user interaction and applied during rendering.</remarks>
-	private float _zoom = 35f;
-
-	/// <summary>Horizontal camera pan offset.</summary>
-	/// <remarks>This field stores the horizontal camera pan offset, which is updated based on user interaction and applied during rendering.</remarks>
-	private float _panX;
-
-	/// <summary>Vertical camera pan offset.</summary>
-	/// <remarks>This field stores the vertical camera pan offset, which is updated based on user interaction and applied during rendering.</remarks>
-	private float _panY;
-
-	/// <summary>Last recorded mouse cursor position for delta computation.</summary>
-	/// <remarks>This field stores the last recorded mouse cursor position, which is used to compute the delta movement for camera manipulation.</remarks>
-	private Point _lastMousePos;
-
-	/// <summary>Whether the left mouse button is currently held down.</summary>
-	/// <remarks>This field indicates whether the left mouse button is currently held down, which is used for camera interaction.</remarks>
-	private bool _leftDown;
-
-	/// <summary>Whether the right mouse button is currently held down.</summary>
-	/// <remarks>This field indicates whether the right mouse button is currently held down, which is used for camera interaction.</remarks>
-	private bool _rightDown;
-
-	/// <summary>Whether the OpenGL context is initialized and ready for rendering.</summary>
-	/// <remarks>This field indicates whether the OpenGL context is initialized and ready for rendering.</remarks>
-	private bool _glReady;
-
-	/// <summary>The embedded OpenTK GLControl that provides the OpenGL rendering surface.</summary>
-	/// <remarks>This field stores the embedded OpenTK GLControl that provides the OpenGL rendering surface. Its lifetime is owned by <c>panelGl.Controls</c>, which disposes child controls when the form is disposed.</remarks>
-	[SuppressMessage(category: "Usage", checkId: "CA2213:Disposable fields should be disposed", Justification = "The GLControl is owned and disposed by panelGl.Controls.")]
-	private GLControl _glControl = null!;
-
-	/// <summary>Cached orbit point arrays for each of the eight solar system planets, computed once on load.</summary>
-	/// <remarks>Each entry corresponds to the planet at the same index in <see cref="Planets"/>.</remarks>
-	private (double X, double Y, double Z)[][]? _cachedPlanetOrbits;
-
-	/// <summary>Cached orbit point array for the selected planetoid, computed once on load.</summary>
-	/// <remarks>This array contains the heliocentric ecliptic coordinates of points along the planetoid's orbit, computed once on load for efficient rendering.</remarks>
-	private (double X, double Y, double Z)[]? _cachedPlanetoidOrbit;
+	#region Constants
 
 	/// <summary>Number of orbit path segments computed per orbit (higher = smoother ellipse).</summary>
 	/// <remarks>This constant defines the number of segments used to approximate the orbit paths when rendering. A higher value results in smoother ellipses but may impact performance.</remarks>
@@ -148,6 +58,103 @@ internal partial class Orbit3DForm : BaseKryptonForm
 	/// <summary>Mean daily motion of the Earth in degrees per day (Kepler: 0.9856076686°/day).</summary>
 	/// <remarks>This constant defines the mean daily motion of the Earth in degrees per day, used for orbital calculations.</remarks>
 	private const double EarthMeanMotion = 0.9856076686;
+
+	#endregion
+
+	#region Fields
+
+	#region Orbital elements of the selected planetoid
+
+	/// <summary>Name or designation of the selected minor planet.</summary>
+	/// <remarks>This field stores the name or designation of the planetoid being visualized, which is displayed in the form's title and used for logging.</remarks>
+	private readonly string planetoidName;
+
+	/// <summary>Semi-major axis of the planetoid's orbit in AU.</summary>
+	/// <remarks>This field stores the semi-major axis of the planetoid's orbit in astronomical units (AU).</remarks>
+	private readonly double semiMajorAxis;
+
+	/// <summary>Orbital eccentricity of the planetoid.</summary>
+	/// <remarks>This field stores the orbital eccentricity of the planetoid.</remarks>
+	private readonly double eccentricity;
+
+	/// <summary>Orbital inclination of the planetoid in degrees.</summary>
+	/// <remarks>This field stores the orbital inclination of the planetoid in degrees.</remarks>
+	private readonly double inclinationDeg;
+
+	/// <summary>Longitude of the ascending node of the planetoid in degrees.</summary>
+	/// <remarks>This field stores the longitude of the ascending node of the planetoid in degrees.</remarks>
+	private readonly double longitudeAscendingNodeDeg;
+
+	/// <summary>Argument of perihelion of the planetoid in degrees.</summary>
+	/// <remarks>This field stores the argument of perihelion of the planetoid in degrees.</remarks>
+	private readonly double argumentPerihelionDeg;
+
+	/// <summary>Mean anomaly of the planetoid at the reference epoch in degrees.</summary>
+	/// <remarks>This field stores the mean anomaly of the planetoid at the reference epoch in degrees.</remarks>
+	private readonly double meanAnomalyDeg;
+
+	/// <summary>MPCORB packed epoch string (e.g. "K254Q" for 2025-Apr-26).</summary>
+	/// <remarks>This field stores the MPCORB packed epoch string for the planetoid.</remarks>
+	private readonly string epochMpcorb;
+
+	#endregion
+
+	#region Camera state
+
+	/// <summary>Horizontal rotation angle of the camera in degrees.</summary>
+	/// <remarks>This field stores the horizontal rotation angle (yaw) of the camera in degrees, which is updated based on user interaction and applied during rendering.</remarks>
+	private float yaw = 25f;
+
+	/// <summary>Vertical rotation angle of the camera in degrees.</summary>
+	/// <remarks>This field stores the vertical rotation angle (pitch) of the camera in degrees, which is updated based on user interaction and applied during rendering.</remarks>
+	private float pitch = 20f;
+
+	/// <summary>Camera distance from the scene origin (zoom level) in AU.</summary>
+	/// <remarks>This field stores the camera distance from the scene origin (zoom level) in astronomical units (AU), which is updated based on user interaction and applied during rendering.</remarks>
+	private float zoom = 35f;
+
+	/// <summary>Horizontal camera pan offset.</summary>
+	/// <remarks>This field stores the horizontal camera pan offset, which is updated based on user interaction and applied during rendering.</remarks>
+	private float panX;
+
+	/// <summary>Vertical camera pan offset.</summary>
+	/// <remarks>This field stores the vertical camera pan offset, which is updated based on user interaction and applied during rendering.</remarks>
+	private float panY;
+
+	/// <summary>Last recorded mouse cursor position for delta computation.</summary>
+	/// <remarks>This field stores the last recorded mouse cursor position, which is used to compute the delta movement for camera manipulation.</remarks>
+	private Point lastMousePos;
+
+	/// <summary>Whether the left mouse button is currently held down.</summary>
+	/// <remarks>This field indicates whether the left mouse button is currently held down, which is used for camera interaction.</remarks>
+	private bool leftDown;
+
+	/// <summary>Whether the right mouse button is currently held down.</summary>
+	/// <remarks>This field indicates whether the right mouse button is currently held down, which is used for camera interaction.</remarks>
+	private bool rightDown;
+
+	/// <summary>Whether the OpenGL context is initialized and ready for rendering.</summary>
+	/// <remarks>This field indicates whether the OpenGL context is initialized and ready for rendering.</remarks>
+	private bool glReady;
+
+	#endregion
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used for logging informational messages and debugging output from the form.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>The embedded OpenTK GLControl that provides the OpenGL rendering surface.</summary>
+	/// <remarks>This field stores the embedded OpenTK GLControl that provides the OpenGL rendering surface. Its lifetime is owned by <c>panelGl.Controls</c>, which disposes child controls when the form is disposed.</remarks>
+	[SuppressMessage(category: "Usage", checkId: "CA2213:Disposable fields should be disposed", Justification = "The GLControl is owned and disposed by panelGl.Controls.")]
+	private GLControl glControl = null!;
+
+	/// <summary>Cached orbit point arrays for each of the eight solar system planets, computed once on load.</summary>
+	/// <remarks>Each entry corresponds to the planet at the same index in <see cref="Planets"/>.</remarks>
+	private (double X, double Y, double Z)[][]? cachedPlanetOrbits;
+
+	/// <summary>Cached orbit point array for the selected planetoid, computed once on load.</summary>
+	/// <remarks>This array contains the heliocentric ecliptic coordinates of points along the planetoid's orbit, computed once on load for efficient rendering.</remarks>
+	private (double X, double Y, double Z)[]? cachedPlanetoidOrbit;
 
 	/// <summary>Planet orbital elements at J2000.0 from the Astronomical Almanac / NASA Horizons. Fields: Name, SemiMajorAxis (AU), Eccentricity, Inclination (°), LongAscNode (°), ArgPeri (°), MeanAnomaly0 (°), OpenGL color.</summary>
 	/// <remarks>The argument of perihelion and mean anomaly values are derived from the standard longitude-of-perihelion and mean-longitude elements for J2000.0. The mean motion for each planet is computed from Kepler's third law: n = 0.9856076686 / a^1.5 deg/day.</remarks>
@@ -162,6 +169,16 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		(Name: "Uranus",  A: 19.18916464, E: 0.04725744, I: 0.77263783, Om:  74.01692503, Peri:  96.93735127, M0:  142.28382821, Col: Color.FromArgb(red: 0x80, green: 0xE0, blue: 0xE8)),
 		(Name: "Neptune", A: 30.06992276, E: 0.00859048, I: 1.77004347, Om: 131.78422574, Peri: -86.81946347, M0: -100.08479196, Col: Color.FromArgb(red: 0x30, green: 0x50, blue: 0xD0)),
 	];
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>This property overrides the base class to return the specific <see cref="ToolStripStatusLabel"/> instance used in this form.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -184,14 +201,14 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		// Initialize the form's components, which sets up the UI elements and event handlers; this is typically generated by the designer and should be called before any other initialization logic
 		InitializeComponent();
 		// Store the provided orbital elements in the corresponding private fields for later use during rendering and calculations
-		_planetoidName = planetoidName;
-		_semiMajorAxis = semiMajorAxis;
-		_eccentricity = eccentricity;
-		_inclinationDeg = inclinationDeg;
-		_longitudeAscendingNodeDeg = longitudeAscendingNodeDeg;
-		_argumentPerihelionDeg = argumentPerihelionDeg;
-		_meanAnomalyDeg = meanAnomalyDeg;
-		_epochMpcorb = epochMpcorb;
+		this.planetoidName = planetoidName;
+		this.semiMajorAxis = semiMajorAxis;
+		this.eccentricity = eccentricity;
+		this.inclinationDeg = inclinationDeg;
+		this.longitudeAscendingNodeDeg = longitudeAscendingNodeDeg;
+		this.argumentPerihelionDeg = argumentPerihelionDeg;
+		this.meanAnomalyDeg = meanAnomalyDeg;
+		this.epochMpcorb = epochMpcorb;
 		// Log the successful initialization of the form with the provided orbital elements
 		logger.Info(
 			message: "Orbit3DForm initialized for '{0}' (a={1} AU, e={2}, i={3}°, Ω={4}°, ω={5}°, M={6}°, epoch={7}).",
@@ -217,24 +234,24 @@ internal partial class Orbit3DForm : BaseKryptonForm
 			Profile = ContextProfile.Any,
 			APIVersion = new Version(major: 2, minor: 1),
 		};
-		_glControl = new GLControl(glControlSettings: settings)
+		glControl = new GLControl(glControlSettings: settings)
 		{
 			Dock = DockStyle.Fill,
 			AccessibleDescription = "OpenGL rendering surface for the 3D orbit diagram",
 			AccessibleName = "3D orbit diagram",
 			AccessibleRole = AccessibleRole.Client,
 		};
-		_glControl.Paint += GlControl_Paint;
-		_glControl.Resize += GlControl_Resize;
-		_glControl.MouseDown += GlControl_MouseDown;
-		_glControl.MouseUp += GlControl_MouseUp;
-		_glControl.MouseMove += GlControl_MouseMove;
-		_glControl.MouseWheel += GlControl_MouseWheel;
-		_glControl.Enter += Control_Enter;
-		_glControl.Leave += Control_Leave;
-		_glControl.MouseEnter += Control_Enter;
-		_glControl.MouseLeave += Control_Leave;
-		panelGl.Controls.Add(value: _glControl);
+		glControl.Paint += GlControl_Paint;
+		glControl.Resize += GlControl_Resize;
+		glControl.MouseDown += GlControl_MouseDown;
+		glControl.MouseUp += GlControl_MouseUp;
+		glControl.MouseMove += GlControl_MouseMove;
+		glControl.MouseWheel += GlControl_MouseWheel;
+		glControl.Enter += Control_Enter;
+		glControl.Leave += Control_Leave;
+		glControl.MouseEnter += Control_Enter;
+		glControl.MouseLeave += Control_Leave;
+		panelGl.Controls.Add(value: glControl);
 	}
 
 	// ---- Orbital mechanics ----
@@ -423,8 +440,8 @@ internal partial class Orbit3DForm : BaseKryptonForm
 	/// <remarks>The projection is a perspective with a 45° vertical field of view, an aspect ratio matching the control, and near/far planes at 0.1 AU and 2000 AU to encompass the entire solar system.</remarks>
 	private void SetupProjection()
 	{
-		int w = _glControl.Width;
-		int h = Math.Max(val1: _glControl.Height, val2: 1);
+		int w = glControl.Width;
+		int h = Math.Max(val1: glControl.Height, val2: 1);
 		GL.Viewport(x: 0, y: 0, width: w, height: h);
 		GL.MatrixMode(mode: MatrixMode.Projection);
 		GL.LoadIdentity();
@@ -433,14 +450,14 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		double fovY = 45.0 * Math.PI / 180.0;
 		double f = 1.0 / Math.Tan(a: fovY / 2.0);
 		// Column-major OpenGL perspective matrix
-		double[] proj =
+		double[] projection =
 		[
 			f / aspect, 0.0,  0.0,                                  0.0,
 			0.0,        f,    0.0,                                  0.0,
 			0.0,        0.0, (2000.0 + 0.1) / (0.1 - 2000.0),      -1.0,
 			0.0,        0.0,  2.0 * 2000.0 * 0.1 / (0.1 - 2000.0),  0.0
 		];
-		GL.LoadMatrix(m: ref proj[0]);
+		GL.LoadMatrix(m: ref projection[0]);
 		GL.MatrixMode(mode: MatrixMode.Modelview);
 	}
 
@@ -457,12 +474,12 @@ internal partial class Orbit3DForm : BaseKryptonForm
 	/// </list></remarks>
 	private void RenderScene()
 	{
-		if (!_glReady)
+		if (!glReady)
 		{
 			logger.Error(message: "OpenGL context is not ready; skipping render.");
 			return;
 		}
-		_glControl.MakeCurrent();
+		glControl.MakeCurrent();
 		GL.ClearColor(red: 0.04f, green: 0.04f, blue: 0.10f, alpha: 1f);
 		GL.Clear(mask: ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 		GL.Enable(cap: EnableCap.DepthTest);
@@ -474,17 +491,17 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		SetupProjection();
 		GL.LoadIdentity();
 		// Apply camera transform: translate back then rotate
-		GL.Translate(x: _panX, y: _panY, z: -_zoom);
-		GL.Rotate(angle: _pitch, x: 1f, y: 0f, z: 0f);
-		GL.Rotate(angle: _yaw, x: 0f, y: 1f, z: 0f);
+		GL.Translate(x: panX, y: panY, z: -zoom);
+		GL.Rotate(angle: pitch, x: 1f, y: 0f, z: 0f);
+		GL.Rotate(angle: yaw, x: 0f, y: 1f, z: 0f);
 		DrawEclipticGrid();
-		DrawPlanetOrbits(cachedOrbits: _cachedPlanetOrbits!);
+		DrawPlanetOrbits(cachedOrbits: cachedPlanetOrbits!);
 		DrawPlanetoidOrbit();
 		DrawSun();
 		double nowJd = DateTimeToJd(dt: DateTime.UtcNow);
 		DrawPlanetCurrentPositions(nowJd: nowJd);
 		DrawPlanetoidCurrentPosition(nowJd: nowJd);
-		_glControl.SwapBuffers();
+		glControl.SwapBuffers();
 	}
 
 	/// <summary>Draws a subtle square grid on the ecliptic plane (OpenGL Y = 0).</summary>
@@ -536,7 +553,7 @@ internal partial class Orbit3DForm : BaseKryptonForm
 	/// <remarks>Segments above the ecliptic are drawn in bright orange, while segments below the ecliptic are drawn in semi-transparent violet. Additionally, a faint violet shadow is rendered on the ecliptic plane for all below-ecliptic segments to enhance visual clarity of the orbit's inclination.</remarks>
 	private void DrawPlanetoidOrbit()
 	{
-		(double X, double Y, double Z)[] pts = _cachedPlanetoidOrbit!;
+		(double X, double Y, double Z)[] pts = cachedPlanetoidOrbit!;
 
 		// --- Pass 1: draw orbit line with per-segment color ---
 		GL.LineWidth(width: 2.5f);
@@ -583,10 +600,10 @@ internal partial class Orbit3DForm : BaseKryptonForm
 			// Clamp the ecliptic-plane projection Y to 0 (shadow lies on the ecliptic)
 			(float gx0, float gy0, float gz0) = EclToGl(ex: ex0, ey: ey0, ez: ez0);
 			(float gx1, float gy1, float gz1) = EclToGl(ex: ex1, ey: ey1, ez: ez1);
-			GL.Vertex3(x: gx0, y: 0f, z: gz0);   // ecliptic projection of pt0
-			GL.Vertex3(x: gx1, y: 0f, z: gz1);   // ecliptic projection of pt1
-			GL.Vertex3(x: gx1, y: gy1, z: gz1);  // actual orbit pt1
-			GL.Vertex3(x: gx0, y: gy0, z: gz0);  // actual orbit pt0
+			GL.Vertex3(x: gx0, y: 0f, z: gz0);  // ecliptic projection of pt0
+			GL.Vertex3(x: gx1, y: 0f, z: gz1);  // ecliptic projection of pt1
+			GL.Vertex3(x: gx1, y: gy1, z: gz1); // actual orbit pt1
+			GL.Vertex3(x: gx0, y: gy0, z: gz0); // actual orbit pt0
 		}
 		GL.End();
 		GL.Enable(cap: EnableCap.DepthTest);
@@ -640,19 +657,9 @@ internal partial class Orbit3DForm : BaseKryptonForm
 	/// <remarks>The planetoid's current position is computed from its orbital elements and drawn as a larger point in bright orange-red to stand out against the planet markers. The position is updated in real time based on the current date and time.</remarks>
 	private void DrawPlanetoidCurrentPosition(double nowJd)
 	{
-		double epochJd = MpcorbEpochToJd(packed: _epochMpcorb);
-		double mNow = CurrentMeanAnomaly(
-			m0Deg: _meanAnomalyDeg,
-			semiMajorAxisAu: _semiMajorAxis,
-			epochJd: epochJd,
-			nowJd: nowJd);
-		(double ex, double ey, double ez) = OrbElemToEcliptic(
-			a: _semiMajorAxis,
-			e: _eccentricity,
-			iDeg: _inclinationDeg,
-			omDeg: _longitudeAscendingNodeDeg,
-			periDeg: _argumentPerihelionDeg,
-			mDeg: mNow);
+		double epochJd = MpcorbEpochToJd(packed: epochMpcorb);
+		double mNow = CurrentMeanAnomaly(m0Deg: meanAnomalyDeg, semiMajorAxisAu: semiMajorAxis, epochJd: epochJd, nowJd: nowJd);
+		(double ex, double ey, double ez) = OrbElemToEcliptic(a: semiMajorAxis, e: eccentricity, iDeg: inclinationDeg, omDeg: longitudeAscendingNodeDeg, periDeg: argumentPerihelionDeg, mDeg: mNow);
 		(float gx, float gy, float gz) = EclToGl(ex: ex, ey: ey, ez: ez);
 		GL.PointSize(size: 8f);
 		GL.Color3(red: 1.0f, green: 0.35f, blue: 0.05f);
@@ -667,13 +674,13 @@ internal partial class Orbit3DForm : BaseKryptonForm
 	private void UpdateStatusLabel()
 	{
 		labelInformation.Text =
-			$"3D: {_planetoidName} — " +
-			$"a={_semiMajorAxis.ToString(format: "F4", provider: CultureInfo.CurrentCulture)} AU, " +
-			$"e={_eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture)}, " +
-			$"i={_inclinationDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°, " +
-			$"Ω={_longitudeAscendingNodeDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°, " +
-			$"ω={_argumentPerihelionDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°, " +
-			$"M={_meanAnomalyDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}° | " +
+			$"3D: {planetoidName} — " +
+			$"a={semiMajorAxis.ToString(format: "F4", provider: CultureInfo.CurrentCulture)} AU, " +
+			$"e={eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture)}, " +
+			$"i={inclinationDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°, " +
+			$"Ω={longitudeAscendingNodeDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°, " +
+			$"ω={argumentPerihelionDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°, " +
+			$"M={meanAnomalyDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}° | " +
 			$"Left-drag: rotate · Right-drag: pan · Scroll: zoom";
 	}
 
@@ -698,11 +705,11 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		// Clear the status bar label to avoid showing stale information before initialization
 		ClearStatusBar(label: labelInformation);
 		// Require a valid bound orbit: semi-major axis > 0 and eccentricity in [0, 1). Eccentricity >= 1 describes hyperbolic/parabolic trajectories not supported by the elliptical orbit calculations.
-		if (_semiMajorAxis <= 0.0 || _eccentricity < 0.0 || _eccentricity >= 1.0)
+		if (semiMajorAxis <= 0.0 || eccentricity < 0.0 || eccentricity >= 1.0)
 		{
 			// Log a warning about invalid orbital elements and show an error message to the user
-			logger.Warn(message: "Orbit3DForm: invalid orbital elements for '{0}': a={1}, e={2}.", args: [_planetoidName, _semiMajorAxis, _eccentricity]);
-			ShowErrorMessage(message: $"Invalid orbital elements for {_planetoidName}: semi-major axis must be > 0 and eccentricity must be in [0, 1).");
+			logger.Warn(message: "Orbit3DForm: invalid orbital elements for '{0}': a={1}, e={2}.", args: [planetoidName, semiMajorAxis, eccentricity]);
+			ShowErrorMessage(message: $"Invalid orbital elements for {planetoidName}: semi-major axis must be > 0 and eccentricity must be in [0, 1).");
 			Close();
 			return;
 		}
@@ -710,36 +717,36 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		try
 		{
 			// Log that the OpenGL context is being initialized for the specified planetoid
-			logger.Info(message: "Orbit3DForm: initializing OpenGL context for '{0}'.", args: [_planetoidName]);
+			logger.Info(message: "Orbit3DForm: initializing OpenGL context for '{0}'.", args: [planetoidName]);
 			// Create the GLControl and compute the cached orbit points for planets and the planetoid
 			CreateGlControl();
-			_cachedPlanetOrbits = new (double X, double Y, double Z)[Planets.Length][];
+			cachedPlanetOrbits = new (double X, double Y, double Z)[Planets.Length][];
 			// Compute the cached orbit points for each planet based on its orbital elements
 			for (int idx = 0; idx < Planets.Length; idx++)
 			{
 				// Unpack the orbital elements for the planet at index idx
 				(_, double a, double ecc, double i, double om, double peri, _, _) = Planets[idx];
 				// Compute the orbit points for the planet and store them in the cached array
-				_cachedPlanetOrbits[idx] = ComputeOrbitPoints(a: a, e: ecc, iDeg: i, omDeg: om, periDeg: peri);
+				cachedPlanetOrbits[idx] = ComputeOrbitPoints(a: a, e: ecc, iDeg: i, omDeg: om, periDeg: peri);
 			}
 			// Compute the cached orbit points for the selected planetoid based on its orbital elements
-			_cachedPlanetoidOrbit = ComputeOrbitPoints(a: _semiMajorAxis, e: _eccentricity, iDeg: _inclinationDeg, omDeg: _longitudeAscendingNodeDeg, periDeg: _argumentPerihelionDeg);
+			cachedPlanetoidOrbit = ComputeOrbitPoints(a: semiMajorAxis, e: eccentricity, iDeg: inclinationDeg, omDeg: longitudeAscendingNodeDeg, periDeg: argumentPerihelionDeg);
 			// Make the GLControl's OpenGL context current to prepare for rendering
-			_glControl.MakeCurrent();
+			glControl.MakeCurrent();
 			// Enable depth testing to ensure proper occlusion of 3D objects based on their distance from the camera
 			GL.Enable(cap: EnableCap.DepthTest);
 			// Enable blending for semi-transparent rendering of below-ecliptic orbit segments and shadows
-			_glReady = true;
+			glReady = true;
 			// Log that the OpenGL context has been successfully initialized
-			logger.Info(message: "Orbit3DForm: OpenGL context initialized successfully for '{0}'.", args: [_planetoidName]);
+			logger.Info(message: "Orbit3DForm: OpenGL context initialized successfully for '{0}'.", args: [planetoidName]);
 			// Update the status label with the current orbital elements and interaction instructions
 			UpdateStatusLabel();
-			_glControl.Invalidate();
+			glControl.Invalidate();
 		}
 		// Catch any exceptions that occur during OpenGL initialization or orbit computation, log the error, and show an error message to the user
 		catch (Exception ex)
 		{
-			logger.Error(exception: ex, message: "Orbit3DForm: failed to initialize OpenGL context for '{0}': {1}", args: [_planetoidName, ex]);
+			logger.Error(exception: ex, message: "Orbit3DForm: failed to initialize OpenGL context for '{0}': {1}", args: [planetoidName, ex]);
 			ShowErrorMessage(message: $"Failed to initialize 3D rendering: {ex.Message}");
 		}
 	}
@@ -775,7 +782,7 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Only render if the OpenGL context is ready; otherwise, skip to avoid exceptions.
-		if (!_glReady)
+		if (!glReady)
 		{
 			logger.Warn(message: "OpenGL context is not ready; skipping paint event.");
 			return;
@@ -793,14 +800,14 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (!_glReady)
+		if (!glReady)
 		{
 			logger.Warn(message: "OpenGL context is not ready; skipping resize handling.");
 			return;
 		}
-		_glControl.MakeCurrent();
+		glControl.MakeCurrent();
 		SetupProjection();
-		_glControl.Invalidate();
+		glControl.Invalidate();
 	}
 
 	/// <summary>Handles mouse-button-down events on the GL control to begin camera interaction.</summary>
@@ -813,14 +820,14 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_lastMousePos = e.Location;
+		lastMousePos = e.Location;
 		if (e.Button == MouseButtons.Left)
 		{
-			_leftDown = true;
+			leftDown = true;
 		}
 		if (e.Button == MouseButtons.Right)
 		{
-			_rightDown = true;
+			rightDown = true;
 		}
 	}
 
@@ -836,11 +843,11 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		if (e.Button == MouseButtons.Left)
 		{
-			_leftDown = false;
+			leftDown = false;
 		}
 		if (e.Button == MouseButtons.Right)
 		{
-			_rightDown = false;
+			rightDown = false;
 		}
 	}
 
@@ -854,23 +861,23 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		int dx = e.X - _lastMousePos.X;
-		int dy = e.Y - _lastMousePos.Y;
-		_lastMousePos = e.Location;
-		if (_leftDown)
+		int dx = e.X - lastMousePos.X;
+		int dy = e.Y - lastMousePos.Y;
+		lastMousePos = e.Location;
+		if (leftDown)
 		{
 			// Rotate: horizontal mouse → yaw, vertical mouse → pitch
-			_yaw += dx * 0.5f;
-			_pitch += dy * 0.5f;
-			_pitch = Math.Clamp(value: _pitch, min: -89f, max: 89f);
-			_glControl.Invalidate();
+			yaw += dx * 0.5f;
+			pitch += dy * 0.5f;
+			pitch = Math.Clamp(value: pitch, min: -89f, max: 89f);
+			glControl.Invalidate();
 		}
-		else if (_rightDown)
+		else if (rightDown)
 		{
 			// Pan: scale pan by current zoom so panning feels consistent at all distances
-			_panX += dx * _zoom * 0.001f;
-			_panY -= dy * _zoom * 0.001f;
-			_glControl.Invalidate();
+			panX += dx * zoom * 0.001f;
+			panY -= dy * zoom * 0.001f;
+			glControl.Invalidate();
 		}
 	}
 
@@ -884,9 +891,9 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_zoom -= e.Delta * 0.02f;
-		_zoom = Math.Clamp(value: _zoom, min: 0.5f, max: 200f);
-		_glControl.Invalidate();
+		zoom -= e.Delta * 0.02f;
+		zoom = Math.Clamp(value: zoom, min: 0.5f, max: 200f);
+		glControl.Invalidate();
 	}
 
 	#endregion
@@ -896,7 +903,7 @@ internal partial class Orbit3DForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -904,7 +911,7 @@ internal partial class Orbit3DForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
