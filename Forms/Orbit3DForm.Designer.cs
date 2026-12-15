@@ -49,20 +49,20 @@ partial class Orbit3DForm
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(Orbit3DForm));
 		toolStripContainer = new ToolStripContainer();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		kryptonPanelMain = new KryptonPanel();
-		panelGl = new Panel();
+		panelMain = new KryptonPanel();
+		panelGl = new KryptonPanel();
 		kryptonManager = new KryptonManager(components);
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		SuspendLayout();
 		// 
 		// toolStripContainer
@@ -76,14 +76,14 @@ partial class Orbit3DForm
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
 		toolStripContainer.ContentPanel.AccessibleDescription = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Size = new Size(900, 575);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
@@ -116,27 +116,27 @@ partial class Orbit3DForm
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows orbital element information for the selected planetoid";
-		kryptonStatusStrip.AccessibleName = "Status bar with orbital information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(900, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows orbital element information for the selected planetoid";
+		statusStrip.AccessibleName = "Status bar with orbital information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(900, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -145,7 +145,7 @@ partial class Orbit3DForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -155,20 +155,20 @@ partial class Orbit3DForm
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -186,23 +186,23 @@ partial class Orbit3DForm
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Contains the 3D orbit visualization";
-		kryptonPanelMain.AccessibleName = "Main panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(panelGl);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(900, 575);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Text = "Main panel";
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Leave;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Leave;
+		panelMain.AccessibleDescription = "Contains the 3D orbit visualization";
+		panelMain.AccessibleName = "Main panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(panelGl);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(900, 575);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Text = "Main panel";
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
 		// panelGl
 		// 
@@ -232,6 +232,7 @@ partial class Orbit3DForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(900, 622);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
@@ -241,25 +242,44 @@ partial class Orbit3DForm
 		Text = "Orbit 3D visualization";
 		FormClosing += Orbit3DForm_FormClosing;
 		Load += Orbit3DForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
-	private ToolStripContainer toolStripContainer;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonPanel kryptonPanelMain;
-	private Panel panelGl;
-	private KryptonManager kryptonManager;
+	/// <summary>Provides the context menu used to show controls in the status bar.</summary>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	
+	/// <summary>Manages Krypton theming and visual settings for the form.</summary>
+	private KryptonManager kryptonManager;
+	
+	/// <summary>The main panel.</summary>
+	private KryptonPanel panelMain;
+	
+	/// <summary>Represents the Krypton panel used by the three-dimensional orbit view.</summary>
+	private KryptonPanel panelGl;
+	
+	/// <summary>Gets or sets the status strip displayed in the form.</summary>
+	private KryptonStatusStrip statusStrip;
+	
+	/// <summary>Container that manages the layout and placement of tool strips.</summary>
+	private ToolStripContainer toolStripContainer;
+	
+	/// <summary>Menu item that controls whether the information label is shown.</summary>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+	
+	/// <summary>Displays status information in the form.</summary>
+	private ToolStripStatusLabel labelInformation;
 }
