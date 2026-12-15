@@ -28,11 +28,15 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class SplashScreenForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the application to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-	#region constructor
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="SplashScreenForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -48,7 +52,7 @@ internal partial class SplashScreenForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -59,15 +63,16 @@ internal partial class SplashScreenForm : BaseKryptonForm
 	/// <param name="value">The value to set on the progress bar. Must be between <c>progressBarSplash.Minimum</c> and <c>progressBarSplash.Maximum</c>.</param>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="value"/> is outside the valid range of the progress bar.</exception>
 	/// <remarks>This method is called to set the value of the splash screen progress bar.</remarks>
-	public void SetProgressbar(int value)
+	public void SetProgressBar(int value)
 	{
 		ArgumentOutOfRangeException.ThrowIfNegative(value: value);
 		// Validate the value
 		if (value < progressBarSplash.Minimum || value > progressBarSplash.Maximum)
 		{
 			// Log the error and show a error message
-			logger.Error(message: $"Value {value} is out of range for the progress bar. Minimum: {progressBarSplash.Minimum}, Maximum: {progressBarSplash.Maximum}");
-			ShowErrorMessage(message: $"Value {value} is out of range for the progress bar. Minimum: {progressBarSplash.Minimum}, Maximum: {progressBarSplash.Maximum}");
+			string message = $"Value {value} is out of range for the progress bar. Minimum: {progressBarSplash.Minimum}, Maximum: {progressBarSplash.Maximum}";
+			logger.Error(message: message);
+			ShowErrorMessage(message: message);
 			// Throw an exception indicating that the value is out of range
 			throw new ArgumentOutOfRangeException(paramName: nameof(value), message: I18nStrings.IndexOutOfRange);
 		}
@@ -78,7 +83,7 @@ internal partial class SplashScreenForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Fired when the splash screen form loads. Sets the product version text on the form's labels.</summary>
 	/// <param name="sender">Event source (the form).</param>

@@ -38,7 +38,7 @@ partial class SplashScreenForm
 	  {
 		components.Dispose();
 	  }
-	  base.Dispose(disposing);
+	  base.Dispose(disposing: disposing);
 	}
 
 	#region Windows Form Designer generated code
@@ -52,7 +52,7 @@ partial class SplashScreenForm
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(SplashScreenForm));
 		progressBarSplash = new KryptonProgressBar();
 		contextMenuStripCopyToClipboard = new ContextMenuStrip(components);
-		toolStripMenuItemCopyToClipboard = new ToolStripMenuItem();
+		menuItemCopyToClipboard = new ToolStripMenuItem();
 		labelVersion = new Label();
 		toolTip = new ToolTip(components);
 		kryptonManager = new KryptonManager(components);
@@ -67,23 +67,25 @@ partial class SplashScreenForm
 		progressBarSplash.Dock = DockStyle.Bottom;
 		progressBarSplash.Location = new Point(0, 331);
 		progressBarSplash.Name = "progressBarSplash";
+		progressBarSplash.ShowTextBackdrop = true;
 		progressBarSplash.Size = new Size(493, 23);
 		progressBarSplash.Step = 1;
 		progressBarSplash.TabIndex = 3;
-		progressBarSplash.Text = "Loading data...";
-		progressBarSplash.TextBackdropColor = Color.Empty;
-		progressBarSplash.TextShadowColor = Color.Empty;
+		progressBarSplash.Text = "0%";
 		toolTip.SetToolTip(progressBarSplash, "Loads the data");
-		progressBarSplash.Values.Text = "Loading data...";
+		progressBarSplash.UseTaskbarProgress = true;
+		progressBarSplash.UseValueAsText = true;
+		progressBarSplash.ValueBackColorStyle = PaletteColorStyle.GlassSimpleFull;
+		progressBarSplash.Values.Text = "0%";
 		// 
-		// contextMenuCopyToClipboard
+		// contextMenuStripCopyToClipboard
 		// 
 		contextMenuStripCopyToClipboard.AccessibleDescription = "Shows the context menu for copying database information to the clipboard";
 		contextMenuStripCopyToClipboard.AccessibleName = "Context menu for copying database information to the clipboard";
 		contextMenuStripCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuStripCopyToClipboard.AllowClickThrough = true;
 		contextMenuStripCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuStripCopyToClipboard.Items.AddRange(new ToolStripItem[] { toolStripMenuItemCopyToClipboard });
+		contextMenuStripCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboard });
 		contextMenuStripCopyToClipboard.Name = "contextMenuStrip";
 		contextMenuStripCopyToClipboard.Size = new Size(214, 26);
 		contextMenuStripCopyToClipboard.TabStop = true;
@@ -92,17 +94,17 @@ partial class SplashScreenForm
 		// 
 		// menuItemCopyToClipboard
 		// 
-		toolStripMenuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCopyToClipboard.AutoToolTip = true;
-		toolStripMenuItemCopyToClipboard.Image = Resources.FatcowIcons16px.fatcow_page_copy_16px;
-		toolStripMenuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
-		toolStripMenuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
-		toolStripMenuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
-		toolStripMenuItemCopyToClipboard.Size = new Size(213, 22);
-		toolStripMenuItemCopyToClipboard.Text = "&Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
+		menuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
+		menuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
+		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboard.AutoToolTip = true;
+		menuItemCopyToClipboard.Image = Resources.FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
+		menuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
+		menuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
+		menuItemCopyToClipboard.Size = new Size(213, 22);
+		menuItemCopyToClipboard.Text = "&Copy to clipboard";
+		menuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
 		// 
 		// labelVersion
 		// 
@@ -128,16 +130,15 @@ partial class SplashScreenForm
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
 		// 
 		// SplashScreenForm
 		// 
 		AccessibleDescription = "Shows the splash screen and the loading progress of the data";
-		AccessibleName = "splash screen";
+		AccessibleName = "Splash screen";
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
 		ClientSize = new Size(493, 354);
 		Controls.Add(labelVersion);
@@ -158,10 +159,21 @@ partial class SplashScreenForm
 
 	#endregion
 
-	private KryptonProgressBar progressBarSplash;
-	private Label labelVersion;
-	private ToolTip toolTip;
-	private KryptonManager kryptonManager;
+	/// <summary>The context menu used to copy items to the clipboard.</summary>
 	private ContextMenuStrip contextMenuStripCopyToClipboard;
-	private ToolStripMenuItem toolStripMenuItemCopyToClipboard;
+	
+	/// <summary>Manages the Krypton theme and palette settings for the splash screen.</summary>
+	private KryptonManager kryptonManager;
+	
+	/// <summary>Gets or sets the progress bar displayed on the splash screen.</summary>
+	private KryptonProgressBar progressBarSplash;
+	
+	/// <summary>Gets or sets the label that displays the application version.</summary>
+	private Label labelVersion;
+	
+	/// <summary>The menu item that copies the selected content to the clipboard.</summary>
+	private ToolStripMenuItem menuItemCopyToClipboard;
+	
+	/// <summary>Provides tooltip information and behavior for controls on the form.</summary>
+	private ToolTip toolTip;
 }
