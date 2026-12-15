@@ -31,29 +31,39 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class Orbit2DTopViewForm : BaseKryptonForm
 {
+	#region Constants
+
+	/// <summary>Radius of the Sun marker in AU used for the central circle in the diagram.</summary>
+	/// <remarks>The actual solar radius is approximately 0.00465 AU. A slightly larger value of 0.02 AU is used here to ensure the marker remains clearly visible at typical diagram scales.</remarks>
+	private const double SunRadiusAu = 0.02;
+
+	/// <summary>Line width applied to all orbit ellipses.</summary>
+	/// <remarks>A slightly thicker line (2 pixels) is used to make the orbital paths easier to distinguish from the plot background.</remarks>
+	private const float OrbitLineWidth = 2f;
+
+	#endregion
+
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used to record any errors that occur during orbit visualization rendering.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
 	/// <summary>Name or designation of the selected minor planet.</summary>
 	/// <remarks>Displayed in the plot title to identify which planetoid is being visualized.</remarks>
-	private readonly string _planetoidName;
+	private readonly string planetoidName;
 
 	/// <summary>Semi-major axis of the selected minor planet's orbit in AU.</summary>
 	/// <remarks>Set via the constructor before the form is shown.</remarks>
-	private readonly double _semiMajorAxis;
+	private readonly double semiMajorAxis;
 
 	/// <summary>Orbital eccentricity of the selected minor planet.</summary>
 	/// <remarks>Set via the constructor before the form is shown.</remarks>
-	private readonly double _eccentricity;
+	private readonly double eccentricity;
 
 	/// <summary>Argument of perihelion of the selected minor planet in degrees.</summary>
 	/// <remarks>Set via the constructor before the form is shown. Used as the rotation angle for the orbit ellipse.</remarks>
-	private readonly double _argumentPerihelionDeg;
+	private readonly double argumentPerihelionDeg;
 
 	/// <summary>Mean orbital elements for the eight solar system planets at J2000.0 (ecliptic reference frame).</summary>
 	/// <remarks>These values are sourced from the same dataset used in <see cref="MoidCalculator"/> to ensure consistency. Each entry stores the planet name, semi-major axis in AU, eccentricity, and argument of perihelion in degrees.</remarks>
@@ -69,13 +79,15 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 		(Name: "Neptune", SemiMajorAxis: 30.06896348, Eccentricity: 0.00858587, ArgumentPerihelionDeg: 273.24966),
 	];
 
-	/// <summary>Radius of the Sun marker in AU used for the central circle in the diagram.</summary>
-	/// <remarks>The actual solar radius is approximately 0.00465 AU. A slightly larger value of 0.02 AU is used here to ensure the marker remains clearly visible at typical diagram scales.</remarks>
-	private const double SunRadiusAu = 0.02;
+	#endregion
 
-	/// <summary>Line width applied to all orbit ellipses.</summary>
-	/// <remarks>A slightly thicker line (2 pixels) is used to make the orbital paths easier to distinguish from the plot background.</remarks>
-	private const float OrbitLineWidth = 2f;
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -94,14 +106,14 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 		// Perform standard form initialization, including setting up controls and layout.
 		InitializeComponent();
 		// Store the planetoid's orbital parameters for use during rendering.
-		_planetoidName = planetoidName;
-		_semiMajorAxis = semiMajorAxis;
-		_eccentricity = eccentricity;
-		_argumentPerihelionDeg = argumentPerihelionDeg;
+		this.planetoidName = planetoidName;
+		this.semiMajorAxis = semiMajorAxis;
+		this.eccentricity = eccentricity;
+		this.argumentPerihelionDeg = argumentPerihelionDeg;
 		// Log the initialization of the form with the provided parameters for debugging purposes.
 		logger.Info(
 			message: "Orbit2DTopViewForm initialized for planetoid '{0}' (a={1} AU, e={2}, ω={3}°).",
-			args: [_planetoidName, _semiMajorAxis.ToString(format: "F6", provider: CultureInfo.CurrentCulture), _eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture), _argumentPerihelionDeg.ToString(format: "F4", provider: CultureInfo.CurrentCulture)]);
+			args: [this.planetoidName, this.semiMajorAxis.ToString(format: "F6", provider: CultureInfo.CurrentCulture), this.eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture), this.argumentPerihelionDeg.ToString(format: "F4", provider: CultureInfo.CurrentCulture)]);
 	}
 
 	#endregion
@@ -119,7 +131,7 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 	{
 		formsPlotOrbits.Plot.Clear();
 		// Configure title and axis labels.
-		formsPlotOrbits.Plot.Title(text: $"Orbit visualization: {_planetoidName}");
+		formsPlotOrbits.Plot.Title(text: $"Orbit visualization: {planetoidName}");
 		formsPlotOrbits.Plot.Axes.Bottom.Label.Text = "X (AU)";
 		formsPlotOrbits.Plot.Axes.Left.Label.Text = "Y (AU)";
 		formsPlotOrbits.Plot.Legend.IsVisible = true;
@@ -160,11 +172,11 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 			AddOrbitEllipse(name: name, semiMajorAxis: a, eccentricity: e, argumentPerihelionDeg: omega, lineColor: planetColors[i], lineWidth: OrbitLineWidth);
 		}
 		// Draw the planetoid orbit in a distinct orange color so it stands out from the planet orbits.
-		AddOrbitEllipse(name: _planetoidName, semiMajorAxis: _semiMajorAxis, eccentricity: _eccentricity, argumentPerihelionDeg: _argumentPerihelionDeg, lineColor: Colors.OrangeRed, lineWidth: OrbitLineWidth + 1f);
+		AddOrbitEllipse(name: planetoidName, semiMajorAxis: semiMajorAxis, eccentricity: eccentricity, argumentPerihelionDeg: argumentPerihelionDeg, lineColor: Colors.OrangeRed, lineWidth: OrbitLineWidth + 1f);
 		// Scale the visible axes to the planetoid's orbit extent.
 		// The aphelion distance (maximum distance from the Sun) defines the required axis range.
 		// Planet orbits that extend beyond this limit remain drawn and can be explored by zooming out.
-		double aphelion = _semiMajorAxis * (1.0 + _eccentricity);
+		double aphelion = semiMajorAxis * (1.0 + eccentricity);
 		double axisMargin = aphelion * 0.15;
 		double axisLimit = aphelion + axisMargin;
 		formsPlotOrbits.Plot.Axes.SetLimits(left: -axisLimit, right: axisLimit, bottom: -axisLimit, top: axisLimit);
@@ -173,9 +185,9 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 		formsPlotOrbits.Refresh();
 		// Update the status bar with key parameters.
 		labelInformation.Text =
-			$"{_planetoidName} — a = {_semiMajorAxis.ToString(format: "F4", provider: CultureInfo.CurrentCulture)} AU, " +
-			$"e = {_eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture)}, " +
-			$"ω = {_argumentPerihelionDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°";
+			$"{planetoidName} — a = {semiMajorAxis.ToString(format: "F4", provider: CultureInfo.CurrentCulture)} AU, " +
+			$"e = {eccentricity.ToString(format: "F6", provider: CultureInfo.CurrentCulture)}, " +
+			$"ω = {argumentPerihelionDeg.ToString(format: "F2", provider: CultureInfo.CurrentCulture)}°";
 	}
 
 	/// <summary>Adds a single orbit ellipse to the plot, correctly positioned with the Sun at the focal point.</summary>
@@ -243,7 +255,7 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 		catch (Exception ex)
 		{
 			// Log the error with details about the planetoid and the exception message for troubleshooting.
-			logger.Error(exception: ex, message: $"Failed to render orbit plot for '{_planetoidName}': {ex}");
+			logger.Error(exception: ex, message: $"Failed to render orbit plot for '{planetoidName}': {ex}");
 			ShowErrorMessage(message: $"An error occurred while rendering the orbital diagram: {ex.Message}");
 		}
 	}
@@ -271,7 +283,7 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -279,7 +291,7 @@ internal partial class Orbit2DTopViewForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
