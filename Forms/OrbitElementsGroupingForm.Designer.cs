@@ -307,14 +307,14 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonToolStripGenerateList.MouseEnter += Control_Enter;
 		kryptonToolStripGenerateList.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonStart
+		// buttonStart
 		// 
 		toolStripButtonStart.AccessibleDescription = "Starts the progress and create the list";
 		toolStripButtonStart.AccessibleName = "Create the List";
 		toolStripButtonStart.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonStart.Image = Resources.FatcowIcons16px.fatcow_page_white_text_16px;
 		toolStripButtonStart.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStart.Name = "toolStripButtonStart";
+		toolStripButtonStart.Name = "buttonStart";
 		toolStripButtonStart.Size = new Size(45, 23);
 		toolStripButtonStart.Text = "&List";
 		toolStripButtonStart.Click += ButtonStart_Click;
