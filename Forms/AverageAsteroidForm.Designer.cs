@@ -1017,14 +1017,14 @@ partial class AverageAsteroidForm
 		kryptonToolStripMain.MouseEnter += Control_Enter;
 		kryptonToolStripMain.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonStart
+		// buttonStart
 		// 
 		toolStripButtonStart.AccessibleDescription = "Starts the calculation";
 		toolStripButtonStart.AccessibleName = "Start calculation";
 		toolStripButtonStart.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonStart.Image = FatcowIcons16px.fatcow_bullet_go_16px;
 		toolStripButtonStart.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStart.Name = "toolStripButtonStart";
+		toolStripButtonStart.Name = "buttonStart";
 		toolStripButtonStart.Size = new Size(51, 23);
 		toolStripButtonStart.Text = "S&tart";
 		toolStripButtonStart.Click += ToolStripButtonStart_Click;

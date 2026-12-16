@@ -970,14 +970,14 @@ partial class EncounterVelocityOfAllMinorPlanetsForm
 		toolStripIcons.MouseEnter += Control_Enter;
 		toolStripIcons.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonStart
+		// buttonStart
 		// 
 		toolStripButtonStart.AccessibleDescription = "Starts the Tisserand parameter calculation for all minor planets";
 		toolStripButtonStart.AccessibleName = "Start calculation";
 		toolStripButtonStart.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonStart.Image = FatcowIcons16px.fatcow_table_16px;
 		toolStripButtonStart.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStart.Name = "toolStripButtonStart";
+		toolStripButtonStart.Name = "buttonStart";
 		toolStripButtonStart.Size = new Size(112, 22);
 		toolStripButtonStart.Text = "S&tart calculation";
 		toolStripButtonStart.Click += ButtonStart_Click;

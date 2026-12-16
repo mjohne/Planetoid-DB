@@ -1928,14 +1928,14 @@ partial class RecordsForm
 		kryptonToolStripGenerateList.MouseEnter += Control_Enter;
 		kryptonToolStripGenerateList.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonStart
+		// buttonStart
 		// 
 		toolStripButtonStart.AccessibleDescription = "Starts the record detection scan";
 		toolStripButtonStart.AccessibleName = "Start scan";
 		toolStripButtonStart.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonStart.Image = FatcowIcons16px.fatcow_resultset_next_16px;
 		toolStripButtonStart.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStart.Name = "toolStripButtonStart";
+		toolStripButtonStart.Name = "buttonStart";
 		toolStripButtonStart.Size = new Size(51, 22);
 		toolStripButtonStart.Text = "&Start";
 		toolStripButtonStart.Click += Start_Click;

@@ -30,6 +30,22 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 {
+	#region Constants
+
+	/// <summary>Number of planets whose MAXOIDs are computed (Mercury through Neptune).</summary>
+	/// <remarks>This constant matches the number of planets in <see cref="MaxoidCalculator"/>.</remarks>
+	private const int PlanetCount = 8;
+
+	/// <summary>Zero-based column index of the Planetoid name column.</summary>
+	/// <remarks>Used for sorting comparisons against the specific column type.</remarks>
+	private const int ColumnIndexPlanetoid = 0;
+
+	/// <summary>Prefix length added to column headers to display sort indicators (e.g., "▲ " or "▼ ").</summary>
+	/// <remarks>This is used to trim the sort indicator prefix when updating column headers.</remarks>
+	private const int SortIndicatorPrefixLength = 2;
+
+	#endregion
+
 	#region Export override properties
 
 	/// <summary>Gets the ListView control used for export operations.</summary>
@@ -46,31 +62,11 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
-	/// <summary>Represents one row in the MAXOID results list: the planetoid name and one MAXOID value per planet.</summary>
-	/// <param name="PlanetoidName">The designation of the minor planet.</param>
-	/// <param name="Maxoids">Array of eight MAXOID values in AU, one per planet in order Mercury–Neptune.</param>
-	/// <remarks>The <paramref name="Maxoids"/> array always has exactly eight elements corresponding to the eight solar system planets: Mercury (0), Venus (1), Earth (2), Mars (3), Jupiter (4), Saturn (5), Uranus (6), Neptune (7).</remarks>
-	private record MaxoidRowResult(string PlanetoidName, double[] Maxoids);
-
-	/// <summary>Number of planets whose MAXOIDs are computed (Mercury through Neptune).</summary>
-	/// <remarks>This constant matches the number of planets in <see cref="MaxoidCalculator"/>.</remarks>
-	private const int PlanetCount = 8;
-
-	/// <summary>Zero-based column index of the Planetoid name column.</summary>
-	/// <remarks>Used for sorting comparisons against the specific column type.</remarks>
-	private const int ColumnIndexPlanetoid = 0;
-
-	/// <summary>Prefix length added to column headers to display sort indicators (e.g., "▲ " or "▼ ").</summary>
-	/// <remarks>This is used to trim the sort indicator prefix when updating column headers.</remarks>
-	private const int SortIndicatorPrefixLength = 2;
 
 	/// <summary>The read-only list of raw MPCORB database records to process.</summary>
 	/// <remarks>Each element is one line from the MPCORB file. Passed in by the caller via the constructor.</remarks>
@@ -92,7 +88,17 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>Defaults to <see cref="SortOrder.None"/>; toggles between Ascending and Descending on column clicks.</remarks>
 	private SortOrder sortOrder = SortOrder.None;
 
-	#region constructor
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="MaxoidsOfAllMinorPlanetsForm"/> class.</summary>
 	/// <param name="planetoids">The list of all planetoid database records to process.</param>
@@ -111,7 +117,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -151,7 +157,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	private void UpdateGoToObjectButtonState()
 	{
 		bool enabled = listView.SelectedIndices.Count > 0;
-		toolStripButtonGoToObject.Enabled = enabled;
+		buttonGoToObject.Enabled = enabled;
 		logger.Info(message: $"Go to object button enabled state updated to {enabled}.");
 	}
 
@@ -168,8 +174,8 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		}
 		// Clamp the percentage value to ensure it stays within the valid range of 0 to 100
 		int clampedPercent = Math.Clamp(value: percent, min: 0, max: 100);
-		kryptonProgressBar.Value = clampedPercent;
-		kryptonProgressBar.Text = $"{clampedPercent}%";
+		progressBar.Value = clampedPercent;
+		progressBar.Text = $"{clampedPercent}%";
 		TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)clampedPercent, progressMax: 100);
 	}
 
@@ -269,7 +275,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the form Load event. Clears the status bar on startup.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -367,10 +373,10 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 			return;
 		}
 		// Disable the Start button and save menu during the calculation
-		toolStripDropDownButtonSaveToFile.Enabled = false;
-		toolStripButtonStart.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		toolStripButtonGoToObject.Enabled = false;
+		dropDownButtonSaveToFile.Enabled = false;
+		buttonStart.Enabled = false;
+		buttonCancel.Enabled = true;
+		buttonGoToObject.Enabled = false;
 		listView.Enabled = false;
 		_results = [];
 		listView.VirtualListSize = 0;
@@ -425,10 +431,10 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 					listView.VirtualListSize = _results.Count;
 					listView.Refresh();
 					listView.Enabled = true;
-					toolStripButtonStart.Enabled = true;
-					toolStripButtonCancel.Enabled = false;
+					buttonStart.Enabled = true;
+					buttonCancel.Enabled = false;
 					UpdateGoToObjectButtonState();
-					toolStripDropDownButtonSaveToFile.Enabled = _results.Count > 0;
+					dropDownButtonSaveToFile.Enabled = _results.Count > 0;
 				}
 			}
 			// Catch ObjectDisposedException and InvalidOperationException that may occur if the form is closing
@@ -464,7 +470,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		{
 			logger.Info(message: "Cancellation requested by user.");
 			_cancellationTokenSource.Cancel();
-			toolStripButtonCancel.Enabled = false;
+			buttonCancel.Enabled = false;
 		}
 	}
 
@@ -488,7 +494,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -496,7 +502,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
