@@ -56,7 +56,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(MaxoidsOfAllMinorPlanetsForm));
 		panelMain = new KryptonPanel();
-		listView = new ListView();
+		listView = new KryptonListView();
 		columnHeaderPlanetoid = new ColumnHeader();
 		columnHeaderMercury = new ColumnHeader();
 		columnHeaderVenus = new ColumnHeader();
@@ -146,7 +146,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		panelMain.Location = new Point(0, 0);
 		panelMain.Name = "panelMain";
 		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		panelMain.Size = new Size(1013, 411);
+		panelMain.Size = new Size(1027, 411);
 		panelMain.TabIndex = 0;
 		panelMain.TabStop = true;
 		panelMain.Text = "Main Panel";
@@ -164,15 +164,14 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		listView.Columns.AddRange(new ColumnHeader[] { columnHeaderPlanetoid, columnHeaderMercury, columnHeaderVenus, columnHeaderEarth, columnHeaderMars, columnHeaderJupiter, columnHeaderSaturn, columnHeaderUranus, columnHeaderNeptune });
 		listView.ContextMenuStrip = contextMenuSaveToFile;
 		listView.Dock = DockStyle.Fill;
-		listView.Font = new Font("Segoe UI", 9F);
 		listView.FullRowSelect = true;
 		listView.GridLines = true;
+		listView.HideSelection = false;
 		listView.Location = new Point(0, 0);
 		listView.Name = "listView";
 		listView.ShowItemToolTips = true;
-		listView.Size = new Size(1013, 411);
+		listView.Size = new Size(1027, 411);
 		listView.TabIndex = 0;
-		listView.UseCompatibleStateImageBehavior = false;
 		listView.View = View.Details;
 		listView.VirtualMode = true;
 		listView.ColumnClick += ListView_ColumnClick;
@@ -846,7 +845,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		statusStrip.Padding = new Padding(1, 0, 16, 0);
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
-		statusStrip.Size = new Size(1013, 22);
+		statusStrip.Size = new Size(1027, 22);
 		statusStrip.TabIndex = 0;
 		statusStrip.TabStop = true;
 		statusStrip.Text = "Status bar";
@@ -923,7 +922,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.ContentPanel.Controls.Add(panelMain);
-		toolStripContainer.ContentPanel.Size = new Size(1013, 411);
+		toolStripContainer.ContentPanel.Size = new Size(1027, 411);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -939,7 +938,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(1013, 484);
+		toolStripContainer.Size = new Size(1027, 484);
 		toolStripContainer.TabIndex = 2;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -968,7 +967,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		toolStripIcons.Items.AddRange(new ToolStripItem[] { buttonStart, buttonCancel, separator1, dropDownButtonSaveToFile, buttonGoToObject });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
-		toolStripIcons.Size = new Size(1013, 25);
+		toolStripIcons.Size = new Size(1027, 25);
 		toolStripIcons.Stretch = true;
 		toolStripIcons.TabIndex = 0;
 		toolStripIcons.TabStop = true;
@@ -1045,7 +1044,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		toolStripProgress.Items.AddRange(new ToolStripItem[] { labelProgress, progressBar });
 		toolStripProgress.Location = new Point(0, 25);
 		toolStripProgress.Name = "toolStripProgress";
-		toolStripProgress.Size = new Size(1013, 26);
+		toolStripProgress.Size = new Size(1027, 26);
 		toolStripProgress.Stretch = true;
 		toolStripProgress.TabIndex = 1;
 		toolStripProgress.TabStop = true;
@@ -1087,7 +1086,8 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(1013, 484);
+		AutoScroll = true;
+		ClientSize = new Size(1027, 484);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
@@ -1158,6 +1158,9 @@ partial class MaxoidsOfAllMinorPlanetsForm
 	/// <summary>Represents the column header for Neptune.</summary>
 	private ColumnHeader columnHeaderNeptune;
 
+	/// <summary>Gets or sets the list view used to display items.</summary>
+	private KryptonListView listView;
+
 	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
 	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
 	private KryptonManager kryptonManager;
@@ -1171,10 +1174,7 @@ partial class MaxoidsOfAllMinorPlanetsForm
 	/// <summary>The status strip displayed at the bottom of the form.</summary>
 	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
 	private KryptonStatusStrip statusStrip;
-	
-	/// <summary>Gets or sets the list view used to display items.</summary>
-	private ListView listView;
-	
+
 	/// <summary>Represents the toolbar used to display progress information.</summary>
 	private ToolStrip toolStripProgress;
 

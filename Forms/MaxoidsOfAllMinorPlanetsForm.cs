@@ -50,7 +50,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	/// <summary>Gets the ListView control used for export operations.</summary>
 	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
+	protected override KryptonListView? ExportKryptonListView => listView;
 
 	/// <summary>Gets the title used for exported data.</summary>
 	/// <remarks>Overrides the base export title for this form's content.</remarks>
