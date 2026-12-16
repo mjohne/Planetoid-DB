@@ -994,7 +994,7 @@ partial class LogViewerForm
 		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyDateTimeFromSelectedRow, menuItemCopyLevelFromSelectedRow, menuItemCopyExceptionTypeFromSelectedRow, menuItemCopyMessageFromSelectedRow, separator3, menuItemCopyFormattedOverview });
 		contextMenuCopyToClipboard.Name = "contextMenuCopyToClipboard";
 		contextMenuCopyToClipboard.OwnerItem = dropDownButtonCopyToClipboard;
-		contextMenuCopyToClipboard.Size = new Size(468, 142);
+		contextMenuCopyToClipboard.Size = new Size(468, 120);
 		contextMenuCopyToClipboard.TabStop = true;
 		contextMenuCopyToClipboard.Text = "Copy to clipboard";
 		contextMenuCopyToClipboard.Enter += Control_Enter;
@@ -1111,6 +1111,9 @@ partial class LogViewerForm
 		progressBar.AutoToolTip = true;
 		progressBar.Name = "progressBar";
 		progressBar.Size = new Size(250, 22);
+		progressBar.Text = "0%";
+		progressBar.UseValueAsText = true;
+		progressBar.Values.Text = "0%";
 		progressBar.Enter += Control_Enter;
 		progressBar.Leave += Control_Leave;
 		progressBar.MouseEnter += Control_Enter;

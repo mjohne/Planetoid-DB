@@ -1115,6 +1115,7 @@ partial class SearchForm
 		progressBar.Leave += Control_Leave;
 		progressBar.MouseEnter += Control_Enter;
 		progressBar.MouseLeave += Control_Leave;
+		progressBar.UseValueAsText = true;
 		// 
 		// separator3
 		// 

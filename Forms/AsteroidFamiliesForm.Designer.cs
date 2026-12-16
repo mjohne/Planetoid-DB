@@ -505,6 +505,7 @@ partial class AsteroidFamiliesForm
 		kryptonProgressBarToolStripItem.Size = new Size(400, 23);
 		kryptonProgressBarToolStripItem.MouseEnter += Control_Enter;
 		kryptonProgressBarToolStripItem.MouseLeave += Control_Leave;
+		kryptonProgressBarToolStripItem.UseValueAsText = true;
 		// 
 		// toolStripToleranceValues
 		// 

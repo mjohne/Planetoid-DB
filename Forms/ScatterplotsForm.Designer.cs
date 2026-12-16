@@ -387,8 +387,11 @@ partial class ScatterplotsForm
 		kryptonProgressBar.Text = "0%";
 		kryptonProgressBar.ToolTipText = "Shows the progress of the scatter plot creation";
 		kryptonProgressBar.Values.Text = "0%";
+		kryptonProgressBar.Enter += Control_Enter;
+		kryptonProgressBar.Leave += Control_Leave;
 		kryptonProgressBar.MouseEnter += Control_Enter;
 		kryptonProgressBar.MouseLeave += Control_Leave;
+		kryptonProgressBar.UseValueAsText = true;
 		// 
 		// kryptonToolStripToolbar
 		// 

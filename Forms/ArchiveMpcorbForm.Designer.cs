@@ -623,6 +623,7 @@ partial class ArchiveMpcorbForm
 		progressBarCompression.Size = new Size(300, 22);
 		progressBarCompression.MouseEnter += Control_Enter;
 		progressBarCompression.MouseLeave += Control_Leave;
+		progressBarCompression.UseValueAsText = true;
 		// 
 		// ArchiveMpcorbForm
 		// 

@@ -1165,8 +1165,11 @@ partial class TableModeForm
 		kryptonProgressBar.AutoToolTip = true;
 		kryptonProgressBar.Name = "progressBar";
 		kryptonProgressBar.Size = new Size(300, 23);
+		kryptonProgressBar.Enter += Control_Enter;
+		kryptonProgressBar.Leave += Control_Leave;
 		kryptonProgressBar.MouseEnter += Control_Enter;
 		kryptonProgressBar.MouseLeave += Control_Leave;
+		kryptonProgressBar.UseValueAsText = true;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 

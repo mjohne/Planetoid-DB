@@ -1074,6 +1074,9 @@ partial class MaxoidsOfAllMinorPlanetsForm
 		progressBar.AutoToolTip = true;
 		progressBar.Name = "progressBar";
 		progressBar.Size = new Size(800, 23);
+		progressBar.Text = "0%";
+		progressBar.UseValueAsText = true;
+		progressBar.Values.Text = "0%";
 		progressBar.Enter += Control_Enter;
 		progressBar.Leave += Control_Leave;
 		progressBar.MouseEnter += Control_Enter;

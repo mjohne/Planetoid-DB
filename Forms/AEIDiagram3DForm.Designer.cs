@@ -317,6 +317,7 @@ partial class AEIDiagram3DForm
 		_progressBar.Values.Text = "0%";
 		_progressBar.MouseEnter += Control_Enter;
 		_progressBar.MouseLeave += Control_Leave;
+		_progressBar.UseValueAsText = true;
 		// 
 		// AEIDiagram3DForm
 		// 

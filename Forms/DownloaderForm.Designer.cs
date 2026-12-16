@@ -1237,6 +1237,11 @@ partial class DownloaderForm
 		kryptonProgressBarDownload.AccessibleName = "ProgressBar";
 		kryptonProgressBarDownload.Name = "kryptonProgressBarDownload";
 		kryptonProgressBarDownload.Size = new Size(290, 22);
+		kryptonProgressBarDownload.Enter += Control_Enter;
+		kryptonProgressBarDownload.Leave += Control_Leave;
+		kryptonProgressBarDownload.MouseEnter += Control_Enter;
+		kryptonProgressBarDownload.MouseLeave += Control_Leave;
+		kryptonProgressBarDownload.UseValueAsText = true;
 		// 
 		// DownloaderForm
 		// 
