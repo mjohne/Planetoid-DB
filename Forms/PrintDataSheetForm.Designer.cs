@@ -196,6 +196,8 @@ namespace Planetoid_DB.Forms;
 		toolStripProgressBarPrinting.Size = new Size(150, 16);
 		toolStripProgressBarPrinting.Style = ProgressBarStyle.Continuous;
 		toolStripProgressBarPrinting.ToolTipText = "Printing progress";
+		toolStripProgressBarPrinting.Enter += Control_Enter;
+		toolStripProgressBarPrinting.Leave += Control_Leave;
 		toolStripProgressBarPrinting.MouseEnter += Control_Enter;
 		toolStripProgressBarPrinting.MouseLeave += Control_Leave;
 		// 

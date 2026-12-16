@@ -1175,8 +1175,11 @@ internal partial class RegionCheckerForm
 		kryptonProgressBarToolStripItem.Text = "0%";
 		kryptonProgressBarToolStripItem.UseValueAsText = true;
 		kryptonProgressBarToolStripItem.Values.Text = "0%";
+		kryptonProgressBarToolStripItem.Enter += Control_Enter;
+		kryptonProgressBarToolStripItem.Leave += Control_Leave;
 		kryptonProgressBarToolStripItem.MouseEnter += Control_Enter;
 		kryptonProgressBarToolStripItem.MouseLeave += Control_Leave;
+		kryptonProgressBarToolStripItem.UseValueAsText = true;
 		// 
 		// kryptonManager
 		// 

@@ -2273,6 +2273,7 @@ partial class RecordsTop10Form
 		kryptonProgressBar.Leave += Control_Leave;
 		kryptonProgressBar.MouseEnter += Control_Enter;
 		kryptonProgressBar.MouseLeave += Control_Leave;
+		kryptonProgressBar.UseValueAsText = true;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 

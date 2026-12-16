@@ -400,6 +400,7 @@ partial class DistributionsForm
 		kryptonProgressBar.Values.Text = "0%";
 		kryptonProgressBar.MouseEnter += Control_Enter;
 		kryptonProgressBar.MouseLeave += Control_Leave;
+		kryptonProgressBar.UseValueAsText = true;
 		// 
 		// kryptonToolStripToolbar
 		// 

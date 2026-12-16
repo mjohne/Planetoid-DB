@@ -1051,8 +1051,11 @@ partial class EphemeridesForm
 		progressBar.Name = "progressBar";
 		progressBar.Size = new Size(772, 20);
 		progressBar.TabIndex = 29;
+		progressBar.Enter += Control_Enter;
+		progressBar.Leave += Control_Leave;
 		progressBar.MouseEnter += Control_Enter;
 		progressBar.MouseLeave += Control_Leave;
+		progressBar.UseValueAsText = true;
 		// 
 		// buttonCancel
 		// 

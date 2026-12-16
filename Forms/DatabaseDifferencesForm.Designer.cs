@@ -1247,6 +1247,7 @@ partial class DatabaseDifferencesForm
 		kryptonProgressBar.Size = new Size(400, 22);
 		kryptonProgressBar.MouseEnter += Control_Enter;
 		kryptonProgressBar.MouseLeave += Control_Leave;
+		kryptonProgressBar.UseValueAsText = true;
 		// 
 		// DatabaseDifferencesForm
 		// 
