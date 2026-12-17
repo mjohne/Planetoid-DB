@@ -28,6 +28,8 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
@@ -36,23 +38,30 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>Shared instance to avoid repeatedly seeding a new generator.</remarks>
 	private static readonly Random random = new();
 
+	/// <summary>The read-only list of raw MPCORB database records.</summary>
+	/// <remarks>Each element is one raw MPCORB-format string. Passed in by the caller via the constructor.</remarks>
+	private readonly IReadOnlyList<string> planetoids;
+
+	/// <summary>All planetoid designation strings extracted from <see cref="planetoids"/>.</summary>
+	/// <remarks>Populated once during <see cref="MaxoidsRelativeToMinorPlanetsForm_Load"/> and reused for filtering and random selection.</remarks>
+	private string[] allNames = [];
+
+	/// <summary>Guard flag to prevent re-entrant updates in the <c>TextChanged</c> handlers.</summary>
+	/// <remarks>Set to <see langword="true"/> while a programmatic combo-box update is in progress so that the <c>TextChanged</c> event does not trigger another recursive update cycle.</remarks>
+	private bool updatingComboBox;
+
+	#endregion
+
+	#region Protected override proterties
+
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	/// <summary>The read-only list of raw MPCORB database records.</summary>
-	/// <remarks>Each element is one raw MPCORB-format string. Passed in by the caller via the constructor.</remarks>
-	private readonly IReadOnlyList<string> _planetoids;
 
-	/// <summary>All planetoid designation strings extracted from <see cref="_planetoids"/>.</summary>
-	/// <remarks>Populated once during <see cref="MaxoidsRelativeToMinorPlanetsForm_Load"/> and reused for filtering and random selection.</remarks>
-	private string[] _allNames = [];
+	#endregion
 
-	/// <summary>Guard flag to prevent re-entrant updates in the <c>TextChanged</c> handlers.</summary>
-	/// <remarks>Set to <see langword="true"/> while a programmatic combo-box update is in progress so that the <c>TextChanged</c> event does not trigger another recursive update cycle.</remarks>
-	private bool _updatingComboBox;
-
-	#region constructor
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="MaxoidsRelativeToMinorPlanetsForm"/> class.</summary>
 	/// <param name="planetoids">The list of all planetoid database records to populate the combo boxes.</param>
@@ -64,9 +73,9 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		// Guard against null input to ensure the form has valid data to work with
 		InitializeComponent();
 		// Cache the planetoid records for use in the form
-		_planetoids = planetoids;
+		this.planetoids = planetoids;
 		// Log the number of planetoid records received for initialization
-		logger.Info(message: $"MaxoidsRelativeToMinorPlanetsForm initialized with {_planetoids.Count} planetoid records.");
+		logger.Info(message: $"MaxoidsRelativeToMinorPlanetsForm initialized with {this.planetoids.Count} planetoid records.");
 	}
 
 	#endregion
@@ -181,7 +190,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 	{
 		ArgumentException.ThrowIfNullOrEmpty(argument: name);
 		// Iterate through all planetoid lines to find a matching designation
-		foreach (string line in _planetoids)
+		foreach (string line in planetoids)
 		{
 			// Extract the designation from the current line
 			string? designation = ExtractDesignation(line: line);
@@ -209,7 +218,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		// Both designations must be non-empty to compute a MAXOID
 		if (string.IsNullOrWhiteSpace(value: name1) || string.IsNullOrWhiteSpace(value: name2))
 		{
-			kryptonLabelMaxoidValue.Text = "-";
+			labelMaxoidValue.Text = "-";
 			return;
 		}
 		// Look up the raw MPCORB lines for both planetoids
@@ -217,7 +226,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		string? line2 = FindLineByDesignation(name: name2);
 		if (line1 is null || line2 is null)
 		{
-			kryptonLabelMaxoidValue.Text = "-";
+			labelMaxoidValue.Text = "-";
 			return;
 		}
 		// Attempt to parse the orbital elements and calculate the MAXOID
@@ -230,7 +239,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 			{
 				// Log a warning if parsing orbital elements for the first planetoid fails
 				logger.Warn(message: $"Failed to parse orbital elements for '{name1}'.");
-				kryptonLabelMaxoidValue.Text = "-";
+				labelMaxoidValue.Text = "-";
 				return;
 			}
 			// Parse orbital elements for the second planetoid
@@ -238,7 +247,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 			{
 				// Log a warning if parsing orbital elements for the second planetoid fails
 				logger.Warn(message: $"Failed to parse orbital elements for '{name2}'.");
-				kryptonLabelMaxoidValue.Text = "-";
+				labelMaxoidValue.Text = "-";
 				return;
 			}
 			logger.Info(message: $"Parsed orbital elements for '{name1}': SMA={sma1}, e={e1}, i={i1}, Ω={omega1}, ω={w1}");
@@ -246,12 +255,12 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 			// Calculate the MAXOID between the two orbits
 			double maxoid = MaxoidCalculator.CalculateMaxoidBetweenPlanetoids(semiMajorAxis1: sma1, eccentricity1: e1, inclinationDeg1: i1, longitudeAscendingNodeDeg1: omega1, argumentPerihelionDeg1: w1, semiMajorAxis2: sma2, eccentricity2: e2, inclinationDeg2: i2, longitudeAscendingNodeDeg2: omega2, argumentPerihelionDeg2: w2);
 			// Display the MAXOID in AU formatted to 8 decimal places
-			kryptonLabelMaxoidValue.Text = maxoid.ToString(provider: CultureInfo.CurrentCulture);
+			labelMaxoidValue.Text = maxoid.ToString(provider: CultureInfo.CurrentCulture);
 		}
 		// Catch any exceptions that occur during parsing or calculation and log them
 		catch (Exception ex)
 		{
-			kryptonLabelMaxoidValue.Text = "-";
+			labelMaxoidValue.Text = "-";
 			logger.Error(exception: ex, message: $"Error calculating MAXOID between '{name1}' and '{name2}': {ex}");
 			ShowErrorMessage(message: $"Error calculating MAXOID between '{name1}' and '{name2}': {ex.Message}");
 		}
@@ -264,14 +273,14 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 	{
 		ArgumentNullException.ThrowIfNull(argument: comboBox);
 		// Prevent re-entrant updates when the combo box is being modified programmatically
-		if (_updatingComboBox)
+		if (updatingComboBox)
 		{
 			// Log that the filter application is being skipped due to an ongoing update
 			logger.Info(message: $"Skipping ApplyContainsFilter for {comboBox.Name} because an update is already in progress.");
 			return;
 		}
 		// Set the guard flag to indicate that a programmatic update is in progress
-		_updatingComboBox = true;
+		updatingComboBox = true;
 		// Use a try-finally block to ensure the guard flag is reset even if an exception occurs
 		try
 		{
@@ -281,8 +290,8 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 			string text = comboBox.Text;
 			// Rebuild the items list with names that contain the typed text
 			string[] filtered = string.IsNullOrEmpty(value: text)
-				? _allNames
-				: [.. _allNames.Where(predicate: n => n.Contains(value: text, comparisonType: StringComparison.OrdinalIgnoreCase))];
+				? allNames
+				: [.. allNames.Where(predicate: n => n.Contains(value: text, comparisonType: StringComparison.OrdinalIgnoreCase))];
 			comboBox.Items.Clear();
 			comboBox.Items.AddRange(items: filtered);
 			// Restore the typed text and place the caret at the end
@@ -300,7 +309,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		finally
 		{
 			// Reset the guard flag to allow future updates
-			_updatingComboBox = false;
+			updatingComboBox = false;
 		}
 	}
 
@@ -335,15 +344,15 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		try
 		{
 			// Log the number of planetoid names being loaded into the combo boxes
-			logger.Info(message: $"Loading {_planetoids.Count} planetoid names into combo boxes.");
+			logger.Info(message: $"Loading {planetoids.Count} planetoid names into combo boxes.");
 			// Extract all planetoid designations from the database
-			_allNames = [.. _planetoids.Select(selector: ExtractDesignation).Where(predicate: static d => d is not null).Cast<string>()];
+			allNames = [.. planetoids.Select(selector: ExtractDesignation).Where(predicate: static d => d is not null).Cast<string>()];
 			// Populate both combo boxes with all planetoid names
-			comboBoxPlanetoid1.Items.AddRange(items: _allNames);
-			comboBoxPlanetoid2.Items.AddRange(items: _allNames);
+			comboBoxPlanetoid1.Items.AddRange(items: allNames);
+			comboBoxPlanetoid2.Items.AddRange(items: allNames);
 			// Set up the autocomplete source with all names (standard StartsWith suggestions)
 			AutoCompleteStringCollection autoCompleteSource = [];
-			autoCompleteSource.AddRange(value: _allNames);
+			autoCompleteSource.AddRange(value: allNames);
 			comboBoxPlanetoid1.AutoCompleteCustomSource = autoCompleteSource;
 			comboBoxPlanetoid2.AutoCompleteCustomSource = autoCompleteSource;
 		}
@@ -374,7 +383,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region ComboBox event handlers
+	#region SelectionChangeCommitted event handlers
 
 	/// <summary>Handles the SelectionChangeCommitted event for either combo box. Recalculates and displays the MAXOID whenever the user commits a selection.</summary>
 	/// <param name="sender">Event source (one of the two combo boxes).</param>
@@ -466,7 +475,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the first random button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is triggered when the user clicks the random-selection button next to the first combo box. It picks a random planetoid name from the full list of names (not the filtered list) and sets it as the text of the first combo box, which in turn triggers a MAXOID recalculation through the TextChanged event.</remarks>
-	private void KryptonButtonRandomPlanetoid1_Click(object sender, EventArgs e)
+	private void RandomPlanetoid1_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking the random selection button for the first combo box
 		logger.Info(message: "Random selection button clicked for ComboBoxPlanetoid1.");
@@ -475,11 +484,11 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Guard against empty planetoid list to avoid exceptions
-		if (_allNames.Length > 0)
+		if (allNames.Length > 0)
 		{
 			// Pick a random index from the full list, not the filtered list
-			int index = random.Next(maxValue: _allNames.Length);
-			comboBoxPlanetoid1.Text = _allNames[index];
+			int index = random.Next(maxValue: allNames.Length);
+			comboBoxPlanetoid1.Text = allNames[index];
 			CalculateAndDisplayMaxoid();
 		}
 		// Catch any exceptions that occur during random selection and log them
@@ -494,7 +503,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the second random button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is triggered when the user clicks the random-selection button next to the second combo box. It picks a random planetoid name from the full list of names (not the filtered list) and sets it as the text of the second combo box, which in turn triggers a MAXOID recalculation through the TextChanged event.</remarks>
-	private void KryptonButtonRandomPlanetoid2_Click(object sender, EventArgs e)
+	private void RandomPlanetoid2_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking the random selection button for the second combo box
 		// Ensure that an event source was supplied
@@ -503,11 +512,11 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		logger.Info(message: "Random selection button clicked for ComboBoxPlanetoid2.");
 		// Guard against empty planetoid list to avoid exceptions
-		if (_allNames.Length > 0)
+		if (allNames.Length > 0)
 		{
 			// Pick a random index from the full list, not the filtered list
-			int index = random.Next(maxValue: _allNames.Length);
-			comboBoxPlanetoid2.Text = _allNames[index];
+			int index = random.Next(maxValue: allNames.Length);
+			comboBoxPlanetoid2.Text = allNames[index];
 			CalculateAndDisplayMaxoid();
 		}
 		// Catch any exceptions that occur during random selection and log them
@@ -521,7 +530,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -529,7 +538,7 @@ internal partial class MaxoidsRelativeToMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
