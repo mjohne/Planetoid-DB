@@ -28,6 +28,18 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 {
+	#region Fields
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>Represents the orbital elements of the minor planet for which MAXOID values are being calculated.</summary>
+	/// <remarks>This field is set via the SetOrbitalElements method and is used during the form's Load event to compute MAXOID values.</remarks>
+	private OrbitalElements? orbitalElements;
+
+	#endregion
+
 	#region Export override properties
 
 	/// <summary>Gets the table layout panel used for export operations.</summary>
@@ -44,19 +56,15 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 
 	#endregion
 
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+	#region Protected override properties
 
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	/// <summary>Represents the orbital elements of the minor planet for which MAXOID values are being calculated.</summary>
-	/// <remarks>This field is set via the SetOrbitalElements method and is used during the form's Load event to compute MAXOID values.</remarks>
-	private OrbitalElements? _orbitalElements;
+	#endregion
 
-	#region constructor
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="MaxoidsOfOneMinorPlanetForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -72,7 +80,7 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -89,7 +97,7 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	public void SetOrbitalElements(double semiMajorAxis, double eccentricity, double inclinationDeg, double longitudeAscendingNodeDeg, double argumentPerihelionDeg)
 	{
 		// Create a new instance of OrbitalElements with the provided parameters and assign it to the private field
-		_orbitalElements = new OrbitalElements(SemiMajorAxis: semiMajorAxis, Eccentricity: eccentricity, InclinationDeg: inclinationDeg, LongitudeAscendingNodeDeg: longitudeAscendingNodeDeg, ArgumentPerihelionDeg: argumentPerihelionDeg);
+		orbitalElements = new OrbitalElements(SemiMajorAxis: semiMajorAxis, Eccentricity: eccentricity, InclinationDeg: inclinationDeg, LongitudeAscendingNodeDeg: longitudeAscendingNodeDeg, ArgumentPerihelionDeg: argumentPerihelionDeg);
 	}
 
 	/// <summary>Sets the orbital elements of the minor planet used for computing MAXOID values.</summary>
@@ -97,7 +105,7 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>Call this method before showing the form so that the MAXOID data is available on load.</remarks>
 	private void SetOrbitalElements(OrbitalElements elements)
 	{
-		_orbitalElements = elements ?? throw new ArgumentNullException(paramName: nameof(elements));
+		orbitalElements = elements ?? throw new ArgumentNullException(paramName: nameof(elements));
 	}
 
 	/// <summary>Updates the UI labels with the calculated data using CurrentCulture.</summary>
@@ -114,19 +122,19 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 		// Use CurrentCulture to format the MAXOID values according to the user's locale
 		CultureInfo culture = CultureInfo.CurrentCulture;
 		// Update each label with the corresponding MAXOID value
-		labelMercuryData.Text = maxoids[0].MaxoidAu.ToString(provider: culture);
-		labelVenusData.Text = maxoids[1].MaxoidAu.ToString(provider: culture);
-		labelEarthData.Text = maxoids[2].MaxoidAu.ToString(provider: culture);
-		labelMarsData.Text = maxoids[3].MaxoidAu.ToString(provider: culture);
-		labelJupiterData.Text = maxoids[4].MaxoidAu.ToString(provider: culture);
-		labelSaturnData.Text = maxoids[5].MaxoidAu.ToString(provider: culture);
-		labelUranusData.Text = maxoids[6].MaxoidAu.ToString(provider: culture);
-		labelNeptuneData.Text = maxoids[7].MaxoidAu.ToString(provider: culture);
+		labelMercuryData.Text = maxoids[index: 0].MaxoidAu.ToString(provider: culture);
+		labelVenusData.Text = maxoids[index: 1].MaxoidAu.ToString(provider: culture);
+		labelEarthData.Text = maxoids[index: 2].MaxoidAu.ToString(provider: culture);
+		labelMarsData.Text = maxoids[index: 3].MaxoidAu.ToString(provider: culture);
+		labelJupiterData.Text = maxoids[index: 4].MaxoidAu.ToString(provider: culture);
+		labelSaturnData.Text = maxoids[index: 5].MaxoidAu.ToString(provider: culture);
+		labelUranusData.Text = maxoids[index: 6].MaxoidAu.ToString(provider: culture);
+		labelNeptuneData.Text = maxoids[index: 7].MaxoidAu.ToString(provider: culture);
 	}
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the Load event. Clears the status bar, computes MAXOID values for all eight planets, and populates the table.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -148,7 +156,7 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 		try
 		{
 			// Ensure that orbital elements have been set before attempting to compute MAXOID values
-			if (_orbitalElements == null)
+			if (orbitalElements == null)
 			{
 				// Log an error if orbital elements are not set and throw an exception
 				logger.Error(message: "Orbital elements have not been set. Cannot compute MAXOID values.");
@@ -157,11 +165,11 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 
 			// Calculate MAXOIDs for all 8 planets
 			List<MaxoidCalculator.MaxoidResult> maxoids = MaxoidCalculator.CalculateMaxoids(
-				semiMajorAxis: _orbitalElements.SemiMajorAxis,
-				eccentricity: _orbitalElements.Eccentricity,
-				inclinationDeg: _orbitalElements.InclinationDeg,
-				longitudeAscendingNodeDeg: _orbitalElements.LongitudeAscendingNodeDeg,
-				argumentPerihelionDeg: _orbitalElements.ArgumentPerihelionDeg);
+				semiMajorAxis: orbitalElements.SemiMajorAxis,
+				eccentricity: orbitalElements.Eccentricity,
+				inclinationDeg: orbitalElements.InclinationDeg,
+				longitudeAscendingNodeDeg: orbitalElements.LongitudeAscendingNodeDeg,
+				argumentPerihelionDeg: orbitalElements.ArgumentPerihelionDeg);
 			// Update the UI labels with the calculated MAXOID values
 			UpdatePlanetLabels(maxoids: maxoids);
 		}
@@ -194,10 +202,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	#region Click event handlers
 
 	/// <summary>Handles the click event for copying the Mercury MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Mercury data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToMercury_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Mercury data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToMercury_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Mercury MAXOID value to clipboard: {0}", labelMercuryData.Text);
 		// Ensure that an event source was supplied
@@ -208,10 +216,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	}
 
 	/// <summary>Handles the click event for copying the Venus MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Venus data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToVenus_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Venus data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToVenus_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Venus MAXOID value to clipboard: {0}", labelVenusData.Text);
 		// Ensure that an event source was supplied
@@ -222,10 +230,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	}
 
 	/// <summary>Handles the click event for copying the Earth MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Earth data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToEarth_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Earth data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToEarth_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Earth MAXOID value to clipboard: {0}", labelEarthData.Text);
 		// Ensure that an event source was supplied
@@ -236,10 +244,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	}
 
 	/// <summary>Handles the click event for copying the Mars MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Mars data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToMars_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Mars data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToMars_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Mars MAXOID value to clipboard: {0}", labelMarsData.Text);
 		// Ensure that an event source was supplied
@@ -250,10 +258,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	}
 
 	/// <summary>Handles the click event for copying the Jupiter MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Jupiter data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToJupiter_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Jupiter data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToJupiter_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Jupiter MAXOID value to clipboard: {0}", labelJupiterData.Text);
 		// Ensure that an event source was supplied
@@ -264,10 +272,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	}
 
 	/// <summary>Handles the click event for copying the Saturn MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Saturn data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToSaturn_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Saturn data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToSaturn_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Saturn MAXOID value to clipboard: {0}", labelSaturnData.Text);
 		// Ensure that an event source was supplied
@@ -278,10 +286,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	}
 
 	/// <summary>Handles the click event for copying the Uranus MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Uranus data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToUranus_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Uranus data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToUranus_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Uranus MAXOID value to clipboard: {0}", labelUranusData.Text);
 		// Ensure that an event source was supplied
@@ -292,10 +300,10 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	}
 
 	/// <summary>Handles the click event for copying the Neptune MAXOID value to the clipboard.</summary>
-	/// <remarks>This event handler copies the current text value associated with Neptune data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToNeptune_Click(object sender, EventArgs e)
+	/// <remarks>This event handler copies the current text value associated with Neptune data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
+	private void CopyToClipboardMaxoidRelativeToNeptune_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copying Neptune MAXOID value to clipboard: {0}", labelNeptuneData.Text);
 		// Ensure that an event source was supplied
@@ -308,7 +316,7 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -316,7 +324,7 @@ internal partial class MaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
