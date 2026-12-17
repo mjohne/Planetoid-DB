@@ -28,29 +28,12 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the table layout panel used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's table layout panel.</remarks>
-	protected override TableLayoutPanel? ExportTableLayoutPanel => tableLayoutPanel;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "MOIDs and MAXOIDs of a minor planet";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "MOIDs_AND_MAXOIDs";
-
-	#endregion
+	#region Fields
 
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>Semi-major axis of the minor planet in AU.</summary>
 	/// <remarks>Set via <see cref="SetOrbitalElements"/> before the form is shown.</remarks>
@@ -72,7 +55,33 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>Set via <see cref="SetOrbitalElements"/> before the form is shown.</remarks>
 	private double argumentPerihelionDeg;
 
-	#region constructor
+	#endregion
+
+	#region Export override properties
+
+	/// <summary>Gets the table layout panel used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's table layout panel.</remarks>
+	protected override TableLayoutPanel? ExportTableLayoutPanel => tableLayoutPanel;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "MOIDs and MAXOIDs of a minor planet";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "MOIDs_AND_MAXOIDs";
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="MoidsAndMaxoidsOfOneMinorPlanetForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -88,7 +97,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -113,7 +122,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the Load event. Clears the status bar, computes MOID and MAXOID values for all eight planets, and populates the table.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -184,7 +193,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Mercury data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToMercury_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToMercury_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Mercury MOID value to clipboard: {labelMercuryMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -198,7 +207,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Mercury data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToMercury_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToMercury_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Mercury MAXOID value to clipboard: {labelMercuryMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -212,7 +221,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Venus data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToVenus_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToVenus_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Venus MOID value to clipboard: {labelVenusMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -226,7 +235,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Venus data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToVenus_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToVenus_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Venus MAXOID value to clipboard: {labelVenusMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -240,7 +249,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Earth data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToEarth_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToEarth_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Earth MOID value to clipboard: {labelEarthMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -254,7 +263,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Earth data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToEarth_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToEarth_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Earth MAXOID value to clipboard: {labelEarthMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -268,7 +277,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Mars data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToMars_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToMars_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Mars MOID value to clipboard: {labelMarsMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -282,7 +291,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Mars data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToMars_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToMars_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Mars MAXOID value to clipboard: {labelMarsMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -296,7 +305,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Jupiter data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToJupiter_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToJupiter_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Jupiter MOID value to clipboard: {labelJupiterMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -310,7 +319,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Jupiter data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToJupiter_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToJupiter_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Jupiter MAXOID value to clipboard: {labelJupiterMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -324,7 +333,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Saturn data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToSaturn_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToSaturn_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Saturn MOID value to clipboard: {labelSaturnMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -338,7 +347,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Saturn data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToSaturn_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToSaturn_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Saturn MAXOID value to clipboard: {labelSaturnMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -352,7 +361,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Uranus data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToUranus_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToUranus_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Uranus MOID value to clipboard: {labelUranusMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -366,7 +375,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Uranus data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToUranus_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToUranus_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Uranus MAXOID value to clipboard: {labelUranusMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -380,7 +389,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Neptune data to the system clipboard. Use this menu item to quickly copy the MOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMoidRelativeToNeptune_Click(object sender, EventArgs e)
+	private void CopyToClipboardMoidRelativeToNeptune_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Neptune MOID value to clipboard: {labelNeptuneMoidData.Text}");
 		// Ensure that an event source was supplied
@@ -394,7 +403,7 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This event handler copies the current text value associated with Neptune data to the system clipboard. Use this menu item to quickly copy the MAXOID value for further use.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardMaxoidRelativeToNeptune_Click(object sender, EventArgs e)
+	private void CopyToClipboardMaxoidRelativeToNeptune_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying Neptune MAXOID value to clipboard: {labelNeptuneMaxoidData.Text}");
 		// Ensure that an event source was supplied
@@ -407,15 +416,15 @@ internal partial class MoidsAndMaxoidsOfOneMinorPlanetForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
-		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
-		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
+		// Log the action of clicking of MenuItemShowInformationLabel
+		logger.Info(message: $"MenuItemShowInformationLabel clicked.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
