@@ -50,43 +50,43 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 	{
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(MaxoidsRelativeToMinorPlanetsForm));
-		kryptonPanelMain = new KryptonPanel();
+		panelMain = new KryptonPanel();
 		tableLayoutPanel = new TableLayoutPanel();
 		comboBoxPlanetoid1 = new ComboBox();
-		kryptonButtonRandomPlanetoid1 = new KryptonButton();
+		buttonRandomPlanetoid1 = new KryptonButton();
 		comboBoxPlanetoid2 = new ComboBox();
-		kryptonButtonRandomPlanetoid2 = new KryptonButton();
-		kryptonLabelMaxoidDesc = new KryptonLabel();
-		kryptonLabelMaxoidValue = new KryptonLabel();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		buttonRandomPlanetoid2 = new KryptonButton();
+		labelMaxoidDesc = new KryptonLabel();
+		labelMaxoidValue = new KryptonLabel();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonManager = new KryptonManager(components);
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the main controls";
-		kryptonPanelMain.AccessibleName = "Main panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(tableLayoutPanel);
-		kryptonPanelMain.Controls.Add(kryptonStatusStrip);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(560, 111);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
+		panelMain.AccessibleDescription = "Groups the main controls";
+		panelMain.AccessibleName = "Main panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(tableLayoutPanel);
+		panelMain.Controls.Add(statusStrip);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(560, 111);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
 		// 
-		// tableLayoutPanel
+		// tableLayoutPanelEncounterVelocity
 		// 
 		tableLayoutPanel.AccessibleDescription = "Layout for the two combo boxes and the MAXOID label";
 		tableLayoutPanel.AccessibleName = "Layout panel";
@@ -96,14 +96,14 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanel.Controls.Add(comboBoxPlanetoid1, 0, 0);
-		tableLayoutPanel.Controls.Add(kryptonButtonRandomPlanetoid1, 1, 0);
+		tableLayoutPanel.Controls.Add(buttonRandomPlanetoid1, 1, 0);
 		tableLayoutPanel.Controls.Add(comboBoxPlanetoid2, 0, 1);
-		tableLayoutPanel.Controls.Add(kryptonButtonRandomPlanetoid2, 1, 1);
-		tableLayoutPanel.Controls.Add(kryptonLabelMaxoidDesc, 0, 2);
-		tableLayoutPanel.Controls.Add(kryptonLabelMaxoidValue, 1, 2);
+		tableLayoutPanel.Controls.Add(buttonRandomPlanetoid2, 1, 1);
+		tableLayoutPanel.Controls.Add(labelMaxoidDesc, 0, 2);
+		tableLayoutPanel.Controls.Add(labelMaxoidValue, 1, 2);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
-		tableLayoutPanel.Name = "tableLayoutPanel";
+		tableLayoutPanel.Name = "tableLayoutPanelEncounterVelocity";
 		tableLayoutPanel.RowCount = 3;
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
@@ -128,25 +128,25 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		comboBoxPlanetoid1.Enter += Control_Enter;
 		comboBoxPlanetoid1.Leave += Control_Leave;
 		// 
-		// kryptonButtonRandomPlanetoid1
+		// buttonRandomPlanetoid1
 		// 
-		kryptonButtonRandomPlanetoid1.AccessibleDescription = "Selects a random minor planet in the first list";
-		kryptonButtonRandomPlanetoid1.AccessibleName = "Random first minor planet";
-		kryptonButtonRandomPlanetoid1.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonRandomPlanetoid1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-		kryptonButtonRandomPlanetoid1.Location = new Point(437, 3);
-		kryptonButtonRandomPlanetoid1.Name = "kryptonButtonRandomPlanetoid1";
-		kryptonButtonRandomPlanetoid1.Size = new Size(120, 25);
-		kryptonButtonRandomPlanetoid1.TabIndex = 1;
-		kryptonButtonRandomPlanetoid1.ToolTipValues.Description = "Selects a random minor planet from the first list.";
-		kryptonButtonRandomPlanetoid1.ToolTipValues.EnableToolTips = true;
-		kryptonButtonRandomPlanetoid1.ToolTipValues.Heading = "Random selection";
-		kryptonButtonRandomPlanetoid1.ToolTipValues.Image = FatcowIcons16px.fatcow_dice_16px;
-		kryptonButtonRandomPlanetoid1.Values.Image = FatcowIcons16px.fatcow_dice_16px;
-		kryptonButtonRandomPlanetoid1.Values.Text = "&Random";
-		kryptonButtonRandomPlanetoid1.Click += KryptonButtonRandomPlanetoid1_Click;
-		kryptonButtonRandomPlanetoid1.Enter += Control_Enter;
-		kryptonButtonRandomPlanetoid1.Leave += Control_Leave;
+		buttonRandomPlanetoid1.AccessibleDescription = "Selects a random minor planet in the first list";
+		buttonRandomPlanetoid1.AccessibleName = "Random first minor planet";
+		buttonRandomPlanetoid1.AccessibleRole = AccessibleRole.PushButton;
+		buttonRandomPlanetoid1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+		buttonRandomPlanetoid1.Location = new Point(437, 3);
+		buttonRandomPlanetoid1.Name = "buttonRandomPlanetoid1";
+		buttonRandomPlanetoid1.Size = new Size(120, 25);
+		buttonRandomPlanetoid1.TabIndex = 1;
+		buttonRandomPlanetoid1.ToolTipValues.Description = "Selects a random minor planet from the first list.";
+		buttonRandomPlanetoid1.ToolTipValues.EnableToolTips = true;
+		buttonRandomPlanetoid1.ToolTipValues.Heading = "Random selection";
+		buttonRandomPlanetoid1.ToolTipValues.Image = FatcowIcons16px.fatcow_dice_16px;
+		buttonRandomPlanetoid1.Values.Image = FatcowIcons16px.fatcow_dice_16px;
+		buttonRandomPlanetoid1.Values.Text = "&Random";
+		buttonRandomPlanetoid1.Click += RandomPlanetoid1_Click;
+		buttonRandomPlanetoid1.Enter += Control_Enter;
+		buttonRandomPlanetoid1.Leave += Control_Leave;
 		// 
 		// comboBoxPlanetoid2
 		// 
@@ -165,77 +165,79 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		comboBoxPlanetoid2.Enter += Control_Enter;
 		comboBoxPlanetoid2.Leave += Control_Leave;
 		// 
-		// kryptonButtonRandomPlanetoid2
+		// buttonRandomPlanetoid2
 		// 
-		kryptonButtonRandomPlanetoid2.AccessibleDescription = "Selects a random minor planet in the second list";
-		kryptonButtonRandomPlanetoid2.AccessibleName = "Random second minor planet";
-		kryptonButtonRandomPlanetoid2.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonRandomPlanetoid2.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-		kryptonButtonRandomPlanetoid2.Location = new Point(437, 34);
-		kryptonButtonRandomPlanetoid2.Name = "kryptonButtonRandomPlanetoid2";
-		kryptonButtonRandomPlanetoid2.Size = new Size(120, 25);
-		kryptonButtonRandomPlanetoid2.TabIndex = 3;
-		kryptonButtonRandomPlanetoid2.ToolTipValues.Description = "Selects a random minor planet from the second list.";
-		kryptonButtonRandomPlanetoid2.ToolTipValues.EnableToolTips = true;
-		kryptonButtonRandomPlanetoid2.ToolTipValues.Heading = "Random selection";
-		kryptonButtonRandomPlanetoid2.ToolTipValues.Image = FatcowIcons16px.fatcow_dice_16px;
-		kryptonButtonRandomPlanetoid2.Values.Image = FatcowIcons16px.fatcow_dice_16px;
-		kryptonButtonRandomPlanetoid2.Values.Text = "R&andom";
-		kryptonButtonRandomPlanetoid2.Click += KryptonButtonRandomPlanetoid2_Click;
-		kryptonButtonRandomPlanetoid2.Enter += Control_Enter;
-		kryptonButtonRandomPlanetoid2.Leave += Control_Leave;
+		buttonRandomPlanetoid2.AccessibleDescription = "Selects a random minor planet in the second list";
+		buttonRandomPlanetoid2.AccessibleName = "Random second minor planet";
+		buttonRandomPlanetoid2.AccessibleRole = AccessibleRole.PushButton;
+		buttonRandomPlanetoid2.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+		buttonRandomPlanetoid2.Location = new Point(437, 34);
+		buttonRandomPlanetoid2.Name = "buttonRandomPlanetoid2";
+		buttonRandomPlanetoid2.Size = new Size(120, 25);
+		buttonRandomPlanetoid2.TabIndex = 3;
+		buttonRandomPlanetoid2.ToolTipValues.Description = "Selects a random minor planet from the second list.";
+		buttonRandomPlanetoid2.ToolTipValues.EnableToolTips = true;
+		buttonRandomPlanetoid2.ToolTipValues.Heading = "Random selection";
+		buttonRandomPlanetoid2.ToolTipValues.Image = FatcowIcons16px.fatcow_dice_16px;
+		buttonRandomPlanetoid2.Values.Image = FatcowIcons16px.fatcow_dice_16px;
+		buttonRandomPlanetoid2.Values.Text = "R&andom";
+		buttonRandomPlanetoid2.Click += RandomPlanetoid2_Click;
+		buttonRandomPlanetoid2.Enter += Control_Enter;
+		buttonRandomPlanetoid2.Leave += Control_Leave;
 		// 
-		// kryptonLabelMaxoidDesc
+		// labelMaxoidDesc
 		// 
-		kryptonLabelMaxoidDesc.AccessibleDescription = "Describes the MAXOID value label";
-		kryptonLabelMaxoidDesc.AccessibleName = "MAXOID description";
-		kryptonLabelMaxoidDesc.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelMaxoidDesc.Dock = DockStyle.Top;
-		kryptonLabelMaxoidDesc.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabelMaxoidDesc.Location = new Point(3, 65);
-		kryptonLabelMaxoidDesc.Name = "kryptonLabelMaxoidDesc";
-		kryptonLabelMaxoidDesc.Size = new Size(428, 20);
-		kryptonLabelMaxoidDesc.TabIndex = 4;
-		kryptonLabelMaxoidDesc.Values.ExtraText = "AU";
-		kryptonLabelMaxoidDesc.Values.Text = "MAXOID:";
-		kryptonLabelMaxoidDesc.Enter += Control_Enter;
-		kryptonLabelMaxoidDesc.Leave += Control_Leave;
-		kryptonLabelMaxoidDesc.MouseEnter += Control_Enter;
-		kryptonLabelMaxoidDesc.MouseLeave += Control_Leave;
+		labelMaxoidDesc.AccessibleDescription = "Describes the MAXOID value label";
+		labelMaxoidDesc.AccessibleName = "MAXOID description";
+		labelMaxoidDesc.AccessibleRole = AccessibleRole.StaticText;
+		labelMaxoidDesc.Dock = DockStyle.Top;
+		labelMaxoidDesc.LabelStyle = LabelStyle.BoldPanel;
+		labelMaxoidDesc.Location = new Point(3, 65);
+		labelMaxoidDesc.Name = "labelMaxoidDesc";
+		labelMaxoidDesc.Size = new Size(428, 20);
+		labelMaxoidDesc.TabIndex = 4;
+		labelMaxoidDesc.Values.ExtraText = "AU";
+		labelMaxoidDesc.Values.Text = "MAXOID:";
+		labelMaxoidDesc.Enter += Control_Enter;
+		labelMaxoidDesc.Leave += Control_Leave;
+		labelMaxoidDesc.MouseEnter += Control_Enter;
+		labelMaxoidDesc.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelMaxoidValue
+		// labelMaxoidValue
 		// 
-		kryptonLabelMaxoidValue.AccessibleDescription = "Shows the calculated MAXOID value in AU";
-		kryptonLabelMaxoidValue.AccessibleName = "MAXOID value";
-		kryptonLabelMaxoidValue.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelMaxoidValue.Dock = DockStyle.Top;
-		kryptonLabelMaxoidValue.Location = new Point(437, 65);
-		kryptonLabelMaxoidValue.Name = "kryptonLabelMaxoidValue";
-		kryptonLabelMaxoidValue.Size = new Size(120, 20);
-		kryptonLabelMaxoidValue.TabIndex = 5;
-		kryptonLabelMaxoidValue.Values.Text = "-";
-		kryptonLabelMaxoidValue.Enter += Control_Enter;
-		kryptonLabelMaxoidValue.Leave += Control_Leave;
-		kryptonLabelMaxoidValue.MouseEnter += Control_Enter;
-		kryptonLabelMaxoidValue.MouseLeave += Control_Leave;
+		labelMaxoidValue.AccessibleDescription = "Shows the calculated MAXOID value in AU";
+		labelMaxoidValue.AccessibleName = "MAXOID value";
+		labelMaxoidValue.AccessibleRole = AccessibleRole.StaticText;
+		labelMaxoidValue.Dock = DockStyle.Top;
+		labelMaxoidValue.Location = new Point(437, 65);
+		labelMaxoidValue.Name = "labelMaxoidValue";
+		labelMaxoidValue.Size = new Size(120, 20);
+		labelMaxoidValue.TabIndex = 5;
+		labelMaxoidValue.Values.Text = "-";
+		labelMaxoidValue.Enter += Control_Enter;
+		labelMaxoidValue.Leave += Control_Leave;
+		labelMaxoidValue.MouseEnter += Control_Enter;
+		labelMaxoidValue.MouseLeave += Control_Leave;
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Status bar";
-		kryptonStatusStrip.AccessibleName = "Status bar";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 89);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(560, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
+		statusStrip.AccessibleDescription = "Status bar";
+		statusStrip.AccessibleName = "Status bar";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 89);
+		statusStrip.Name = "statusStrip";
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(560, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -244,7 +246,7 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -254,20 +256,20 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -279,6 +281,8 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		labelInformation.Size = new Size(28, 17);
 		labelInformation.Text = "Info";
 		labelInformation.TextAlign = ContentAlignment.MiddleLeft;
+		labelInformation.MouseEnter += Control_Enter;
+		labelInformation.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -291,8 +295,9 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(560, 111);
-		Controls.Add(kryptonPanelMain);
+		Controls.Add(panelMain);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Name = "MaxoidsRelativeToMinorPlanetsForm";
 		ShowInTaskbar = false;
@@ -301,30 +306,65 @@ partial class MaxoidsRelativeToMinorPlanetsForm
 		Text = "MAXOIDs relative to minor planets";
 		FormClosing += MaxoidsRelativeToMinorPlanetsForm_FormClosing;
 		Load += MaxoidsRelativeToMinorPlanetsForm_Load;
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
-		kryptonPanelMain.PerformLayout();
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
+		panelMain.PerformLayout();
 		tableLayoutPanel.ResumeLayout(false);
 		tableLayoutPanel.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
 	#endregion
 
-	private KryptonPanel kryptonPanelMain;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private TableLayoutPanel tableLayoutPanel;
+	/// <summary>Gets or sets the combo box used to select the first planetoid.</summary>
 	private ComboBox comboBoxPlanetoid1;
-	private KryptonButton kryptonButtonRandomPlanetoid1;
+
+	/// <summary>Gets or sets the combo box used to select the second planetoid.</summary>
 	private ComboBox comboBoxPlanetoid2;
-	private KryptonButton kryptonButtonRandomPlanetoid2;
-	private KryptonLabel kryptonLabelMaxoidDesc;
-	private KryptonLabel kryptonLabelMaxoidValue;
-	private KryptonManager kryptonManager;
+
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the button used to select a random first planetoid.</summary>
+	private KryptonButton buttonRandomPlanetoid1;
+
+	/// <summary>Gets or sets the button used to select a random second planetoid.</summary>
+	private KryptonButton buttonRandomPlanetoid2;
+
+	/// <summary>Label that describes the maxoid.</summary>
+	private KryptonLabel labelMaxoidDesc;
+
+
+	/// <summary>Label that describes the value of the maxoid.</summary>
+	private KryptonLabel labelMaxoidValue;
+
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
+	private KryptonManager kryptonManager;
+
+	/// <summary>Gets or sets the main content panel.</summary>
+	private KryptonPanel panelMain;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>Gets or sets the table layout panel.</summary>
+	private TableLayoutPanel tableLayoutPanel;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
 }
