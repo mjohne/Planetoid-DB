@@ -13,6 +13,8 @@
  * See LICENSE file in the project root for license information.
  */
 
+using Krypton.Toolkit;
+
 using NLog;
 
 using Planetoid_DB.Helpers;
@@ -27,30 +29,6 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class ListReadableDesignationsForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the ListView control used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "List of readable designations";
-
-	/// <summary>Prepares the save dialog used for export operations.</summary>
-	/// <param name="dialog">The dialog to configure before it is displayed.</param>
-	/// <param name="ext">The file extension selected for the export.</param>
-	/// <returns><see langword="true"/> if the user confirms the dialog; otherwise, <see langword="false"/>.</returns>
-	/// <remarks>Overrides the default file naming to preserve the selected minimum and maximum range in the export file name.</remarks>
-	protected override bool PrepareSaveDialog(FileDialog dialog, string ext)
-	{
-		dialog.InitialDirectory = Environment.GetFolderPath(folder: Environment.SpecialFolder.MyDocuments);
-		dialog.FileName = $"Readable-Designation-List_{toolStripNumericUpDownMinimum.Value}-{toolStripNumericUpDownMaximum.Value}.{ext}";
-		return dialog.ShowDialog(owner: this) == DialogResult.OK;
-	}
-
-	#endregion
-
 	#region Constants
 
 	/// <summary>Length of the index field in the planetoid record.</summary>
@@ -67,6 +45,8 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 
 	#endregion
 
+	#region Fields
+
 	/// <summary>Offset for virtual mode to calculate the starting index in the database</summary>
 	/// <remarks>This field is used to calculate the starting index in the database for virtual mode.</remarks>
 	private int virtualListOffset;
@@ -78,10 +58,6 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the <see cref="ListReadableDesignationsForm"/> class.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>Stores the index of the currently sorted column.</summary>
 	/// <remarks>This field stores the index of the currently sorted column.</remarks>
@@ -101,7 +77,42 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 	/// <remarks>This list maps the virtual list view indices to the actual database indices based on the current sort criteria.</remarks>
 	private List<int>? sortedIndices;
 
-	#region constructor
+	#endregion
+
+	#region Export override properties
+
+	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
+	protected override KryptonListView? ExportKryptonListView => listView;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "List of readable designations";
+
+	/// <summary>Prepares the save dialog used for export operations.</summary>
+	/// <param name="dialog">The dialog to configure before it is displayed.</param>
+	/// <param name="ext">The file extension selected for the export.</param>
+	/// <returns><see langword="true"/> if the user confirms the dialog; otherwise, <see langword="false"/>.</returns>
+	/// <remarks>Overrides the default file naming to preserve the selected minimum and maximum range in the export file name.</remarks>
+	protected override bool PrepareSaveDialog(FileDialog dialog, string ext)
+	{
+		dialog.InitialDirectory = Environment.GetFolderPath(folder: Environment.SpecialFolder.MyDocuments);
+		dialog.FileName = $"Readable-Designation-List_{numericUpDownMinimum.Value}-{numericUpDownMaximum.Value}.{ext}";
+		return dialog.ShowDialog(owner: this) == DialogResult.OK;
+	}
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	/// 
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="ListReadableDesignationsForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form and its components.</remarks>
@@ -117,7 +128,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -174,14 +185,14 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 				// Update the status bar with the selected planetoid's index and designation
 				SetStatusBar(labelInformation, $"{I18nStrings.Index}: {strIndex} - {strDesignation}");
 				// Enable the Go to object button
-				toolStripButtonGoToObject.Enabled = true;
+				buttonGoToObject.Enabled = true;
 				// Log the selection change
 				return;
 			}
 		}
 		// If no valid selection, clear the status bar and disable the Go to object button
 		SetStatusBar(labelInformation, string.Empty);
-		toolStripButtonGoToObject.Enabled = false;
+		buttonGoToObject.Enabled = false;
 	}
 
 	/// <summary>Gets the currently selected database index, considering virtual mode and sorting.</summary>
@@ -368,7 +379,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Fired when the ListReadableDesignationsForm loads. Initializes UI state: clears the status area, disables controls until data is available, and sets numeric up/down ranges based on the loaded planetoids database.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -383,7 +394,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 		// Clear the status bar on load
 		ClearStatusBar(label: labelInformation);
 		// Disable controls until data is available
-		labelInformation.Enabled = listView.Visible = toolStripButtonGoToObject.Enabled = toolStripDropDownButtonSaveList.Enabled = false;
+		labelInformation.Enabled = listView.Visible = buttonGoToObject.Enabled = dropDownButtonSaveList.Enabled = false;
 		// Check if the planetoids database is empty
 		if (planetoidsDatabase.Count <= 0)
 		{
@@ -391,12 +402,12 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 			return;
 		}
 		// Set numeric up/down ranges based on the planetoids database
-		toolStripNumericUpDownMinimum.Minimum = 1;
-		toolStripNumericUpDownMaximum.Minimum = 1;
-		toolStripNumericUpDownMinimum.Maximum = planetoidsDatabase.Count;
-		toolStripNumericUpDownMaximum.Maximum = planetoidsDatabase.Count;
-		toolStripNumericUpDownMinimum.Value = 1;
-		toolStripNumericUpDownMaximum.Value = planetoidsDatabase.Count;
+		numericUpDownMinimum.Minimum = 1;
+		numericUpDownMaximum.Minimum = 1;
+		numericUpDownMinimum.Maximum = planetoidsDatabase.Count;
+		numericUpDownMaximum.Maximum = planetoidsDatabase.Count;
+		numericUpDownMinimum.Value = 1;
+		numericUpDownMaximum.Value = planetoidsDatabase.Count;
 		// Log the count of the planetoids database
 		logger.Info(message: $"Form loaded with planetoids database count: {planetoidsDatabase.Count}");
 	}
@@ -419,35 +430,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 
 	#endregion
 
-	#region ListView event handlers
-
-	/// <summary>Handles the ColumnClick event for the ListView to sort columns alphanumerically.</summary>
-	/// <param name="sender">Event source (the ListView).</param>
-	/// <param name="e">The <see cref="ColumnClickEventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method determines the sort order and initiates the sorting process for the selected column.</remarks>
-	private void ListView_ColumnClick(object? sender, ColumnClickEventArgs e)
-	{
-		// Log the column click event
-		// Ensure that the event data was supplied
-		ArgumentNullException.ThrowIfNull(argument: e);
-		logger.Info(message: $"Column {e.Column} clicked for sorting.");
-		// If the virtual list is empty, log a warning and return without sorting
-		if (listView.VirtualListSize == 0)
-		{
-			logger.Warn(message: "Attempted to sort an empty virtual list on column click.");
-			return;
-		}
-		// Toggle the sort order if the same column is clicked; otherwise, set to ascending
-		sortOrder = (e.Column == sortColumn && sortOrder == SortOrder.Ascending) ? SortOrder.Descending : SortOrder.Ascending;
-		// Update the sort column to the newly clicked column
-		sortColumn = e.Column;
-		// Log the new sort order
-		logger.Info(message: $"Sorting by column {sortColumn} in {sortOrder} order.");
-		// Update the column headers to reflect the new sort order
-		UpdateColumnHeaders();
-		// Sort the virtual list based on the new sort order
-		SortVirtualList();
-	}
+	#region RetrieveVirtualItem event handlers
 
 	/// <summary>Handles the retrieval of virtual items for the ListView. Dynamically creates ListViewItems when they are needed for display.</summary>
 	/// <param name="sender">Event source (the ListView).</param>
@@ -498,7 +481,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to handle the click event for the Create List button.</remarks>
-	private void ButtonCreateList_Click(object? sender, EventArgs? e)
+	private void CreateList_Click(object? sender, EventArgs? e)
 	{
 		// Reset UI status
 		ClearStatusBar(label: labelInformation);
@@ -523,8 +506,8 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 			_ = listView.Columns.Add(value: new ColumnHeader { Text = I18nStrings.Index, TextAlign = HorizontalAlignment.Right, Width = 100 });
 			_ = listView.Columns.Add(value: new ColumnHeader { Text = "Readable Designation", TextAlign = HorizontalAlignment.Left, Width = 300 });
 			// Calculate the range based on the numeric up/down values
-			int min = (int)toolStripNumericUpDownMinimum.Value - 1;
-			int max = (int)toolStripNumericUpDownMaximum.Value;
+			int min = (int)numericUpDownMinimum.Value - 1;
+			int max = (int)numericUpDownMaximum.Value;
 			int count = max - min;
 			// If the count is less than or equal to zero, show a message and return
 			if (count > 0)
@@ -551,7 +534,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 		finally
 		{
 			listView.EndUpdate();
-			toolStripDropDownButtonSaveList.Enabled = true;
+			dropDownButtonSaveList.Enabled = true;
 		}
 	}
 
@@ -559,7 +542,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the "Go to Object" button.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	/// <remarks>This method calls the TriggerNavigation method to navigate to the selected planetoid record in the main form.</remarks>
-	private void ToolStripButtonGoToObject_Click(object sender, EventArgs e)
+	private void GoToObject_Click(object sender, EventArgs e)
 	{
 		// Log the button click event
 		logger.Info(message: "Go to Object button clicked.");
@@ -574,7 +557,7 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -582,14 +565,14 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
 
 	#endregion
 
-	#region Double-Click event handlers
+	#region DoubleClick event handlers
 
 	/// <summary>Handles the double-click event on the list view to navigate to the selected planetoid record in the main form.</summary>
 	/// <remarks>If no item is selected or the selected record is invalid, the method does not perform any action. When a valid record is selected, the corresponding entry is located and displayed in the main form. An error message is shown if the record format is invalid.</remarks>
@@ -605,6 +588,38 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 		logger.Info(message: "Go to Object button clicked.");
 		// Trigger navigation to the selected planetoid record
 		TriggerNavigation();
+	}
+
+	#endregion
+
+	#region ColumnClick event handlers
+
+	/// <summary>Handles the ColumnClick event for the ListView to sort columns alphanumerically.</summary>
+	/// <param name="sender">Event source (the ListView).</param>
+	/// <param name="e">The <see cref="ColumnClickEventArgs"/> instance that contains the event data.</param>
+	/// <remarks>This method determines the sort order and initiates the sorting process for the selected column.</remarks>
+	private void ListView_ColumnClick(object? sender, ColumnClickEventArgs e)
+	{
+		// Log the column click event
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		logger.Info(message: $"Column {e.Column} clicked for sorting.");
+		// If the virtual list is empty, log a warning and return without sorting
+		if (listView.VirtualListSize == 0)
+		{
+			logger.Warn(message: "Attempted to sort an empty virtual list on column click.");
+			return;
+		}
+		// Toggle the sort order if the same column is clicked; otherwise, set to ascending
+		sortOrder = (e.Column == sortColumn && sortOrder == SortOrder.Ascending) ? SortOrder.Descending : SortOrder.Ascending;
+		// Update the sort column to the newly clicked column
+		sortColumn = e.Column;
+		// Log the new sort order
+		logger.Info(message: $"Sorting by column {sortColumn} in {sortOrder} order.");
+		// Update the column headers to reflect the new sort order
+		UpdateColumnHeaders();
+		// Sort the virtual list based on the new sort order
+		SortVirtualList();
 	}
 
 	#endregion
