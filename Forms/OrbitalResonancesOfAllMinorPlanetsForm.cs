@@ -163,7 +163,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		List<string> selectedPlanets = GetSelectedPlanets();
 		// Check if the filter for resonances is enabled by checking the state of the corresponding tool strip button; if the filter is enabled, we will further restrict the results to include only those that have a deviation percent below the defined threshold, which indicates that they are near-resonances
 		bool filterResonances = toolStripButtonFilterResonances.Checked;
-		// Filter the complete results list to include only those results that match the selected planets and, if the filter is enabled, have a deviation percent below the defined threshold; this creates a new list of results that will be displayed in the ListView, while the original _allResults list remains unchanged to allow for re-filtering when the user changes their selection
+		// Filter the complete results list to include only those results that match the selected planets and, if the filter is enabled, have a deviation percent below the defined threshold; this creates a new list of results that will be displayed in the ListView, while the original allResults list remains unchanged to allow for re-filtering when the user changes their selection
 		_results = [.. _allResults.Where(predicate: r =>
 			selectedPlanets.Contains(item: r.Resonance.PlanetName) &&
 			(!filterResonances || r.Resonance.DeviationPercent < ResonanceThresholdPercent))];
