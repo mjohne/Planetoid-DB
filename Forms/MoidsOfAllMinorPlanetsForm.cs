@@ -30,11 +30,56 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 {
+
+	#region Constants
+
+	/// <summary>Number of planets whose MOIDs are computed (Mercury through Neptune).</summary>
+	/// <remarks>This constant matches the number of planets in <see cref="MoidCalculator"/>.</remarks>
+	private const int PlanetCount = 8;
+
+	/// <summary>Zero-based column index of the Planetoid name column.</summary>
+	/// <remarks>Used for sorting comparisons against the specific column type.</remarks>
+	private const int ColumnIndexPlanetoid = 0;
+
+	#endregion
+
+	#region Fields
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>The read-only list of raw MPCORB database records to process.</summary>
+	/// <remarks>Each element is one line from the MPCORB file. Passed in by the caller via the constructor.</remarks>
+	private readonly IReadOnlyList<string> planetoids;
+
+	/// <summary>The complete list of MOID results after the last completed calculation.</summary>
+	/// <remarks>This list is only updated on the UI thread after the background calculation finishes.</remarks>
+	private List<MoidRowResult> results = [];
+
+	/// <summary>Array of original column headers for the ListView.</summary>
+	/// <remarks>Used to restore column headers when toggling sort arrows.</remarks>
+	private readonly string[] originalColumnHeaders;
+
+	/// <summary>Cancellation token source for the running background calculation task.</summary>
+	/// <remarks>Set to <c>null</c> when no calculation is running.</remarks>
+	private CancellationTokenSource? cancellationTokenSource;
+
+	/// <summary>The currently active sort column index, or -1 if no column sort is active.</summary>
+	/// <remarks>Updated whenever the user clicks a column header to sort the list.</remarks>
+	private int sortColumn = -1;
+
+	/// <summary>The current sort order for the active sort column.</summary>
+	/// <remarks>Defaults to <see cref="SortOrder.None"/>; toggles between Ascending and Descending on column clicks.</remarks>
+	private SortOrder sortOrder = SortOrder.None;
+
+	#endregion
+
 	#region Export override properties
 
 	/// <summary>Gets the ListView control used for export operations.</summary>
 	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
+	protected override KryptonListView? ExportKryptonListView => listView;
 
 	/// <summary>Gets the title used for exported data.</summary>
 	/// <remarks>Overrides the base export title for this form's content.</remarks>
@@ -46,47 +91,15 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+	#region Protected ovveride properties
 
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	/// <summary>Number of planets whose MOIDs are computed (Mercury through Neptune).</summary>
-	/// <remarks>This constant matches the number of planets in <see cref="MoidCalculator"/>.</remarks>
-	private const int PlanetCount = 8;
+	#endregion
 
-	/// <summary>Zero-based column index of the Planetoid name column.</summary>
-	/// <remarks>Used for sorting comparisons against the specific column type.</remarks>
-	private const int ColumnIndexPlanetoid = 0;
-
-	/// <summary>The read-only list of raw MPCORB database records to process.</summary>
-	/// <remarks>Each element is one line from the MPCORB file. Passed in by the caller via the constructor.</remarks>
-	private readonly IReadOnlyList<string> _planetoids;
-
-	/// <summary>The complete list of MOID results after the last completed calculation.</summary>
-	/// <remarks>This list is only updated on the UI thread after the background calculation finishes.</remarks>
-	private List<MoidRowResult> _results = [];
-
-	/// <summary>Array of original column headers for the ListView.</summary>
-	/// <remarks>Used to restore column headers when toggling sort arrows.</remarks>
-	private readonly string[] _originalColumnHeaders;
-
-	/// <summary>Cancellation token source for the running background calculation task.</summary>
-	/// <remarks>Set to <c>null</c> when no calculation is running.</remarks>
-	private CancellationTokenSource? _cancellationTokenSource;
-
-	/// <summary>The currently active sort column index, or -1 if no column sort is active.</summary>
-	/// <remarks>Updated whenever the user clicks a column header to sort the list.</remarks>
-	private int sortColumn = -1;
-
-	/// <summary>The current sort order for the active sort column.</summary>
-	/// <remarks>Defaults to <see cref="SortOrder.None"/>; toggles between Ascending and Descending on column clicks.</remarks>
-	private SortOrder sortOrder = SortOrder.None;
-
-	#region constructor
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="MoidsOfAllMinorPlanetsForm"/> class.</summary>
 	/// <param name="planetoids">The list of all planetoid database records to process.</param>
@@ -98,12 +111,12 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		// Initialize the form components and controls
 		InitializeComponent();
 		// Store the planetoid data for processing
-		_planetoids = planetoids;
+		this.planetoids = planetoids;
 		// Cache original header titles to safely toggle sort arrows
-		_originalColumnHeaders = new string[listView.Columns.Count];
+		originalColumnHeaders = new string[listView.Columns.Count];
 		for (int i = 0; i < listView.Columns.Count; i++)
 		{
-			_originalColumnHeaders[i] = listView.Columns[index: i].Text;
+			originalColumnHeaders[i] = listView.Columns[index: i].Text;
 		}
 		// Log that the form has been initialized successfully
 		logger.Info(message: "MoidsOfAllMinorPlanetsForm with {planetoids.Count} planetoids initialized.");
@@ -111,7 +124,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -132,13 +145,13 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		// Get the index of the selected item
 		int index = listView.SelectedIndices[index: 0];
 		// Validate the index against the results list
-		if (index < 0 || index >= _results.Count)
+		if (index < 0 || index >= results.Count)
 		{
-			logger.Warn(message: $"Selected index {index} is out of bounds for results count {_results.Count}.");
+			logger.Warn(message: $"Selected index {index} is out of bounds for results count {results.Count}.");
 			return false;
 		}
 		// Retrieve the corresponding MoidRowResult for the selected index
-		MoidRowResult result = _results[index];
+		MoidRowResult result = results[index];
 		// If the Owner of this form is a PlanetoidDbForm, call its JumpToRecord method
 		if (Owner is PlanetoidDbForm planetoidDbForm)
 		{
@@ -154,7 +167,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>The button is enabled only when a result row is selected.</remarks>
 	private void UpdateGoToObjectButtonState()
 	{
-		toolStripButtonGoToObject.Enabled = listView.SelectedIndices.Count > 0;
+		buttonGoToObject.Enabled = listView.SelectedIndices.Count > 0;
 	}
 
 	/// <summary>Updates the progress bar value and text label.</summary>
@@ -241,7 +254,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		return true;
 	}
 
-	/// <summary>Sorts <see cref="_results"/> by the currently selected column and sort order.</summary>
+	/// <summary>Sorts <see cref="results"/> by the currently selected column and sort order.</summary>
 	/// <remarks>Column 0 (Planetoid) is sorted as a string; all other columns (MOID values) are sorted numerically.</remarks>
 	private void SortResults()
 	{
@@ -253,7 +266,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		if (col == ColumnIndexPlanetoid)
 		{
 			// Sort by Planetoid name (string comparison, case-insensitive)
-			_results.Sort(comparison: (x, y) => ascending
+			results.Sort(comparison: (x, y) => ascending
 				? string.Compare(strA: x.PlanetoidName, strB: y.PlanetoidName, comparisonType: StringComparison.OrdinalIgnoreCase)
 				: string.Compare(strA: y.PlanetoidName, strB: x.PlanetoidName, comparisonType: StringComparison.OrdinalIgnoreCase));
 		}
@@ -263,7 +276,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 			// Adjust for zero-based index in the Moids array
 			int planetIndex = col - 1;
 			// Sort by MOID value for the selected planet
-			_results.Sort(comparison: (x, y) => ascending
+			results.Sort(comparison: (x, y) => ascending
 				? x.Moids[planetIndex].CompareTo(value: y.Moids[planetIndex])
 				: y.Moids[planetIndex].CompareTo(value: x.Moids[planetIndex]));
 		}
@@ -271,7 +284,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the form Load event. Clears the status bar on startup.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -305,17 +318,17 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Play the close sound in the background to indicate that the form is closing
 		AudioPlayback.PlayCloseSound();
-		_cancellationTokenSource?.Cancel();
+		cancellationTokenSource?.Cancel();
 	}
 
 	#endregion
 
 	#region RetrieveVirtualItem event handler
 
-	/// <summary>Handles the RetrieveVirtualItem event for the VirtualMode ListView. Provides the <see cref="ListViewItem"/> for the requested index from <see cref="_results"/>.</summary>
+	/// <summary>Handles the RetrieveVirtualItem event for the VirtualMode ListView. Provides the <see cref="ListViewItem"/> for the requested index from <see cref="results"/>.</summary>
 	/// <param name="sender">Event source (the list view).</param>
 	/// <param name="e">The <see cref="RetrieveVirtualItemEventArgs"/> containing the requested item index.</param>
-	/// <remarks>Called by the ListView for each visible row. Must be fast and must not modify <see cref="_results"/>.</remarks>
+	/// <remarks>Called by the ListView for each visible row. Must be fast and must not modify <see cref="results"/>.</remarks>
 	private void ListView_RetrieveVirtualItem(object sender, RetrieveVirtualItemEventArgs e)
 	{
 		// Ensure that an event source was supplied
@@ -323,15 +336,15 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Validate the requested index against the results list
-		if (e.ItemIndex < 0 || e.ItemIndex >= _results.Count)
+		if (e.ItemIndex < 0 || e.ItemIndex >= results.Count)
 		{
 			// If the index is out of bounds, provide an empty ListViewItem to avoid exceptions
-			logger.Warn(message: $"Requested index {e.ItemIndex} is out of bounds for results count {_results.Count}.");
+			logger.Warn(message: $"Requested index {e.ItemIndex} is out of bounds for results count {results.Count}.");
 			e.Item = new ListViewItem();
 			return;
 		}
 		// Retrieve the corresponding MoidRowResult for the requested index
-		MoidRowResult result = _results[e.ItemIndex];
+		MoidRowResult result = results[e.ItemIndex];
 		// Create a new ListViewItem with the planetoid name as the first column
 		ListViewItem item = new(text: result.PlanetoidName);
 		// Add the MOID values for each planet as subitems
@@ -351,14 +364,14 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The calculation runs on a background thread. Progress is reported via the progress bar. The user can cancel at any time using the Cancel button.</remarks>
-	private async void ButtonStart_Click(object sender, EventArgs e)
+	private async void Start_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Check if there are any planetoids to process
-		if (_planetoids.Count == 0)
+		if (planetoids.Count == 0)
 		{
 			// Log and show an informational message box if no planetoid data is available
 			logger.Warn(message: "No planetoid data available.");
@@ -366,27 +379,27 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 			return;
 		}
 		// Disable the Start button and enable the Cancel button to prevent multiple concurrent calculations
-		toolStripDropDownButtonSaveToFile.Enabled = false;
-		toolStripButtonStart.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		toolStripButtonGoToObject.Enabled = false;
+		dropDownButtonSaveToFile.Enabled = false;
+		buttonStart.Enabled = false;
+		buttonCancel.Enabled = true;
+		buttonGoToObject.Enabled = false;
 		listView.Enabled = false;
 		// Clear previous results and reset the ListView
-		_results = [with(capacity: _planetoids.Count)];
+		results = [with(capacity: planetoids.Count)];
 		listView.VirtualListSize = 0;
 		// Reset the progress bar and status label
 		UpdateProgress(percent: 0);
 		ClearStatusBar(label: labelInformation);
 		// Create a new cancellation token source for this calculation
-		_cancellationTokenSource = new CancellationTokenSource();
-		CancellationToken token = _cancellationTokenSource.Token;
+		cancellationTokenSource = new CancellationTokenSource();
+		CancellationToken token = cancellationTokenSource.Token;
 		// Create a progress reporter that updates the progress bar and status label
 		IProgress<int> progress = new Progress<int>(handler: UpdateProgress);
 		// Start the MOID calculation in a background task
 		try
 		{
 			// Calculate the total number of planetoids and determine the reporting interval for progress updates
-			int total = _planetoids.Count;
+			int total = planetoids.Count;
 			int reportInterval = Math.Max(val1: 1, val2: total / 100);
 			int processedCount = 0;
 			// Run computation parallelized across CPU cores
@@ -407,7 +420,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 					body: (i, loopState, localList) =>
 					{
 						// Process the planetoid line and compute MOIDs
-						if (TryProcessPlanetoidLine(line: _planetoids[index: i].AsSpan(), result: out MoidRowResult result))
+						if (TryProcessPlanetoidLine(line: planetoids[index: i].AsSpan(), result: out MoidRowResult result))
 						{
 							localList.Add(item: result);
 						}
@@ -435,7 +448,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 				return threadSafeResults;
 			}, token).ConfigureAwait(continueOnCapturedContext: true);
 			// Update the main results list on the UI thread after successful completion
-			_results = localResults;
+			results = localResults;
 		}
 		// Handle cancellation gracefully
 		catch (OperationCanceledException ex)
@@ -457,16 +470,16 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 				if (IsHandleCreated && !IsDisposed && !Disposing)
 				{
 					// Set the virtual list size to the number of results and refresh the ListView
-					listView.VirtualListSize = _results.Count;
+					listView.VirtualListSize = results.Count;
 					listView.Refresh();
 					// Re-enable the ListView and buttons after the calculation is complete
 					listView.Enabled = true;
-					toolStripButtonStart.Enabled = true;
-					toolStripButtonCancel.Enabled = false;
+					buttonStart.Enabled = true;
+					buttonCancel.Enabled = false;
 					// Update the "Go to object" button state based on the current selection
 					UpdateGoToObjectButtonState();
 					// Enable the "Save to file" button only if there are results to save
-					toolStripDropDownButtonSaveToFile.Enabled = _results.Count > 0;
+					dropDownButtonSaveToFile.Enabled = results.Count > 0;
 				}
 			}
 			// Catch specific exceptions that may occur if the form is closing or disposed during the update
@@ -477,8 +490,8 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 			// Dispose of the cancellation token source to free resources
 			finally
 			{
-				_cancellationTokenSource?.Dispose();
-				_cancellationTokenSource = null;
+				cancellationTokenSource?.Dispose();
+				cancellationTokenSource = null;
 			}
 		}
 	}
@@ -487,18 +500,18 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The calculation can be cancelled by the user at any time using the Cancel button.</remarks>
-	private void ButtonCancel_Click(object sender, EventArgs e)
+	private void Cancel_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If a calculation is currently running, request cancellation and prevent repeated cancel clicks.
-		if (_cancellationTokenSource != null)
+		if (cancellationTokenSource != null)
 		{
 			logger.Info(message: "User requested cancellation of the MOID calculation.");
-			_cancellationTokenSource.Cancel();
-			toolStripButtonCancel.Enabled = false;
+			cancellationTokenSource.Cancel();
+			buttonCancel.Enabled = false;
 		}
 	}
 
@@ -506,7 +519,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>When the "Go to Object" button is clicked, the corresponding planetoid is displayed in the <see cref="PlanetoidDbForm"/> and this form is closed.</remarks>
-	private void ToolStripButtonGoToObject_Click(object sender, EventArgs e)
+	private void GoToObject_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -524,7 +537,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -532,7 +545,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
@@ -552,7 +565,7 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If there are no results, do not attempt to sort
-		if (_results.Count == 0)
+		if (results.Count == 0)
 		{
 			logger.Warn(message: "Column click ignored because there are no results to sort.");
 			return;
@@ -572,10 +585,8 @@ internal partial class MoidsOfAllMinorPlanetsForm : BaseKryptonForm
 		// Update the column headers to reflect the current sort order with arrows
 		for (int i = 0; i < listView.Columns.Count; i++)
 		{
-			string baseHeader = _originalColumnHeaders[i];
-			listView.Columns[i].Text = i == sortColumn
-				? $"{(sortOrder == SortOrder.Ascending ? "▲" : "▼")} {baseHeader}"
-				: baseHeader;
+			string baseHeader = originalColumnHeaders[i];
+			listView.Columns[i].Text = i == sortColumn ? $"{(sortOrder == SortOrder.Ascending ? "▲" : "▼")} {baseHeader}" : baseHeader;
 		}
 		// Perform the sorting of the results based on the selected column and order
 		SortResults();
