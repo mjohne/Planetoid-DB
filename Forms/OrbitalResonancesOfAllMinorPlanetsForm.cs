@@ -277,7 +277,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>Numeric columns (Planet Period, Planetoid Period, Ratio, Deviation) are sorted numerically; all other columns are sorted as strings (case-insensitive, ordinal).</remarks>
 	private void SortResults()
 	{
-		// Determine the column to sort by and the sort direction, then apply the appropriate sorting logic based on the column type (numeric or string) and update the _results list accordingly
+		// Determine the column to sort by and the sort direction, then apply the appropriate sorting logic based on the column type (numeric or string) and update the results list accordingly
 		int col = sortColumn;
 		bool ascending = sortOrder == SortOrder.Ascending;
 		_results = col switch
@@ -379,7 +379,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		// Validate the requested index to ensure it is within the bounds of the _results list; if the index is invalid, log a warning and provide a default empty ListViewItem to avoid exceptions in the ListView, allowing it to continue functioning even if an invalid index is requested
+		// Validate the requested index to ensure it is within the bounds of the results list; if the index is invalid, log a warning and provide a default empty ListViewItem to avoid exceptions in the ListView, allowing it to continue functioning even if an invalid index is requested
 		if (e.ItemIndex < 0 || e.ItemIndex >= _results.Count)
 		{
 			// Log a warning if the requested index is out of bounds; this should not normally happen, but it can occur if the ListView requests an item index that is not valid due to a mismatch between the VirtualListSize and the actual results count
@@ -481,7 +481,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Create a new cancellation token source for the search task; the token is passed to the background task to allow cooperative cancellation; if the user clicks the Cancel button, the token will be signaled, and the background task can respond by throwing an OperationCanceledException
 		_cancellationTokenSource = new CancellationTokenSource();
 		CancellationToken token = _cancellationTokenSource.Token;
-		// Create a local list to store results from the background search; this avoids cross-thread access issues with the form's _results field, which is only updated once when the search completes on the UI thread
+		// Create a local list to store results from the background search; this avoids cross-thread access issues with the form's results field, which is only updated once when the search completes on the UI thread
 		List<ResonanceResult> localResults = [];
 		// Create a progress reporter that updates the progress bar and status label on the UI thread; the UpdateProgress method is called with the current percentage of completion, which is calculated based on the number of planetoids processed relative to the total count
 		IProgress<int> progress = new Progress<int>(handler: UpdateProgress);
@@ -524,7 +524,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		{
 			try
 			{
-				// Update the form's _results field with the local results from the search and refresh the ListView to display the new results; this is done on the UI thread, and we check if the form is still valid (not disposed) before updating the UI; if the form is closing while the search is still running, it may have been disposed, in which case we skip updating the UI to avoid exceptions
+				// Update the form's results field with the local results from the search and refresh the ListView to display the new results; this is done on the UI thread, and we check if the form is still valid (not disposed) before updating the UI; if the form is closing while the search is still running, it may have been disposed, in which case we skip updating the UI to avoid exceptions
 				if (IsHandleCreated && !IsDisposed && !Disposing)
 				{
 					_allResults = localResults;
@@ -597,7 +597,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		// Check if any item is selected in the list view; if not, return without doing anything; if an item is selected, get the index of the first selected item and validate it against the _results list; if the index is valid, retrieve the corresponding ResonanceResult and format its data into a tab-separated string; finally, copy the formatted string to the clipboard
+		// Check if any item is selected in the list view; if not, return without doing anything; if an item is selected, get the index of the first selected item and validate it against the results list; if the index is valid, retrieve the corresponding ResonanceResult and format its data into a tab-separated string; finally, copy the formatted string to the clipboard
 		if (listView.SelectedIndices.Count == 0)
 		{
 			logger.Warn(message: "No row selected in the list view. Copy to clipboard action aborted.");
@@ -698,7 +698,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		}
 		// Get the index of the first selected item in the ListView; since multi-select is disabled, there will only be one selected item, so we can safely use index 0 to retrieve it
 		int index = listView.SelectedIndices[index: 0];
-		// Check if the index is valid (non-negative and within the bounds of the _results list); if not, return without taking any action
+		// Check if the index is valid (non-negative and within the bounds of the results list); if not, return without taking any action
 		if (index < 0 || index >= _results.Count)
 		{
 			logger.Warn(message: $"Selected index {index} is out of bounds. Valid range is 0 to {_results.Count - 1}. Double-click action aborted.");

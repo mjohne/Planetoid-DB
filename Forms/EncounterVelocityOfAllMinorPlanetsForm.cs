@@ -284,7 +284,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		// Apply the filter to the results based on the filterEnabled flag
 		if (!filterEnabled)
 		{
-			// If the filter is disabled, show all results by copying from _allResults to _results
+			// If the filter is disabled, show all results by copying from _allResults to results
 			_results = [.. _allResults];
 			logger.Info(message: "Filter disabled. Showing all results.");
 		}
