@@ -13,6 +13,8 @@
  * See LICENSE file in the project root for license information.
  */
 
+using Krypton.Toolkit;
+
 using NLog;
 
 using Planetoid_DB.Helpers;
@@ -28,25 +30,7 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the ListView control used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "Encounter velocities of all minor planets";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "EncounterVelocityOfAllMinorPlanetsForm";
-
-	#endregion
-
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+	#region Constants
 
 	/// <summary>Number of planets whose Tisserand parameters are computed (Mercury through Neptune).</summary>
 	/// <remarks>This constant matches the number of planets in <see cref="TisserandParameterCalculator"/>.</remarks>
@@ -60,17 +44,28 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>This is used to trim the sort indicator prefix when updating column headers.</remarks>
 	private const int SortIndicatorPrefixLength = 2;
 
+	/// <summary>Earth's average orbital velocity in kilometers per second.</summary>
+	private const double orbitalEartVelocityInKm = 29.78498;
+
+	#endregion
+
+	#region Fields
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
 	/// <summary>The read-only list of raw MPCORB database records to process.</summary>
 	/// <remarks>Each element is one line from the MPCORB file. Passed in by the caller via the constructor.</remarks>
-	private readonly IReadOnlyList<string> _planetoids;
+	private readonly IReadOnlyList<string> planetoids;
 
 	/// <summary>The complete list of encounter velocity results after the last completed calculation.</summary>
-	/// <remarks>This list is only updated on the UI thread after the background calculation finishes. Filtering and sorting derive <see cref="_results"/> from this collection without modifying it, so re-filtering (e.g. when the user toggles the filter) does not require re-running the calculation.</remarks>
-	private List<RowResult> _allResults = [];
+	/// <remarks>This list is only updated on the UI thread after the background calculation finishes. Filtering and sorting derive <see cref="results"/> from this collection without modifying it, so re-filtering (e.g. when the user toggles the filter) does not require re-running the calculation.</remarks>
+	private List<RowResult> allResults = [];
 
 	/// <summary>The current list of encounter velocity results displayed in the ListView (may be filtered).</summary>
-	/// <remarks>This list is derived from <see cref="_allResults"/> based on the current filter settings and sort order. It is updated whenever filtering or sorting is applied.</remarks>
-	private List<RowResult> _results = [];
+	/// <remarks>This list is derived from <see cref="allResults"/> based on the current filter settings and sort order. It is updated whenever filtering or sorting is applied.</remarks>
+	private List<RowResult> results = [];
 
 	/// <summary>Cancellation token source for the running background calculation task.</summary>
 	/// <remarks>Set to <c>null</c> when no calculation is running.</remarks>
@@ -84,13 +79,33 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>Defaults to <see cref="SortOrder.None"/>; toggles between Ascending and Descending on column clicks.</remarks>
 	private SortOrder sortOrder = SortOrder.None;
 
+	#endregion
+
+	#region Export override properties
+
+	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
+	protected override KryptonListView? ExportKryptonListView => listView;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "Encounter velocities of all minor planets";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "EncounterVelocityOfAllMinorPlanetsForm";
+
+	#endregion
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	private const double orbitalEartVelocityiInKm = 29.78498;
+	#endregion
 
-	#region constructor
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="EncounterVelocityOfAllMinorPlanetsForm"/> class.</summary>
 	/// <param name="planetoids">The list of all planetoid database records to process.</param>
@@ -102,14 +117,14 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: planetoids);
 		InitializeComponent();
 		// Cache the planetoid records for use during the calculation; this allows the calculation method to access the raw data without needing to pass it around or access it from a shared resource
-		_planetoids = planetoids;
+		this.planetoids = planetoids;
 		// Set the initial state of the buttons and progress bar
 		logger.Info(message: "EncounterVelocityOfAllMinorPlanetsForm initialized.");
 	}
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -186,14 +201,14 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 			switch (i)
 			{
 				// Calculate the encounter velocity relative to the specific planet and convert it to km/s
-				case 0: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToMercury(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Mercury
-				case 1: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToVenus(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Venus
-				case 2: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToEarth(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Earth
-				case 3: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToMars(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Mars
-				case 4: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToJupiter(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Jupiter
-				case 5: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToSaturn(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Saturn
-				case 6: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToUranus(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Uranus
-				case 7: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToNeptune(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityiInKm; break; // Neptune
+				case 0: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToMercury(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Mercury
+				case 1: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToVenus(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Venus
+				case 2: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToEarth(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Earth
+				case 3: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToMars(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Mars
+				case 4: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToJupiter(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Jupiter
+				case 5: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToSaturn(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Saturn
+				case 6: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToUranus(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Uranus
+				case 7: tisserandValues[i] = DerivedElements.CalculateEncounterVelocityRelativeToNeptune(semiMajorAxis: semiMajorAxis, numericalEccentricity: eccentricity, inclination: inclinationDeg) * orbitalEartVelocityInKm; break; // Neptune
 				default: break; // Should never happen, but included for completeness
 			}
 		}
@@ -201,7 +216,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		results.Add(item: new RowResult(PlanetoidName: designation, Values: tisserandValues));
 	}
 
-	/// <summary>Sorts <see cref="_results"/> by the currently selected column and sort order.</summary>
+	/// <summary>Sorts <see cref="results"/> by the currently selected column and sort order.</summary>
 	/// <remarks>Column 0 (Planetoid) is sorted as a string; all other columns (Tisserand parameter values) are sorted numerically.</remarks>
 	private void SortResults()
 	{
@@ -216,7 +231,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		// Determine the sort order (ascending or descending) based on the current sortOrder value
 		bool ascending = sortOrder == SortOrder.Ascending;
 		// Use a custom comparison to sort the results list based on the selected column and order
-		_results.Sort(comparison: (x, y) =>
+		results.Sort(comparison: (x, y) =>
 		{
 			// Validate that the RowResult instances are not null before comparing
 			ArgumentNullException.ThrowIfNull(argument: x);
@@ -255,14 +270,14 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		// Get the index of the selected item in the ListView
 		int index = listView.SelectedIndices[index: 0];
 		// Validate the index to ensure it is within the bounds of the results list
-		if (index < 0 || index >= _results.Count)
+		if (index < 0 || index >= results.Count)
 		{
 			// Log a warning if the selected index is out of bounds and exit the method
-			logger.Warn(message: $"Selected index {index} is out of bounds for results list of size {_results.Count}. No action taken.");
+			logger.Warn(message: $"Selected index {index} is out of bounds for results list of size {results.Count}. No action taken.");
 			return;
 		}
 		// Retrieve the corresponding RowResult for the selected index
-		RowResult result = _results[index: index];
+		RowResult result = results[index: index];
 		// If the Owner of this form is a PlanetoidDbForm, call its JumpToRecord method
 		if (Owner is PlanetoidDbForm planetoidDbForm)
 		{
@@ -274,18 +289,18 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	}
 
 	/// <summary>Filters the ListView results to hide rows where all encounter velocity fields contain "N/A" (no numeric values).</summary>
-	/// <remarks>When the filter button is checked, only rows that have at least one valid numeric value (for Mercury through Neptune) are displayed. Rows where ALL eight planet fields contain N/A values (NaN or negative) are hidden. When unchecked, all rows are displayed. Filtering and sorting derive <see cref="_results"/> from <see cref="_allResults"/> without modifying the original collection.</remarks>
+	/// <remarks>When the filter button is checked, only rows that have at least one valid numeric value (for Mercury through Neptune) are displayed. Rows where ALL eight planet fields contain N/A values (NaN or negative) are hidden. When unchecked, all rows are displayed. Filtering and sorting derive <see cref="results"/> from <see cref="allResults"/> without modifying the original collection.</remarks>
 	private void FilterResults()
 	{
 		// Determine the filter mode based on the state of the filter button
-		bool filterEnabled = toolStripButtonFilterEncounterVelocities.Checked;
+		bool filterEnabled = buttonFilterEncounterVelocities.Checked;
 		// Log the current filter state for debugging purposes
 		logger.Info(message: $"Filter state: {filterEnabled}");
 		// Apply the filter to the results based on the filterEnabled flag
 		if (!filterEnabled)
 		{
-			// If the filter is disabled, show all results by copying from _allResults to results
-			_results = [.. _allResults];
+			// If the filter is disabled, show all results by copying from allResults to results
+			results = [.. allResults];
 			logger.Info(message: "Filter disabled. Showing all results.");
 		}
 		else
@@ -293,12 +308,12 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 			// If the filter is enabled, filter the results to hide rows where ALL fields are N/A
 			// Show only rows that have at least one valid numeric value in Values[0-7] (Mercury through Neptune)
 			// Hide rows where ALL values are N/A (NaN or negative < 0)
-			_results = [.. _allResults.Where(predicate: r =>
+			results = [.. allResults.Where(predicate: r =>
 				r.Values.Any(x => !double.IsNaN(x) && x >= 0))];
-			logger.Info(message: $"Filter enabled. Showing {_results.Count} rows with at least one valid value out of {_allResults.Count} total rows. Hidden: {_allResults.Count - _results.Count} rows with all N/A values.");
+			logger.Info(message: $"Filter enabled. Showing {results.Count} rows with at least one valid value out of {allResults.Count} total rows. Hidden: {allResults.Count - results.Count} rows with all N/A values.");
 		}
 		// Update the ListView with the filtered results
-		listView.VirtualListSize = _results.Count;
+		listView.VirtualListSize = results.Count;
 		listView.Refresh();
 	}
 
@@ -321,7 +336,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		// Clear the status bar to ensure no residual messages are displayed from previous operations
 		ClearStatusBar(label: labelInformation);
 		// Disable the filter button initially since no results are available yet
-		toolStripButtonFilterEncounterVelocities.Enabled = false;
+		buttonFilterEncounterVelocities.Enabled = false;
 		// Play the open sound in the background to indicate that the form has been opened
 		AudioPlayback.PlayOpenSound();
 	}
@@ -349,20 +364,20 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		}
 		// Clear the ListView and results lists to free up memory and reset the UI state
 		listView.VirtualListSize = 0;
-		_allResults.Clear();
-		_allResults.TrimExcess();
-		_results.Clear();
-		_results.TrimExcess();
+		allResults.Clear();
+		allResults.TrimExcess();
+		results.Clear();
+		results.TrimExcess();
 	}
 
 	#endregion
 
 	#region RetrieveVirtualItem event handler
 
-	/// <summary>Handles the RetrieveVirtualItem event for the VirtualMode ListView. Provides the <see cref="ListViewItem"/> for the requested index from <see cref="_results"/>.</summary>
+	/// <summary>Handles the RetrieveVirtualItem event for the VirtualMode ListView. Provides the <see cref="ListViewItem"/> for the requested index from <see cref="results"/>.</summary>
 	/// <param name="sender">Event source (the list view).</param>
 	/// <param name="e">The <see cref="RetrieveVirtualItemEventArgs"/> containing the requested item index.</param>
-	/// <remarks>Called by the ListView for each visible row. Must be fast and must not modify <see cref="_results"/>.</remarks>
+	/// <remarks>Called by the ListView for each visible row. Must be fast and must not modify <see cref="results"/>.</remarks>
 	private void ListView_RetrieveVirtualItem(object sender, RetrieveVirtualItemEventArgs e)
 	{
 		// Ensure that an event source was supplied
@@ -370,7 +385,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Validate the requested index to ensure it is within the bounds of the results list
-		if (e.ItemIndex < 0 || e.ItemIndex >= _results.Count)
+		if (e.ItemIndex < 0 || e.ItemIndex >= results.Count)
 		{
 			// If the index is out of bounds, provide an empty ListViewItem to avoid exceptions
 			e.Item = new ListViewItem();
@@ -379,7 +394,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 			return;
 		}
 		// Retrieve the corresponding RowResult for the requested index
-		RowResult result = _results[index: e.ItemIndex];
+		RowResult result = results[index: e.ItemIndex];
 		// Create a new ListViewItem with the planetoid name as the main text
 		ListViewItem item = new(text: result.PlanetoidName)
 		{
@@ -428,7 +443,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region ListView event handlers
+	#region ColumnClick event handlers
 
 	/// <summary>Handles the ColumnClick event of the ListView.</summary>
 	/// <param name="sender">The source of the event.</param>
@@ -442,7 +457,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If there are no results to sort, exit the method early
-		if (_results.Count == 0)
+		if (results.Count == 0)
 		{
 			return;
 		}
@@ -476,6 +491,10 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		logger.Info(message: $"Results sorted by column {sortColumn} in {(sortOrder == SortOrder.Ascending ? "ascending" : "descending")} order.");
 	}
 
+	#endregion
+
+	#region DoubleClick event handlers
+
 	/// <summary>Handles the DoubleClick event of the ListView.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
@@ -499,7 +518,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The calculation runs on a background thread. Progress is reported via the progress bar. The user can cancel at any time using the Cancel button.</remarks>
-	private async void ButtonStart_Click(object sender, EventArgs e)
+	private async void Start_Click(object sender, EventArgs e)
 	{
 		// Log the start of the calculation and check if there are any planetoid records to process
 		logger.Info(message: "Start button clicked. Beginning encounter velocity calculation.");
@@ -508,8 +527,8 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Disable the filter button during calculation to prevent user interaction
-		toolStripButtonFilterEncounterVelocities.Enabled = false;
-		if (_planetoids.Count == 0)
+		buttonFilterEncounterVelocities.Enabled = false;
+		if (planetoids.Count == 0)
 		{
 			// Log a warning if there are no planetoid records and show an informational message box to the user
 			logger.Warn(message: "No planetoid records available for calculation.");
@@ -517,12 +536,12 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 			return;
 		}
 		// Disable the Start button and save menu during the calculation
-		toolStripDropDownButtonSaveToFile.Enabled = false;
-		toolStripButtonStart.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		toolStripButtonGoToObject.Enabled = false;
-		_allResults = [];
-		_results = [];
+		dropDownButtonSaveToFile.Enabled = false;
+		buttonStart.Enabled = false;
+		buttonCancel.Enabled = true;
+		buttonGoToObject.Enabled = false;
+		allResults = [];
+		results = [];
 		listView.VirtualListSize = 0;
 		UpdateProgress(percent: 0);
 		ClearStatusBar(label: labelInformation);
@@ -530,13 +549,13 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		_cancellationTokenSource = new CancellationTokenSource();
 		CancellationToken token = _cancellationTokenSource.Token;
 		// Create a local list to store results from the background calculation
-		List<RowResult> localResults = [with(capacity: _planetoids.Count)];
+		List<RowResult> localResults = [with(capacity: planetoids.Count)];
 		// Create a progress reporter that updates the progress bar on the UI thread
 		IProgress<int> progress = new Progress<int>(handler: UpdateProgress);
 		try
 		{
 			// Calculate the total number of planetoids and determine the interval at which to report progress
-			int total = _planetoids.Count;
+			int total = planetoids.Count;
 			int reportInterval = Math.Max(val1: 1, val2: total / 100);
 			// Run the calculation on a background thread
 			await Task.Run(action: () =>
@@ -547,7 +566,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 					// Check for cancellation requests and throw if cancellation has been requested
 					token.ThrowIfCancellationRequested();
 					// Process the current planetoid line and append the result to the local results list
-					ProcessPlanetoidLine(line: _planetoids[index: i], results: localResults);
+					ProcessPlanetoidLine(line: planetoids[index: i], results: localResults);
 					// Report progress at the specified interval or when the last item is processed
 					if (i % reportInterval == 0 || i == total - 1)
 					{
@@ -579,14 +598,14 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 				if (IsHandleCreated && !IsDisposed && !Disposing)
 				{
 					// Assign the local results to the all results list and initialize the filtered results
-					_allResults = localResults;
-					_results = [.. _allResults];
-					listView.VirtualListSize = _results.Count;
+					allResults = localResults;
+					results = [.. allResults];
+					listView.VirtualListSize = results.Count;
 					listView.Refresh();
-					toolStripButtonStart.Enabled = true;
-					toolStripButtonCancel.Enabled = false;
-					toolStripButtonGoToObject.Enabled = _results.Count > 0;
-					toolStripDropDownButtonSaveToFile.Enabled = _results.Count > 0;
+					buttonStart.Enabled = true;
+					buttonCancel.Enabled = false;
+					buttonGoToObject.Enabled = results.Count > 0;
+					dropDownButtonSaveToFile.Enabled = results.Count > 0;
 				}
 			}
 			// Catch ObjectDisposedException and InvalidOperationException that may occur if the form is closing
@@ -612,8 +631,8 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 			// Ensure that the filter button is enabled if there are results and the cancellation token source is disposed of
 			finally
 			{
-				toolStripButtonFilterEncounterVelocities.Enabled = _results.Count > 0;
-				toolStripButtonFilterEncounterVelocities.Checked = false;
+				buttonFilterEncounterVelocities.Enabled = results.Count > 0;
+				buttonFilterEncounterVelocities.Checked = false;
 				_cancellationTokenSource?.Dispose();
 				_cancellationTokenSource = null;
 			}
@@ -624,7 +643,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The calculation can be cancelled by the user at any time using the Cancel button.</remarks>
-	private void ButtonCancel_Click(object sender, EventArgs e)
+	private void Cancel_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -635,7 +654,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		{
 			logger.Info(message: "Cancel button clicked. Requesting cancellation of Encounter velocity calculation.");
 			_cancellationTokenSource.Cancel();
-			toolStripButtonCancel.Enabled = false;
+			buttonCancel.Enabled = false;
 		}
 	}
 
@@ -643,7 +662,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>When the "Go to Object" button is clicked, the corresponding planetoid is displayed in the <see cref="PlanetoidDbForm"/> without closing this form.</remarks>
-	private void ToolStripButtonGoToObject_Click(object sender, EventArgs e)
+	private void GoToObject_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -670,20 +689,20 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>When the filter button is checked, only rows with at least one valid numeric value are displayed. When unchecked, all rows are displayed.</remarks>
-	private void ToolStripButtonFilterEncounterVelocities_Click(object sender, EventArgs e)
+	private void FilterEncounterVelocities_Click(object sender, EventArgs e)
 	{
 		// Log the current state of the filter button and apply or remove the filter accordingly
-		logger.Info(message: $"Filter button clicked. Checked state: {toolStripButtonFilterEncounterVelocities.Checked}");
+		logger.Info(message: $"Filter button clicked. Checked state: {buttonFilterEncounterVelocities.Checked}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (toolStripButtonFilterEncounterVelocities.Checked)
+		if (buttonFilterEncounterVelocities.Checked)
 		{
 			// Log the action of enabling the filter and apply the filter to the ListView
 			logger.Info(message: "Filter button checked. Applying filter to ListView.");
 			// Check if there are any results to filter; if not, log a warning and show an informational message to the user
-			if (_results.Count == 0)
+			if (results.Count == 0)
 			{
 				// Log a warning if there are no results to filter and show an informational message to the user
 				logger.Warn(message: "Filter button checked, but no results are available to filter.");
@@ -705,7 +724,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -713,7 +732,7 @@ internal partial class EncounterVelocityOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
