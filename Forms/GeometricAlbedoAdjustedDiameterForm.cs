@@ -26,11 +26,28 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 {
+	#region Fields
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used throughout the application to log important events and errors.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>Indicates whether a UI update is currently in progress.</summary>
+	private bool isUpdating = false;
+
+	/// <summary>Stores the calculated adjusted diameter.</summary>
+	private double diameter = 0;
+
+	/// <summary>The default albedo value used for geometric albedo calculations.</summary>
+	private readonly double defaultAlbedo = 0.14;
+
+	#endregion
+
 	#region Export override properties
 
 	/// <summary>Gets the table layout panel used for export operations.</summary>
 	/// <remarks>Overrides the base export source to use this form's table layout panel.</remarks>
-	protected override TableLayoutPanel? ExportTableLayoutPanel => kryptonTableLayoutPanelAlbedoTable;
+	protected override TableLayoutPanel? ExportTableLayoutPanel => tableLayoutPanelAlbedoTable;
 
 	/// <summary>Gets the title used for exported data.</summary>
 	/// <remarks>Overrides the base export title for this form's content.</remarks>
@@ -42,22 +59,13 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 
 	#endregion
 
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used throughout the application to log important events and errors.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+	#region Protected override properties
 
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	/// <summary>Indicates whether a UI update is currently in progress.</summary>
-	private bool _isUpdating = false;
-
-	/// <summary>Stores the calculated adjusted diameter.</summary>
-	private double diameter = 0;
-
-	/// <summary>The default albedo value used for geometric albedo calculations.</summary>
-	private readonly double defaultAlbedo = 0.14;
+	#endregion
 
 	#region Constructor
 
@@ -69,20 +77,70 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 		logger.Info(message: "Initializing GeometricAlbedoAdjustedDiameterForm...");
 		// Initialize the form components
 		InitializeComponent();
-		kryptonNumericUpDownAbsoluteMagnitude.Value = (decimal)mag;
-		kryptonNumericUpDownGeometricAlbedo.Value = (decimal)defaultAlbedo;
+		numericUpDownAbsoluteMagnitude.Value = (decimal)mag;
+		numericUpDownGeometricAlbedo.Value = (decimal)defaultAlbedo;
 		// Log that the GeometricAlbedoAdjustedDiameterForm has been initialized successfully
 		logger.Info(message: "GeometricAlbedoAdjustedDiameterForm initialized.");
 	}
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Gets a short debugger display string for this instance.</summary>
 	/// <remarks>This property is used to provide a visual representation of the object in the debugger.</remarks>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
 	private string DebuggerDisplay => ToString() ?? string.Empty;
+
+	/// <summary>Updates the absolute-magnitude control and recalculates the geometric albedo-adjusted diameter.</summary>
+	/// <remarks>Prevents recursive updates while synchronizing the controls.</remarks>
+	private void AbsoluteMagnitude_ValueChanged()
+	{
+		if (isUpdating)
+		{
+			return;
+		}
+		isUpdating = true;
+		try
+		{
+			decimal val = trackBarAbsoluteMagnitude.Value / 10m;
+			if (numericUpDownAbsoluteMagnitude.Value != val)
+			{
+				numericUpDownAbsoluteMagnitude.Value = Math.Clamp(value: val, min: numericUpDownAbsoluteMagnitude.Minimum, max: numericUpDownAbsoluteMagnitude.Maximum);
+			}
+			diameter = DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: (double)numericUpDownAbsoluteMagnitude.Value, geometricAlbedo: (double)numericUpDownGeometricAlbedo.Value);
+			labelGeometricAlbedoAdjustedDiameter.Text = $"The geometric albedo-adjusted diameter is {diameter:N5} km.";
+		}
+		finally
+		{
+			isUpdating = false;
+		}
+	}
+
+	/// <summary>Updates the geometric albedo control and recalculates the geometric albedo-adjusted diameter.</summary>
+	/// <remarks>Prevents recursive updates while synchronizing the controls.</remarks>
+	private void GeometricAlbedo_ValueChanged()
+	{
+		if (isUpdating)
+		{
+			return;
+		}
+		isUpdating = true;
+		try
+		{
+			decimal val = trackBarGeometricAlbedo.Value / 1000m;
+			if (numericUpDownGeometricAlbedo.Value != val)
+			{
+				numericUpDownGeometricAlbedo.Value = Math.Clamp(value: val, min: numericUpDownGeometricAlbedo.Minimum, max: numericUpDownGeometricAlbedo.Maximum);
+			}
+			diameter = DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: (double)numericUpDownAbsoluteMagnitude.Value, geometricAlbedo: (double)numericUpDownGeometricAlbedo.Value);
+			labelGeometricAlbedoAdjustedDiameter.Text = $"The geometric albedo-adjusted diameter is {diameter:N5} km.";
+		}
+		finally
+		{
+			isUpdating = false;
+		}
+	}
 
 	#endregion
 
@@ -123,12 +181,12 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 
 	#endregion
 
-	#region #ValueChanged even handlers
+	#region ValueChanged even handlers
 
 	/// <summary>Synchronizes the absolute-magnitude track bar with the numeric input and updates the geometric-albedo-adjusted diameter.</summary>
 	/// <param name="sender">The source of the value-changed event.</param>
 	/// <param name="e">The event data associated with the value-changed event.</param>
-	private void KryptonTrackBarAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
+	private void TrackBarAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
 	{
 		// Log the action of changing value of KryptonTrackBarAbsoluteMagnitude
 		logger.Info(message: "Changing value of KryptonTrackBarAbsoluteMagnitude...");
@@ -136,31 +194,14 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
-		{
-			return;
-		}
-		_isUpdating = true;
-		try
-		{
-			decimal val = kryptonTrackBarAbsoluteMagnitude.Value / 10m;
-			if (kryptonNumericUpDownAbsoluteMagnitude.Value != val)
-			{
-				kryptonNumericUpDownAbsoluteMagnitude.Value = Math.Clamp(value: val, min: kryptonNumericUpDownAbsoluteMagnitude.Minimum, max: kryptonNumericUpDownAbsoluteMagnitude.Maximum);
-			}
-			diameter = DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: (double)kryptonNumericUpDownAbsoluteMagnitude.Value, geometricAlbedo: (double)kryptonNumericUpDownGeometricAlbedo.Value);
-			kryptonLabelGeometricAlbedoAdjustedDiameter.Text = $"The geometric albedo-adjusted diameter is {diameter:N5} km.";
-		}
-		finally
-		{
-			_isUpdating = false;
-		}
+		// Changes the value of the absolute magnitude
+		AbsoluteMagnitude_ValueChanged();
 	}
 
 	/// <summary>Synchronizes the absolute-magnitude controls and recalculates the geometric-albedo-adjusted diameter.</summary>
 	/// <param name="sender">The source of the value-change event.</param>
 	/// <param name="e">The event data associated with the value change.</param>
-	private void KryptonNumericUpDownAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
+	private void NumericUpDownAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
 	{
 		// Log the action of changing value of KryptonNumericUpDownAbsoluteMagnitude
 		logger.Info(message: "Changing value of KryptonNumericUpDownAbsoluteMagnitude...");
@@ -168,32 +209,15 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
-		{
-			return;
-		}
-		_isUpdating = true;
-		try
-		{
-			int val = (int)(kryptonNumericUpDownAbsoluteMagnitude.Value * 10m);
-			if (kryptonTrackBarAbsoluteMagnitude.Value != val)
-			{
-				kryptonTrackBarAbsoluteMagnitude.Value = Math.Clamp(value: val, min: kryptonTrackBarAbsoluteMagnitude.Minimum, max: kryptonTrackBarAbsoluteMagnitude.Maximum);
-			}
-			diameter = DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: (double)kryptonNumericUpDownAbsoluteMagnitude.Value, geometricAlbedo: (double)kryptonNumericUpDownGeometricAlbedo.Value);
-			kryptonLabelGeometricAlbedoAdjustedDiameter.Text = $"The geometric albedo-adjusted diameter is {diameter:N5} km.";
-		}
-		finally
-		{
-			_isUpdating = false;
-		}
+		// Changes the value of the absolute magnitude
+		AbsoluteMagnitude_ValueChanged();
 	}
 
 	/// <summary>Synchronizes the geometric albedo controls and updates the albedo-adjusted diameter.</summary>
 	/// <remarks>Updates are skipped while another control update is in progress.</remarks>
 	/// <param name="sender">The source of the value-changed event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonTrackBarGeometricAlbedo_ValueChanged(object sender, EventArgs e)
+	private void TrackBarGeometricAlbedo_ValueChanged(object sender, EventArgs e)
 	{
 		// Log the action of changing value of KryptonTrackBarGeometricAlbedo
 		logger.Info(message: "Changing value of KryptonTrackBarGeometricAlbedo...");
@@ -201,31 +225,14 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
-		{
-			return;
-		}
-		_isUpdating = true;
-		try
-		{
-			decimal val = kryptonTrackBarGeometricAlbedo.Value / 1000m;
-			if (kryptonNumericUpDownGeometricAlbedo.Value != val)
-			{
-				kryptonNumericUpDownGeometricAlbedo.Value = Math.Clamp(value: val, min: kryptonNumericUpDownGeometricAlbedo.Minimum, max: kryptonNumericUpDownGeometricAlbedo.Maximum);
-			}
-			diameter = DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: (double)kryptonNumericUpDownAbsoluteMagnitude.Value, geometricAlbedo: (double)kryptonNumericUpDownGeometricAlbedo.Value);
-			kryptonLabelGeometricAlbedoAdjustedDiameter.Text = $"The geometric albedo-adjusted diameter is {diameter:N5} km.";
-		}
-		finally
-		{
-			_isUpdating = false;
-		}
+		// Changes the value of the absolute magnitude
+		GeometricAlbedo_ValueChanged();
 	}
 
 	/// <summary>Synchronizes the geometric albedo track bar, recalculates the adjusted diameter, and updates its display.</summary>
 	/// <param name="sender">The source of the value-changed event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonNumericUpDownGeometricAlbedo_ValueChanged(object sender, EventArgs e)
+	private void NumericUpDownGeometricAlbedo_ValueChanged(object sender, EventArgs e)
 	{
 		// Log the action of changing value of KryptonNumericUpDownGeometricAlbedo
 		logger.Info(message: "Changing value of KryptonNumericUpDownGeometricAlbedo...");
@@ -233,25 +240,8 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
-		{
-			return;
-		}
-		_isUpdating = true;
-		try
-		{
-			int val = (int)(kryptonNumericUpDownGeometricAlbedo.Value * 1000m);
-			if (kryptonTrackBarGeometricAlbedo.Value != val)
-			{
-				kryptonTrackBarGeometricAlbedo.Value = Math.Clamp(value: val, min: kryptonTrackBarGeometricAlbedo.Minimum, max: kryptonTrackBarGeometricAlbedo.Maximum);
-			}
-			diameter = DerivedElements.CalculateGeometricAlbedoAdjustedDiameter(absoluteMagnitude: (double)kryptonNumericUpDownAbsoluteMagnitude.Value, geometricAlbedo: (double)kryptonNumericUpDownGeometricAlbedo.Value);
-			kryptonLabelGeometricAlbedoAdjustedDiameter.Text = $"The geometric albedo-adjusted diameter is {diameter:N5} km.";
-		}
-		finally
-		{
-			_isUpdating = false;
-		}
+		// Changes the value of the absolute magnitude
+		GeometricAlbedo_ValueChanged();
 	}
 
 	#endregion
@@ -261,7 +251,7 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -269,7 +259,7 @@ internal partial class GeometricAlbedoAdjustedDiameterForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
