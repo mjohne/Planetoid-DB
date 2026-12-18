@@ -13,6 +13,8 @@
  * See LICENSE file in the project root for license information.
  */
 
+using Krypton.Toolkit;
+
 using Planetoid_DB.Resources;
 
 namespace Planetoid_DB.Forms;
@@ -44,187 +46,187 @@ partial class GeometricAlbedoAdjustedDiameterForm
 	{
 		components = new System.ComponentModel.Container();
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GeometricAlbedoAdjustedDiameterForm));
-		kryptonPanelMain = new Krypton.Toolkit.KryptonPanel();
-		kryptonTableLayoutPanelAlbedoTable = new Krypton.Toolkit.KryptonTableLayoutPanel();
+		panelMain = new Krypton.Toolkit.KryptonPanel();
+		tableLayoutPanelAlbedoTable = new Krypton.Toolkit.KryptonTableLayoutPanel();
 		contextMenuSaveToFile = new ContextMenuStrip(components);
-		toolStripMenuItemTextFiles = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsText = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsLatex = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsMarkdown = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsAsciiDoc = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsReStructuredText = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsTextile = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsTypst = new ToolStripMenuItem();
-		toolStripMenuItemWriterDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsWord = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsOdt = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsRtf = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsAbiword = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsWps = new ToolStripMenuItem();
-		toolStripMenuItemSpreadsheetDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsExcel = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsOds = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsCsv = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsTsv = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsPsv = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsEt = new ToolStripMenuItem();
-		toolStripMenuItemXmlDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsHtml = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsXml = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsDocBook = new ToolStripMenuItem();
-		toolStripMenuItemConfigurationFiles = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsJson = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsYaml = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsToml = new ToolStripMenuItem();
-		toolStripMenuItemDatabaseScripts = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsSql = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsSqlite = new ToolStripMenuItem();
-		toolStripMenuItemPortableDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsPdf = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsPostScript = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsEpub = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsMobi = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsXps = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsFictionBook2 = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsChm = new ToolStripMenuItem();
-		kryptonLabelTitleAsteroidType = new Krypton.Toolkit.KryptonLabel();
+		menuItemTextFiles = new ToolStripMenuItem();
+		menuItemSaveAsText = new ToolStripMenuItem();
+		menuItemSaveAsLatex = new ToolStripMenuItem();
+		menuItemSaveAsMarkdown = new ToolStripMenuItem();
+		menuItemSaveAsAsciiDoc = new ToolStripMenuItem();
+		menuItemSaveAsReStructuredText = new ToolStripMenuItem();
+		menuItemSaveAsTextile = new ToolStripMenuItem();
+		menuItemSaveAsTypst = new ToolStripMenuItem();
+		menuItemWriterDocuments = new ToolStripMenuItem();
+		menuItemSaveAsWord = new ToolStripMenuItem();
+		menuItemSaveAsOdt = new ToolStripMenuItem();
+		menuItemSaveAsRtf = new ToolStripMenuItem();
+		menuItemSaveAsAbiword = new ToolStripMenuItem();
+		menuItemSaveAsWps = new ToolStripMenuItem();
+		menuItemSpreadsheetDocuments = new ToolStripMenuItem();
+		menuItemSaveAsExcel = new ToolStripMenuItem();
+		menuItemSaveAsOds = new ToolStripMenuItem();
+		menuItemSaveAsCsv = new ToolStripMenuItem();
+		menuItemSaveAsTsv = new ToolStripMenuItem();
+		menuItemSaveAsPsv = new ToolStripMenuItem();
+		menuItemSaveAsEt = new ToolStripMenuItem();
+		menuItemXmlDocuments = new ToolStripMenuItem();
+		menuItemSaveAsHtml = new ToolStripMenuItem();
+		menuItemSaveAsXml = new ToolStripMenuItem();
+		menuItemSaveAsDocBook = new ToolStripMenuItem();
+		menuItemConfigurationFiles = new ToolStripMenuItem();
+		menuItemSaveAsJson = new ToolStripMenuItem();
+		menuItemSaveAsYaml = new ToolStripMenuItem();
+		menuItemSaveAsToml = new ToolStripMenuItem();
+		menuItemDatabaseScripts = new ToolStripMenuItem();
+		menuItemSaveAsSql = new ToolStripMenuItem();
+		menuItemSaveAsSqlite = new ToolStripMenuItem();
+		menuItemPortableDocuments = new ToolStripMenuItem();
+		menuItemSaveAsPdf = new ToolStripMenuItem();
+		menuItemSaveAsPostScript = new ToolStripMenuItem();
+		menuItemSaveAsEpub = new ToolStripMenuItem();
+		menuItemSaveAsMobi = new ToolStripMenuItem();
+		menuItemSaveAsXps = new ToolStripMenuItem();
+		menuItemSaveAsFictionBook2 = new ToolStripMenuItem();
+		menuItemSaveAsChm = new ToolStripMenuItem();
+		labelTitleAsteroidType = new Krypton.Toolkit.KryptonLabel();
 		contextMenuCopyToClipboard = new ContextMenuStrip(components);
-		toolStripMenuItemCopyToClipboard = new ToolStripMenuItem();
-		kryptonLabelAsteroidTypeC = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelAsteroidTypeS = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelAsteroidTypeM = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelAsteroidTypeE = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTitleKnownExample = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTitleComposition = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTitleTypicalGeometricAlbedo = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelKnownExampleTypeC = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelKnownExampleTypeS = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelKnownExampleTypeM = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelKnownExampleTypeE = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTypicalGeometricAlbedoTypeC = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTypicalGeometricAlbedoTypeS = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTypicalGeometricAlbedoTypeM = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTypicalGeometricAlbedoTypeE = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelCompositionTypeC = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelCompositionTypeS = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelCompositionTypeM = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelCompositionTypeE = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelGeometricAlbedoAdjustedDiameter = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownGeometricAlbedo = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonNumericUpDownAbsoluteMagnitude = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonTrackBarGeometricAlbedo = new Krypton.Toolkit.KryptonTrackBar();
-		kryptonTrackBarAbsoluteMagnitude = new Krypton.Toolkit.KryptonTrackBar();
-		kryptonStatusStrip = new Krypton.Toolkit.KryptonStatusStrip();
+		menuItemCopyToClipboard = new ToolStripMenuItem();
+		labelAsteroidTypeC = new Krypton.Toolkit.KryptonLabel();
+		labelAsteroidTypeS = new Krypton.Toolkit.KryptonLabel();
+		labelAsteroidTypeM = new Krypton.Toolkit.KryptonLabel();
+		labelAsteroidTypeE = new Krypton.Toolkit.KryptonLabel();
+		labelAsteroidTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
+		labelTitleKnownExample = new Krypton.Toolkit.KryptonLabel();
+		labelTitleComposition = new Krypton.Toolkit.KryptonLabel();
+		labelTitleTypicalGeometricAlbedo = new Krypton.Toolkit.KryptonLabel();
+		labelKnownExampleTypeC = new Krypton.Toolkit.KryptonLabel();
+		labelKnownExampleTypeS = new Krypton.Toolkit.KryptonLabel();
+		labelKnownExampleTypeM = new Krypton.Toolkit.KryptonLabel();
+		labelKnownExampleTypeE = new Krypton.Toolkit.KryptonLabel();
+		labelKnownExampleTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
+		labelTypicalGeometricAlbedoTypeC = new Krypton.Toolkit.KryptonLabel();
+		labelTypicalGeometricAlbedoTypeS = new Krypton.Toolkit.KryptonLabel();
+		labelTypicalGeometricAlbedoTypeM = new Krypton.Toolkit.KryptonLabel();
+		labelTypicalGeometricAlbedoTypeE = new Krypton.Toolkit.KryptonLabel();
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
+		labelCompositionTypeC = new Krypton.Toolkit.KryptonLabel();
+		labelCompositionTypeS = new Krypton.Toolkit.KryptonLabel();
+		labelCompositionTypeM = new Krypton.Toolkit.KryptonLabel();
+		labelCompositionTypeIceRichTransNeptunianObject = new Krypton.Toolkit.KryptonLabel();
+		labelCompositionTypeE = new Krypton.Toolkit.KryptonLabel();
+		labelGeometricAlbedoAdjustedDiameter = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownGeometricAlbedo = new Krypton.Toolkit.KryptonNumericUpDown();
+		numericUpDownAbsoluteMagnitude = new Krypton.Toolkit.KryptonNumericUpDown();
+		trackBarGeometricAlbedo = new Krypton.Toolkit.KryptonTrackBar();
+		trackBarAbsoluteMagnitude = new Krypton.Toolkit.KryptonTrackBar();
+		statusStrip = new Krypton.Toolkit.KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		kryptonGroupBoxAbsoluteMagnitude = new Krypton.Toolkit.KryptonGroupBox();
-		kryptonGroupBoxGeometricAlbedo = new Krypton.Toolkit.KryptonGroupBox();
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter = new Krypton.Toolkit.KryptonGroupBox();
+		groupBoxAbsoluteMagnitude = new Krypton.Toolkit.KryptonGroupBox();
+		groupBoxGeometricAlbedo = new Krypton.Toolkit.KryptonGroupBox();
+		groupBoxGeometricAlbedoAdjustedDiameter = new Krypton.Toolkit.KryptonGroupBox();
 		kryptonManager = new Krypton.Toolkit.KryptonManager(components);
-		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
-		kryptonTableLayoutPanelAlbedoTable.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
+		tableLayoutPanelAlbedoTable.SuspendLayout();
 		contextMenuSaveToFile.SuspendLayout();
 		contextMenuCopyToClipboard.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxAbsoluteMagnitude).BeginInit();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxAbsoluteMagnitude.Panel).BeginInit();
-		kryptonGroupBoxAbsoluteMagnitude.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedo).BeginInit();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedo.Panel).BeginInit();
-		kryptonGroupBoxGeometricAlbedo.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedoAdjustedDiameter).BeginInit();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Panel).BeginInit();
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)groupBoxAbsoluteMagnitude).BeginInit();
+		((System.ComponentModel.ISupportInitialize)groupBoxAbsoluteMagnitude.Panel).BeginInit();
+		groupBoxAbsoluteMagnitude.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedo).BeginInit();
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedo.Panel).BeginInit();
+		groupBoxGeometricAlbedo.SuspendLayout();
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedoAdjustedDiameter).BeginInit();
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedoAdjustedDiameter.Panel).BeginInit();
+		groupBoxGeometricAlbedoAdjustedDiameter.SuspendLayout();
 		SuspendLayout();
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(kryptonTableLayoutPanelAlbedoTable);
-		kryptonPanelMain.Controls.Add(kryptonLabelGeometricAlbedoAdjustedDiameter);
-		kryptonPanelMain.Controls.Add(kryptonNumericUpDownGeometricAlbedo);
-		kryptonPanelMain.Controls.Add(kryptonNumericUpDownAbsoluteMagnitude);
-		kryptonPanelMain.Controls.Add(kryptonTrackBarGeometricAlbedo);
-		kryptonPanelMain.Controls.Add(kryptonTrackBarAbsoluteMagnitude);
-		kryptonPanelMain.Controls.Add(kryptonStatusStrip);
-		kryptonPanelMain.Controls.Add(kryptonGroupBoxAbsoluteMagnitude);
-		kryptonPanelMain.Controls.Add(kryptonGroupBoxGeometricAlbedo);
-		kryptonPanelMain.Controls.Add(kryptonGroupBoxGeometricAlbedoAdjustedDiameter);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(577, 505);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Enter;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Enter;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(tableLayoutPanelAlbedoTable);
+		panelMain.Controls.Add(labelGeometricAlbedoAdjustedDiameter);
+		panelMain.Controls.Add(numericUpDownGeometricAlbedo);
+		panelMain.Controls.Add(numericUpDownAbsoluteMagnitude);
+		panelMain.Controls.Add(trackBarGeometricAlbedo);
+		panelMain.Controls.Add(trackBarAbsoluteMagnitude);
+		panelMain.Controls.Add(statusStrip);
+		panelMain.Controls.Add(groupBoxAbsoluteMagnitude);
+		panelMain.Controls.Add(groupBoxGeometricAlbedo);
+		panelMain.Controls.Add(groupBoxGeometricAlbedoAdjustedDiameter);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(577, 505);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Enter;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Enter;
 		// 
-		// kryptonTableLayoutPanelAlbedoTable
+		// tableLayoutPanelAlbedoTable
 		// 
-		kryptonTableLayoutPanelAlbedoTable.AccessibleDescription = "Groups the albedo table";
-		kryptonTableLayoutPanelAlbedoTable.AccessibleName = "Albedo table";
-		kryptonTableLayoutPanelAlbedoTable.AccessibleRole = AccessibleRole.Grouping;
-		kryptonTableLayoutPanelAlbedoTable.AutoScroll = true;
-		kryptonTableLayoutPanelAlbedoTable.CellBorderStyle = TableLayoutPanelCellBorderStyle.Single;
-		kryptonTableLayoutPanelAlbedoTable.ColumnCount = 4;
-		kryptonTableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
-		kryptonTableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
-		kryptonTableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
-		kryptonTableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
-		kryptonTableLayoutPanelAlbedoTable.ContextMenuStrip = contextMenuSaveToFile;
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTitleAsteroidType, 0, 0);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelAsteroidTypeC, 0, 1);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelAsteroidTypeS, 0, 2);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelAsteroidTypeM, 0, 3);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelAsteroidTypeE, 0, 4);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelAsteroidTypeIceRichTransNeptunianObject, 0, 5);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTitleKnownExample, 3, 0);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTitleComposition, 1, 0);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTitleTypicalGeometricAlbedo, 2, 0);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelKnownExampleTypeC, 3, 1);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelKnownExampleTypeS, 3, 2);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelKnownExampleTypeM, 3, 3);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelKnownExampleTypeE, 3, 4);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelKnownExampleTypeIceRichTransNeptunianObject, 3, 5);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTypicalGeometricAlbedoTypeC, 2, 1);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTypicalGeometricAlbedoTypeS, 2, 2);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTypicalGeometricAlbedoTypeM, 2, 3);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTypicalGeometricAlbedoTypeE, 2, 4);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject, 2, 5);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelCompositionTypeC, 1, 1);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelCompositionTypeS, 1, 2);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelCompositionTypeM, 1, 3);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelCompositionTypeIceRichTransNeptunianObject, 1, 5);
-		kryptonTableLayoutPanelAlbedoTable.Controls.Add(kryptonLabelCompositionTypeE, 1, 4);
-		kryptonTableLayoutPanelAlbedoTable.Location = new Point(12, 176);
-		kryptonTableLayoutPanelAlbedoTable.Name = "kryptonTableLayoutPanelAlbedoTable";
-		kryptonTableLayoutPanelAlbedoTable.RowCount = 6;
-		kryptonTableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
-		kryptonTableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
-		kryptonTableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
-		kryptonTableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
-		kryptonTableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
-		kryptonTableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
-		kryptonTableLayoutPanelAlbedoTable.Size = new Size(551, 214);
-		kryptonTableLayoutPanelAlbedoTable.TabIndex = 6;
-		kryptonTableLayoutPanelAlbedoTable.TabStop = true;
-		kryptonTableLayoutPanelAlbedoTable.Enter += Control_Enter;
-		kryptonTableLayoutPanelAlbedoTable.Leave += Control_Leave;
-		kryptonTableLayoutPanelAlbedoTable.MouseEnter += Control_Enter;
-		kryptonTableLayoutPanelAlbedoTable.MouseLeave += Control_Leave;
+		tableLayoutPanelAlbedoTable.AccessibleDescription = "Groups the albedo table";
+		tableLayoutPanelAlbedoTable.AccessibleName = "Albedo table";
+		tableLayoutPanelAlbedoTable.AccessibleRole = AccessibleRole.Grouping;
+		tableLayoutPanelAlbedoTable.AutoScroll = true;
+		tableLayoutPanelAlbedoTable.CellBorderStyle = TableLayoutPanelCellBorderStyle.Single;
+		tableLayoutPanelAlbedoTable.ColumnCount = 4;
+		tableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
+		tableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
+		tableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
+		tableLayoutPanelAlbedoTable.ColumnStyles.Add(new ColumnStyle());
+		tableLayoutPanelAlbedoTable.ContextMenuStrip = contextMenuSaveToFile;
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTitleAsteroidType, 0, 0);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelAsteroidTypeC, 0, 1);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelAsteroidTypeS, 0, 2);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelAsteroidTypeM, 0, 3);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelAsteroidTypeE, 0, 4);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelAsteroidTypeIceRichTransNeptunianObject, 0, 5);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTitleKnownExample, 3, 0);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTitleComposition, 1, 0);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTitleTypicalGeometricAlbedo, 2, 0);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelKnownExampleTypeC, 3, 1);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelKnownExampleTypeS, 3, 2);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelKnownExampleTypeM, 3, 3);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelKnownExampleTypeE, 3, 4);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelKnownExampleTypeIceRichTransNeptunianObject, 3, 5);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTypicalGeometricAlbedoTypeC, 2, 1);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTypicalGeometricAlbedoTypeS, 2, 2);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTypicalGeometricAlbedoTypeM, 2, 3);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTypicalGeometricAlbedoTypeE, 2, 4);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject, 2, 5);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelCompositionTypeC, 1, 1);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelCompositionTypeS, 1, 2);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelCompositionTypeM, 1, 3);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelCompositionTypeIceRichTransNeptunianObject, 1, 5);
+		tableLayoutPanelAlbedoTable.Controls.Add(labelCompositionTypeE, 1, 4);
+		tableLayoutPanelAlbedoTable.Location = new Point(12, 176);
+		tableLayoutPanelAlbedoTable.Name = "tableLayoutPanelAlbedoTable";
+		tableLayoutPanelAlbedoTable.RowCount = 6;
+		tableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
+		tableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
+		tableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
+		tableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
+		tableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
+		tableLayoutPanelAlbedoTable.RowStyles.Add(new RowStyle());
+		tableLayoutPanelAlbedoTable.Size = new Size(551, 214);
+		tableLayoutPanelAlbedoTable.TabIndex = 6;
+		tableLayoutPanelAlbedoTable.TabStop = true;
+		tableLayoutPanelAlbedoTable.Enter += Control_Enter;
+		tableLayoutPanelAlbedoTable.Leave += Control_Leave;
+		tableLayoutPanelAlbedoTable.MouseEnter += Control_Enter;
+		tableLayoutPanelAlbedoTable.MouseLeave += Control_Leave;
 		// 
 		// contextMenuSaveToFile
 		// 
@@ -233,7 +235,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		contextMenuSaveToFile.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuSaveToFile.AllowClickThrough = true;
 		contextMenuSaveToFile.Font = new Font("Segoe UI", 9F);
-		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { toolStripMenuItemTextFiles, toolStripMenuItemWriterDocuments, toolStripMenuItemSpreadsheetDocuments, toolStripMenuItemXmlDocuments, toolStripMenuItemConfigurationFiles, toolStripMenuItemDatabaseScripts, toolStripMenuItemPortableDocuments });
+		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { menuItemTextFiles, menuItemWriterDocuments, menuItemSpreadsheetDocuments, menuItemXmlDocuments, menuItemConfigurationFiles, menuItemDatabaseScripts, menuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
 		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
@@ -241,590 +243,590 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		contextMenuSaveToFile.MouseEnter += Control_Enter;
 		contextMenuSaveToFile.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemTextFiles
-		// 
-		toolStripMenuItemTextFiles.AccessibleDescription = "Saves the list as text file";
-		toolStripMenuItemTextFiles.AccessibleName = "Save as text file";
-		toolStripMenuItemTextFiles.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemTextFiles.AutoToolTip = true;
-		toolStripMenuItemTextFiles.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsText, toolStripMenuItemSaveAsLatex, toolStripMenuItemSaveAsMarkdown, toolStripMenuItemSaveAsAsciiDoc, toolStripMenuItemSaveAsReStructuredText, toolStripMenuItemSaveAsTextile, toolStripMenuItemSaveAsTypst });
-		toolStripMenuItemTextFiles.Image = FatcowIcons16px.fatcow_file_extension_txt_16px;
-		toolStripMenuItemTextFiles.Name = "toolStripMenuItemTextFiles";
-		toolStripMenuItemTextFiles.Size = new Size(201, 22);
-		toolStripMenuItemTextFiles.Text = "&Text files";
-		toolStripMenuItemTextFiles.MouseEnter += Control_Enter;
-		toolStripMenuItemTextFiles.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsText
-		// 
-		toolStripMenuItemSaveAsText.AccessibleDescription = "Saves the list as text file";
-		toolStripMenuItemSaveAsText.AccessibleName = "Save as text";
-		toolStripMenuItemSaveAsText.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsText.AutoToolTip = true;
-		toolStripMenuItemSaveAsText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsText.Name = "toolStripMenuItemSaveAsText";
-		toolStripMenuItemSaveAsText.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsText.Text = "Save as &text";
-		toolStripMenuItemSaveAsText.Click += SaveAsText_Click;
-		toolStripMenuItemSaveAsText.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsText.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsLatex
-		// 
-		toolStripMenuItemSaveAsLatex.AccessibleDescription = "Saves the list as Latex file";
-		toolStripMenuItemSaveAsLatex.AccessibleName = "Save as Latex";
-		toolStripMenuItemSaveAsLatex.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsLatex.AutoToolTip = true;
-		toolStripMenuItemSaveAsLatex.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsLatex.Name = "toolStripMenuItemSaveAsLatex";
-		toolStripMenuItemSaveAsLatex.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsLatex.Text = "Save as &Latex";
-		toolStripMenuItemSaveAsLatex.Click += SaveAsLatex_Click;
-		toolStripMenuItemSaveAsLatex.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsLatex.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsMarkdown
-		// 
-		toolStripMenuItemSaveAsMarkdown.AccessibleDescription = "Saves the list as Markdown file";
-		toolStripMenuItemSaveAsMarkdown.AccessibleName = "Save as Markdown";
-		toolStripMenuItemSaveAsMarkdown.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsMarkdown.AutoToolTip = true;
-		toolStripMenuItemSaveAsMarkdown.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsMarkdown.Name = "toolStripMenuItemSaveAsMarkdown";
-		toolStripMenuItemSaveAsMarkdown.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsMarkdown.Text = "Save as &Markdown";
-		toolStripMenuItemSaveAsMarkdown.Click += SaveAsMarkdown_Click;
-		toolStripMenuItemSaveAsMarkdown.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsMarkdown.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsAsciiDoc
-		// 
-		toolStripMenuItemSaveAsAsciiDoc.AccessibleDescription = "Saves the list as AsciiDoc file";
-		toolStripMenuItemSaveAsAsciiDoc.AccessibleName = "Save as AsciiDoc";
-		toolStripMenuItemSaveAsAsciiDoc.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsAsciiDoc.AutoToolTip = true;
-		toolStripMenuItemSaveAsAsciiDoc.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsAsciiDoc.Name = "toolStripMenuItemSaveAsAsciiDoc";
-		toolStripMenuItemSaveAsAsciiDoc.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsAsciiDoc.Text = "Save as &AsciiDoc";
-		toolStripMenuItemSaveAsAsciiDoc.Click += SaveAsAsciiDoc_Click;
-		toolStripMenuItemSaveAsAsciiDoc.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsAsciiDoc.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsReStructuredText
-		// 
-		toolStripMenuItemSaveAsReStructuredText.AccessibleDescription = "Saves the list as reStructuredText file";
-		toolStripMenuItemSaveAsReStructuredText.AccessibleName = "Save as reStructuredText";
-		toolStripMenuItemSaveAsReStructuredText.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsReStructuredText.AutoToolTip = true;
-		toolStripMenuItemSaveAsReStructuredText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsReStructuredText.Name = "toolStripMenuItemSaveAsReStructuredText";
-		toolStripMenuItemSaveAsReStructuredText.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsReStructuredText.Text = "Save as &reStructuredText";
-		toolStripMenuItemSaveAsReStructuredText.Click += SaveAsReStructuredText_Click;
-		toolStripMenuItemSaveAsReStructuredText.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsReStructuredText.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsTextile
-		// 
-		toolStripMenuItemSaveAsTextile.AccessibleDescription = "Saves the list as Textile file";
-		toolStripMenuItemSaveAsTextile.AccessibleName = "Save as Textile";
-		toolStripMenuItemSaveAsTextile.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsTextile.AutoToolTip = true;
-		toolStripMenuItemSaveAsTextile.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsTextile.Name = "toolStripMenuItemSaveAsTextile";
-		toolStripMenuItemSaveAsTextile.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsTextile.Text = "Save as Te&xtile";
-		toolStripMenuItemSaveAsTextile.Click += SaveAsTextile_Click;
-		toolStripMenuItemSaveAsTextile.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsTextile.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsTypst
-		// 
-		toolStripMenuItemSaveAsTypst.AccessibleDescription = "Saves the list as Typst file";
-		toolStripMenuItemSaveAsTypst.AccessibleName = "Save as Typst";
-		toolStripMenuItemSaveAsTypst.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsTypst.AutoToolTip = true;
-		toolStripMenuItemSaveAsTypst.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsTypst.Name = "toolStripMenuItemSaveAsTypst";
-		toolStripMenuItemSaveAsTypst.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsTypst.Text = "Save as T&ypst";
-		toolStripMenuItemSaveAsTypst.Click += SaveAsTypst_Click;
-		toolStripMenuItemSaveAsTypst.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsTypst.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemWriterDocuments
-		// 
-		toolStripMenuItemWriterDocuments.AccessibleDescription = "Saves the list as writer document";
-		toolStripMenuItemWriterDocuments.AccessibleName = "Save as writer document";
-		toolStripMenuItemWriterDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemWriterDocuments.AutoToolTip = true;
-		toolStripMenuItemWriterDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsWord, toolStripMenuItemSaveAsOdt, toolStripMenuItemSaveAsRtf, toolStripMenuItemSaveAsAbiword, toolStripMenuItemSaveAsWps });
-		toolStripMenuItemWriterDocuments.Image = FatcowIcons16px.fatcow_file_extension_doc_16px;
-		toolStripMenuItemWriterDocuments.Name = "toolStripMenuItemWriterDocuments";
-		toolStripMenuItemWriterDocuments.Size = new Size(201, 22);
-		toolStripMenuItemWriterDocuments.Text = "&Writer documents";
-		toolStripMenuItemWriterDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemWriterDocuments.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsWord
-		// 
-		toolStripMenuItemSaveAsWord.AccessibleDescription = "Saves the list as Word file";
-		toolStripMenuItemSaveAsWord.AccessibleName = "Save as Word";
-		toolStripMenuItemSaveAsWord.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsWord.AutoToolTip = true;
-		toolStripMenuItemSaveAsWord.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsWord.Name = "toolStripMenuItemSaveAsWord";
-		toolStripMenuItemSaveAsWord.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsWord.Text = "Save as &Word Text (DOCX)";
-		toolStripMenuItemSaveAsWord.Click += SaveAsWord_Click;
-		toolStripMenuItemSaveAsWord.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsWord.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsOdt
-		// 
-		toolStripMenuItemSaveAsOdt.AccessibleDescription = "Saves the list as ODT file";
-		toolStripMenuItemSaveAsOdt.AccessibleName = "Save as ODT";
-		toolStripMenuItemSaveAsOdt.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsOdt.AutoToolTip = true;
-		toolStripMenuItemSaveAsOdt.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsOdt.Name = "toolStripMenuItemSaveAsOdt";
-		toolStripMenuItemSaveAsOdt.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsOdt.Text = "Save as &OpenDocument Text (ODT)";
-		toolStripMenuItemSaveAsOdt.Click += SaveAsOdt_Click;
-		toolStripMenuItemSaveAsOdt.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsOdt.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsRtf
-		// 
-		toolStripMenuItemSaveAsRtf.AccessibleDescription = "Saves the list as RTF file";
-		toolStripMenuItemSaveAsRtf.AccessibleName = "Save as RTF";
-		toolStripMenuItemSaveAsRtf.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsRtf.AutoToolTip = true;
-		toolStripMenuItemSaveAsRtf.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsRtf.Name = "toolStripMenuItemSaveAsRtf";
-		toolStripMenuItemSaveAsRtf.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsRtf.Text = "Save as &Rich Text Format (RTF)";
-		toolStripMenuItemSaveAsRtf.Click += SaveAsRtf_Click;
-		toolStripMenuItemSaveAsRtf.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsRtf.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsAbiword
-		// 
-		toolStripMenuItemSaveAsAbiword.AccessibleDescription = "Saves the list as Abiword file";
-		toolStripMenuItemSaveAsAbiword.AccessibleName = "Save as Abiword";
-		toolStripMenuItemSaveAsAbiword.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsAbiword.AutoToolTip = true;
-		toolStripMenuItemSaveAsAbiword.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsAbiword.Name = "toolStripMenuItemSaveAsAbiword";
-		toolStripMenuItemSaveAsAbiword.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsAbiword.Text = "Save as &Abiword file (ABW)";
-		toolStripMenuItemSaveAsAbiword.Click += SaveAsAbiword_Click;
-		toolStripMenuItemSaveAsAbiword.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsAbiword.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsWps
-		// 
-		toolStripMenuItemSaveAsWps.AccessibleDescription = "Saves the list as WPS file";
-		toolStripMenuItemSaveAsWps.AccessibleName = "Save as WPS";
-		toolStripMenuItemSaveAsWps.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsWps.AutoToolTip = true;
-		toolStripMenuItemSaveAsWps.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsWps.Name = "toolStripMenuItemSaveAsWps";
-		toolStripMenuItemSaveAsWps.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsWps.Text = "Save as W&PS Office Writer (WPS)";
-		toolStripMenuItemSaveAsWps.Click += SaveAsWps_Click;
-		toolStripMenuItemSaveAsWps.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsWps.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSpreadsheetDocuments
-		// 
-		toolStripMenuItemSpreadsheetDocuments.AccessibleDescription = "Saves the list as spreadsheet document";
-		toolStripMenuItemSpreadsheetDocuments.AccessibleName = "Save as spreadsheet document";
-		toolStripMenuItemSpreadsheetDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSpreadsheetDocuments.AutoToolTip = true;
-		toolStripMenuItemSpreadsheetDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsExcel, toolStripMenuItemSaveAsOds, toolStripMenuItemSaveAsCsv, toolStripMenuItemSaveAsTsv, toolStripMenuItemSaveAsPsv, toolStripMenuItemSaveAsEt });
-		toolStripMenuItemSpreadsheetDocuments.Image = FatcowIcons16px.fatcow_file_extension_xls_16px;
-		toolStripMenuItemSpreadsheetDocuments.Name = "toolStripMenuItemSpreadsheetDocuments";
-		toolStripMenuItemSpreadsheetDocuments.Size = new Size(201, 22);
-		toolStripMenuItemSpreadsheetDocuments.Text = "&Spreadsheet documents";
-		toolStripMenuItemSpreadsheetDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemSpreadsheetDocuments.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsExcel
-		// 
-		toolStripMenuItemSaveAsExcel.AccessibleDescription = "Saves the list as Excel file";
-		toolStripMenuItemSaveAsExcel.AccessibleName = "Save as Excel";
-		toolStripMenuItemSaveAsExcel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsExcel.AutoToolTip = true;
-		toolStripMenuItemSaveAsExcel.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsExcel.Name = "toolStripMenuItemSaveAsExcel";
-		toolStripMenuItemSaveAsExcel.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsExcel.Text = "Save as &Excel Spreadsheet (XLSX)";
-		toolStripMenuItemSaveAsExcel.Click += SaveAsExcel_Click;
-		toolStripMenuItemSaveAsExcel.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsExcel.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsOds
-		// 
-		toolStripMenuItemSaveAsOds.AccessibleDescription = "Saves the list as ODS file";
-		toolStripMenuItemSaveAsOds.AccessibleName = "Save as ODS";
-		toolStripMenuItemSaveAsOds.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsOds.AutoToolTip = true;
-		toolStripMenuItemSaveAsOds.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsOds.Name = "toolStripMenuItemSaveAsOds";
-		toolStripMenuItemSaveAsOds.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsOds.Text = "Save as &OpenDocument Spreadsheet (ODS)";
-		toolStripMenuItemSaveAsOds.Click += SaveAsOds_Click;
-		toolStripMenuItemSaveAsOds.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsOds.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsCsv
-		// 
-		toolStripMenuItemSaveAsCsv.AccessibleDescription = "Saves the list as CSV file";
-		toolStripMenuItemSaveAsCsv.AccessibleName = "Save as CSV";
-		toolStripMenuItemSaveAsCsv.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsCsv.AutoToolTip = true;
-		toolStripMenuItemSaveAsCsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsCsv.Name = "toolStripMenuItemSaveAsCsv";
-		toolStripMenuItemSaveAsCsv.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsCsv.Text = "Save as &Comma separated value (CSV)";
-		toolStripMenuItemSaveAsCsv.Click += SaveAsCsv_Click;
-		toolStripMenuItemSaveAsCsv.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsCsv.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsTsv
-		// 
-		toolStripMenuItemSaveAsTsv.AccessibleDescription = "Saves the list as TSV file";
-		toolStripMenuItemSaveAsTsv.AccessibleName = "Save as TSV";
-		toolStripMenuItemSaveAsTsv.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsTsv.AutoToolTip = true;
-		toolStripMenuItemSaveAsTsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsTsv.Name = "toolStripMenuItemSaveAsTsv";
-		toolStripMenuItemSaveAsTsv.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsTsv.Text = "Save as &Tabulator separated value (TSV)";
-		toolStripMenuItemSaveAsTsv.Click += SaveAsTsv_Click;
-		toolStripMenuItemSaveAsTsv.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsTsv.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsPsv
-		// 
-		toolStripMenuItemSaveAsPsv.AccessibleDescription = "Saves the list as PSV file";
-		toolStripMenuItemSaveAsPsv.AccessibleName = "Save as PSV";
-		toolStripMenuItemSaveAsPsv.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsPsv.AutoToolTip = true;
-		toolStripMenuItemSaveAsPsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsPsv.Name = "toolStripMenuItemSaveAsPsv";
-		toolStripMenuItemSaveAsPsv.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsPsv.Text = "Save as &Pipe separated value (PSV)";
-		toolStripMenuItemSaveAsPsv.Click += SaveAsPsv_Click;
-		toolStripMenuItemSaveAsPsv.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsPsv.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsEt
-		// 
-		toolStripMenuItemSaveAsEt.AccessibleDescription = "Saves the list as ET";
-		toolStripMenuItemSaveAsEt.AccessibleName = "Save as ET";
-		toolStripMenuItemSaveAsEt.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsEt.AutoToolTip = true;
-		toolStripMenuItemSaveAsEt.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsEt.Name = "toolStripMenuItemSaveAsEt";
-		toolStripMenuItemSaveAsEt.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsEt.Text = "Save as &WPS Office Spreadsheet (ET)";
-		toolStripMenuItemSaveAsEt.Click += SaveAsEt_Click;
-		toolStripMenuItemSaveAsEt.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsEt.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemXmlDocuments
-		// 
-		toolStripMenuItemXmlDocuments.AccessibleDescription = "Saves the list as XML documents";
-		toolStripMenuItemXmlDocuments.AccessibleName = "Save as XML documents";
-		toolStripMenuItemXmlDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemXmlDocuments.AutoToolTip = true;
-		toolStripMenuItemXmlDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsHtml, toolStripMenuItemSaveAsXml, toolStripMenuItemSaveAsDocBook });
-		toolStripMenuItemXmlDocuments.Image = FatcowIcons16px.fatcow_file_extension_bin_16px;
-		toolStripMenuItemXmlDocuments.Name = "toolStripMenuItemXmlDocuments";
-		toolStripMenuItemXmlDocuments.Size = new Size(201, 22);
-		toolStripMenuItemXmlDocuments.Text = "&XML documents";
-		toolStripMenuItemXmlDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemXmlDocuments.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsHtml
-		// 
-		toolStripMenuItemSaveAsHtml.AccessibleDescription = "Saves the list as HTML file";
-		toolStripMenuItemSaveAsHtml.AccessibleName = "Save as HTML";
-		toolStripMenuItemSaveAsHtml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsHtml.AutoToolTip = true;
-		toolStripMenuItemSaveAsHtml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsHtml.Name = "toolStripMenuItemSaveAsHtml";
-		toolStripMenuItemSaveAsHtml.Size = new Size(163, 22);
-		toolStripMenuItemSaveAsHtml.Text = "Save as &HTML";
-		toolStripMenuItemSaveAsHtml.Click += SaveAsHtml_Click;
-		toolStripMenuItemSaveAsHtml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsHtml.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsXml
-		// 
-		toolStripMenuItemSaveAsXml.AccessibleDescription = "Saves the list as XML file";
-		toolStripMenuItemSaveAsXml.AccessibleName = "Save as XML";
-		toolStripMenuItemSaveAsXml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsXml.AutoToolTip = true;
-		toolStripMenuItemSaveAsXml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsXml.Name = "toolStripMenuItemSaveAsXml";
-		toolStripMenuItemSaveAsXml.Size = new Size(163, 22);
-		toolStripMenuItemSaveAsXml.Text = "Save as &XML";
-		toolStripMenuItemSaveAsXml.Click += SaveAsXml_Click;
-		toolStripMenuItemSaveAsXml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsXml.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsDocBook
-		// 
-		toolStripMenuItemSaveAsDocBook.AccessibleDescription = "Saves the list as DocBook file";
-		toolStripMenuItemSaveAsDocBook.AccessibleName = "Save as DocBook";
-		toolStripMenuItemSaveAsDocBook.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsDocBook.AutoToolTip = true;
-		toolStripMenuItemSaveAsDocBook.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsDocBook.Name = "toolStripMenuItemSaveAsDocBook";
-		toolStripMenuItemSaveAsDocBook.Size = new Size(163, 22);
-		toolStripMenuItemSaveAsDocBook.Text = "Save as &DocBook";
-		toolStripMenuItemSaveAsDocBook.Click += SaveAsDocBook_Click;
-		toolStripMenuItemSaveAsDocBook.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsDocBook.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemConfigurationFiles
-		// 
-		toolStripMenuItemConfigurationFiles.AccessibleDescription = "Saves the list as configuration file";
-		toolStripMenuItemConfigurationFiles.AccessibleName = "Save as configuration file";
-		toolStripMenuItemConfigurationFiles.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemConfigurationFiles.AutoToolTip = true;
-		toolStripMenuItemConfigurationFiles.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsJson, toolStripMenuItemSaveAsYaml, toolStripMenuItemSaveAsToml });
-		toolStripMenuItemConfigurationFiles.Image = FatcowIcons16px.fatcow_file_extension_bat_16px;
-		toolStripMenuItemConfigurationFiles.Name = "toolStripMenuItemConfigurationFiles";
-		toolStripMenuItemConfigurationFiles.Size = new Size(201, 22);
-		toolStripMenuItemConfigurationFiles.Text = "&Configuration files";
-		toolStripMenuItemConfigurationFiles.MouseEnter += Control_Enter;
-		toolStripMenuItemConfigurationFiles.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsJson
-		// 
-		toolStripMenuItemSaveAsJson.AccessibleDescription = "Saves the list as JSON file";
-		toolStripMenuItemSaveAsJson.AccessibleName = "Save as JSON";
-		toolStripMenuItemSaveAsJson.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsJson.AutoToolTip = true;
-		toolStripMenuItemSaveAsJson.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsJson.Name = "toolStripMenuItemSaveAsJson";
-		toolStripMenuItemSaveAsJson.Size = new Size(146, 22);
-		toolStripMenuItemSaveAsJson.Text = "Save as &JSON";
-		toolStripMenuItemSaveAsJson.Click += SaveAsJson_Click;
-		toolStripMenuItemSaveAsJson.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsJson.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsYaml
-		// 
-		toolStripMenuItemSaveAsYaml.AccessibleDescription = "Saves the list as YAML file";
-		toolStripMenuItemSaveAsYaml.AccessibleName = "Save as YAML";
-		toolStripMenuItemSaveAsYaml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsYaml.AutoToolTip = true;
-		toolStripMenuItemSaveAsYaml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsYaml.Name = "toolStripMenuItemSaveAsYaml";
-		toolStripMenuItemSaveAsYaml.Size = new Size(146, 22);
-		toolStripMenuItemSaveAsYaml.Text = "Save as &YAML";
-		toolStripMenuItemSaveAsYaml.Click += SaveAsYaml_Click;
-		toolStripMenuItemSaveAsYaml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsYaml.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsToml
-		// 
-		toolStripMenuItemSaveAsToml.AccessibleDescription = "Saves the list as TOML file";
-		toolStripMenuItemSaveAsToml.AccessibleName = "Save as TOML";
-		toolStripMenuItemSaveAsToml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsToml.AutoToolTip = true;
-		toolStripMenuItemSaveAsToml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsToml.Name = "toolStripMenuItemSaveAsToml";
-		toolStripMenuItemSaveAsToml.Size = new Size(146, 22);
-		toolStripMenuItemSaveAsToml.Text = "Save as &TOML";
-		toolStripMenuItemSaveAsToml.Click += SaveAsToml_Click;
-		toolStripMenuItemSaveAsToml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsToml.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemDatabaseScripts
-		// 
-		toolStripMenuItemDatabaseScripts.AccessibleDescription = "Saves the list as database script";
-		toolStripMenuItemDatabaseScripts.AccessibleName = "Save as database script";
-		toolStripMenuItemDatabaseScripts.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemDatabaseScripts.AutoToolTip = true;
-		toolStripMenuItemDatabaseScripts.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsSql, toolStripMenuItemSaveAsSqlite });
-		toolStripMenuItemDatabaseScripts.Image = FatcowIcons16px.fatcow_file_extension_ptb_16px;
-		toolStripMenuItemDatabaseScripts.Name = "toolStripMenuItemDatabaseScripts";
-		toolStripMenuItemDatabaseScripts.Size = new Size(201, 22);
-		toolStripMenuItemDatabaseScripts.Text = "&Database scripts";
-		toolStripMenuItemDatabaseScripts.MouseEnter += Control_Enter;
-		toolStripMenuItemDatabaseScripts.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsSql
-		// 
-		toolStripMenuItemSaveAsSql.AccessibleDescription = "Saves the list as SQL script";
-		toolStripMenuItemSaveAsSql.AccessibleName = "Save as SQL";
-		toolStripMenuItemSaveAsSql.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsSql.AutoToolTip = true;
-		toolStripMenuItemSaveAsSql.Image = FatcowIcons16px.fatcow_page_white_database_16px;
-		toolStripMenuItemSaveAsSql.Name = "toolStripMenuItemSaveAsSql";
-		toolStripMenuItemSaveAsSql.Size = new Size(168, 22);
-		toolStripMenuItemSaveAsSql.Text = "Save as &SQL script";
-		toolStripMenuItemSaveAsSql.Click += SaveAsSql_Click;
-		toolStripMenuItemSaveAsSql.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsSql.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsSqlite
-		// 
-		toolStripMenuItemSaveAsSqlite.AccessibleDescription = "Saves the list as SQLite file";
-		toolStripMenuItemSaveAsSqlite.AccessibleName = "Save as SQLite";
-		toolStripMenuItemSaveAsSqlite.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsSqlite.AutoToolTip = true;
-		toolStripMenuItemSaveAsSqlite.Image = FatcowIcons16px.fatcow_page_white_database_16px;
-		toolStripMenuItemSaveAsSqlite.Name = "toolStripMenuItemSaveAsSqlite";
-		toolStripMenuItemSaveAsSqlite.Size = new Size(168, 22);
-		toolStripMenuItemSaveAsSqlite.Text = "Save as SQ&Lite";
-		toolStripMenuItemSaveAsSqlite.Click += SaveAsSqlite_Click;
-		toolStripMenuItemSaveAsSqlite.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsSqlite.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemPortableDocuments
-		// 
-		toolStripMenuItemPortableDocuments.AccessibleDescription = "Saves the list as portable document";
-		toolStripMenuItemPortableDocuments.AccessibleName = "Save as portable document";
-		toolStripMenuItemPortableDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemPortableDocuments.AutoToolTip = true;
-		toolStripMenuItemPortableDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsPdf, toolStripMenuItemSaveAsPostScript, toolStripMenuItemSaveAsEpub, toolStripMenuItemSaveAsMobi, toolStripMenuItemSaveAsXps, toolStripMenuItemSaveAsFictionBook2, toolStripMenuItemSaveAsChm });
-		toolStripMenuItemPortableDocuments.Image = FatcowIcons16px.fatcow_file_extension_pdf_16px;
-		toolStripMenuItemPortableDocuments.Name = "toolStripMenuItemPortableDocuments";
-		toolStripMenuItemPortableDocuments.Size = new Size(201, 22);
-		toolStripMenuItemPortableDocuments.Text = "&Portable documents";
-		toolStripMenuItemPortableDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemPortableDocuments.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsPdf
-		// 
-		toolStripMenuItemSaveAsPdf.AccessibleDescription = "Saves the list as PDF file";
-		toolStripMenuItemSaveAsPdf.AccessibleName = "Save as PDF";
-		toolStripMenuItemSaveAsPdf.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsPdf.AutoToolTip = true;
-		toolStripMenuItemSaveAsPdf.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsPdf.Name = "toolStripMenuItemSaveAsPdf";
-		toolStripMenuItemSaveAsPdf.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsPdf.Text = "Save as &PDF";
-		toolStripMenuItemSaveAsPdf.Click += SaveAsPdf_Click;
-		toolStripMenuItemSaveAsPdf.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsPdf.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsPostScript
-		// 
-		toolStripMenuItemSaveAsPostScript.AccessibleDescription = "Saves the list as PostScript file";
-		toolStripMenuItemSaveAsPostScript.AccessibleName = "Save as PostScript";
-		toolStripMenuItemSaveAsPostScript.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsPostScript.AutoToolTip = true;
-		toolStripMenuItemSaveAsPostScript.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsPostScript.Name = "toolStripMenuItemSaveAsPostScript";
-		toolStripMenuItemSaveAsPostScript.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsPostScript.Text = "Save as Post&Script (PS)";
-		toolStripMenuItemSaveAsPostScript.Click += SaveAsPostScript_Click;
-		toolStripMenuItemSaveAsPostScript.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsPostScript.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsEpub
-		// 
-		toolStripMenuItemSaveAsEpub.AccessibleDescription = "Saves the list as EPUB file";
-		toolStripMenuItemSaveAsEpub.AccessibleName = "Save as EPUB";
-		toolStripMenuItemSaveAsEpub.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsEpub.AutoToolTip = true;
-		toolStripMenuItemSaveAsEpub.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsEpub.Name = "toolStripMenuItemSaveAsEpub";
-		toolStripMenuItemSaveAsEpub.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsEpub.Text = "Save as &EPUB";
-		toolStripMenuItemSaveAsEpub.Click += SaveAsEpub_Click;
-		toolStripMenuItemSaveAsEpub.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsEpub.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsMobi
-		// 
-		toolStripMenuItemSaveAsMobi.AccessibleDescription = "Saves the list as MOBI file";
-		toolStripMenuItemSaveAsMobi.AccessibleName = "Save as MOBI";
-		toolStripMenuItemSaveAsMobi.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsMobi.AutoToolTip = true;
-		toolStripMenuItemSaveAsMobi.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsMobi.Name = "toolStripMenuItemSaveAsMobi";
-		toolStripMenuItemSaveAsMobi.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsMobi.Text = "Save as &MOBI";
-		toolStripMenuItemSaveAsMobi.Click += SaveAsMobi_Click;
-		toolStripMenuItemSaveAsMobi.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsMobi.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsXps
-		// 
-		toolStripMenuItemSaveAsXps.AccessibleDescription = "Saves the list as XPS file";
-		toolStripMenuItemSaveAsXps.AccessibleName = "Save as XPS";
-		toolStripMenuItemSaveAsXps.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsXps.AutoToolTip = true;
-		toolStripMenuItemSaveAsXps.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsXps.Name = "toolStripMenuItemSaveAsXps";
-		toolStripMenuItemSaveAsXps.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsXps.Text = "Save as &XPS";
-		toolStripMenuItemSaveAsXps.Click += SaveAsXps_Click;
-		toolStripMenuItemSaveAsXps.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsXps.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsFictionBook2
-		// 
-		toolStripMenuItemSaveAsFictionBook2.AccessibleDescription = "Saves the list as FictionBook2 file";
-		toolStripMenuItemSaveAsFictionBook2.AccessibleName = "Save as FB2";
-		toolStripMenuItemSaveAsFictionBook2.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsFictionBook2.AutoToolTip = true;
-		toolStripMenuItemSaveAsFictionBook2.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsFictionBook2.Name = "toolStripMenuItemSaveAsFictionBook2";
-		toolStripMenuItemSaveAsFictionBook2.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsFictionBook2.Text = "Save as &FictionBook2 (FB2)";
-		toolStripMenuItemSaveAsFictionBook2.Click += SaveAsFictionBook2_Click;
-		toolStripMenuItemSaveAsFictionBook2.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsFictionBook2.MouseLeave += Control_Leave;
-		// 
-		// toolStripMenuItemSaveAsChm
-		// 
-		toolStripMenuItemSaveAsChm.AccessibleDescription = "Saves the list as CHM file";
-		toolStripMenuItemSaveAsChm.AccessibleName = "Save as CHM";
-		toolStripMenuItemSaveAsChm.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsChm.AutoToolTip = true;
-		toolStripMenuItemSaveAsChm.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsChm.Name = "toolStripMenuItemSaveAsChm";
-		toolStripMenuItemSaveAsChm.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsChm.Text = "Save as &CHM";
-		toolStripMenuItemSaveAsChm.Click += SaveAsChm_Click;
-		toolStripMenuItemSaveAsChm.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsChm.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelTitleAsteroidType
-		// 
-		kryptonLabelTitleAsteroidType.AccessibleDescription = "Shows the title of the asteroid types";
-		kryptonLabelTitleAsteroidType.AccessibleName = "title of the asteroid types";
-		kryptonLabelTitleAsteroidType.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTitleAsteroidType.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTitleAsteroidType.Dock = DockStyle.Top;
-		kryptonLabelTitleAsteroidType.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
-		kryptonLabelTitleAsteroidType.Location = new Point(1, 1);
-		kryptonLabelTitleAsteroidType.Margin = new Padding(0);
-		kryptonLabelTitleAsteroidType.Name = "kryptonLabelTitleAsteroidType";
-		kryptonLabelTitleAsteroidType.Size = new Size(110, 20);
-		kryptonLabelTitleAsteroidType.TabIndex = 0;
-		kryptonLabelTitleAsteroidType.ToolTipValues.Description = "Shows the title of the asteroid types.\r\nDouble-click or right-click to open the terminology.\r\n";
-		kryptonLabelTitleAsteroidType.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTitleAsteroidType.ToolTipValues.Heading = "title of the asteroid types";
-		kryptonLabelTitleAsteroidType.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTitleAsteroidType.Values.Text = "Asteroid type";
-		kryptonLabelTitleAsteroidType.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTitleAsteroidType.Enter += Control_Enter;
-		kryptonLabelTitleAsteroidType.Leave += Control_Leave;
-		kryptonLabelTitleAsteroidType.MouseDown += Control_MouseDown;
-		kryptonLabelTitleAsteroidType.MouseEnter += Control_Enter;
-		kryptonLabelTitleAsteroidType.MouseLeave += Control_Leave;
+		// menuItemTextFiles
+		// 
+		menuItemTextFiles.AccessibleDescription = "Saves the list as text file";
+		menuItemTextFiles.AccessibleName = "Save as text file";
+		menuItemTextFiles.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemTextFiles.AutoToolTip = true;
+		menuItemTextFiles.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsText, menuItemSaveAsLatex, menuItemSaveAsMarkdown, menuItemSaveAsAsciiDoc, menuItemSaveAsReStructuredText, menuItemSaveAsTextile, menuItemSaveAsTypst });
+		menuItemTextFiles.Image = FatcowIcons16px.fatcow_file_extension_txt_16px;
+		menuItemTextFiles.Name = "menuItemTextFiles";
+		menuItemTextFiles.Size = new Size(201, 22);
+		menuItemTextFiles.Text = "&Text files";
+		menuItemTextFiles.MouseEnter += Control_Enter;
+		menuItemTextFiles.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsText
+		// 
+		menuItemSaveAsText.AccessibleDescription = "Saves the list as text file";
+		menuItemSaveAsText.AccessibleName = "Save as text";
+		menuItemSaveAsText.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsText.AutoToolTip = true;
+		menuItemSaveAsText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsText.Name = "menuItemSaveAsText";
+		menuItemSaveAsText.Size = new Size(201, 22);
+		menuItemSaveAsText.Text = "Save as &text";
+		menuItemSaveAsText.Click += SaveAsText_Click;
+		menuItemSaveAsText.MouseEnter += Control_Enter;
+		menuItemSaveAsText.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsLatex
+		// 
+		menuItemSaveAsLatex.AccessibleDescription = "Saves the list as Latex file";
+		menuItemSaveAsLatex.AccessibleName = "Save as Latex";
+		menuItemSaveAsLatex.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsLatex.AutoToolTip = true;
+		menuItemSaveAsLatex.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsLatex.Name = "menuItemSaveAsLatex";
+		menuItemSaveAsLatex.Size = new Size(201, 22);
+		menuItemSaveAsLatex.Text = "Save as &Latex";
+		menuItemSaveAsLatex.Click += SaveAsLatex_Click;
+		menuItemSaveAsLatex.MouseEnter += Control_Enter;
+		menuItemSaveAsLatex.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsMarkdown
+		// 
+		menuItemSaveAsMarkdown.AccessibleDescription = "Saves the list as Markdown file";
+		menuItemSaveAsMarkdown.AccessibleName = "Save as Markdown";
+		menuItemSaveAsMarkdown.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsMarkdown.AutoToolTip = true;
+		menuItemSaveAsMarkdown.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsMarkdown.Name = "menuItemSaveAsMarkdown";
+		menuItemSaveAsMarkdown.Size = new Size(201, 22);
+		menuItemSaveAsMarkdown.Text = "Save as &Markdown";
+		menuItemSaveAsMarkdown.Click += SaveAsMarkdown_Click;
+		menuItemSaveAsMarkdown.MouseEnter += Control_Enter;
+		menuItemSaveAsMarkdown.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsAsciiDoc
+		// 
+		menuItemSaveAsAsciiDoc.AccessibleDescription = "Saves the list as AsciiDoc file";
+		menuItemSaveAsAsciiDoc.AccessibleName = "Save as AsciiDoc";
+		menuItemSaveAsAsciiDoc.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsAsciiDoc.AutoToolTip = true;
+		menuItemSaveAsAsciiDoc.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsAsciiDoc.Name = "menuItemSaveAsAsciiDoc";
+		menuItemSaveAsAsciiDoc.Size = new Size(201, 22);
+		menuItemSaveAsAsciiDoc.Text = "Save as &AsciiDoc";
+		menuItemSaveAsAsciiDoc.Click += SaveAsAsciiDoc_Click;
+		menuItemSaveAsAsciiDoc.MouseEnter += Control_Enter;
+		menuItemSaveAsAsciiDoc.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsReStructuredText
+		// 
+		menuItemSaveAsReStructuredText.AccessibleDescription = "Saves the list as reStructuredText file";
+		menuItemSaveAsReStructuredText.AccessibleName = "Save as reStructuredText";
+		menuItemSaveAsReStructuredText.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsReStructuredText.AutoToolTip = true;
+		menuItemSaveAsReStructuredText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsReStructuredText.Name = "menuItemSaveAsReStructuredText";
+		menuItemSaveAsReStructuredText.Size = new Size(201, 22);
+		menuItemSaveAsReStructuredText.Text = "Save as &reStructuredText";
+		menuItemSaveAsReStructuredText.Click += SaveAsReStructuredText_Click;
+		menuItemSaveAsReStructuredText.MouseEnter += Control_Enter;
+		menuItemSaveAsReStructuredText.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsTextile
+		// 
+		menuItemSaveAsTextile.AccessibleDescription = "Saves the list as Textile file";
+		menuItemSaveAsTextile.AccessibleName = "Save as Textile";
+		menuItemSaveAsTextile.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsTextile.AutoToolTip = true;
+		menuItemSaveAsTextile.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsTextile.Name = "menuItemSaveAsTextile";
+		menuItemSaveAsTextile.Size = new Size(201, 22);
+		menuItemSaveAsTextile.Text = "Save as Te&xtile";
+		menuItemSaveAsTextile.Click += SaveAsTextile_Click;
+		menuItemSaveAsTextile.MouseEnter += Control_Enter;
+		menuItemSaveAsTextile.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsTypst
+		// 
+		menuItemSaveAsTypst.AccessibleDescription = "Saves the list as Typst file";
+		menuItemSaveAsTypst.AccessibleName = "Save as Typst";
+		menuItemSaveAsTypst.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsTypst.AutoToolTip = true;
+		menuItemSaveAsTypst.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsTypst.Name = "menuItemSaveAsTypst";
+		menuItemSaveAsTypst.Size = new Size(201, 22);
+		menuItemSaveAsTypst.Text = "Save as T&ypst";
+		menuItemSaveAsTypst.Click += SaveAsTypst_Click;
+		menuItemSaveAsTypst.MouseEnter += Control_Enter;
+		menuItemSaveAsTypst.MouseLeave += Control_Leave;
+		// 
+		// menuItemWriterDocuments
+		// 
+		menuItemWriterDocuments.AccessibleDescription = "Saves the list as writer document";
+		menuItemWriterDocuments.AccessibleName = "Save as writer document";
+		menuItemWriterDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemWriterDocuments.AutoToolTip = true;
+		menuItemWriterDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsWord, menuItemSaveAsOdt, menuItemSaveAsRtf, menuItemSaveAsAbiword, menuItemSaveAsWps });
+		menuItemWriterDocuments.Image = FatcowIcons16px.fatcow_file_extension_doc_16px;
+		menuItemWriterDocuments.Name = "menuItemWriterDocuments";
+		menuItemWriterDocuments.Size = new Size(201, 22);
+		menuItemWriterDocuments.Text = "&Writer documents";
+		menuItemWriterDocuments.MouseEnter += Control_Enter;
+		menuItemWriterDocuments.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsWord
+		// 
+		menuItemSaveAsWord.AccessibleDescription = "Saves the list as Word file";
+		menuItemSaveAsWord.AccessibleName = "Save as Word";
+		menuItemSaveAsWord.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsWord.AutoToolTip = true;
+		menuItemSaveAsWord.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsWord.Name = "menuItemSaveAsWord";
+		menuItemSaveAsWord.Size = new Size(257, 22);
+		menuItemSaveAsWord.Text = "Save as &Word Text (DOCX)";
+		menuItemSaveAsWord.Click += SaveAsWord_Click;
+		menuItemSaveAsWord.MouseEnter += Control_Enter;
+		menuItemSaveAsWord.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsOdt
+		// 
+		menuItemSaveAsOdt.AccessibleDescription = "Saves the list as ODT file";
+		menuItemSaveAsOdt.AccessibleName = "Save as ODT";
+		menuItemSaveAsOdt.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsOdt.AutoToolTip = true;
+		menuItemSaveAsOdt.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsOdt.Name = "menuItemSaveAsOdt";
+		menuItemSaveAsOdt.Size = new Size(257, 22);
+		menuItemSaveAsOdt.Text = "Save as &OpenDocument Text (ODT)";
+		menuItemSaveAsOdt.Click += SaveAsOdt_Click;
+		menuItemSaveAsOdt.MouseEnter += Control_Enter;
+		menuItemSaveAsOdt.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsRtf
+		// 
+		menuItemSaveAsRtf.AccessibleDescription = "Saves the list as RTF file";
+		menuItemSaveAsRtf.AccessibleName = "Save as RTF";
+		menuItemSaveAsRtf.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsRtf.AutoToolTip = true;
+		menuItemSaveAsRtf.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsRtf.Name = "menuItemSaveAsRtf";
+		menuItemSaveAsRtf.Size = new Size(257, 22);
+		menuItemSaveAsRtf.Text = "Save as &Rich Text Format (RTF)";
+		menuItemSaveAsRtf.Click += SaveAsRtf_Click;
+		menuItemSaveAsRtf.MouseEnter += Control_Enter;
+		menuItemSaveAsRtf.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsAbiword
+		// 
+		menuItemSaveAsAbiword.AccessibleDescription = "Saves the list as Abiword file";
+		menuItemSaveAsAbiword.AccessibleName = "Save as Abiword";
+		menuItemSaveAsAbiword.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsAbiword.AutoToolTip = true;
+		menuItemSaveAsAbiword.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsAbiword.Name = "menuItemSaveAsAbiword";
+		menuItemSaveAsAbiword.Size = new Size(257, 22);
+		menuItemSaveAsAbiword.Text = "Save as &Abiword file (ABW)";
+		menuItemSaveAsAbiword.Click += SaveAsAbiword_Click;
+		menuItemSaveAsAbiword.MouseEnter += Control_Enter;
+		menuItemSaveAsAbiword.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsWps
+		// 
+		menuItemSaveAsWps.AccessibleDescription = "Saves the list as WPS file";
+		menuItemSaveAsWps.AccessibleName = "Save as WPS";
+		menuItemSaveAsWps.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsWps.AutoToolTip = true;
+		menuItemSaveAsWps.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsWps.Name = "menuItemSaveAsWps";
+		menuItemSaveAsWps.Size = new Size(257, 22);
+		menuItemSaveAsWps.Text = "Save as W&PS Office Writer (WPS)";
+		menuItemSaveAsWps.Click += SaveAsWps_Click;
+		menuItemSaveAsWps.MouseEnter += Control_Enter;
+		menuItemSaveAsWps.MouseLeave += Control_Leave;
+		// 
+		// menuItemSpreadsheetDocuments
+		// 
+		menuItemSpreadsheetDocuments.AccessibleDescription = "Saves the list as spreadsheet document";
+		menuItemSpreadsheetDocuments.AccessibleName = "Save as spreadsheet document";
+		menuItemSpreadsheetDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSpreadsheetDocuments.AutoToolTip = true;
+		menuItemSpreadsheetDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsExcel, menuItemSaveAsOds, menuItemSaveAsCsv, menuItemSaveAsTsv, menuItemSaveAsPsv, menuItemSaveAsEt });
+		menuItemSpreadsheetDocuments.Image = FatcowIcons16px.fatcow_file_extension_xls_16px;
+		menuItemSpreadsheetDocuments.Name = "menuItemSpreadsheetDocuments";
+		menuItemSpreadsheetDocuments.Size = new Size(201, 22);
+		menuItemSpreadsheetDocuments.Text = "&Spreadsheet documents";
+		menuItemSpreadsheetDocuments.MouseEnter += Control_Enter;
+		menuItemSpreadsheetDocuments.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsExcel
+		// 
+		menuItemSaveAsExcel.AccessibleDescription = "Saves the list as Excel file";
+		menuItemSaveAsExcel.AccessibleName = "Save as Excel";
+		menuItemSaveAsExcel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsExcel.AutoToolTip = true;
+		menuItemSaveAsExcel.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsExcel.Name = "menuItemSaveAsExcel";
+		menuItemSaveAsExcel.Size = new Size(301, 22);
+		menuItemSaveAsExcel.Text = "Save as &Excel Spreadsheet (XLSX)";
+		menuItemSaveAsExcel.Click += SaveAsExcel_Click;
+		menuItemSaveAsExcel.MouseEnter += Control_Enter;
+		menuItemSaveAsExcel.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsOds
+		// 
+		menuItemSaveAsOds.AccessibleDescription = "Saves the list as ODS file";
+		menuItemSaveAsOds.AccessibleName = "Save as ODS";
+		menuItemSaveAsOds.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsOds.AutoToolTip = true;
+		menuItemSaveAsOds.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsOds.Name = "menuItemSaveAsOds";
+		menuItemSaveAsOds.Size = new Size(301, 22);
+		menuItemSaveAsOds.Text = "Save as &OpenDocument Spreadsheet (ODS)";
+		menuItemSaveAsOds.Click += SaveAsOds_Click;
+		menuItemSaveAsOds.MouseEnter += Control_Enter;
+		menuItemSaveAsOds.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsCsv
+		// 
+		menuItemSaveAsCsv.AccessibleDescription = "Saves the list as CSV file";
+		menuItemSaveAsCsv.AccessibleName = "Save as CSV";
+		menuItemSaveAsCsv.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsCsv.AutoToolTip = true;
+		menuItemSaveAsCsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsCsv.Name = "menuItemSaveAsCsv";
+		menuItemSaveAsCsv.Size = new Size(301, 22);
+		menuItemSaveAsCsv.Text = "Save as &Comma separated value (CSV)";
+		menuItemSaveAsCsv.Click += SaveAsCsv_Click;
+		menuItemSaveAsCsv.MouseEnter += Control_Enter;
+		menuItemSaveAsCsv.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsTsv
+		// 
+		menuItemSaveAsTsv.AccessibleDescription = "Saves the list as TSV file";
+		menuItemSaveAsTsv.AccessibleName = "Save as TSV";
+		menuItemSaveAsTsv.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsTsv.AutoToolTip = true;
+		menuItemSaveAsTsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsTsv.Name = "menuItemSaveAsTsv";
+		menuItemSaveAsTsv.Size = new Size(301, 22);
+		menuItemSaveAsTsv.Text = "Save as &Tabulator separated value (TSV)";
+		menuItemSaveAsTsv.Click += SaveAsTsv_Click;
+		menuItemSaveAsTsv.MouseEnter += Control_Enter;
+		menuItemSaveAsTsv.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsPsv
+		// 
+		menuItemSaveAsPsv.AccessibleDescription = "Saves the list as PSV file";
+		menuItemSaveAsPsv.AccessibleName = "Save as PSV";
+		menuItemSaveAsPsv.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsPsv.AutoToolTip = true;
+		menuItemSaveAsPsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsPsv.Name = "menuItemSaveAsPsv";
+		menuItemSaveAsPsv.Size = new Size(301, 22);
+		menuItemSaveAsPsv.Text = "Save as &Pipe separated value (PSV)";
+		menuItemSaveAsPsv.Click += SaveAsPsv_Click;
+		menuItemSaveAsPsv.MouseEnter += Control_Enter;
+		menuItemSaveAsPsv.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsEt
+		// 
+		menuItemSaveAsEt.AccessibleDescription = "Saves the list as ET";
+		menuItemSaveAsEt.AccessibleName = "Save as ET";
+		menuItemSaveAsEt.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsEt.AutoToolTip = true;
+		menuItemSaveAsEt.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsEt.Name = "menuItemSaveAsEt";
+		menuItemSaveAsEt.Size = new Size(301, 22);
+		menuItemSaveAsEt.Text = "Save as &WPS Office Spreadsheet (ET)";
+		menuItemSaveAsEt.Click += SaveAsEt_Click;
+		menuItemSaveAsEt.MouseEnter += Control_Enter;
+		menuItemSaveAsEt.MouseLeave += Control_Leave;
+		// 
+		// menuItemXmlDocuments
+		// 
+		menuItemXmlDocuments.AccessibleDescription = "Saves the list as XML documents";
+		menuItemXmlDocuments.AccessibleName = "Save as XML documents";
+		menuItemXmlDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemXmlDocuments.AutoToolTip = true;
+		menuItemXmlDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsHtml, menuItemSaveAsXml, menuItemSaveAsDocBook });
+		menuItemXmlDocuments.Image = FatcowIcons16px.fatcow_file_extension_bin_16px;
+		menuItemXmlDocuments.Name = "menuItemXmlDocuments";
+		menuItemXmlDocuments.Size = new Size(201, 22);
+		menuItemXmlDocuments.Text = "&XML documents";
+		menuItemXmlDocuments.MouseEnter += Control_Enter;
+		menuItemXmlDocuments.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsHtml
+		// 
+		menuItemSaveAsHtml.AccessibleDescription = "Saves the list as HTML file";
+		menuItemSaveAsHtml.AccessibleName = "Save as HTML";
+		menuItemSaveAsHtml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsHtml.AutoToolTip = true;
+		menuItemSaveAsHtml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
+		menuItemSaveAsHtml.Name = "menuItemSaveAsHtml";
+		menuItemSaveAsHtml.Size = new Size(163, 22);
+		menuItemSaveAsHtml.Text = "Save as &HTML";
+		menuItemSaveAsHtml.Click += SaveAsHtml_Click;
+		menuItemSaveAsHtml.MouseEnter += Control_Enter;
+		menuItemSaveAsHtml.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsXml
+		// 
+		menuItemSaveAsXml.AccessibleDescription = "Saves the list as XML file";
+		menuItemSaveAsXml.AccessibleName = "Save as XML";
+		menuItemSaveAsXml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsXml.AutoToolTip = true;
+		menuItemSaveAsXml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
+		menuItemSaveAsXml.Name = "menuItemSaveAsXml";
+		menuItemSaveAsXml.Size = new Size(163, 22);
+		menuItemSaveAsXml.Text = "Save as &XML";
+		menuItemSaveAsXml.Click += SaveAsXml_Click;
+		menuItemSaveAsXml.MouseEnter += Control_Enter;
+		menuItemSaveAsXml.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsDocBook
+		// 
+		menuItemSaveAsDocBook.AccessibleDescription = "Saves the list as DocBook file";
+		menuItemSaveAsDocBook.AccessibleName = "Save as DocBook";
+		menuItemSaveAsDocBook.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsDocBook.AutoToolTip = true;
+		menuItemSaveAsDocBook.Image = FatcowIcons16px.fatcow_page_white_code_16px;
+		menuItemSaveAsDocBook.Name = "menuItemSaveAsDocBook";
+		menuItemSaveAsDocBook.Size = new Size(163, 22);
+		menuItemSaveAsDocBook.Text = "Save as &DocBook";
+		menuItemSaveAsDocBook.Click += SaveAsDocBook_Click;
+		menuItemSaveAsDocBook.MouseEnter += Control_Enter;
+		menuItemSaveAsDocBook.MouseLeave += Control_Leave;
+		// 
+		// menuItemConfigurationFiles
+		// 
+		menuItemConfigurationFiles.AccessibleDescription = "Saves the list as configuration file";
+		menuItemConfigurationFiles.AccessibleName = "Save as configuration file";
+		menuItemConfigurationFiles.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemConfigurationFiles.AutoToolTip = true;
+		menuItemConfigurationFiles.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsJson, menuItemSaveAsYaml, menuItemSaveAsToml });
+		menuItemConfigurationFiles.Image = FatcowIcons16px.fatcow_file_extension_bat_16px;
+		menuItemConfigurationFiles.Name = "menuItemConfigurationFiles";
+		menuItemConfigurationFiles.Size = new Size(201, 22);
+		menuItemConfigurationFiles.Text = "&Configuration files";
+		menuItemConfigurationFiles.MouseEnter += Control_Enter;
+		menuItemConfigurationFiles.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsJson
+		// 
+		menuItemSaveAsJson.AccessibleDescription = "Saves the list as JSON file";
+		menuItemSaveAsJson.AccessibleName = "Save as JSON";
+		menuItemSaveAsJson.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsJson.AutoToolTip = true;
+		menuItemSaveAsJson.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
+		menuItemSaveAsJson.Name = "menuItemSaveAsJson";
+		menuItemSaveAsJson.Size = new Size(146, 22);
+		menuItemSaveAsJson.Text = "Save as &JSON";
+		menuItemSaveAsJson.Click += SaveAsJson_Click;
+		menuItemSaveAsJson.MouseEnter += Control_Enter;
+		menuItemSaveAsJson.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsYaml
+		// 
+		menuItemSaveAsYaml.AccessibleDescription = "Saves the list as YAML file";
+		menuItemSaveAsYaml.AccessibleName = "Save as YAML";
+		menuItemSaveAsYaml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsYaml.AutoToolTip = true;
+		menuItemSaveAsYaml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
+		menuItemSaveAsYaml.Name = "menuItemSaveAsYaml";
+		menuItemSaveAsYaml.Size = new Size(146, 22);
+		menuItemSaveAsYaml.Text = "Save as &YAML";
+		menuItemSaveAsYaml.Click += SaveAsYaml_Click;
+		menuItemSaveAsYaml.MouseEnter += Control_Enter;
+		menuItemSaveAsYaml.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsToml
+		// 
+		menuItemSaveAsToml.AccessibleDescription = "Saves the list as TOML file";
+		menuItemSaveAsToml.AccessibleName = "Save as TOML";
+		menuItemSaveAsToml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsToml.AutoToolTip = true;
+		menuItemSaveAsToml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
+		menuItemSaveAsToml.Name = "menuItemSaveAsToml";
+		menuItemSaveAsToml.Size = new Size(146, 22);
+		menuItemSaveAsToml.Text = "Save as &TOML";
+		menuItemSaveAsToml.Click += SaveAsToml_Click;
+		menuItemSaveAsToml.MouseEnter += Control_Enter;
+		menuItemSaveAsToml.MouseLeave += Control_Leave;
+		// 
+		// menuItemDatabaseScripts
+		// 
+		menuItemDatabaseScripts.AccessibleDescription = "Saves the list as database script";
+		menuItemDatabaseScripts.AccessibleName = "Save as database script";
+		menuItemDatabaseScripts.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemDatabaseScripts.AutoToolTip = true;
+		menuItemDatabaseScripts.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsSql, menuItemSaveAsSqlite });
+		menuItemDatabaseScripts.Image = FatcowIcons16px.fatcow_file_extension_ptb_16px;
+		menuItemDatabaseScripts.Name = "menuItemDatabaseScripts";
+		menuItemDatabaseScripts.Size = new Size(201, 22);
+		menuItemDatabaseScripts.Text = "&Database scripts";
+		menuItemDatabaseScripts.MouseEnter += Control_Enter;
+		menuItemDatabaseScripts.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsSql
+		// 
+		menuItemSaveAsSql.AccessibleDescription = "Saves the list as SQL script";
+		menuItemSaveAsSql.AccessibleName = "Save as SQL";
+		menuItemSaveAsSql.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsSql.AutoToolTip = true;
+		menuItemSaveAsSql.Image = FatcowIcons16px.fatcow_page_white_database_16px;
+		menuItemSaveAsSql.Name = "menuItemSaveAsSql";
+		menuItemSaveAsSql.Size = new Size(168, 22);
+		menuItemSaveAsSql.Text = "Save as &SQL script";
+		menuItemSaveAsSql.Click += SaveAsSql_Click;
+		menuItemSaveAsSql.MouseEnter += Control_Enter;
+		menuItemSaveAsSql.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsSqlite
+		// 
+		menuItemSaveAsSqlite.AccessibleDescription = "Saves the list as SQLite file";
+		menuItemSaveAsSqlite.AccessibleName = "Save as SQLite";
+		menuItemSaveAsSqlite.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsSqlite.AutoToolTip = true;
+		menuItemSaveAsSqlite.Image = FatcowIcons16px.fatcow_page_white_database_16px;
+		menuItemSaveAsSqlite.Name = "menuItemSaveAsSqlite";
+		menuItemSaveAsSqlite.Size = new Size(168, 22);
+		menuItemSaveAsSqlite.Text = "Save as SQ&Lite";
+		menuItemSaveAsSqlite.Click += SaveAsSqlite_Click;
+		menuItemSaveAsSqlite.MouseEnter += Control_Enter;
+		menuItemSaveAsSqlite.MouseLeave += Control_Leave;
+		// 
+		// menuItemPortableDocuments
+		// 
+		menuItemPortableDocuments.AccessibleDescription = "Saves the list as portable document";
+		menuItemPortableDocuments.AccessibleName = "Save as portable document";
+		menuItemPortableDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemPortableDocuments.AutoToolTip = true;
+		menuItemPortableDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsPdf, menuItemSaveAsPostScript, menuItemSaveAsEpub, menuItemSaveAsMobi, menuItemSaveAsXps, menuItemSaveAsFictionBook2, menuItemSaveAsChm });
+		menuItemPortableDocuments.Image = FatcowIcons16px.fatcow_file_extension_pdf_16px;
+		menuItemPortableDocuments.Name = "menuItemPortableDocuments";
+		menuItemPortableDocuments.Size = new Size(201, 22);
+		menuItemPortableDocuments.Text = "&Portable documents";
+		menuItemPortableDocuments.MouseEnter += Control_Enter;
+		menuItemPortableDocuments.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsPdf
+		// 
+		menuItemSaveAsPdf.AccessibleDescription = "Saves the list as PDF file";
+		menuItemSaveAsPdf.AccessibleName = "Save as PDF";
+		menuItemSaveAsPdf.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsPdf.AutoToolTip = true;
+		menuItemSaveAsPdf.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsPdf.Name = "menuItemSaveAsPdf";
+		menuItemSaveAsPdf.Size = new Size(214, 22);
+		menuItemSaveAsPdf.Text = "Save as &PDF";
+		menuItemSaveAsPdf.Click += SaveAsPdf_Click;
+		menuItemSaveAsPdf.MouseEnter += Control_Enter;
+		menuItemSaveAsPdf.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsPostScript
+		// 
+		menuItemSaveAsPostScript.AccessibleDescription = "Saves the list as PostScript file";
+		menuItemSaveAsPostScript.AccessibleName = "Save as PostScript";
+		menuItemSaveAsPostScript.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsPostScript.AutoToolTip = true;
+		menuItemSaveAsPostScript.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsPostScript.Name = "menuItemSaveAsPostScript";
+		menuItemSaveAsPostScript.Size = new Size(214, 22);
+		menuItemSaveAsPostScript.Text = "Save as Post&Script (PS)";
+		menuItemSaveAsPostScript.Click += SaveAsPostScript_Click;
+		menuItemSaveAsPostScript.MouseEnter += Control_Enter;
+		menuItemSaveAsPostScript.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsEpub
+		// 
+		menuItemSaveAsEpub.AccessibleDescription = "Saves the list as EPUB file";
+		menuItemSaveAsEpub.AccessibleName = "Save as EPUB";
+		menuItemSaveAsEpub.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsEpub.AutoToolTip = true;
+		menuItemSaveAsEpub.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsEpub.Name = "menuItemSaveAsEpub";
+		menuItemSaveAsEpub.Size = new Size(214, 22);
+		menuItemSaveAsEpub.Text = "Save as &EPUB";
+		menuItemSaveAsEpub.Click += SaveAsEpub_Click;
+		menuItemSaveAsEpub.MouseEnter += Control_Enter;
+		menuItemSaveAsEpub.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsMobi
+		// 
+		menuItemSaveAsMobi.AccessibleDescription = "Saves the list as MOBI file";
+		menuItemSaveAsMobi.AccessibleName = "Save as MOBI";
+		menuItemSaveAsMobi.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsMobi.AutoToolTip = true;
+		menuItemSaveAsMobi.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsMobi.Name = "menuItemSaveAsMobi";
+		menuItemSaveAsMobi.Size = new Size(214, 22);
+		menuItemSaveAsMobi.Text = "Save as &MOBI";
+		menuItemSaveAsMobi.Click += SaveAsMobi_Click;
+		menuItemSaveAsMobi.MouseEnter += Control_Enter;
+		menuItemSaveAsMobi.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsXps
+		// 
+		menuItemSaveAsXps.AccessibleDescription = "Saves the list as XPS file";
+		menuItemSaveAsXps.AccessibleName = "Save as XPS";
+		menuItemSaveAsXps.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsXps.AutoToolTip = true;
+		menuItemSaveAsXps.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsXps.Name = "menuItemSaveAsXps";
+		menuItemSaveAsXps.Size = new Size(214, 22);
+		menuItemSaveAsXps.Text = "Save as &XPS";
+		menuItemSaveAsXps.Click += SaveAsXps_Click;
+		menuItemSaveAsXps.MouseEnter += Control_Enter;
+		menuItemSaveAsXps.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsFictionBook2
+		// 
+		menuItemSaveAsFictionBook2.AccessibleDescription = "Saves the list as FictionBook2 file";
+		menuItemSaveAsFictionBook2.AccessibleName = "Save as FB2";
+		menuItemSaveAsFictionBook2.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsFictionBook2.AutoToolTip = true;
+		menuItemSaveAsFictionBook2.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsFictionBook2.Name = "menuItemSaveAsFictionBook2";
+		menuItemSaveAsFictionBook2.Size = new Size(214, 22);
+		menuItemSaveAsFictionBook2.Text = "Save as &FictionBook2 (FB2)";
+		menuItemSaveAsFictionBook2.Click += SaveAsFictionBook2_Click;
+		menuItemSaveAsFictionBook2.MouseEnter += Control_Enter;
+		menuItemSaveAsFictionBook2.MouseLeave += Control_Leave;
+		// 
+		// menuItemSaveAsChm
+		// 
+		menuItemSaveAsChm.AccessibleDescription = "Saves the list as CHM file";
+		menuItemSaveAsChm.AccessibleName = "Save as CHM";
+		menuItemSaveAsChm.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsChm.AutoToolTip = true;
+		menuItemSaveAsChm.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsChm.Name = "menuItemSaveAsChm";
+		menuItemSaveAsChm.Size = new Size(214, 22);
+		menuItemSaveAsChm.Text = "Save as &CHM";
+		menuItemSaveAsChm.Click += SaveAsChm_Click;
+		menuItemSaveAsChm.MouseEnter += Control_Enter;
+		menuItemSaveAsChm.MouseLeave += Control_Leave;
+		// 
+		// labelTitleAsteroidType
+		// 
+		labelTitleAsteroidType.AccessibleDescription = "Shows the title of the asteroid types";
+		labelTitleAsteroidType.AccessibleName = "title of the asteroid types";
+		labelTitleAsteroidType.AccessibleRole = AccessibleRole.StaticText;
+		labelTitleAsteroidType.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTitleAsteroidType.Dock = DockStyle.Top;
+		labelTitleAsteroidType.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
+		labelTitleAsteroidType.Location = new Point(1, 1);
+		labelTitleAsteroidType.Margin = new Padding(0);
+		labelTitleAsteroidType.Name = "labelTitleAsteroidType";
+		labelTitleAsteroidType.Size = new Size(110, 20);
+		labelTitleAsteroidType.TabIndex = 0;
+		labelTitleAsteroidType.ToolTipValues.Description = "Shows the title of the asteroid types.\r\nDouble-click or right-click to open the terminology.\r\n";
+		labelTitleAsteroidType.ToolTipValues.EnableToolTips = true;
+		labelTitleAsteroidType.ToolTipValues.Heading = "title of the asteroid types";
+		labelTitleAsteroidType.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTitleAsteroidType.Values.Text = "Asteroid type";
+		labelTitleAsteroidType.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTitleAsteroidType.Enter += Control_Enter;
+		labelTitleAsteroidType.Leave += Control_Leave;
+		labelTitleAsteroidType.MouseDown += Control_MouseDown;
+		labelTitleAsteroidType.MouseEnter += Control_Enter;
+		labelTitleAsteroidType.MouseLeave += Control_Leave;
 		// 
 		// contextMenuCopyToClipboard
 		// 
@@ -833,7 +835,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		contextMenuCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuCopyToClipboard.AllowClickThrough = true;
 		contextMenuCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { toolStripMenuItemCopyToClipboard });
+		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboard });
 		contextMenuCopyToClipboard.Name = "contextMenuStrip";
 		contextMenuCopyToClipboard.Size = new Size(214, 26);
 		contextMenuCopyToClipboard.TabStop = true;
@@ -841,723 +843,723 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		contextMenuCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCopyToClipboard
+		// menuItemCopyToClipboard
 		// 
-		toolStripMenuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCopyToClipboard.AutoToolTip = true;
-		toolStripMenuItemCopyToClipboard.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		toolStripMenuItemCopyToClipboard.Name = "toolStripMenuItemCopyToClipboard";
-		toolStripMenuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
-		toolStripMenuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
-		toolStripMenuItemCopyToClipboard.Size = new Size(213, 22);
-		toolStripMenuItemCopyToClipboard.Text = "&Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
-		toolStripMenuItemCopyToClipboard.MouseEnter += Control_Enter;
-		toolStripMenuItemCopyToClipboard.MouseLeave += Control_Leave;
+		menuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
+		menuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
+		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboard.AutoToolTip = true;
+		menuItemCopyToClipboard.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
+		menuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
+		menuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
+		menuItemCopyToClipboard.Size = new Size(213, 22);
+		menuItemCopyToClipboard.Text = "&Copy to clipboard";
+		menuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
+		menuItemCopyToClipboard.MouseEnter += Control_Enter;
+		menuItemCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAsteroidTypeC
+		// labelAsteroidTypeC
 		// 
-		kryptonLabelAsteroidTypeC.AccessibleDescription = "Shows the asteroid type C";
-		kryptonLabelAsteroidTypeC.AccessibleName = "Asteroid type C";
-		kryptonLabelAsteroidTypeC.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAsteroidTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelAsteroidTypeC.Dock = DockStyle.Top;
-		kryptonLabelAsteroidTypeC.Location = new Point(1, 22);
-		kryptonLabelAsteroidTypeC.Margin = new Padding(0);
-		kryptonLabelAsteroidTypeC.Name = "kryptonLabelAsteroidTypeC";
-		kryptonLabelAsteroidTypeC.Size = new Size(110, 36);
-		kryptonLabelAsteroidTypeC.TabIndex = 4;
-		kryptonLabelAsteroidTypeC.ToolTipValues.Description = "Shows the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelAsteroidTypeC.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAsteroidTypeC.ToolTipValues.Heading = "Asteroid type C";
-		kryptonLabelAsteroidTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAsteroidTypeC.Values.Text = "C-type \r\n(carbon-rich)";
-		kryptonLabelAsteroidTypeC.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAsteroidTypeC.Enter += Control_Enter;
-		kryptonLabelAsteroidTypeC.Leave += Control_Leave;
-		kryptonLabelAsteroidTypeC.MouseDown += Control_MouseDown;
-		kryptonLabelAsteroidTypeC.MouseEnter += Control_Enter;
-		kryptonLabelAsteroidTypeC.MouseLeave += Control_Leave;
+		labelAsteroidTypeC.AccessibleDescription = "Shows the asteroid type C";
+		labelAsteroidTypeC.AccessibleName = "Asteroid type C";
+		labelAsteroidTypeC.AccessibleRole = AccessibleRole.StaticText;
+		labelAsteroidTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAsteroidTypeC.Dock = DockStyle.Top;
+		labelAsteroidTypeC.Location = new Point(1, 22);
+		labelAsteroidTypeC.Margin = new Padding(0);
+		labelAsteroidTypeC.Name = "labelAsteroidTypeC";
+		labelAsteroidTypeC.Size = new Size(110, 36);
+		labelAsteroidTypeC.TabIndex = 4;
+		labelAsteroidTypeC.ToolTipValues.Description = "Shows the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
+		labelAsteroidTypeC.ToolTipValues.EnableToolTips = true;
+		labelAsteroidTypeC.ToolTipValues.Heading = "Asteroid type C";
+		labelAsteroidTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAsteroidTypeC.Values.Text = "C-type \r\n(carbon-rich)";
+		labelAsteroidTypeC.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAsteroidTypeC.Enter += Control_Enter;
+		labelAsteroidTypeC.Leave += Control_Leave;
+		labelAsteroidTypeC.MouseDown += Control_MouseDown;
+		labelAsteroidTypeC.MouseEnter += Control_Enter;
+		labelAsteroidTypeC.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAsteroidTypeS
+		// labelAsteroidTypeS
 		// 
-		kryptonLabelAsteroidTypeS.AccessibleDescription = "Shows the asteroid type S";
-		kryptonLabelAsteroidTypeS.AccessibleName = "Asteroid type S";
-		kryptonLabelAsteroidTypeS.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAsteroidTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelAsteroidTypeS.Dock = DockStyle.Top;
-		kryptonLabelAsteroidTypeS.Location = new Point(1, 59);
-		kryptonLabelAsteroidTypeS.Margin = new Padding(0);
-		kryptonLabelAsteroidTypeS.Name = "kryptonLabelAsteroidTypeS";
-		kryptonLabelAsteroidTypeS.Size = new Size(110, 36);
-		kryptonLabelAsteroidTypeS.TabIndex = 8;
-		kryptonLabelAsteroidTypeS.ToolTipValues.Description = "Shows the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelAsteroidTypeS.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAsteroidTypeS.ToolTipValues.Heading = "Asteroid type S";
-		kryptonLabelAsteroidTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAsteroidTypeS.Values.Text = "S-type \r\n(silicaceous)";
-		kryptonLabelAsteroidTypeS.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAsteroidTypeS.Enter += Control_Enter;
-		kryptonLabelAsteroidTypeS.Leave += Control_Leave;
-		kryptonLabelAsteroidTypeS.MouseDown += Control_MouseDown;
-		kryptonLabelAsteroidTypeS.MouseEnter += Control_Enter;
-		kryptonLabelAsteroidTypeS.MouseLeave += Control_Leave;
+		labelAsteroidTypeS.AccessibleDescription = "Shows the asteroid type S";
+		labelAsteroidTypeS.AccessibleName = "Asteroid type S";
+		labelAsteroidTypeS.AccessibleRole = AccessibleRole.StaticText;
+		labelAsteroidTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAsteroidTypeS.Dock = DockStyle.Top;
+		labelAsteroidTypeS.Location = new Point(1, 59);
+		labelAsteroidTypeS.Margin = new Padding(0);
+		labelAsteroidTypeS.Name = "labelAsteroidTypeS";
+		labelAsteroidTypeS.Size = new Size(110, 36);
+		labelAsteroidTypeS.TabIndex = 8;
+		labelAsteroidTypeS.ToolTipValues.Description = "Shows the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
+		labelAsteroidTypeS.ToolTipValues.EnableToolTips = true;
+		labelAsteroidTypeS.ToolTipValues.Heading = "Asteroid type S";
+		labelAsteroidTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAsteroidTypeS.Values.Text = "S-type \r\n(siliceous)";
+		labelAsteroidTypeS.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAsteroidTypeS.Enter += Control_Enter;
+		labelAsteroidTypeS.Leave += Control_Leave;
+		labelAsteroidTypeS.MouseDown += Control_MouseDown;
+		labelAsteroidTypeS.MouseEnter += Control_Enter;
+		labelAsteroidTypeS.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAsteroidTypeM
+		// labelAsteroidTypeM
 		// 
-		kryptonLabelAsteroidTypeM.AccessibleDescription = "Shows the asteroid type M";
-		kryptonLabelAsteroidTypeM.AccessibleName = "Asteroid type M";
-		kryptonLabelAsteroidTypeM.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAsteroidTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelAsteroidTypeM.Dock = DockStyle.Top;
-		kryptonLabelAsteroidTypeM.Location = new Point(1, 96);
-		kryptonLabelAsteroidTypeM.Margin = new Padding(0);
-		kryptonLabelAsteroidTypeM.Name = "kryptonLabelAsteroidTypeM";
-		kryptonLabelAsteroidTypeM.Size = new Size(110, 36);
-		kryptonLabelAsteroidTypeM.TabIndex = 12;
-		kryptonLabelAsteroidTypeM.ToolTipValues.Description = "Shows the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelAsteroidTypeM.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAsteroidTypeM.ToolTipValues.Heading = "Asteroid type M";
-		kryptonLabelAsteroidTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAsteroidTypeM.Values.Text = "M-type \r\n(metallic)";
-		kryptonLabelAsteroidTypeM.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAsteroidTypeM.Enter += Control_Enter;
-		kryptonLabelAsteroidTypeM.Leave += Control_Leave;
-		kryptonLabelAsteroidTypeM.MouseDown += Control_MouseDown;
-		kryptonLabelAsteroidTypeM.MouseEnter += Control_Enter;
-		kryptonLabelAsteroidTypeM.MouseLeave += Control_Leave;
+		labelAsteroidTypeM.AccessibleDescription = "Shows the asteroid type M";
+		labelAsteroidTypeM.AccessibleName = "Asteroid type M";
+		labelAsteroidTypeM.AccessibleRole = AccessibleRole.StaticText;
+		labelAsteroidTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAsteroidTypeM.Dock = DockStyle.Top;
+		labelAsteroidTypeM.Location = new Point(1, 96);
+		labelAsteroidTypeM.Margin = new Padding(0);
+		labelAsteroidTypeM.Name = "labelAsteroidTypeM";
+		labelAsteroidTypeM.Size = new Size(110, 36);
+		labelAsteroidTypeM.TabIndex = 12;
+		labelAsteroidTypeM.ToolTipValues.Description = "Shows the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
+		labelAsteroidTypeM.ToolTipValues.EnableToolTips = true;
+		labelAsteroidTypeM.ToolTipValues.Heading = "Asteroid type M";
+		labelAsteroidTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAsteroidTypeM.Values.Text = "M-type \r\n(metallic)";
+		labelAsteroidTypeM.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAsteroidTypeM.Enter += Control_Enter;
+		labelAsteroidTypeM.Leave += Control_Leave;
+		labelAsteroidTypeM.MouseDown += Control_MouseDown;
+		labelAsteroidTypeM.MouseEnter += Control_Enter;
+		labelAsteroidTypeM.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAsteroidTypeE
+		// labelAsteroidTypeE
 		// 
-		kryptonLabelAsteroidTypeE.AccessibleDescription = "Shows the asteroid type E/V";
-		kryptonLabelAsteroidTypeE.AccessibleName = "Asteroid type E/V";
-		kryptonLabelAsteroidTypeE.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAsteroidTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelAsteroidTypeE.Dock = DockStyle.Top;
-		kryptonLabelAsteroidTypeE.Location = new Point(1, 133);
-		kryptonLabelAsteroidTypeE.Margin = new Padding(0);
-		kryptonLabelAsteroidTypeE.Name = "kryptonLabelAsteroidTypeE";
-		kryptonLabelAsteroidTypeE.Size = new Size(110, 36);
-		kryptonLabelAsteroidTypeE.TabIndex = 16;
-		kryptonLabelAsteroidTypeE.ToolTipValues.Description = "Shows the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelAsteroidTypeE.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAsteroidTypeE.ToolTipValues.Heading = "Asteroid type E/V";
-		kryptonLabelAsteroidTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAsteroidTypeE.Values.Text = "E- / V-type \r\n(basaltic/bright)";
-		kryptonLabelAsteroidTypeE.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAsteroidTypeE.Enter += Control_Enter;
-		kryptonLabelAsteroidTypeE.Leave += Control_Leave;
-		kryptonLabelAsteroidTypeE.MouseDown += Control_MouseDown;
-		kryptonLabelAsteroidTypeE.MouseEnter += Control_Enter;
-		kryptonLabelAsteroidTypeE.MouseLeave += Control_Leave;
+		labelAsteroidTypeE.AccessibleDescription = "Shows the asteroid type E/V";
+		labelAsteroidTypeE.AccessibleName = "Asteroid type E/V";
+		labelAsteroidTypeE.AccessibleRole = AccessibleRole.StaticText;
+		labelAsteroidTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAsteroidTypeE.Dock = DockStyle.Top;
+		labelAsteroidTypeE.Location = new Point(1, 133);
+		labelAsteroidTypeE.Margin = new Padding(0);
+		labelAsteroidTypeE.Name = "labelAsteroidTypeE";
+		labelAsteroidTypeE.Size = new Size(110, 36);
+		labelAsteroidTypeE.TabIndex = 16;
+		labelAsteroidTypeE.ToolTipValues.Description = "Shows the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
+		labelAsteroidTypeE.ToolTipValues.EnableToolTips = true;
+		labelAsteroidTypeE.ToolTipValues.Heading = "Asteroid type E/V";
+		labelAsteroidTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAsteroidTypeE.Values.Text = "E- / V-type \r\n(basaltic/bright)";
+		labelAsteroidTypeE.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAsteroidTypeE.Enter += Control_Enter;
+		labelAsteroidTypeE.Leave += Control_Leave;
+		labelAsteroidTypeE.MouseDown += Control_MouseDown;
+		labelAsteroidTypeE.MouseEnter += Control_Enter;
+		labelAsteroidTypeE.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelAsteroidTypeIceRichTransNeptunianObject
+		// labelAsteroidTypeIceRichTransNeptunianObject
 		// 
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.AccessibleName = "Asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Location = new Point(1, 170);
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Margin = new Padding(0);
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Name = "kryptonLabelAsteroidTypeIceRichTransNeptunianObject";
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Size = new Size(110, 36);
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.TabIndex = 20;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the asteroid type an ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Values.Text = "Ice-rich trans-\r\nNeptunian objects";
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Enter += Control_Enter;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.Leave += Control_Leave;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
-		kryptonLabelAsteroidTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
+		labelAsteroidTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the asteroid type as ice-rich trans-neptunian object";
+		labelAsteroidTypeIceRichTransNeptunianObject.AccessibleName = "Asteroid type as ice-rich trans-neptunian object";
+		labelAsteroidTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
+		labelAsteroidTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAsteroidTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
+		labelAsteroidTypeIceRichTransNeptunianObject.Location = new Point(1, 170);
+		labelAsteroidTypeIceRichTransNeptunianObject.Margin = new Padding(0);
+		labelAsteroidTypeIceRichTransNeptunianObject.Name = "labelAsteroidTypeIceRichTransNeptunianObject";
+		labelAsteroidTypeIceRichTransNeptunianObject.Size = new Size(110, 36);
+		labelAsteroidTypeIceRichTransNeptunianObject.TabIndex = 20;
+		labelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the asteroid type an ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
+		labelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
+		labelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Asteroid type as ice-rich trans-neptunian object";
+		labelAsteroidTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelAsteroidTypeIceRichTransNeptunianObject.Values.Text = "Ice-rich trans-\r\nNeptunian objects";
+		labelAsteroidTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
+		labelAsteroidTypeIceRichTransNeptunianObject.Enter += Control_Enter;
+		labelAsteroidTypeIceRichTransNeptunianObject.Leave += Control_Leave;
+		labelAsteroidTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
+		labelAsteroidTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
+		labelAsteroidTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTitleKnownExample
+		// labelTitleKnownExample
 		// 
-		kryptonLabelTitleKnownExample.AccessibleDescription = "Shows the title of known examaples";
-		kryptonLabelTitleKnownExample.AccessibleName = "title of known examaples";
-		kryptonLabelTitleKnownExample.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTitleKnownExample.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTitleKnownExample.Dock = DockStyle.Top;
-		kryptonLabelTitleKnownExample.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
-		kryptonLabelTitleKnownExample.Location = new Point(406, 1);
-		kryptonLabelTitleKnownExample.Margin = new Padding(0);
-		kryptonLabelTitleKnownExample.Name = "kryptonLabelTitleKnownExample";
-		kryptonLabelTitleKnownExample.Size = new Size(144, 20);
-		kryptonLabelTitleKnownExample.TabIndex = 3;
-		kryptonLabelTitleKnownExample.ToolTipValues.Description = "Shows the title of known examaples.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTitleKnownExample.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTitleKnownExample.ToolTipValues.Heading = "title of known examaples";
-		kryptonLabelTitleKnownExample.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTitleKnownExample.Values.Text = "Known example";
-		kryptonLabelTitleKnownExample.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTitleKnownExample.Enter += Control_Enter;
-		kryptonLabelTitleKnownExample.Leave += Control_Leave;
-		kryptonLabelTitleKnownExample.MouseDown += Control_MouseDown;
-		kryptonLabelTitleKnownExample.MouseEnter += Control_Enter;
-		kryptonLabelTitleKnownExample.MouseLeave += Control_Leave;
+		labelTitleKnownExample.AccessibleDescription = "Shows the title of known examples";
+		labelTitleKnownExample.AccessibleName = "title of known examples";
+		labelTitleKnownExample.AccessibleRole = AccessibleRole.StaticText;
+		labelTitleKnownExample.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTitleKnownExample.Dock = DockStyle.Top;
+		labelTitleKnownExample.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
+		labelTitleKnownExample.Location = new Point(406, 1);
+		labelTitleKnownExample.Margin = new Padding(0);
+		labelTitleKnownExample.Name = "labelTitleKnownExample";
+		labelTitleKnownExample.Size = new Size(144, 20);
+		labelTitleKnownExample.TabIndex = 3;
+		labelTitleKnownExample.ToolTipValues.Description = "Shows the title of known examples.\r\nDouble-click or right-click to open the terminology.";
+		labelTitleKnownExample.ToolTipValues.EnableToolTips = true;
+		labelTitleKnownExample.ToolTipValues.Heading = "title of known examples";
+		labelTitleKnownExample.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTitleKnownExample.Values.Text = "Known example";
+		labelTitleKnownExample.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTitleKnownExample.Enter += Control_Enter;
+		labelTitleKnownExample.Leave += Control_Leave;
+		labelTitleKnownExample.MouseDown += Control_MouseDown;
+		labelTitleKnownExample.MouseEnter += Control_Enter;
+		labelTitleKnownExample.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTitleComposition
+		// labelTitleComposition
 		// 
-		kryptonLabelTitleComposition.AccessibleDescription = "Shows the title of the compositions";
-		kryptonLabelTitleComposition.AccessibleName = "title of the compositions";
-		kryptonLabelTitleComposition.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTitleComposition.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTitleComposition.Dock = DockStyle.Top;
-		kryptonLabelTitleComposition.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
-		kryptonLabelTitleComposition.Location = new Point(112, 1);
-		kryptonLabelTitleComposition.Margin = new Padding(0);
-		kryptonLabelTitleComposition.Name = "kryptonLabelTitleComposition";
-		kryptonLabelTitleComposition.Size = new Size(135, 20);
-		kryptonLabelTitleComposition.TabIndex = 1;
-		kryptonLabelTitleComposition.ToolTipValues.Description = "Shows the title of the compositions.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTitleComposition.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTitleComposition.ToolTipValues.Heading = "title of the compositions";
-		kryptonLabelTitleComposition.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTitleComposition.Values.Text = "Composition";
-		kryptonLabelTitleComposition.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTitleComposition.Enter += Control_Enter;
-		kryptonLabelTitleComposition.Leave += Control_Leave;
-		kryptonLabelTitleComposition.MouseDown += Control_MouseDown;
-		kryptonLabelTitleComposition.MouseEnter += Control_Enter;
-		kryptonLabelTitleComposition.MouseLeave += Control_Leave;
+		labelTitleComposition.AccessibleDescription = "Shows the title of the compositions";
+		labelTitleComposition.AccessibleName = "title of the compositions";
+		labelTitleComposition.AccessibleRole = AccessibleRole.StaticText;
+		labelTitleComposition.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTitleComposition.Dock = DockStyle.Top;
+		labelTitleComposition.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
+		labelTitleComposition.Location = new Point(112, 1);
+		labelTitleComposition.Margin = new Padding(0);
+		labelTitleComposition.Name = "labelTitleComposition";
+		labelTitleComposition.Size = new Size(135, 20);
+		labelTitleComposition.TabIndex = 1;
+		labelTitleComposition.ToolTipValues.Description = "Shows the title of the compositions.\r\nDouble-click or right-click to open the terminology.";
+		labelTitleComposition.ToolTipValues.EnableToolTips = true;
+		labelTitleComposition.ToolTipValues.Heading = "title of the compositions";
+		labelTitleComposition.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTitleComposition.Values.Text = "Composition";
+		labelTitleComposition.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTitleComposition.Enter += Control_Enter;
+		labelTitleComposition.Leave += Control_Leave;
+		labelTitleComposition.MouseDown += Control_MouseDown;
+		labelTitleComposition.MouseEnter += Control_Enter;
+		labelTitleComposition.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTitleTypicalGeometricAlbedo
+		// labelTitleTypicalGeometricAlbedo
 		// 
-		kryptonLabelTitleTypicalGeometricAlbedo.AccessibleDescription = "Shows the title of the typical geometric albedo";
-		kryptonLabelTitleTypicalGeometricAlbedo.AccessibleName = "title of the typical geometric albedo";
-		kryptonLabelTitleTypicalGeometricAlbedo.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTitleTypicalGeometricAlbedo.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTitleTypicalGeometricAlbedo.Dock = DockStyle.Top;
-		kryptonLabelTitleTypicalGeometricAlbedo.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
-		kryptonLabelTitleTypicalGeometricAlbedo.Location = new Point(248, 1);
-		kryptonLabelTitleTypicalGeometricAlbedo.Margin = new Padding(0);
-		kryptonLabelTitleTypicalGeometricAlbedo.Name = "kryptonLabelTitleTypicalGeometricAlbedo";
-		kryptonLabelTitleTypicalGeometricAlbedo.Size = new Size(157, 20);
-		kryptonLabelTitleTypicalGeometricAlbedo.TabIndex = 2;
-		kryptonLabelTitleTypicalGeometricAlbedo.ToolTipValues.Description = "Shows the title of the typical geometric albedo.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTitleTypicalGeometricAlbedo.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTitleTypicalGeometricAlbedo.ToolTipValues.Heading = "title of the typical geometric albedo";
-		kryptonLabelTitleTypicalGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTitleTypicalGeometricAlbedo.Values.Text = "Typical geometric albedo";
-		kryptonLabelTitleTypicalGeometricAlbedo.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTitleTypicalGeometricAlbedo.Enter += Control_Enter;
-		kryptonLabelTitleTypicalGeometricAlbedo.Leave += Control_Leave;
-		kryptonLabelTitleTypicalGeometricAlbedo.MouseDown += Control_MouseDown;
-		kryptonLabelTitleTypicalGeometricAlbedo.MouseEnter += Control_Enter;
-		kryptonLabelTitleTypicalGeometricAlbedo.MouseLeave += Control_Leave;
+		labelTitleTypicalGeometricAlbedo.AccessibleDescription = "Shows the title of the typical geometric albedo";
+		labelTitleTypicalGeometricAlbedo.AccessibleName = "title of the typical geometric albedo";
+		labelTitleTypicalGeometricAlbedo.AccessibleRole = AccessibleRole.StaticText;
+		labelTitleTypicalGeometricAlbedo.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTitleTypicalGeometricAlbedo.Dock = DockStyle.Top;
+		labelTitleTypicalGeometricAlbedo.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl;
+		labelTitleTypicalGeometricAlbedo.Location = new Point(248, 1);
+		labelTitleTypicalGeometricAlbedo.Margin = new Padding(0);
+		labelTitleTypicalGeometricAlbedo.Name = "labelTitleTypicalGeometricAlbedo";
+		labelTitleTypicalGeometricAlbedo.Size = new Size(157, 20);
+		labelTitleTypicalGeometricAlbedo.TabIndex = 2;
+		labelTitleTypicalGeometricAlbedo.ToolTipValues.Description = "Shows the title of the typical geometric albedo.\r\nDouble-click or right-click to open the terminology.";
+		labelTitleTypicalGeometricAlbedo.ToolTipValues.EnableToolTips = true;
+		labelTitleTypicalGeometricAlbedo.ToolTipValues.Heading = "title of the typical geometric albedo";
+		labelTitleTypicalGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTitleTypicalGeometricAlbedo.Values.Text = "Typical geometric albedo";
+		labelTitleTypicalGeometricAlbedo.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTitleTypicalGeometricAlbedo.Enter += Control_Enter;
+		labelTitleTypicalGeometricAlbedo.Leave += Control_Leave;
+		labelTitleTypicalGeometricAlbedo.MouseDown += Control_MouseDown;
+		labelTitleTypicalGeometricAlbedo.MouseEnter += Control_Enter;
+		labelTitleTypicalGeometricAlbedo.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelKnownExampleTypeC
+		// labelKnownExampleTypeC
 		// 
-		kryptonLabelKnownExampleTypeC.AccessibleDescription = "Shows the known examples of the asteroid type C";
-		kryptonLabelKnownExampleTypeC.AccessibleName = "Known examples of the asteroid type C";
-		kryptonLabelKnownExampleTypeC.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelKnownExampleTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelKnownExampleTypeC.Dock = DockStyle.Top;
-		kryptonLabelKnownExampleTypeC.Location = new Point(406, 22);
-		kryptonLabelKnownExampleTypeC.Margin = new Padding(0);
-		kryptonLabelKnownExampleTypeC.Name = "kryptonLabelKnownExampleTypeC";
-		kryptonLabelKnownExampleTypeC.Size = new Size(144, 36);
-		kryptonLabelKnownExampleTypeC.TabIndex = 7;
-		kryptonLabelKnownExampleTypeC.ToolTipValues.Description = "Shows the known examples of the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelKnownExampleTypeC.ToolTipValues.EnableToolTips = true;
-		kryptonLabelKnownExampleTypeC.ToolTipValues.Heading = "Known examples of the asteroid type C";
-		kryptonLabelKnownExampleTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelKnownExampleTypeC.Values.Text = "(1) Ceres (~0.09), \r\n(10) Hygiea (~0.07)";
-		kryptonLabelKnownExampleTypeC.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelKnownExampleTypeC.Enter += Control_Enter;
-		kryptonLabelKnownExampleTypeC.Leave += Control_Leave;
-		kryptonLabelKnownExampleTypeC.MouseDown += Control_MouseDown;
-		kryptonLabelKnownExampleTypeC.MouseEnter += Control_Enter;
-		kryptonLabelKnownExampleTypeC.MouseLeave += Control_Leave;
+		labelKnownExampleTypeC.AccessibleDescription = "Shows the known examples of the asteroid type C";
+		labelKnownExampleTypeC.AccessibleName = "Known examples of the asteroid type C";
+		labelKnownExampleTypeC.AccessibleRole = AccessibleRole.StaticText;
+		labelKnownExampleTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelKnownExampleTypeC.Dock = DockStyle.Top;
+		labelKnownExampleTypeC.Location = new Point(406, 22);
+		labelKnownExampleTypeC.Margin = new Padding(0);
+		labelKnownExampleTypeC.Name = "labelKnownExampleTypeC";
+		labelKnownExampleTypeC.Size = new Size(144, 36);
+		labelKnownExampleTypeC.TabIndex = 7;
+		labelKnownExampleTypeC.ToolTipValues.Description = "Shows the known examples of the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
+		labelKnownExampleTypeC.ToolTipValues.EnableToolTips = true;
+		labelKnownExampleTypeC.ToolTipValues.Heading = "Known examples of the asteroid type C";
+		labelKnownExampleTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelKnownExampleTypeC.Values.Text = "(1) Ceres (~0.09), \r\n(10) Hygiea (~0.07)";
+		labelKnownExampleTypeC.DoubleClick += CopyToClipboard_DoubleClick;
+		labelKnownExampleTypeC.Enter += Control_Enter;
+		labelKnownExampleTypeC.Leave += Control_Leave;
+		labelKnownExampleTypeC.MouseDown += Control_MouseDown;
+		labelKnownExampleTypeC.MouseEnter += Control_Enter;
+		labelKnownExampleTypeC.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelKnownExampleTypeS
+		// labelKnownExampleTypeS
 		// 
-		kryptonLabelKnownExampleTypeS.AccessibleDescription = "Shows the known examples of the asteroid type S";
-		kryptonLabelKnownExampleTypeS.AccessibleName = "Known examples of the asteroid type S";
-		kryptonLabelKnownExampleTypeS.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelKnownExampleTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelKnownExampleTypeS.Dock = DockStyle.Top;
-		kryptonLabelKnownExampleTypeS.Location = new Point(406, 59);
-		kryptonLabelKnownExampleTypeS.Margin = new Padding(0);
-		kryptonLabelKnownExampleTypeS.Name = "kryptonLabelKnownExampleTypeS";
-		kryptonLabelKnownExampleTypeS.Size = new Size(144, 36);
-		kryptonLabelKnownExampleTypeS.TabIndex = 11;
-		kryptonLabelKnownExampleTypeS.ToolTipValues.Description = "Shows the known examples of the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelKnownExampleTypeS.ToolTipValues.EnableToolTips = true;
-		kryptonLabelKnownExampleTypeS.ToolTipValues.Heading = "Known examples of the asteroid type S";
-		kryptonLabelKnownExampleTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelKnownExampleTypeS.Values.Text = "(243) Ida (~0.24), \r\n(433) Eros (~0.25)";
-		kryptonLabelKnownExampleTypeS.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelKnownExampleTypeS.Enter += Control_Enter;
-		kryptonLabelKnownExampleTypeS.Leave += Control_Leave;
-		kryptonLabelKnownExampleTypeS.MouseDown += Control_MouseDown;
-		kryptonLabelKnownExampleTypeS.MouseEnter += Control_Enter;
-		kryptonLabelKnownExampleTypeS.MouseLeave += Control_Leave;
+		labelKnownExampleTypeS.AccessibleDescription = "Shows the known examples of the asteroid type S";
+		labelKnownExampleTypeS.AccessibleName = "Known examples of the asteroid type S";
+		labelKnownExampleTypeS.AccessibleRole = AccessibleRole.StaticText;
+		labelKnownExampleTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelKnownExampleTypeS.Dock = DockStyle.Top;
+		labelKnownExampleTypeS.Location = new Point(406, 59);
+		labelKnownExampleTypeS.Margin = new Padding(0);
+		labelKnownExampleTypeS.Name = "labelKnownExampleTypeS";
+		labelKnownExampleTypeS.Size = new Size(144, 36);
+		labelKnownExampleTypeS.TabIndex = 11;
+		labelKnownExampleTypeS.ToolTipValues.Description = "Shows the known examples of the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
+		labelKnownExampleTypeS.ToolTipValues.EnableToolTips = true;
+		labelKnownExampleTypeS.ToolTipValues.Heading = "Known examples of the asteroid type S";
+		labelKnownExampleTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelKnownExampleTypeS.Values.Text = "(243) Ida (~0.24), \r\n(433) Eros (~0.25)";
+		labelKnownExampleTypeS.DoubleClick += CopyToClipboard_DoubleClick;
+		labelKnownExampleTypeS.Enter += Control_Enter;
+		labelKnownExampleTypeS.Leave += Control_Leave;
+		labelKnownExampleTypeS.MouseDown += Control_MouseDown;
+		labelKnownExampleTypeS.MouseEnter += Control_Enter;
+		labelKnownExampleTypeS.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelKnownExampleTypeM
+		// labelKnownExampleTypeM
 		// 
-		kryptonLabelKnownExampleTypeM.AccessibleDescription = "Shows the known examples of the asteroid type M";
-		kryptonLabelKnownExampleTypeM.AccessibleName = "Known examples of the asteroid type M";
-		kryptonLabelKnownExampleTypeM.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelKnownExampleTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelKnownExampleTypeM.Dock = DockStyle.Top;
-		kryptonLabelKnownExampleTypeM.Location = new Point(406, 96);
-		kryptonLabelKnownExampleTypeM.Margin = new Padding(0);
-		kryptonLabelKnownExampleTypeM.Name = "kryptonLabelKnownExampleTypeM";
-		kryptonLabelKnownExampleTypeM.Size = new Size(144, 20);
-		kryptonLabelKnownExampleTypeM.TabIndex = 15;
-		kryptonLabelKnownExampleTypeM.ToolTipValues.Description = "Shows the known examples of the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelKnownExampleTypeM.ToolTipValues.EnableToolTips = true;
-		kryptonLabelKnownExampleTypeM.ToolTipValues.Heading = "Known examples of the asteroid type M";
-		kryptonLabelKnownExampleTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelKnownExampleTypeM.Values.Text = "(16) Psyche (~0.12)";
-		kryptonLabelKnownExampleTypeM.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelKnownExampleTypeM.Enter += Control_Enter;
-		kryptonLabelKnownExampleTypeM.Leave += Control_Leave;
-		kryptonLabelKnownExampleTypeM.MouseDown += Control_MouseDown;
-		kryptonLabelKnownExampleTypeM.MouseEnter += Control_Enter;
-		kryptonLabelKnownExampleTypeM.MouseLeave += Control_Leave;
+		labelKnownExampleTypeM.AccessibleDescription = "Shows the known examples of the asteroid type M";
+		labelKnownExampleTypeM.AccessibleName = "Known examples of the asteroid type M";
+		labelKnownExampleTypeM.AccessibleRole = AccessibleRole.StaticText;
+		labelKnownExampleTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelKnownExampleTypeM.Dock = DockStyle.Top;
+		labelKnownExampleTypeM.Location = new Point(406, 96);
+		labelKnownExampleTypeM.Margin = new Padding(0);
+		labelKnownExampleTypeM.Name = "labelKnownExampleTypeM";
+		labelKnownExampleTypeM.Size = new Size(144, 20);
+		labelKnownExampleTypeM.TabIndex = 15;
+		labelKnownExampleTypeM.ToolTipValues.Description = "Shows the known examples of the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
+		labelKnownExampleTypeM.ToolTipValues.EnableToolTips = true;
+		labelKnownExampleTypeM.ToolTipValues.Heading = "Known examples of the asteroid type M";
+		labelKnownExampleTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelKnownExampleTypeM.Values.Text = "(16) Psyche (~0.12)";
+		labelKnownExampleTypeM.DoubleClick += CopyToClipboard_DoubleClick;
+		labelKnownExampleTypeM.Enter += Control_Enter;
+		labelKnownExampleTypeM.Leave += Control_Leave;
+		labelKnownExampleTypeM.MouseDown += Control_MouseDown;
+		labelKnownExampleTypeM.MouseEnter += Control_Enter;
+		labelKnownExampleTypeM.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelKnownExampleTypeE
+		// labelKnownExampleTypeE
 		// 
-		kryptonLabelKnownExampleTypeE.AccessibleDescription = "Shows the known examples of the asteroid type E/V";
-		kryptonLabelKnownExampleTypeE.AccessibleName = "Known examples of the asteroid type E/V";
-		kryptonLabelKnownExampleTypeE.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelKnownExampleTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelKnownExampleTypeE.Dock = DockStyle.Top;
-		kryptonLabelKnownExampleTypeE.Location = new Point(406, 133);
-		kryptonLabelKnownExampleTypeE.Margin = new Padding(0);
-		kryptonLabelKnownExampleTypeE.Name = "kryptonLabelKnownExampleTypeE";
-		kryptonLabelKnownExampleTypeE.Size = new Size(144, 36);
-		kryptonLabelKnownExampleTypeE.TabIndex = 19;
-		kryptonLabelKnownExampleTypeE.ToolTipValues.Description = "Shows the known examples of the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelKnownExampleTypeE.ToolTipValues.EnableToolTips = true;
-		kryptonLabelKnownExampleTypeE.ToolTipValues.Heading = "Known examples of the asteroid type E/V";
-		kryptonLabelKnownExampleTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelKnownExampleTypeE.Values.Text = "(4) Vesta (~0.42), \r\n(44) Nysa (~0.55)";
-		kryptonLabelKnownExampleTypeE.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelKnownExampleTypeE.Enter += Control_Enter;
-		kryptonLabelKnownExampleTypeE.Leave += Control_Leave;
-		kryptonLabelKnownExampleTypeE.MouseDown += Control_MouseDown;
-		kryptonLabelKnownExampleTypeE.MouseEnter += Control_Enter;
-		kryptonLabelKnownExampleTypeE.MouseLeave += Control_Leave;
+		labelKnownExampleTypeE.AccessibleDescription = "Shows the known examples of the asteroid type E/V";
+		labelKnownExampleTypeE.AccessibleName = "Known examples of the asteroid type E/V";
+		labelKnownExampleTypeE.AccessibleRole = AccessibleRole.StaticText;
+		labelKnownExampleTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelKnownExampleTypeE.Dock = DockStyle.Top;
+		labelKnownExampleTypeE.Location = new Point(406, 133);
+		labelKnownExampleTypeE.Margin = new Padding(0);
+		labelKnownExampleTypeE.Name = "labelKnownExampleTypeE";
+		labelKnownExampleTypeE.Size = new Size(144, 36);
+		labelKnownExampleTypeE.TabIndex = 19;
+		labelKnownExampleTypeE.ToolTipValues.Description = "Shows the known examples of the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
+		labelKnownExampleTypeE.ToolTipValues.EnableToolTips = true;
+		labelKnownExampleTypeE.ToolTipValues.Heading = "Known examples of the asteroid type E/V";
+		labelKnownExampleTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelKnownExampleTypeE.Values.Text = "(4) Vesta (~0.42), \r\n(44) Nysa (~0.55)";
+		labelKnownExampleTypeE.DoubleClick += CopyToClipboard_DoubleClick;
+		labelKnownExampleTypeE.Enter += Control_Enter;
+		labelKnownExampleTypeE.Leave += Control_Leave;
+		labelKnownExampleTypeE.MouseDown += Control_MouseDown;
+		labelKnownExampleTypeE.MouseEnter += Control_Enter;
+		labelKnownExampleTypeE.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelKnownExampleTypeIceRichTransNeptunianObject
+		// labelKnownExampleTypeIceRichTransNeptunianObject
 		// 
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the known examples of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.AccessibleName = "Known examples of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Location = new Point(406, 170);
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Margin = new Padding(0);
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Name = "kryptonLabelKnownExampleTypeIceRichTransNeptunianObject";
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Size = new Size(144, 36);
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.TabIndex = 23;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the known examples of the asteroid type as ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Known examples of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Values.Text = "Eris (~0.96), \r\nMakemake (~0.82)";
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Enter += Control_Enter;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.Leave += Control_Leave;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
-		kryptonLabelKnownExampleTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
+		labelKnownExampleTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the known examples of the asteroid type as ice-rich trans-neptunian object";
+		labelKnownExampleTypeIceRichTransNeptunianObject.AccessibleName = "Known examples of the asteroid type as ice-rich trans-neptunian object";
+		labelKnownExampleTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
+		labelKnownExampleTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelKnownExampleTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
+		labelKnownExampleTypeIceRichTransNeptunianObject.Location = new Point(406, 170);
+		labelKnownExampleTypeIceRichTransNeptunianObject.Margin = new Padding(0);
+		labelKnownExampleTypeIceRichTransNeptunianObject.Name = "labelKnownExampleTypeIceRichTransNeptunianObject";
+		labelKnownExampleTypeIceRichTransNeptunianObject.Size = new Size(144, 36);
+		labelKnownExampleTypeIceRichTransNeptunianObject.TabIndex = 23;
+		labelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the known examples of the asteroid type as ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
+		labelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
+		labelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Known examples of the asteroid type as ice-rich trans-neptunian object";
+		labelKnownExampleTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelKnownExampleTypeIceRichTransNeptunianObject.Values.Text = "Eris (~0.96), \r\nMakemake (~0.82)";
+		labelKnownExampleTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
+		labelKnownExampleTypeIceRichTransNeptunianObject.Enter += Control_Enter;
+		labelKnownExampleTypeIceRichTransNeptunianObject.Leave += Control_Leave;
+		labelKnownExampleTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
+		labelKnownExampleTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
+		labelKnownExampleTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTypicalGeometricAlbedoTypeC
+		// labelTypicalGeometricAlbedoTypeC
 		// 
-		kryptonLabelTypicalGeometricAlbedoTypeC.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type C";
-		kryptonLabelTypicalGeometricAlbedoTypeC.AccessibleName = "Typical geometric albedo of the asteroid type C";
-		kryptonLabelTypicalGeometricAlbedoTypeC.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTypicalGeometricAlbedoTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTypicalGeometricAlbedoTypeC.Dock = DockStyle.Top;
-		kryptonLabelTypicalGeometricAlbedoTypeC.Location = new Point(248, 22);
-		kryptonLabelTypicalGeometricAlbedoTypeC.Margin = new Padding(0);
-		kryptonLabelTypicalGeometricAlbedoTypeC.Name = "kryptonLabelTypicalGeometricAlbedoTypeC";
-		kryptonLabelTypicalGeometricAlbedoTypeC.Size = new Size(157, 36);
-		kryptonLabelTypicalGeometricAlbedoTypeC.TabIndex = 6;
-		kryptonLabelTypicalGeometricAlbedoTypeC.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTypicalGeometricAlbedoTypeC.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTypicalGeometricAlbedoTypeC.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type C";
-		kryptonLabelTypicalGeometricAlbedoTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTypicalGeometricAlbedoTypeC.Values.Text = "0.03 – 0.09 \r\n(very dark, like coal)";
-		kryptonLabelTypicalGeometricAlbedoTypeC.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTypicalGeometricAlbedoTypeC.Enter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeC.Leave += Control_Leave;
-		kryptonLabelTypicalGeometricAlbedoTypeC.MouseDown += Control_MouseDown;
-		kryptonLabelTypicalGeometricAlbedoTypeC.MouseEnter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeC.MouseLeave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeC.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type C";
+		labelTypicalGeometricAlbedoTypeC.AccessibleName = "Typical geometric albedo of the asteroid type C";
+		labelTypicalGeometricAlbedoTypeC.AccessibleRole = AccessibleRole.StaticText;
+		labelTypicalGeometricAlbedoTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTypicalGeometricAlbedoTypeC.Dock = DockStyle.Top;
+		labelTypicalGeometricAlbedoTypeC.Location = new Point(248, 22);
+		labelTypicalGeometricAlbedoTypeC.Margin = new Padding(0);
+		labelTypicalGeometricAlbedoTypeC.Name = "labelTypicalGeometricAlbedoTypeC";
+		labelTypicalGeometricAlbedoTypeC.Size = new Size(157, 36);
+		labelTypicalGeometricAlbedoTypeC.TabIndex = 6;
+		labelTypicalGeometricAlbedoTypeC.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
+		labelTypicalGeometricAlbedoTypeC.ToolTipValues.EnableToolTips = true;
+		labelTypicalGeometricAlbedoTypeC.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type C";
+		labelTypicalGeometricAlbedoTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTypicalGeometricAlbedoTypeC.Values.Text = "0.03 – 0.09 \r\n(very dark, like coal)";
+		labelTypicalGeometricAlbedoTypeC.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTypicalGeometricAlbedoTypeC.Enter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeC.Leave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeC.MouseDown += Control_MouseDown;
+		labelTypicalGeometricAlbedoTypeC.MouseEnter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeC.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTypicalGeometricAlbedoTypeS
+		// labelTypicalGeometricAlbedoTypeS
 		// 
-		kryptonLabelTypicalGeometricAlbedoTypeS.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type S";
-		kryptonLabelTypicalGeometricAlbedoTypeS.AccessibleName = "Typical geometric albedo of the asteroid type S";
-		kryptonLabelTypicalGeometricAlbedoTypeS.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTypicalGeometricAlbedoTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTypicalGeometricAlbedoTypeS.Dock = DockStyle.Top;
-		kryptonLabelTypicalGeometricAlbedoTypeS.Location = new Point(248, 59);
-		kryptonLabelTypicalGeometricAlbedoTypeS.Margin = new Padding(0);
-		kryptonLabelTypicalGeometricAlbedoTypeS.Name = "kryptonLabelTypicalGeometricAlbedoTypeS";
-		kryptonLabelTypicalGeometricAlbedoTypeS.Size = new Size(157, 36);
-		kryptonLabelTypicalGeometricAlbedoTypeS.TabIndex = 10;
-		kryptonLabelTypicalGeometricAlbedoTypeS.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTypicalGeometricAlbedoTypeS.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTypicalGeometricAlbedoTypeS.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type S";
-		kryptonLabelTypicalGeometricAlbedoTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTypicalGeometricAlbedoTypeS.Values.Text = "0.10 – 0.22 \r\n(medium brightness)";
-		kryptonLabelTypicalGeometricAlbedoTypeS.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTypicalGeometricAlbedoTypeS.Enter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeS.Leave += Control_Leave;
-		kryptonLabelTypicalGeometricAlbedoTypeS.MouseDown += Control_MouseDown;
-		kryptonLabelTypicalGeometricAlbedoTypeS.MouseEnter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeS.MouseLeave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeS.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type S";
+		labelTypicalGeometricAlbedoTypeS.AccessibleName = "Typical geometric albedo of the asteroid type S";
+		labelTypicalGeometricAlbedoTypeS.AccessibleRole = AccessibleRole.StaticText;
+		labelTypicalGeometricAlbedoTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTypicalGeometricAlbedoTypeS.Dock = DockStyle.Top;
+		labelTypicalGeometricAlbedoTypeS.Location = new Point(248, 59);
+		labelTypicalGeometricAlbedoTypeS.Margin = new Padding(0);
+		labelTypicalGeometricAlbedoTypeS.Name = "labelTypicalGeometricAlbedoTypeS";
+		labelTypicalGeometricAlbedoTypeS.Size = new Size(157, 36);
+		labelTypicalGeometricAlbedoTypeS.TabIndex = 10;
+		labelTypicalGeometricAlbedoTypeS.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
+		labelTypicalGeometricAlbedoTypeS.ToolTipValues.EnableToolTips = true;
+		labelTypicalGeometricAlbedoTypeS.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type S";
+		labelTypicalGeometricAlbedoTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTypicalGeometricAlbedoTypeS.Values.Text = "0.10 – 0.22 \r\n(medium brightness)";
+		labelTypicalGeometricAlbedoTypeS.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTypicalGeometricAlbedoTypeS.Enter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeS.Leave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeS.MouseDown += Control_MouseDown;
+		labelTypicalGeometricAlbedoTypeS.MouseEnter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeS.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTypicalGeometricAlbedoTypeM
+		// labelTypicalGeometricAlbedoTypeM
 		// 
-		kryptonLabelTypicalGeometricAlbedoTypeM.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type M";
-		kryptonLabelTypicalGeometricAlbedoTypeM.AccessibleName = "Typical geometric albedo of the asteroid type M";
-		kryptonLabelTypicalGeometricAlbedoTypeM.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTypicalGeometricAlbedoTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTypicalGeometricAlbedoTypeM.Dock = DockStyle.Top;
-		kryptonLabelTypicalGeometricAlbedoTypeM.Location = new Point(248, 96);
-		kryptonLabelTypicalGeometricAlbedoTypeM.Margin = new Padding(0);
-		kryptonLabelTypicalGeometricAlbedoTypeM.Name = "kryptonLabelTypicalGeometricAlbedoTypeM";
-		kryptonLabelTypicalGeometricAlbedoTypeM.Size = new Size(157, 20);
-		kryptonLabelTypicalGeometricAlbedoTypeM.TabIndex = 14;
-		kryptonLabelTypicalGeometricAlbedoTypeM.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTypicalGeometricAlbedoTypeM.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTypicalGeometricAlbedoTypeM.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type M";
-		kryptonLabelTypicalGeometricAlbedoTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTypicalGeometricAlbedoTypeM.Values.Text = "0.10 – 0.18";
-		kryptonLabelTypicalGeometricAlbedoTypeM.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTypicalGeometricAlbedoTypeM.Enter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeM.Leave += Control_Leave;
-		kryptonLabelTypicalGeometricAlbedoTypeM.MouseDown += Control_MouseDown;
-		kryptonLabelTypicalGeometricAlbedoTypeM.MouseEnter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeM.MouseLeave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeM.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type M";
+		labelTypicalGeometricAlbedoTypeM.AccessibleName = "Typical geometric albedo of the asteroid type M";
+		labelTypicalGeometricAlbedoTypeM.AccessibleRole = AccessibleRole.StaticText;
+		labelTypicalGeometricAlbedoTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTypicalGeometricAlbedoTypeM.Dock = DockStyle.Top;
+		labelTypicalGeometricAlbedoTypeM.Location = new Point(248, 96);
+		labelTypicalGeometricAlbedoTypeM.Margin = new Padding(0);
+		labelTypicalGeometricAlbedoTypeM.Name = "labelTypicalGeometricAlbedoTypeM";
+		labelTypicalGeometricAlbedoTypeM.Size = new Size(157, 20);
+		labelTypicalGeometricAlbedoTypeM.TabIndex = 14;
+		labelTypicalGeometricAlbedoTypeM.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
+		labelTypicalGeometricAlbedoTypeM.ToolTipValues.EnableToolTips = true;
+		labelTypicalGeometricAlbedoTypeM.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type M";
+		labelTypicalGeometricAlbedoTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTypicalGeometricAlbedoTypeM.Values.Text = "0.10 – 0.18";
+		labelTypicalGeometricAlbedoTypeM.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTypicalGeometricAlbedoTypeM.Enter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeM.Leave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeM.MouseDown += Control_MouseDown;
+		labelTypicalGeometricAlbedoTypeM.MouseEnter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeM.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTypicalGeometricAlbedoTypeE
+		// labelTypicalGeometricAlbedoTypeE
 		// 
-		kryptonLabelTypicalGeometricAlbedoTypeE.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type E/V";
-		kryptonLabelTypicalGeometricAlbedoTypeE.AccessibleName = "Typical geometric albedo of the asteroid type E/V";
-		kryptonLabelTypicalGeometricAlbedoTypeE.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTypicalGeometricAlbedoTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTypicalGeometricAlbedoTypeE.Dock = DockStyle.Top;
-		kryptonLabelTypicalGeometricAlbedoTypeE.Location = new Point(248, 133);
-		kryptonLabelTypicalGeometricAlbedoTypeE.Margin = new Padding(0);
-		kryptonLabelTypicalGeometricAlbedoTypeE.Name = "kryptonLabelTypicalGeometricAlbedoTypeE";
-		kryptonLabelTypicalGeometricAlbedoTypeE.Size = new Size(157, 20);
-		kryptonLabelTypicalGeometricAlbedoTypeE.TabIndex = 18;
-		kryptonLabelTypicalGeometricAlbedoTypeE.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTypicalGeometricAlbedoTypeE.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTypicalGeometricAlbedoTypeE.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type E/V";
-		kryptonLabelTypicalGeometricAlbedoTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTypicalGeometricAlbedoTypeE.Values.Text = "0.30 – 0.50+";
-		kryptonLabelTypicalGeometricAlbedoTypeE.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTypicalGeometricAlbedoTypeE.Enter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeE.Leave += Control_Leave;
-		kryptonLabelTypicalGeometricAlbedoTypeE.MouseDown += Control_MouseDown;
-		kryptonLabelTypicalGeometricAlbedoTypeE.MouseEnter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeE.MouseLeave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeE.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type E/V";
+		labelTypicalGeometricAlbedoTypeE.AccessibleName = "Typical geometric albedo of the asteroid type E/V";
+		labelTypicalGeometricAlbedoTypeE.AccessibleRole = AccessibleRole.StaticText;
+		labelTypicalGeometricAlbedoTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTypicalGeometricAlbedoTypeE.Dock = DockStyle.Top;
+		labelTypicalGeometricAlbedoTypeE.Location = new Point(248, 133);
+		labelTypicalGeometricAlbedoTypeE.Margin = new Padding(0);
+		labelTypicalGeometricAlbedoTypeE.Name = "labelTypicalGeometricAlbedoTypeE";
+		labelTypicalGeometricAlbedoTypeE.Size = new Size(157, 20);
+		labelTypicalGeometricAlbedoTypeE.TabIndex = 18;
+		labelTypicalGeometricAlbedoTypeE.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
+		labelTypicalGeometricAlbedoTypeE.ToolTipValues.EnableToolTips = true;
+		labelTypicalGeometricAlbedoTypeE.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type E/V";
+		labelTypicalGeometricAlbedoTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTypicalGeometricAlbedoTypeE.Values.Text = "0.30 – 0.50+";
+		labelTypicalGeometricAlbedoTypeE.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTypicalGeometricAlbedoTypeE.Enter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeE.Leave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeE.MouseDown += Control_MouseDown;
+		labelTypicalGeometricAlbedoTypeE.MouseEnter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeE.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject
+		// labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject
 		// 
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.AccessibleName = "Typical geometric albedo of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Location = new Point(248, 170);
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Margin = new Padding(0);
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Name = "kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject";
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Size = new Size(157, 20);
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.TabIndex = 22;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type as ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Values.Text = "0.50 – 0.96";
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Enter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Leave += Control_Leave;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
-		kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the typical geometric albedo of the asteroid type as ice-rich trans-neptunian object";
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.AccessibleName = "Typical geometric albedo of the asteroid type as ice-rich trans-neptunian object";
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Location = new Point(248, 170);
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Margin = new Padding(0);
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Name = "labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject";
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Size = new Size(157, 20);
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.TabIndex = 22;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the typical geometric albedo of the asteroid type as ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Typical geometric albedo of the asteroid type as ice-rich trans-neptunian object";
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Values.Text = "0.50 – 0.96";
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Enter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.Leave += Control_Leave;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
+		labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelCompositionTypeC
+		// labelCompositionTypeC
 		// 
-		kryptonLabelCompositionTypeC.AccessibleDescription = "Shows the composition of the asteroid type C";
-		kryptonLabelCompositionTypeC.AccessibleName = "Composition of the asteroid type C";
-		kryptonLabelCompositionTypeC.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelCompositionTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelCompositionTypeC.Dock = DockStyle.Top;
-		kryptonLabelCompositionTypeC.Location = new Point(112, 22);
-		kryptonLabelCompositionTypeC.Margin = new Padding(0);
-		kryptonLabelCompositionTypeC.Name = "kryptonLabelCompositionTypeC";
-		kryptonLabelCompositionTypeC.Size = new Size(135, 36);
-		kryptonLabelCompositionTypeC.TabIndex = 5;
-		kryptonLabelCompositionTypeC.ToolTipValues.Description = "Shows the composition of the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelCompositionTypeC.ToolTipValues.EnableToolTips = true;
-		kryptonLabelCompositionTypeC.ToolTipValues.Heading = "Composition of the asteroid type C";
-		kryptonLabelCompositionTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelCompositionTypeC.Values.Text = "dark, carbonaceous \r\ncompounds";
-		kryptonLabelCompositionTypeC.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelCompositionTypeC.Enter += Control_Enter;
-		kryptonLabelCompositionTypeC.Leave += Control_Leave;
-		kryptonLabelCompositionTypeC.MouseDown += Control_MouseDown;
-		kryptonLabelCompositionTypeC.MouseEnter += Control_Enter;
-		kryptonLabelCompositionTypeC.MouseLeave += Control_Leave;
+		labelCompositionTypeC.AccessibleDescription = "Shows the composition of the asteroid type C";
+		labelCompositionTypeC.AccessibleName = "Composition of the asteroid type C";
+		labelCompositionTypeC.AccessibleRole = AccessibleRole.StaticText;
+		labelCompositionTypeC.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelCompositionTypeC.Dock = DockStyle.Top;
+		labelCompositionTypeC.Location = new Point(112, 22);
+		labelCompositionTypeC.Margin = new Padding(0);
+		labelCompositionTypeC.Name = "labelCompositionTypeC";
+		labelCompositionTypeC.Size = new Size(135, 36);
+		labelCompositionTypeC.TabIndex = 5;
+		labelCompositionTypeC.ToolTipValues.Description = "Shows the composition of the asteroid type C.\r\nDouble-click or right-click to open the terminology.";
+		labelCompositionTypeC.ToolTipValues.EnableToolTips = true;
+		labelCompositionTypeC.ToolTipValues.Heading = "Composition of the asteroid type C";
+		labelCompositionTypeC.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelCompositionTypeC.Values.Text = "dark, carbonaceous \r\ncompounds";
+		labelCompositionTypeC.DoubleClick += CopyToClipboard_DoubleClick;
+		labelCompositionTypeC.Enter += Control_Enter;
+		labelCompositionTypeC.Leave += Control_Leave;
+		labelCompositionTypeC.MouseDown += Control_MouseDown;
+		labelCompositionTypeC.MouseEnter += Control_Enter;
+		labelCompositionTypeC.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelCompositionTypeS
+		// labelCompositionTypeS
 		// 
-		kryptonLabelCompositionTypeS.AccessibleDescription = "Shows the composition of the asteroid type S";
-		kryptonLabelCompositionTypeS.AccessibleName = "Composition of the asteroid type S";
-		kryptonLabelCompositionTypeS.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelCompositionTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelCompositionTypeS.Dock = DockStyle.Top;
-		kryptonLabelCompositionTypeS.Location = new Point(112, 59);
-		kryptonLabelCompositionTypeS.Margin = new Padding(0);
-		kryptonLabelCompositionTypeS.Name = "kryptonLabelCompositionTypeS";
-		kryptonLabelCompositionTypeS.Size = new Size(135, 36);
-		kryptonLabelCompositionTypeS.TabIndex = 9;
-		kryptonLabelCompositionTypeS.ToolTipValues.Description = "Shows the composition of the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelCompositionTypeS.ToolTipValues.EnableToolTips = true;
-		kryptonLabelCompositionTypeS.ToolTipValues.Heading = "Composition of the asteroid type S";
-		kryptonLabelCompositionTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelCompositionTypeS.Values.Text = "iron and \r\nmagnesium silicates";
-		kryptonLabelCompositionTypeS.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelCompositionTypeS.Enter += Control_Enter;
-		kryptonLabelCompositionTypeS.Leave += Control_Leave;
-		kryptonLabelCompositionTypeS.MouseDown += Control_MouseDown;
-		kryptonLabelCompositionTypeS.MouseEnter += Control_Enter;
-		kryptonLabelCompositionTypeS.MouseLeave += Control_Leave;
+		labelCompositionTypeS.AccessibleDescription = "Shows the composition of the asteroid type S";
+		labelCompositionTypeS.AccessibleName = "Composition of the asteroid type S";
+		labelCompositionTypeS.AccessibleRole = AccessibleRole.StaticText;
+		labelCompositionTypeS.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelCompositionTypeS.Dock = DockStyle.Top;
+		labelCompositionTypeS.Location = new Point(112, 59);
+		labelCompositionTypeS.Margin = new Padding(0);
+		labelCompositionTypeS.Name = "labelCompositionTypeS";
+		labelCompositionTypeS.Size = new Size(135, 36);
+		labelCompositionTypeS.TabIndex = 9;
+		labelCompositionTypeS.ToolTipValues.Description = "Shows the composition of the asteroid type S.\r\nDouble-click or right-click to open the terminology.";
+		labelCompositionTypeS.ToolTipValues.EnableToolTips = true;
+		labelCompositionTypeS.ToolTipValues.Heading = "Composition of the asteroid type S";
+		labelCompositionTypeS.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelCompositionTypeS.Values.Text = "iron and \r\nmagnesium silicates";
+		labelCompositionTypeS.DoubleClick += CopyToClipboard_DoubleClick;
+		labelCompositionTypeS.Enter += Control_Enter;
+		labelCompositionTypeS.Leave += Control_Leave;
+		labelCompositionTypeS.MouseDown += Control_MouseDown;
+		labelCompositionTypeS.MouseEnter += Control_Enter;
+		labelCompositionTypeS.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelCompositionTypeM
+		// labelCompositionTypeM
 		// 
-		kryptonLabelCompositionTypeM.AccessibleDescription = "Shows the composition of the asteroid type M";
-		kryptonLabelCompositionTypeM.AccessibleName = "Composition of the asteroid type M";
-		kryptonLabelCompositionTypeM.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelCompositionTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelCompositionTypeM.Dock = DockStyle.Top;
-		kryptonLabelCompositionTypeM.Location = new Point(112, 96);
-		kryptonLabelCompositionTypeM.Margin = new Padding(0);
-		kryptonLabelCompositionTypeM.Name = "kryptonLabelCompositionTypeM";
-		kryptonLabelCompositionTypeM.Size = new Size(135, 36);
-		kryptonLabelCompositionTypeM.TabIndex = 13;
-		kryptonLabelCompositionTypeM.ToolTipValues.Description = "Shows the composition of the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelCompositionTypeM.ToolTipValues.EnableToolTips = true;
-		kryptonLabelCompositionTypeM.ToolTipValues.Heading = "Composition of the asteroid type M";
-		kryptonLabelCompositionTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelCompositionTypeM.Values.Text = "predominantly \r\nnickel and iron";
-		kryptonLabelCompositionTypeM.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelCompositionTypeM.Enter += Control_Enter;
-		kryptonLabelCompositionTypeM.Leave += Control_Leave;
-		kryptonLabelCompositionTypeM.MouseDown += Control_MouseDown;
-		kryptonLabelCompositionTypeM.MouseEnter += Control_Enter;
-		kryptonLabelCompositionTypeM.MouseLeave += Control_Leave;
+		labelCompositionTypeM.AccessibleDescription = "Shows the composition of the asteroid type M";
+		labelCompositionTypeM.AccessibleName = "Composition of the asteroid type M";
+		labelCompositionTypeM.AccessibleRole = AccessibleRole.StaticText;
+		labelCompositionTypeM.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelCompositionTypeM.Dock = DockStyle.Top;
+		labelCompositionTypeM.Location = new Point(112, 96);
+		labelCompositionTypeM.Margin = new Padding(0);
+		labelCompositionTypeM.Name = "labelCompositionTypeM";
+		labelCompositionTypeM.Size = new Size(135, 36);
+		labelCompositionTypeM.TabIndex = 13;
+		labelCompositionTypeM.ToolTipValues.Description = "Shows the composition of the asteroid type M.\r\nDouble-click or right-click to open the terminology.";
+		labelCompositionTypeM.ToolTipValues.EnableToolTips = true;
+		labelCompositionTypeM.ToolTipValues.Heading = "Composition of the asteroid type M";
+		labelCompositionTypeM.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelCompositionTypeM.Values.Text = "predominantly \r\nnickel and iron";
+		labelCompositionTypeM.DoubleClick += CopyToClipboard_DoubleClick;
+		labelCompositionTypeM.Enter += Control_Enter;
+		labelCompositionTypeM.Leave += Control_Leave;
+		labelCompositionTypeM.MouseDown += Control_MouseDown;
+		labelCompositionTypeM.MouseEnter += Control_Enter;
+		labelCompositionTypeM.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelCompositionTypeIceRichTransNeptunianObject
+		// labelCompositionTypeIceRichTransNeptunianObject
 		// 
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the composition of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.AccessibleName = "Composition of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Location = new Point(112, 170);
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Margin = new Padding(0);
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Name = "kryptonLabelCompositionTypeIceRichTransNeptunianObject";
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Size = new Size(135, 36);
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.TabIndex = 21;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the composition of the asteroid type as ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Composition of the asteroid type as ice-rich trans-neptunian object";
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Values.Text = "water ice, methane ice, \r\nnitrogen ice";
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Enter += Control_Enter;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.Leave += Control_Leave;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
-		kryptonLabelCompositionTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
+		labelCompositionTypeIceRichTransNeptunianObject.AccessibleDescription = "Shows the composition of the asteroid type as ice-rich trans-neptunian object";
+		labelCompositionTypeIceRichTransNeptunianObject.AccessibleName = "Composition of the asteroid type as ice-rich trans-neptunian object";
+		labelCompositionTypeIceRichTransNeptunianObject.AccessibleRole = AccessibleRole.StaticText;
+		labelCompositionTypeIceRichTransNeptunianObject.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelCompositionTypeIceRichTransNeptunianObject.Dock = DockStyle.Top;
+		labelCompositionTypeIceRichTransNeptunianObject.Location = new Point(112, 170);
+		labelCompositionTypeIceRichTransNeptunianObject.Margin = new Padding(0);
+		labelCompositionTypeIceRichTransNeptunianObject.Name = "labelCompositionTypeIceRichTransNeptunianObject";
+		labelCompositionTypeIceRichTransNeptunianObject.Size = new Size(135, 36);
+		labelCompositionTypeIceRichTransNeptunianObject.TabIndex = 21;
+		labelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.Description = "Shows the composition of the asteroid type as ice-rich trans-neptunian object.\r\nDouble-click or right-click to open the terminology.";
+		labelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.EnableToolTips = true;
+		labelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.Heading = "Composition of the asteroid type as ice-rich trans-neptunian object";
+		labelCompositionTypeIceRichTransNeptunianObject.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelCompositionTypeIceRichTransNeptunianObject.Values.Text = "water ice, methane ice, \r\nnitrogen ice";
+		labelCompositionTypeIceRichTransNeptunianObject.DoubleClick += CopyToClipboard_DoubleClick;
+		labelCompositionTypeIceRichTransNeptunianObject.Enter += Control_Enter;
+		labelCompositionTypeIceRichTransNeptunianObject.Leave += Control_Leave;
+		labelCompositionTypeIceRichTransNeptunianObject.MouseDown += Control_MouseDown;
+		labelCompositionTypeIceRichTransNeptunianObject.MouseEnter += Control_Enter;
+		labelCompositionTypeIceRichTransNeptunianObject.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelCompositionTypeE
+		// labelCompositionTypeE
 		// 
-		kryptonLabelCompositionTypeE.AccessibleDescription = "Shows the composition of the asteroid type E/V";
-		kryptonLabelCompositionTypeE.AccessibleName = "Composition of the asteroid type E/V";
-		kryptonLabelCompositionTypeE.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelCompositionTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelCompositionTypeE.Dock = DockStyle.Top;
-		kryptonLabelCompositionTypeE.Location = new Point(112, 133);
-		kryptonLabelCompositionTypeE.Margin = new Padding(0);
-		kryptonLabelCompositionTypeE.Name = "kryptonLabelCompositionTypeE";
-		kryptonLabelCompositionTypeE.Size = new Size(135, 36);
-		kryptonLabelCompositionTypeE.TabIndex = 17;
-		kryptonLabelCompositionTypeE.ToolTipValues.Description = "Shows the Composition of the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelCompositionTypeE.ToolTipValues.EnableToolTips = true;
-		kryptonLabelCompositionTypeE.ToolTipValues.Heading = "Composition of the asteroid type E/V";
-		kryptonLabelCompositionTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelCompositionTypeE.Values.Text = "light-colored silicates, \r\nenstatite, or basalt";
-		kryptonLabelCompositionTypeE.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelCompositionTypeE.Enter += Control_Enter;
-		kryptonLabelCompositionTypeE.Leave += Control_Leave;
-		kryptonLabelCompositionTypeE.MouseDown += Control_MouseDown;
-		kryptonLabelCompositionTypeE.MouseEnter += Control_Enter;
-		kryptonLabelCompositionTypeE.MouseLeave += Control_Leave;
+		labelCompositionTypeE.AccessibleDescription = "Shows the composition of the asteroid type E/V";
+		labelCompositionTypeE.AccessibleName = "Composition of the asteroid type E/V";
+		labelCompositionTypeE.AccessibleRole = AccessibleRole.StaticText;
+		labelCompositionTypeE.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelCompositionTypeE.Dock = DockStyle.Top;
+		labelCompositionTypeE.Location = new Point(112, 133);
+		labelCompositionTypeE.Margin = new Padding(0);
+		labelCompositionTypeE.Name = "labelCompositionTypeE";
+		labelCompositionTypeE.Size = new Size(135, 36);
+		labelCompositionTypeE.TabIndex = 17;
+		labelCompositionTypeE.ToolTipValues.Description = "Shows the Composition of the asteroid type E/V.\r\nDouble-click or right-click to open the terminology.";
+		labelCompositionTypeE.ToolTipValues.EnableToolTips = true;
+		labelCompositionTypeE.ToolTipValues.Heading = "Composition of the asteroid type E/V";
+		labelCompositionTypeE.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelCompositionTypeE.Values.Text = "light-colored silicates, \r\nenstatite, or basalt";
+		labelCompositionTypeE.DoubleClick += CopyToClipboard_DoubleClick;
+		labelCompositionTypeE.Enter += Control_Enter;
+		labelCompositionTypeE.Leave += Control_Leave;
+		labelCompositionTypeE.MouseDown += Control_MouseDown;
+		labelCompositionTypeE.MouseEnter += Control_Enter;
+		labelCompositionTypeE.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelGeometricAlbedoAdjustedDiameter
+		// labelGeometricAlbedoAdjustedDiameter
 		// 
-		kryptonLabelGeometricAlbedoAdjustedDiameter.AccessibleDescription = "Shows the result of the geometric albedo-adjusted diameter in km";
-		kryptonLabelGeometricAlbedoAdjustedDiameter.AccessibleName = "Result of geometric albedo-adjusted diameter";
-		kryptonLabelGeometricAlbedoAdjustedDiameter.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.LabelStyle = Krypton.Toolkit.LabelStyle.TitleControl;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.Location = new Point(24, 431);
-		kryptonLabelGeometricAlbedoAdjustedDiameter.Name = "kryptonLabelGeometricAlbedoAdjustedDiameter";
-		kryptonLabelGeometricAlbedoAdjustedDiameter.Size = new Size(497, 29);
-		kryptonLabelGeometricAlbedoAdjustedDiameter.TabIndex = 8;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.ToolTipValues.Description = "Shows the result of the geometric albedo-adjusted diameter in km.\r\nDouble-click or right-click to open the terminology.";
-		kryptonLabelGeometricAlbedoAdjustedDiameter.ToolTipValues.EnableToolTips = true;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.ToolTipValues.Heading = "Result of the geometric albedo-adjusted diameter";
-		kryptonLabelGeometricAlbedoAdjustedDiameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.Values.Text = "result of the geometric albedo-adjusted diameter in km";
-		kryptonLabelGeometricAlbedoAdjustedDiameter.DoubleClick += CopyToClipboard_DoubleClick;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.Enter += Control_Enter;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.Leave += Control_Leave;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.MouseDown += Control_MouseDown;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.MouseEnter += Control_Enter;
-		kryptonLabelGeometricAlbedoAdjustedDiameter.MouseLeave += Control_Leave;
+		labelGeometricAlbedoAdjustedDiameter.AccessibleDescription = "Shows the result of the geometric albedo-adjusted diameter in km";
+		labelGeometricAlbedoAdjustedDiameter.AccessibleName = "Result of geometric albedo-adjusted diameter";
+		labelGeometricAlbedoAdjustedDiameter.AccessibleRole = AccessibleRole.StaticText;
+		labelGeometricAlbedoAdjustedDiameter.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelGeometricAlbedoAdjustedDiameter.LabelStyle = Krypton.Toolkit.LabelStyle.TitleControl;
+		labelGeometricAlbedoAdjustedDiameter.Location = new Point(24, 431);
+		labelGeometricAlbedoAdjustedDiameter.Name = "labelGeometricAlbedoAdjustedDiameter";
+		labelGeometricAlbedoAdjustedDiameter.Size = new Size(497, 29);
+		labelGeometricAlbedoAdjustedDiameter.TabIndex = 8;
+		labelGeometricAlbedoAdjustedDiameter.ToolTipValues.Description = "Shows the result of the geometric albedo-adjusted diameter in km.\r\nDouble-click or right-click to open the terminology.";
+		labelGeometricAlbedoAdjustedDiameter.ToolTipValues.EnableToolTips = true;
+		labelGeometricAlbedoAdjustedDiameter.ToolTipValues.Heading = "Result of the geometric albedo-adjusted diameter";
+		labelGeometricAlbedoAdjustedDiameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		labelGeometricAlbedoAdjustedDiameter.Values.Text = "result of the geometric albedo-adjusted diameter in km";
+		labelGeometricAlbedoAdjustedDiameter.DoubleClick += CopyToClipboard_DoubleClick;
+		labelGeometricAlbedoAdjustedDiameter.Enter += Control_Enter;
+		labelGeometricAlbedoAdjustedDiameter.Leave += Control_Leave;
+		labelGeometricAlbedoAdjustedDiameter.MouseDown += Control_MouseDown;
+		labelGeometricAlbedoAdjustedDiameter.MouseEnter += Control_Enter;
+		labelGeometricAlbedoAdjustedDiameter.MouseLeave += Control_Leave;
 		// 
-		// kryptonNumericUpDownGeometricAlbedo
+		// numericUpDownGeometricAlbedo
 		// 
-		kryptonNumericUpDownGeometricAlbedo.AccessibleDescription = "Controls the geometric albedo using a spinbutton";
-		kryptonNumericUpDownGeometricAlbedo.AccessibleName = "Geometric albedo spinbutton";
-		kryptonNumericUpDownGeometricAlbedo.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownGeometricAlbedo.AllowDecimals = true;
-		kryptonNumericUpDownGeometricAlbedo.DecimalPlaces = 3;
-		kryptonNumericUpDownGeometricAlbedo.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
-		kryptonNumericUpDownGeometricAlbedo.Location = new Point(455, 120);
-		kryptonNumericUpDownGeometricAlbedo.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownGeometricAlbedo.Name = "kryptonNumericUpDownGeometricAlbedo";
-		kryptonNumericUpDownGeometricAlbedo.RightToLeft = RightToLeft.No;
-		kryptonNumericUpDownGeometricAlbedo.Size = new Size(84, 22);
-		kryptonNumericUpDownGeometricAlbedo.TabIndex = 5;
-		kryptonNumericUpDownGeometricAlbedo.ThousandsSeparator = true;
-		kryptonNumericUpDownGeometricAlbedo.ToolTipValues.Description = "Controls the geometric albedo using a spinbutton";
-		kryptonNumericUpDownGeometricAlbedo.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownGeometricAlbedo.ToolTipValues.Heading = "Geometric albedo spinbutton";
-		kryptonNumericUpDownGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownGeometricAlbedo.ValueChanged += KryptonNumericUpDownGeometricAlbedo_ValueChanged;
-		kryptonNumericUpDownGeometricAlbedo.Enter += Control_Enter;
-		kryptonNumericUpDownGeometricAlbedo.Leave += Control_Enter;
-		kryptonNumericUpDownGeometricAlbedo.MouseEnter += Control_Enter;
-		kryptonNumericUpDownGeometricAlbedo.MouseLeave += Control_Enter;
+		numericUpDownGeometricAlbedo.AccessibleDescription = "Controls the geometric albedo using a spin button";
+		numericUpDownGeometricAlbedo.AccessibleName = "Geometric albedo spin button";
+		numericUpDownGeometricAlbedo.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownGeometricAlbedo.AllowDecimals = true;
+		numericUpDownGeometricAlbedo.DecimalPlaces = 3;
+		numericUpDownGeometricAlbedo.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
+		numericUpDownGeometricAlbedo.Location = new Point(455, 120);
+		numericUpDownGeometricAlbedo.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownGeometricAlbedo.Name = "numericUpDownGeometricAlbedo";
+		numericUpDownGeometricAlbedo.RightToLeft = RightToLeft.No;
+		numericUpDownGeometricAlbedo.Size = new Size(84, 22);
+		numericUpDownGeometricAlbedo.TabIndex = 5;
+		numericUpDownGeometricAlbedo.ThousandsSeparator = true;
+		numericUpDownGeometricAlbedo.ToolTipValues.Description = "Controls the geometric albedo using a spin button";
+		numericUpDownGeometricAlbedo.ToolTipValues.EnableToolTips = true;
+		numericUpDownGeometricAlbedo.ToolTipValues.Heading = "Geometric albedo spin button";
+		numericUpDownGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		numericUpDownGeometricAlbedo.ValueChanged += NumericUpDownGeometricAlbedo_ValueChanged;
+		numericUpDownGeometricAlbedo.Enter += Control_Enter;
+		numericUpDownGeometricAlbedo.Leave += Control_Enter;
+		numericUpDownGeometricAlbedo.MouseEnter += Control_Enter;
+		numericUpDownGeometricAlbedo.MouseLeave += Control_Enter;
 		// 
-		// kryptonNumericUpDownAbsoluteMagnitude
+		// numericUpDownAbsoluteMagnitude
 		// 
-		kryptonNumericUpDownAbsoluteMagnitude.AccessibleDescription = "Controls the absolute magnitude using a spinbutton";
-		kryptonNumericUpDownAbsoluteMagnitude.AccessibleName = "Geometric absolute magnitude";
-		kryptonNumericUpDownAbsoluteMagnitude.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownAbsoluteMagnitude.AllowDecimals = true;
-		kryptonNumericUpDownAbsoluteMagnitude.DecimalPlaces = 2;
-		kryptonNumericUpDownAbsoluteMagnitude.Location = new Point(455, 38);
-		kryptonNumericUpDownAbsoluteMagnitude.Maximum = new decimal(new int[] { 30, 0, 0, 0 });
-		kryptonNumericUpDownAbsoluteMagnitude.Minimum = new decimal(new int[] { 30, 0, 0, int.MinValue });
-		kryptonNumericUpDownAbsoluteMagnitude.Name = "kryptonNumericUpDownAbsoluteMagnitude";
-		kryptonNumericUpDownAbsoluteMagnitude.RightToLeft = RightToLeft.No;
-		kryptonNumericUpDownAbsoluteMagnitude.Size = new Size(84, 22);
-		kryptonNumericUpDownAbsoluteMagnitude.TabIndex = 2;
-		kryptonNumericUpDownAbsoluteMagnitude.ThousandsSeparator = true;
-		kryptonNumericUpDownAbsoluteMagnitude.ToolTipValues.Description = "Controls the absolute magnitude using a spinbutton";
-		kryptonNumericUpDownAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownAbsoluteMagnitude.ToolTipValues.Heading = "Geometric absolute magnitude";
-		kryptonNumericUpDownAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownAbsoluteMagnitude.ValueChanged += KryptonNumericUpDownAbsoluteMagnitude_ValueChanged;
-		kryptonNumericUpDownAbsoluteMagnitude.Enter += Control_Enter;
-		kryptonNumericUpDownAbsoluteMagnitude.Leave += Control_Enter;
-		kryptonNumericUpDownAbsoluteMagnitude.MouseEnter += Control_Enter;
-		kryptonNumericUpDownAbsoluteMagnitude.MouseLeave += Control_Enter;
+		numericUpDownAbsoluteMagnitude.AccessibleDescription = "Controls the absolute magnitude using a spin button";
+		numericUpDownAbsoluteMagnitude.AccessibleName = "Geometric absolute magnitude";
+		numericUpDownAbsoluteMagnitude.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownAbsoluteMagnitude.AllowDecimals = true;
+		numericUpDownAbsoluteMagnitude.DecimalPlaces = 2;
+		numericUpDownAbsoluteMagnitude.Location = new Point(455, 38);
+		numericUpDownAbsoluteMagnitude.Maximum = new decimal(new int[] { 30, 0, 0, 0 });
+		numericUpDownAbsoluteMagnitude.Minimum = new decimal(new int[] { 30, 0, 0, int.MinValue });
+		numericUpDownAbsoluteMagnitude.Name = "numericUpDownAbsoluteMagnitude";
+		numericUpDownAbsoluteMagnitude.RightToLeft = RightToLeft.No;
+		numericUpDownAbsoluteMagnitude.Size = new Size(84, 22);
+		numericUpDownAbsoluteMagnitude.TabIndex = 2;
+		numericUpDownAbsoluteMagnitude.ThousandsSeparator = true;
+		numericUpDownAbsoluteMagnitude.ToolTipValues.Description = "Controls the absolute magnitude using a spin button";
+		numericUpDownAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
+		numericUpDownAbsoluteMagnitude.ToolTipValues.Heading = "Geometric absolute magnitude";
+		numericUpDownAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		numericUpDownAbsoluteMagnitude.ValueChanged += NumericUpDownAbsoluteMagnitude_ValueChanged;
+		numericUpDownAbsoluteMagnitude.Enter += Control_Enter;
+		numericUpDownAbsoluteMagnitude.Leave += Control_Enter;
+		numericUpDownAbsoluteMagnitude.MouseEnter += Control_Enter;
+		numericUpDownAbsoluteMagnitude.MouseLeave += Control_Enter;
 		// 
-		// kryptonTrackBarGeometricAlbedo
+		// trackBarGeometricAlbedo
 		// 
-		kryptonTrackBarGeometricAlbedo.AccessibleDescription = "Controls the geometric albedo using a trackbar";
-		kryptonTrackBarGeometricAlbedo.AccessibleName = "Geometric albedo trackbar";
-		kryptonTrackBarGeometricAlbedo.AccessibleRole = AccessibleRole.Slider;
-		kryptonTrackBarGeometricAlbedo.AutoSize = false;
-		kryptonTrackBarGeometricAlbedo.LargeChange = 50;
-		kryptonTrackBarGeometricAlbedo.Location = new Point(22, 120);
-		kryptonTrackBarGeometricAlbedo.Maximum = 1000;
-		kryptonTrackBarGeometricAlbedo.Name = "kryptonTrackBarGeometricAlbedo";
-		kryptonTrackBarGeometricAlbedo.Size = new Size(397, 35);
-		kryptonTrackBarGeometricAlbedo.SmallChange = 10;
-		kryptonTrackBarGeometricAlbedo.TabIndex = 4;
-		kryptonTrackBarGeometricAlbedo.TickFrequency = 10;
-		kryptonTrackBarGeometricAlbedo.TickStyle = TickStyle.Both;
-		kryptonTrackBarGeometricAlbedo.ToolTipValues.Description = "Controls the geometric albedo using a trackbar";
-		kryptonTrackBarGeometricAlbedo.ToolTipValues.EnableToolTips = true;
-		kryptonTrackBarGeometricAlbedo.ToolTipValues.Heading = "Geometric albedo trackbar";
-		kryptonTrackBarGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTrackBarGeometricAlbedo.ValueChanged += KryptonTrackBarGeometricAlbedo_ValueChanged;
-		kryptonTrackBarGeometricAlbedo.Enter += Control_Enter;
-		kryptonTrackBarGeometricAlbedo.Leave += Control_Enter;
-		kryptonTrackBarGeometricAlbedo.MouseEnter += Control_Enter;
-		kryptonTrackBarGeometricAlbedo.MouseLeave += Control_Enter;
+		trackBarGeometricAlbedo.AccessibleDescription = "Controls the geometric albedo using a trackbar";
+		trackBarGeometricAlbedo.AccessibleName = "Geometric albedo trackbar";
+		trackBarGeometricAlbedo.AccessibleRole = AccessibleRole.Slider;
+		trackBarGeometricAlbedo.AutoSize = false;
+		trackBarGeometricAlbedo.LargeChange = 50;
+		trackBarGeometricAlbedo.Location = new Point(22, 120);
+		trackBarGeometricAlbedo.Maximum = 1000;
+		trackBarGeometricAlbedo.Name = "trackBarGeometricAlbedo";
+		trackBarGeometricAlbedo.Size = new Size(397, 35);
+		trackBarGeometricAlbedo.SmallChange = 10;
+		trackBarGeometricAlbedo.TabIndex = 4;
+		trackBarGeometricAlbedo.TickFrequency = 10;
+		trackBarGeometricAlbedo.TickStyle = TickStyle.Both;
+		trackBarGeometricAlbedo.ToolTipValues.Description = "Controls the geometric albedo using a trackbar";
+		trackBarGeometricAlbedo.ToolTipValues.EnableToolTips = true;
+		trackBarGeometricAlbedo.ToolTipValues.Heading = "Geometric albedo trackbar";
+		trackBarGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		trackBarGeometricAlbedo.ValueChanged += TrackBarGeometricAlbedo_ValueChanged;
+		trackBarGeometricAlbedo.Enter += Control_Enter;
+		trackBarGeometricAlbedo.Leave += Control_Enter;
+		trackBarGeometricAlbedo.MouseEnter += Control_Enter;
+		trackBarGeometricAlbedo.MouseLeave += Control_Enter;
 		// 
-		// kryptonTrackBarAbsoluteMagnitude
+		// trackBarAbsoluteMagnitude
 		// 
-		kryptonTrackBarAbsoluteMagnitude.AccessibleDescription = "Controls the absolute magnitude using a trackbar";
-		kryptonTrackBarAbsoluteMagnitude.AccessibleName = "Absolute magnitude trackbar";
-		kryptonTrackBarAbsoluteMagnitude.AccessibleRole = AccessibleRole.Slider;
-		kryptonTrackBarAbsoluteMagnitude.AutoSize = false;
-		kryptonTrackBarAbsoluteMagnitude.LargeChange = 50;
-		kryptonTrackBarAbsoluteMagnitude.Location = new Point(22, 38);
-		kryptonTrackBarAbsoluteMagnitude.Maximum = 300;
-		kryptonTrackBarAbsoluteMagnitude.Minimum = -300;
-		kryptonTrackBarAbsoluteMagnitude.Name = "kryptonTrackBarAbsoluteMagnitude";
-		kryptonTrackBarAbsoluteMagnitude.Size = new Size(397, 35);
-		kryptonTrackBarAbsoluteMagnitude.SmallChange = 10;
-		kryptonTrackBarAbsoluteMagnitude.TabIndex = 1;
-		kryptonTrackBarAbsoluteMagnitude.TickFrequency = 10;
-		kryptonTrackBarAbsoluteMagnitude.TickStyle = TickStyle.Both;
-		kryptonTrackBarAbsoluteMagnitude.ToolTipValues.Description = "Controls the absolute magnitude using a trackbar";
-		kryptonTrackBarAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
-		kryptonTrackBarAbsoluteMagnitude.ToolTipValues.Heading = "Absolute magnitude trackbar";
-		kryptonTrackBarAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonTrackBarAbsoluteMagnitude.ValueChanged += KryptonTrackBarAbsoluteMagnitude_ValueChanged;
-		kryptonTrackBarAbsoluteMagnitude.Enter += Control_Enter;
-		kryptonTrackBarAbsoluteMagnitude.Leave += Control_Enter;
-		kryptonTrackBarAbsoluteMagnitude.MouseEnter += Control_Enter;
-		kryptonTrackBarAbsoluteMagnitude.MouseLeave += Control_Enter;
+		trackBarAbsoluteMagnitude.AccessibleDescription = "Controls the absolute magnitude using a trackbar";
+		trackBarAbsoluteMagnitude.AccessibleName = "Absolute magnitude trackbar";
+		trackBarAbsoluteMagnitude.AccessibleRole = AccessibleRole.Slider;
+		trackBarAbsoluteMagnitude.AutoSize = false;
+		trackBarAbsoluteMagnitude.LargeChange = 50;
+		trackBarAbsoluteMagnitude.Location = new Point(22, 38);
+		trackBarAbsoluteMagnitude.Maximum = 300;
+		trackBarAbsoluteMagnitude.Minimum = -300;
+		trackBarAbsoluteMagnitude.Name = "trackBarAbsoluteMagnitude";
+		trackBarAbsoluteMagnitude.Size = new Size(397, 35);
+		trackBarAbsoluteMagnitude.SmallChange = 10;
+		trackBarAbsoluteMagnitude.TabIndex = 1;
+		trackBarAbsoluteMagnitude.TickFrequency = 10;
+		trackBarAbsoluteMagnitude.TickStyle = TickStyle.Both;
+		trackBarAbsoluteMagnitude.ToolTipValues.Description = "Controls the absolute magnitude using a trackbar";
+		trackBarAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
+		trackBarAbsoluteMagnitude.ToolTipValues.Heading = "Absolute magnitude trackbar";
+		trackBarAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		trackBarAbsoluteMagnitude.ValueChanged += TrackBarAbsoluteMagnitude_ValueChanged;
+		trackBarAbsoluteMagnitude.Enter += Control_Enter;
+		trackBarAbsoluteMagnitude.Leave += Control_Enter;
+		trackBarAbsoluteMagnitude.MouseEnter += Control_Enter;
+		trackBarAbsoluteMagnitude.MouseLeave += Control_Enter;
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 483);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(577, 22);
-		kryptonStatusStrip.TabIndex = 9;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 483);
+		statusStrip.Name = "statusStrip";
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(577, 22);
+		statusStrip.TabIndex = 9;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -1566,7 +1568,7 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -1576,20 +1578,20 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -1606,65 +1608,65 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		labelInformation.MouseEnter += Control_Enter;
 		labelInformation.MouseLeave += Control_Leave;
 		// 
-		// kryptonGroupBoxAbsoluteMagnitude
+		// groupBoxAbsoluteMagnitude
 		// 
-		kryptonGroupBoxAbsoluteMagnitude.AccessibleDescription = "Groups the controls of the absolute magnitude";
-		kryptonGroupBoxAbsoluteMagnitude.AccessibleName = "Grouped absolute magnitude";
-		kryptonGroupBoxAbsoluteMagnitude.AccessibleRole = AccessibleRole.Grouping;
-		kryptonGroupBoxAbsoluteMagnitude.Location = new Point(12, 12);
-		kryptonGroupBoxAbsoluteMagnitude.Size = new Size(551, 76);
-		kryptonGroupBoxAbsoluteMagnitude.TabIndex = 0;
-		kryptonGroupBoxAbsoluteMagnitude.ToolTipValues.Description = "Groups the controls of the absolute magnitude";
-		kryptonGroupBoxAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
-		kryptonGroupBoxAbsoluteMagnitude.ToolTipValues.Heading = "Grouped absolute magnitude";
-		kryptonGroupBoxAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonGroupBoxAbsoluteMagnitude.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonGroupBoxAbsoluteMagnitude.Values.Description = "Unit: mag";
-		kryptonGroupBoxAbsoluteMagnitude.Values.Heading = "Absolute Magnitude";
-		kryptonGroupBoxAbsoluteMagnitude.Enter += Control_Enter;
-		kryptonGroupBoxAbsoluteMagnitude.Leave += Control_Leave;
-		kryptonGroupBoxAbsoluteMagnitude.MouseEnter += Control_Enter;
-		kryptonGroupBoxAbsoluteMagnitude.MouseLeave += Control_Leave;
+		groupBoxAbsoluteMagnitude.AccessibleDescription = "Groups the controls of the absolute magnitude";
+		groupBoxAbsoluteMagnitude.AccessibleName = "Grouped absolute magnitude";
+		groupBoxAbsoluteMagnitude.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxAbsoluteMagnitude.Location = new Point(12, 12);
+		groupBoxAbsoluteMagnitude.Size = new Size(551, 76);
+		groupBoxAbsoluteMagnitude.TabIndex = 0;
+		groupBoxAbsoluteMagnitude.ToolTipValues.Description = "Groups the controls of the absolute magnitude";
+		groupBoxAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
+		groupBoxAbsoluteMagnitude.ToolTipValues.Heading = "Grouped absolute magnitude";
+		groupBoxAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		groupBoxAbsoluteMagnitude.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		groupBoxAbsoluteMagnitude.Values.Description = "Unit: mag";
+		groupBoxAbsoluteMagnitude.Values.Heading = "Absolute Magnitude";
+		groupBoxAbsoluteMagnitude.Enter += Control_Enter;
+		groupBoxAbsoluteMagnitude.Leave += Control_Leave;
+		groupBoxAbsoluteMagnitude.MouseEnter += Control_Enter;
+		groupBoxAbsoluteMagnitude.MouseLeave += Control_Leave;
 		// 
-		// kryptonGroupBoxGeometricAlbedo
+		// groupBoxGeometricAlbedo
 		// 
-		kryptonGroupBoxGeometricAlbedo.AccessibleDescription = "Groups the controls of the geometric albedo";
-		kryptonGroupBoxGeometricAlbedo.AccessibleName = "Grouped geometric albedo";
-		kryptonGroupBoxGeometricAlbedo.AccessibleRole = AccessibleRole.Grouping;
-		kryptonGroupBoxGeometricAlbedo.Location = new Point(12, 94);
-		kryptonGroupBoxGeometricAlbedo.Size = new Size(551, 76);
-		kryptonGroupBoxGeometricAlbedo.TabIndex = 3;
-		kryptonGroupBoxGeometricAlbedo.ToolTipValues.Description = "Groups the controls of the geometric albedo";
-		kryptonGroupBoxGeometricAlbedo.ToolTipValues.EnableToolTips = true;
-		kryptonGroupBoxGeometricAlbedo.ToolTipValues.Heading = "Grouped geometric albedo";
-		kryptonGroupBoxGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonGroupBoxGeometricAlbedo.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonGroupBoxGeometricAlbedo.Values.Description = "Unit: dimensionless";
-		kryptonGroupBoxGeometricAlbedo.Values.Heading = "Geometric albedo";
-		kryptonGroupBoxGeometricAlbedo.Enter += Control_Enter;
-		kryptonGroupBoxGeometricAlbedo.Leave += Control_Leave;
-		kryptonGroupBoxGeometricAlbedo.MouseEnter += Control_Enter;
-		kryptonGroupBoxGeometricAlbedo.MouseLeave += Control_Leave;
+		groupBoxGeometricAlbedo.AccessibleDescription = "Groups the controls of the geometric albedo";
+		groupBoxGeometricAlbedo.AccessibleName = "Grouped geometric albedo";
+		groupBoxGeometricAlbedo.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxGeometricAlbedo.Location = new Point(12, 94);
+		groupBoxGeometricAlbedo.Size = new Size(551, 76);
+		groupBoxGeometricAlbedo.TabIndex = 3;
+		groupBoxGeometricAlbedo.ToolTipValues.Description = "Groups the controls of the geometric albedo";
+		groupBoxGeometricAlbedo.ToolTipValues.EnableToolTips = true;
+		groupBoxGeometricAlbedo.ToolTipValues.Heading = "Grouped geometric albedo";
+		groupBoxGeometricAlbedo.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		groupBoxGeometricAlbedo.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		groupBoxGeometricAlbedo.Values.Description = "Unit: dimensionless";
+		groupBoxGeometricAlbedo.Values.Heading = "Geometric albedo";
+		groupBoxGeometricAlbedo.Enter += Control_Enter;
+		groupBoxGeometricAlbedo.Leave += Control_Leave;
+		groupBoxGeometricAlbedo.MouseEnter += Control_Enter;
+		groupBoxGeometricAlbedo.MouseLeave += Control_Leave;
 		// 
-		// kryptonGroupBoxGeometricAlbedoAdjustedDiameter
+		// groupBoxGeometricAlbedoAdjustedDiameter
 		// 
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.AccessibleDescription = "Groups the result of the geometric albedo-adjusted diameter in km";
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.AccessibleName = "Grouped Result of the geometric albedo-adjusted diameter in km";
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.AccessibleRole = AccessibleRole.Grouping;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Location = new Point(11, 396);
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Size = new Size(551, 76);
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.TabIndex = 7;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.Description = "Groups the result of the geometric albedo-adjusted diameter in km";
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.EnableToolTips = true;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.Heading = "Grouped the result of the geometric albedo-adjusted diameter in km";
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Values.Description = "Unit: km";
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Values.Heading = "Geometric albedo-adjusted diameter";
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Enter += Control_Enter;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Leave += Control_Leave;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.MouseEnter += Control_Enter;
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.MouseLeave += Control_Leave;
+		groupBoxGeometricAlbedoAdjustedDiameter.AccessibleDescription = "Groups the result of the geometric albedo-adjusted diameter in km";
+		groupBoxGeometricAlbedoAdjustedDiameter.AccessibleName = "Grouped Result of the geometric albedo-adjusted diameter in km";
+		groupBoxGeometricAlbedoAdjustedDiameter.AccessibleRole = AccessibleRole.Grouping;
+		groupBoxGeometricAlbedoAdjustedDiameter.Location = new Point(11, 396);
+		groupBoxGeometricAlbedoAdjustedDiameter.Size = new Size(551, 76);
+		groupBoxGeometricAlbedoAdjustedDiameter.TabIndex = 7;
+		groupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.Description = "Groups the result of the geometric albedo-adjusted diameter in km";
+		groupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.EnableToolTips = true;
+		groupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.Heading = "Grouped the result of the geometric albedo-adjusted diameter in km";
+		groupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
+		groupBoxGeometricAlbedoAdjustedDiameter.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		groupBoxGeometricAlbedoAdjustedDiameter.Values.Description = "Unit: km";
+		groupBoxGeometricAlbedoAdjustedDiameter.Values.Heading = "Geometric albedo-adjusted diameter";
+		groupBoxGeometricAlbedoAdjustedDiameter.Enter += Control_Enter;
+		groupBoxGeometricAlbedoAdjustedDiameter.Leave += Control_Leave;
+		groupBoxGeometricAlbedoAdjustedDiameter.MouseEnter += Control_Enter;
+		groupBoxGeometricAlbedoAdjustedDiameter.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -1677,8 +1679,9 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(577, 505);
-		Controls.Add(kryptonPanelMain);
+		Controls.Add(panelMain);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Name = "GeometricAlbedoAdjustedDiameterForm";
 		SizeGripStyle = SizeGripStyle.Hide;
@@ -1690,183 +1693,318 @@ partial class GeometricAlbedoAdjustedDiameterForm
 		Leave += Control_Enter;
 		MouseEnter += Control_Enter;
 		MouseLeave += Control_Enter;
-		((System.ComponentModel.ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
-		kryptonPanelMain.PerformLayout();
-		kryptonTableLayoutPanelAlbedoTable.ResumeLayout(false);
-		kryptonTableLayoutPanelAlbedoTable.PerformLayout();
+		((System.ComponentModel.ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
+		panelMain.PerformLayout();
+		tableLayoutPanelAlbedoTable.ResumeLayout(false);
+		tableLayoutPanelAlbedoTable.PerformLayout();
 		contextMenuSaveToFile.ResumeLayout(false);
 		contextMenuCopyToClipboard.ResumeLayout(false);
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxAbsoluteMagnitude.Panel).EndInit();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxAbsoluteMagnitude).EndInit();
-		kryptonGroupBoxAbsoluteMagnitude.ResumeLayout(false);
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedo.Panel).EndInit();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedo).EndInit();
-		kryptonGroupBoxGeometricAlbedo.ResumeLayout(false);
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedoAdjustedDiameter.Panel).EndInit();
-		((System.ComponentModel.ISupportInitialize)kryptonGroupBoxGeometricAlbedoAdjustedDiameter).EndInit();
-		kryptonGroupBoxGeometricAlbedoAdjustedDiameter.ResumeLayout(false);
+		((System.ComponentModel.ISupportInitialize)groupBoxAbsoluteMagnitude.Panel).EndInit();
+		((System.ComponentModel.ISupportInitialize)groupBoxAbsoluteMagnitude).EndInit();
+		groupBoxAbsoluteMagnitude.ResumeLayout(false);
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedo.Panel).EndInit();
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedo).EndInit();
+		groupBoxGeometricAlbedo.ResumeLayout(false);
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedoAdjustedDiameter.Panel).EndInit();
+		((System.ComponentModel.ISupportInitialize)groupBoxGeometricAlbedoAdjustedDiameter).EndInit();
+		groupBoxGeometricAlbedoAdjustedDiameter.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
 	#endregion
 
-	/// <summary>Represents the main panel used to contain controls in the form.</summary>
-	private Krypton.Toolkit.KryptonPanel kryptonPanelMain;
+	/// <summary>Gets or sets the context menu for saving the file.</summary>
+	/// <remarks>This field is used to represent the context menu that provides options for saving the list in various formats.</remarks>
+	private ContextMenuStrip contextMenuSaveToFile;
 
-	/// <summary>The status strip displayed at the bottom of the form.</summary>
-	private Krypton.Toolkit.KryptonStatusStrip kryptonStatusStrip;
-	
-	/// <summary>Displays informational status text in the geometric albedo adjusted diameter form.</summary>
-	private ToolStripStatusLabel labelInformation;
-	
-	/// <summary>Manages the Krypton theme, palette, and toolkit visual settings for the form.</summary>
-	private Krypton.Toolkit.KryptonManager kryptonManager;
+	/// <summary>Provides a context menu for copying content to the clipboard.</summary>
+	private ContextMenuStrip contextMenuCopyToClipboard;
 
-	/// <summary>Track bar for selecting an absolute magnitude value.</summary>
-	private Krypton.Toolkit.KryptonTrackBar kryptonTrackBarAbsoluteMagnitude;
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
+	private ContextMenuStrip contextMenuShowControlsInStatusBar;
 
-	/// <summary>Represents the track bar used to adjust the geometric albedo value.</summary>
-	private Krypton.Toolkit.KryptonTrackBar kryptonTrackBarGeometricAlbedo;
-
-	/// <summary>Numeric control used to specify the absolute magnitude.</summary>
-	private Krypton.Toolkit.KryptonNumericUpDown kryptonNumericUpDownAbsoluteMagnitude;
-
-	/// <summary>Gets or sets the numeric control used to enter or display the geometric albedo value.</summary>
-	private Krypton.Toolkit.KryptonNumericUpDown kryptonNumericUpDownGeometricAlbedo;
-	
-	/// <summary>Displays the geometric-albedo-adjusted diameter.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelGeometricAlbedoAdjustedDiameter;
-	
 	/// <summary>Represents the grouped control that contains the absolute magnitude settings.</summary>
-	private Krypton.Toolkit.KryptonGroupBox kryptonGroupBoxAbsoluteMagnitude;
+	private KryptonGroupBox groupBoxAbsoluteMagnitude;
 
 	/// <summary>Represents the group box containing geometric albedo controls.</summary>
-	private Krypton.Toolkit.KryptonGroupBox kryptonGroupBoxGeometricAlbedo;
+	private KryptonGroupBox groupBoxGeometricAlbedo;
 
 	/// <summary>Gets or sets the Krypton group box used to organize controls for the geometric albedo-adjusted diameter form.</summary>
-	private Krypton.Toolkit.KryptonGroupBox kryptonGroupBoxGeometricAlbedoAdjustedDiameter;
+	private KryptonGroupBox groupBoxGeometricAlbedoAdjustedDiameter;
 
-	/// <summary>Represents the table layout panel that organizes the form's controls.</summary>
-	private Krypton.Toolkit.KryptonTableLayoutPanel kryptonTableLayoutPanelAlbedoTable;
+	/// <summary>Displays the geometric-albedo-adjusted diameter.</summary>
+	private KryptonLabel labelGeometricAlbedoAdjustedDiameter;
 
 	/// <summary>The label that displays the asteroid type title.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTitleAsteroidType;
+	private KryptonLabel labelTitleAsteroidType;
 
 	/// <summary>Gets or sets the label that displays the composition title.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTitleComposition;
+	private KryptonLabel labelTitleComposition;
 
 	/// <summary>Displays the title of the known example.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTitleKnownExample;
+	private KryptonLabel labelTitleKnownExample;
 
 	/// <summary>Label that displays the title for the typical geometric albedo section.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTitleTypicalGeometricAlbedo;
+	private KryptonLabel labelTitleTypicalGeometricAlbedo;
 
 	/// <summary>Gets or sets the label that displays the asteroid type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelAsteroidTypeC;
+	private KryptonLabel labelAsteroidTypeC;
 
 	/// <summary>Label that displays the S asteroid type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelAsteroidTypeS;
+	private KryptonLabel labelAsteroidTypeS;
 
 	/// <summary>Represents the label used to display the asteroid type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelAsteroidTypeM;
+	private KryptonLabel labelAsteroidTypeM;
 
 	/// <summary>Displays the asteroid type E label.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelAsteroidTypeE;
+	private KryptonLabel labelAsteroidTypeE;
 
 	/// <summary>The label that displays the asteroid type for ice-rich trans-Neptunian objects.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelAsteroidTypeIceRichTransNeptunianObject;
+	private KryptonLabel labelAsteroidTypeIceRichTransNeptunianObject;
 
 	/// <summary>Represents the label that displays the known example type C.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelKnownExampleTypeC;
+	private KryptonLabel labelKnownExampleTypeC;
 
 	/// <summary>The label that displays the known example type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelKnownExampleTypeS;
+	private KryptonLabel labelKnownExampleTypeS;
 
 	/// <summary>Displays the known example type M.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelKnownExampleTypeM;
+	private KryptonLabel labelKnownExampleTypeM;
 
 	/// <summary>Displays the label used to identify the known example type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelKnownExampleTypeE;
+	private KryptonLabel labelKnownExampleTypeE;
 
 	/// <summary>Displays the known example type for ice-rich trans-Neptunian objects.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelKnownExampleTypeIceRichTransNeptunianObject;
+	private KryptonLabel labelKnownExampleTypeIceRichTransNeptunianObject;
 
 	/// <summary>Displays the typical geometric albedo for type C asteroids.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTypicalGeometricAlbedoTypeC;
+	private KryptonLabel labelTypicalGeometricAlbedoTypeC;
 
 	/// <summary>Represents the Krypton label that displays the typical geometric albedo for type S asteroids.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTypicalGeometricAlbedoTypeS;
+	private KryptonLabel labelTypicalGeometricAlbedoTypeS;
 
 	/// <summary>Represents the label for the typical geometric albedo type M.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTypicalGeometricAlbedoTypeM;
+	private KryptonLabel labelTypicalGeometricAlbedoTypeM;
 
 	/// <summary>Displays the typical geometric albedo for type E objects.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTypicalGeometricAlbedoTypeE;
+	private KryptonLabel labelTypicalGeometricAlbedoTypeE;
 
 	/// <summary>Displays the geometric albedo type for an ice-rich trans-Neptunian object.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject;
+	private KryptonLabel labelTypicalGeometricAlbedoTypeIceRichTransNeptunianObject;
 
 	/// <summary>Displays the composition type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelCompositionTypeC;
+	private KryptonLabel labelCompositionTypeC;
 
 	/// <summary>A label that identifies or displays the composition type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelCompositionTypeS;
+	private KryptonLabel labelCompositionTypeS;
 
 	/// <summary>Gets or sets the label that displays the composition type used for the geometric-albedo-adjusted diameter calculation.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelCompositionTypeM;
+	private KryptonLabel labelCompositionTypeM;
 
 	/// <summary>Gets or sets the label that displays the composition type for an ice-rich trans-Neptunian object.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelCompositionTypeIceRichTransNeptunianObject;
+	private KryptonLabel labelCompositionTypeIceRichTransNeptunianObject;
 
 	/// <summary>The label that displays the composition type.</summary>
-	private Krypton.Toolkit.KryptonLabel kryptonLabelCompositionTypeE;
-	private ContextMenuStrip contextMenuSaveToFile;
-	private ToolStripMenuItem toolStripMenuItemTextFiles;
-	private ToolStripMenuItem toolStripMenuItemSaveAsText;
-	private ToolStripMenuItem toolStripMenuItemSaveAsLatex;
-	private ToolStripMenuItem toolStripMenuItemSaveAsMarkdown;
-	private ToolStripMenuItem toolStripMenuItemSaveAsAsciiDoc;
-	private ToolStripMenuItem toolStripMenuItemSaveAsReStructuredText;
-	private ToolStripMenuItem toolStripMenuItemSaveAsTextile;
-	private ToolStripMenuItem toolStripMenuItemSaveAsTypst;
-	private ToolStripMenuItem toolStripMenuItemWriterDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsWord;
-	private ToolStripMenuItem toolStripMenuItemSaveAsOdt;
-	private ToolStripMenuItem toolStripMenuItemSaveAsRtf;
-	private ToolStripMenuItem toolStripMenuItemSaveAsAbiword;
-	private ToolStripMenuItem toolStripMenuItemSaveAsWps;
-	private ToolStripMenuItem toolStripMenuItemSpreadsheetDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsExcel;
-	private ToolStripMenuItem toolStripMenuItemSaveAsOds;
-	private ToolStripMenuItem toolStripMenuItemSaveAsCsv;
-	private ToolStripMenuItem toolStripMenuItemSaveAsTsv;
-	private ToolStripMenuItem toolStripMenuItemSaveAsPsv;
-	private ToolStripMenuItem toolStripMenuItemSaveAsEt;
-	private ToolStripMenuItem toolStripMenuItemXmlDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsHtml;
-	private ToolStripMenuItem toolStripMenuItemSaveAsXml;
-	private ToolStripMenuItem toolStripMenuItemSaveAsDocBook;
-	private ToolStripMenuItem toolStripMenuItemConfigurationFiles;
-	private ToolStripMenuItem toolStripMenuItemSaveAsJson;
-	private ToolStripMenuItem toolStripMenuItemSaveAsYaml;
-	private ToolStripMenuItem toolStripMenuItemSaveAsToml;
-	private ToolStripMenuItem toolStripMenuItemDatabaseScripts;
-	private ToolStripMenuItem toolStripMenuItemSaveAsSql;
-	private ToolStripMenuItem toolStripMenuItemSaveAsSqlite;
-	private ToolStripMenuItem toolStripMenuItemPortableDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsPdf;
-	private ToolStripMenuItem toolStripMenuItemSaveAsPostScript;
-	private ToolStripMenuItem toolStripMenuItemSaveAsEpub;
-	private ToolStripMenuItem toolStripMenuItemSaveAsMobi;
-	private ToolStripMenuItem toolStripMenuItemSaveAsXps;
-	private ToolStripMenuItem toolStripMenuItemSaveAsFictionBook2;
-	private ToolStripMenuItem toolStripMenuItemSaveAsChm;
-	private ContextMenuStrip contextMenuCopyToClipboard;
-	private ToolStripMenuItem toolStripMenuItemCopyToClipboard;
-	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	private KryptonLabel labelCompositionTypeE;
+
+	/// <summary>Manages the Krypton theme, palette, and toolkit visual settings for the form.</summary>
+	private KryptonManager kryptonManager;
+
+	/// <summary>Numeric control used to specify the absolute magnitude.</summary>
+	private KryptonNumericUpDown numericUpDownAbsoluteMagnitude;
+
+	/// <summary>Gets or sets the numeric control used to enter or display the geometric albedo value.</summary>
+	private KryptonNumericUpDown numericUpDownGeometricAlbedo;
+
+	/// <summary>Represents the main panel used to contain controls in the form.</summary>
+	private KryptonPanel panelMain;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>Represents the table layout panel that organizes the form's controls.</summary>
+	private KryptonTableLayoutPanel tableLayoutPanelAlbedoTable;
+
+	/// <summary>Track bar for selecting an absolute magnitude value.</summary>
+	private KryptonTrackBar trackBarAbsoluteMagnitude;
+
+	/// <summary>Represents the track bar used to adjust the geometric albedo value.</summary>
+	private KryptonTrackBar trackBarGeometricAlbedo;
+
+	/// <summary>Represents the menu item used to access text-file options.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to text files.</remarks>
+	private ToolStripMenuItem menuItemTextFiles;
+
+	/// <summary>Gets or sets the menu item used to save data in text format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in text format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsText;
+
+	/// <summary>Gets or sets the menu item used to save data in LaTeX format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in LaTeX format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsLatex;
+
+	/// <summary>Gets or sets the menu item used to save data in Markdown format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Markdown format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsMarkdown;
+
+	/// <summary>Gets or sets the menu item used to save data in Ascii format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Ascii format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsAsciiDoc;
+
+	/// <summary>Gets or sets the menu item used to save data in ReStructuredText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ReStructuredText format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsReStructuredText;
+
+	/// <summary>Gets or sets the menu item used to save data in Textile format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Textile format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTextile;
+
+	/// <summary>Gets or sets the menu item for writer documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to writer documents.</remarks>
+	private ToolStripMenuItem menuItemWriterDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in Word format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Word format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsWord;
+	
+	/// <summary>Gets or sets the menu item used to save data in OpenDocumentText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentText format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsOdt;
+
+	/// <summary>Gets or sets the menu item used to save data in RichTextFormat format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in RichTextFormat format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsRtf;
+
+	/// <summary>Gets or sets the menu item used to save data in Abiword format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Abiword format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsAbiword;
+
+	/// <summary>Gets or sets the menu item used to save data in WPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in WPS format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsWps;
+
+	/// <summary>The menu item for spreadsheet document actions.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to spreadsheet documents.</remarks>
+	private ToolStripMenuItem menuItemSpreadsheetDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in Excel format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Excel format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsExcel;
+
+	/// <summary>Gets or sets the menu item used to save data in OpenDocumentSpreadsheet format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentSpreadsheet format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsOds;
+
+	/// <summary>Gets or sets the menu item used to save data in CommaSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CommaSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsCsv;
+
+	/// <summary>Gets or sets the menu item used to save data in TabSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in TabSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTsv;
+
+	/// <summary>Gets or sets the menu item used to save data in PipeSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PipeSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPsv;
+
+	/// <summary>Gets or sets the menu item used to save data in ET format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ET format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsEt;
+
+	/// <summary>Provides the menu item used to access XML documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to XML documents.</remarks>
+	private ToolStripMenuItem menuItemXmlDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in HTML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in HTML format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsHtml;
+
+	/// <summary>Gets or sets the menu item used to save data in XML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XML format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsXml;
+
+	/// <summary>Gets or sets the menu item used to save data in DocBook format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in DocBook format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsDocBook;
+
+	/// <summary>Gets or sets the menu item that provides access to configuration file operations.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to configuration files.</remarks>
+	private ToolStripMenuItem menuItemConfigurationFiles;
+
+	/// <summary>Gets or sets the menu item used to save data in JSON format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in JSON format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsJson;
+
+	/// <summary>Gets or sets the menu item used to save data in Yaml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Yaml format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsYaml;
+
+	/// <summary>Gets or sets the menu item used to save data in Toml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Toml format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsToml;
+
+	/// <summary>Gets or sets the menu item used to access database script commands.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access database script commands.</remarks>
+	private ToolStripMenuItem menuItemDatabaseScripts;
+
+	/// <summary>Gets or sets the menu item used to save data in SQL format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQL format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsSql;
+
+	/// <summary>Gets or sets the menu item used to save data in SQLite format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQLite format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsSqlite;
+
+	/// <summary>Represents the menu item for portable documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to portable documents.</remarks>
+	private ToolStripMenuItem menuItemPortableDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in PDF format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PDF format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPdf;
+
+	/// <summary>Gets or sets the menu item used to save data in PostScript format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PostScript format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPostScript;
+
+	/// <summary>Gets or sets the menu item used to save data in Epub format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Epub format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsEpub;
+
+	/// <summary>Gets or sets the menu item used to save data in Mobi format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Mobi format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsMobi;
+
+	/// <summary>Gets or sets the menu item used to save data in XPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XPS format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsXps;
+
+	/// <summary>Gets or sets the menu item used to save data in FictionBook2 format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in FictionBook2 format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsFictionBook2;
+
+	/// <summary>Gets or sets the menu item used to save data in CHM format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CHM format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsChm;
+
+	/// <summary>Gets or sets the menu item used to save data in Typst format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Typst format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTypst;
+	
+	/// <summary>Copies the selected content to the clipboard.</summary>
+	private ToolStripMenuItem menuItemCopyToClipboard;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
+
 }
