@@ -1155,13 +1155,13 @@ partial class BulkObservationsDataDownloaderForm
 		kryptonToolStrip.MouseEnter += Control_Enter;
 		kryptonToolStrip.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelMinimum
+		// labelMinimum
 		// 
 		toolStripLabelMinimum.AccessibleDescription = "Label for the minimum planetoid index";
 		toolStripLabelMinimum.AccessibleName = "Minimum label";
 		toolStripLabelMinimum.AccessibleRole = AccessibleRole.StaticText;
 		toolStripLabelMinimum.AutoToolTip = true;
-		toolStripLabelMinimum.Name = "toolStripLabelMinimum";
+		toolStripLabelMinimum.Name = "labelMinimum";
 		toolStripLabelMinimum.Size = new Size(31, 23);
 		toolStripLabelMinimum.Text = "Min:";
 		toolStripLabelMinimum.MouseEnter += Control_Enter;
@@ -1186,13 +1186,13 @@ partial class BulkObservationsDataDownloaderForm
 		numericUpDownMinimum.Enter += Control_Enter;
 		numericUpDownMinimum.Leave += Control_Leave;
 		// 
-		// toolStripLabelMaximum
+		// labelMaximum
 		// 
 		toolStripLabelMaximum.AccessibleDescription = "Label for the maximum planetoid index";
 		toolStripLabelMaximum.AccessibleName = "Maximum label";
 		toolStripLabelMaximum.AccessibleRole = AccessibleRole.StaticText;
 		toolStripLabelMaximum.AutoToolTip = true;
-		toolStripLabelMaximum.Name = "toolStripLabelMaximum";
+		toolStripLabelMaximum.Name = "labelMaximum";
 		toolStripLabelMaximum.Size = new Size(33, 23);
 		toolStripLabelMaximum.Text = "Max:";
 		toolStripLabelMaximum.MouseEnter += Control_Enter;

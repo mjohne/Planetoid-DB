@@ -285,7 +285,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStripGenerateList
+		// toolStripGenerateList
 		// 
 		kryptonToolStripGenerateList.AccessibleDescription = "Toolbar of generating list";
 		kryptonToolStripGenerateList.AccessibleName = "Toolbar of generating list";
@@ -296,7 +296,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonToolStripGenerateList.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripGenerateList.Items.AddRange(new ToolStripItem[] { toolStripButtonStart, toolStripButtonCancel, toolStripSeparator1, toolStripLabelTolerance, toolStripNumericUpDownTolerance, toolStripLabelElementsCount, toolStripNumericUpDownElementsCount, toolStripSeparator2, toolStripDropDownButtonSaveList });
 		kryptonToolStripGenerateList.Location = new Point(0, 0);
-		kryptonToolStripGenerateList.Name = "kryptonToolStripGenerateList";
+		kryptonToolStripGenerateList.Name = "toolStripGenerateList";
 		kryptonToolStripGenerateList.Size = new Size(617, 26);
 		kryptonToolStripGenerateList.Stretch = true;
 		kryptonToolStripGenerateList.TabIndex = 0;

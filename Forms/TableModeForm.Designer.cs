@@ -1054,46 +1054,46 @@ partial class TableModeForm
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelMinimum
+		// labelMinimum
 		// 
 		toolStripLabelMinimum.AccessibleDescription = "Shows the minimum";
 		toolStripLabelMinimum.AccessibleName = "Minimum";
 		toolStripLabelMinimum.AutoToolTip = true;
-		toolStripLabelMinimum.Name = "toolStripLabelMinimum";
+		toolStripLabelMinimum.Name = "labelMinimum";
 		toolStripLabelMinimum.Size = new Size(60, 23);
 		toolStripLabelMinimum.Text = "M&inimum";
 		toolStripLabelMinimum.MouseEnter += Control_Enter;
 		toolStripLabelMinimum.MouseLeave += Control_Leave;
 		// 
-		// toolStripNumericUpDownMinimum
+		// numericUpDownMinimum
 		// 
 		toolStripNumericUpDownMinimum.AccessibleDescription = "Shows the minimum value for the list";
 		toolStripNumericUpDownMinimum.AccessibleName = "Minimum value for the list";
 		toolStripNumericUpDownMinimum.AutoSize = true;
-		toolStripNumericUpDownMinimum.Name = "toolStripNumericUpDownMinimum";
+		toolStripNumericUpDownMinimum.Name = "numericUpDownMinimum";
 		toolStripNumericUpDownMinimum.Size = new Size(41, 23);
 		toolStripNumericUpDownMinimum.Text = "0";
 		toolStripNumericUpDownMinimum.TextAlign = HorizontalAlignment.Center;
 		toolStripNumericUpDownMinimum.MouseEnter += Control_Enter;
 		toolStripNumericUpDownMinimum.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelMaximum
+		// labelMaximum
 		// 
 		toolStripLabelMaximum.AccessibleDescription = "Shows the maximum";
 		toolStripLabelMaximum.AccessibleName = "Maximum";
 		toolStripLabelMaximum.AutoToolTip = true;
-		toolStripLabelMaximum.Name = "toolStripLabelMaximum";
+		toolStripLabelMaximum.Name = "labelMaximum";
 		toolStripLabelMaximum.Size = new Size(62, 23);
 		toolStripLabelMaximum.Text = "M&aximum";
 		toolStripLabelMaximum.MouseEnter += Control_Enter;
 		toolStripLabelMaximum.MouseLeave += Control_Leave;
 		// 
-		// toolStripNumericUpDownMaximum
+		// numericUpDownMaximum
 		// 
 		toolStripNumericUpDownMaximum.AccessibleDescription = "Shows the maximum value for the list";
 		toolStripNumericUpDownMaximum.AccessibleName = "Maximum value for the list";
 		toolStripNumericUpDownMaximum.AutoSize = true;
-		toolStripNumericUpDownMaximum.Name = "toolStripNumericUpDownMaximum";
+		toolStripNumericUpDownMaximum.Name = "numericUpDownMaximum";
 		toolStripNumericUpDownMaximum.Size = new Size(41, 23);
 		toolStripNumericUpDownMaximum.Text = "0";
 		toolStripNumericUpDownMaximum.TextAlign = HorizontalAlignment.Center;
