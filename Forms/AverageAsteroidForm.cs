@@ -29,29 +29,11 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class AverageAsteroidForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the ListView control used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "Average Asteroid";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "Average-Asteroid";
-
-	#endregion
+	#region Fields
 
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>Stores the index of the currently sorted column in the ListView.</summary>
 	/// <remarks>A value of <c>-1</c> means no column is currently sorted.</remarks>
@@ -63,11 +45,37 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 
 	/// <summary>Stores the cancellation token source for the ongoing calculation.</summary>
 	/// <remarks>This field is used to signal cancellation of the average calculation when the user clicks the Cancel button.</remarks>
-	private CancellationTokenSource? _calculationCts;
+	private CancellationTokenSource? calculationCts;
 
 	/// <summary>Stores the planetoids database.</summary>
 	/// <remarks>This list contains all planetoid database entries from the MPCORB file.</remarks>
 	private readonly IReadOnlyList<string> planetoidsDatabase;
+
+	#endregion
+
+	#region Export override properties
+
+	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
+	protected override KryptonListView? ExportKryptonListView => listView;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "Average Asteroid";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "Average-Asteroid";
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -88,7 +96,7 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 
 	#endregion
 
-	#region Helpers
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -126,10 +134,9 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 			// Create a progress reporter to update the progress bar on the UI thread
 			IProgress<int> progress = new Progress<int>(handler: value =>
 			{
-				kryptonProgressBar.Value = value;
-				kryptonProgressBar.Text = $"{value}%";
+				progressBar.Value = value;
+				progressBar.Text = $"{value}%";
 			});
-
 			// Phase 1 (0–90 %): Parse all entries in parallel on a background thread
 			await Task.Run(action: () =>
 			{
@@ -334,8 +341,8 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 	/// <remarks>This method sets the progress bar value to 0 and updates the text to "0%".</remarks>
 	private void ResetProgress()
 	{
-		kryptonProgressBar.Value = 0;
-		kryptonProgressBar.Text = "0%";
+		progressBar.Value = 0;
+		progressBar.Text = "0%";
 	}
 
 	/// <summary>Updates the UI state depending on whether a calculation is running.</summary>
@@ -343,8 +350,8 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 	/// <remarks>This method enables or disables the Start and Cancel buttons based on the calculation state.</remarks>
 	private void SetCalculationRunning(bool running)
 	{
-		toolStripButtonStart.Enabled = !running;
-		toolStripButtonCancel.Enabled = running;
+		buttonStart.Enabled = !running;
+		buttonCancel.Enabled = running;
 	}
 
 	/// <summary>Builds a <see cref="ListViewItem"/> with all calculated average types for a given property without adding it to the ListView.</summary>
@@ -426,14 +433,14 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 		// Play the close sound in the background to indicate that the form is closing
 		AudioPlayback.PlayCloseSound();
 		// Signal cancellation of any ongoing calculation to prevent background work from continuing after the form is closed
-		_calculationCts?.Cancel();
-		_calculationCts?.Dispose();
-		_calculationCts = null;
+		calculationCts?.Cancel();
+		calculationCts?.Dispose();
+		calculationCts = null;
 	}
 
 	#endregion
 
-	#region ListView event handlers
+	#region ColumnClick event handlers
 
 	/// <summary>Handles the ColumnClick event for the ListView to sort columns alphanumerically.</summary>
 	/// <param name="sender">Event source (the ListView).</param>
@@ -497,7 +504,7 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method initializes the cancellation token source, updates the UI state to indicate that a calculation is running, and starts the asynchronous calculation of averages. It also includes error handling to log any unexpected exceptions that occur during the calculation.</remarks>
-	private async void ToolStripButtonStart_Click(object? sender, EventArgs e)
+	private async void Start_Click(object? sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -505,15 +512,15 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		logger.Info(message: "User clicked Start button. Beginning average calculation.");
 		// Dispose of any existing cancellation token source to ensure that previous calculations are properly cancelled before starting a new one
-		_calculationCts?.Dispose();
+		calculationCts?.Dispose();
 		// Create a new cancellation token source for the upcoming calculation
-		_calculationCts = new CancellationTokenSource();
+		calculationCts = new CancellationTokenSource();
 		// Update the UI to indicate that a calculation is running, which will disable the Start button and enable the Cancel button
 		SetCalculationRunning(running: true);
 		// Start the asynchronous calculation of averages and handle any unexpected exceptions that may occur during the process
 		try
 		{
-			await CalculateAveragesAsync(ct: _calculationCts.Token).ConfigureAwait(continueOnCapturedContext: true);
+			await CalculateAveragesAsync(ct: calculationCts.Token).ConfigureAwait(continueOnCapturedContext: true);
 		}
 		catch (Exception ex)
 		{
@@ -530,20 +537,20 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method signals cancellation of the ongoing average calculation by calling the Cancel method on the cancellation token source. If no calculation is running, this method has no effect.</remarks>
-	private void ToolStripButtonCancel_Click(object? sender, EventArgs e)
+	private void Cancel_Click(object? sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_calculationCts?.Cancel();
+		calculationCts?.Cancel();
 	}
 
 	/// <summary>Handles the Click event of the copy-to-clipboard menu item. Copies the text of the currently selected list view row to the clipboard.</summary>
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>All sub-items of the selected row are joined with a tab character before being placed on the clipboard. If no row is selected the method returns without action.</remarks>
-	private void ToolStripMenuItemCopyToClipboard_Click(object sender, EventArgs e)
+	private void CopyToClipboard_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -567,7 +574,7 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -575,7 +582,7 @@ internal partial class AverageAsteroidForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
