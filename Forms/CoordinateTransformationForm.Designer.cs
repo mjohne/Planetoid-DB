@@ -35,42 +35,43 @@ partial class CoordinateTransformationForm
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(CoordinateTransformationForm));
 		tableLayoutPanel = new KryptonTableLayoutPanel();
-		kryptonLabelSource = new KryptonLabel();
-		kryptonComboBoxSource = new KryptonComboBox();
-		kryptonLabelTarget = new KryptonLabel();
-		kryptonComboBoxTarget = new KryptonComboBox();
-		kryptonLabelFirstCoordinate = new KryptonLabel();
-		kryptonTextBoxFirstCoordinate = new KryptonTextBox();
-		kryptonLabelFirstCoordinateType = new KryptonLabel();
-		kryptonComboBoxFirstCoordinateType = new KryptonComboBox();
-		kryptonLabelSecondCoordinate = new KryptonLabel();
-		kryptonTextBoxSecondCoordinate = new KryptonTextBox();
-		kryptonLabelAngleUnit = new KryptonLabel();
-		kryptonComboBoxAngleUnit = new KryptonComboBox();
-		kryptonLabelDateTimeUtc = new KryptonLabel();
-		kryptonDateTimePickerUtc = new KryptonDateTimePicker();
-		kryptonLabelObserverLatitude = new KryptonLabel();
-		kryptonTextBoxObserverLatitude = new KryptonTextBox();
-		kryptonLabelObserverLongitude = new KryptonLabel();
-		kryptonTextBoxObserverLongitude = new KryptonTextBox();
-		kryptonLabelResultTitle = new KryptonLabel();
-		kryptonLabelResult = new KryptonLabel();
+		labelSource = new KryptonLabel();
 		contextMenuCopyToClipboard = new ContextMenuStrip(components);
-		toolStripMenuItemCopyToClipboard = new ToolStripMenuItem();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		menuItemCopyToClipboard = new ToolStripMenuItem();
+		comboBoxSource = new KryptonComboBox();
+		labelTarget = new KryptonLabel();
+		comboBoxTarget = new KryptonComboBox();
+		labelFirstCoordinate = new KryptonLabel();
+		textBoxFirstCoordinate = new KryptonTextBox();
+		labelFirstCoordinateType = new KryptonLabel();
+		comboBoxFirstCoordinateType = new KryptonComboBox();
+		labelSecondCoordinate = new KryptonLabel();
+		textBoxSecondCoordinate = new KryptonTextBox();
+		labelAngleUnit = new KryptonLabel();
+		comboBoxAngleUnit = new KryptonComboBox();
+		labelDateTimeUtc = new KryptonLabel();
+		dateTimePickerUtc = new KryptonDateTimePicker();
+		labelObserverLatitude = new KryptonLabel();
+		textBoxObserverLatitude = new KryptonTextBox();
+		labelObserverLongitude = new KryptonLabel();
+		textBoxObserverLongitude = new KryptonTextBox();
+		labelResultTitle = new KryptonLabel();
+		labelResult = new KryptonLabel();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		toolStripContainer = new ToolStripContainer();
 		kryptonToolStrip = new KryptonToolStrip();
-		toolStripButtonButtonConvert = new ToolStripButton();
+		buttonConvert = new ToolStripButton();
+		kryptonManager = new KryptonManager(components);
 		tableLayoutPanel.SuspendLayout();
-		((ISupportInitialize)kryptonComboBoxSource).BeginInit();
-		((ISupportInitialize)kryptonComboBoxTarget).BeginInit();
-		((ISupportInitialize)kryptonComboBoxFirstCoordinateType).BeginInit();
-		((ISupportInitialize)kryptonComboBoxAngleUnit).BeginInit();
 		contextMenuCopyToClipboard.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		((ISupportInitialize)comboBoxSource).BeginInit();
+		((ISupportInitialize)comboBoxTarget).BeginInit();
+		((ISupportInitialize)comboBoxFirstCoordinateType).BeginInit();
+		((ISupportInitialize)comboBoxAngleUnit).BeginInit();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
@@ -90,26 +91,26 @@ partial class CoordinateTransformationForm
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
-		tableLayoutPanel.Controls.Add(kryptonLabelSource, 0, 0);
-		tableLayoutPanel.Controls.Add(kryptonComboBoxSource, 1, 0);
-		tableLayoutPanel.Controls.Add(kryptonLabelTarget, 2, 0);
-		tableLayoutPanel.Controls.Add(kryptonComboBoxTarget, 3, 0);
-		tableLayoutPanel.Controls.Add(kryptonLabelFirstCoordinate, 0, 1);
-		tableLayoutPanel.Controls.Add(kryptonTextBoxFirstCoordinate, 1, 1);
-		tableLayoutPanel.Controls.Add(kryptonLabelFirstCoordinateType, 2, 1);
-		tableLayoutPanel.Controls.Add(kryptonComboBoxFirstCoordinateType, 3, 1);
-		tableLayoutPanel.Controls.Add(kryptonLabelSecondCoordinate, 0, 2);
-		tableLayoutPanel.Controls.Add(kryptonTextBoxSecondCoordinate, 1, 2);
-		tableLayoutPanel.Controls.Add(kryptonLabelAngleUnit, 2, 2);
-		tableLayoutPanel.Controls.Add(kryptonComboBoxAngleUnit, 3, 2);
-		tableLayoutPanel.Controls.Add(kryptonLabelDateTimeUtc, 0, 3);
-		tableLayoutPanel.Controls.Add(kryptonDateTimePickerUtc, 1, 3);
-		tableLayoutPanel.Controls.Add(kryptonLabelObserverLatitude, 0, 4);
-		tableLayoutPanel.Controls.Add(kryptonTextBoxObserverLatitude, 1, 4);
-		tableLayoutPanel.Controls.Add(kryptonLabelObserverLongitude, 2, 4);
-		tableLayoutPanel.Controls.Add(kryptonTextBoxObserverLongitude, 3, 4);
-		tableLayoutPanel.Controls.Add(kryptonLabelResultTitle, 0, 5);
-		tableLayoutPanel.Controls.Add(kryptonLabelResult, 0, 6);
+		tableLayoutPanel.Controls.Add(labelSource, 0, 0);
+		tableLayoutPanel.Controls.Add(comboBoxSource, 1, 0);
+		tableLayoutPanel.Controls.Add(labelTarget, 2, 0);
+		tableLayoutPanel.Controls.Add(comboBoxTarget, 3, 0);
+		tableLayoutPanel.Controls.Add(labelFirstCoordinate, 0, 1);
+		tableLayoutPanel.Controls.Add(textBoxFirstCoordinate, 1, 1);
+		tableLayoutPanel.Controls.Add(labelFirstCoordinateType, 2, 1);
+		tableLayoutPanel.Controls.Add(comboBoxFirstCoordinateType, 3, 1);
+		tableLayoutPanel.Controls.Add(labelSecondCoordinate, 0, 2);
+		tableLayoutPanel.Controls.Add(textBoxSecondCoordinate, 1, 2);
+		tableLayoutPanel.Controls.Add(labelAngleUnit, 2, 2);
+		tableLayoutPanel.Controls.Add(comboBoxAngleUnit, 3, 2);
+		tableLayoutPanel.Controls.Add(labelDateTimeUtc, 0, 3);
+		tableLayoutPanel.Controls.Add(dateTimePickerUtc, 1, 3);
+		tableLayoutPanel.Controls.Add(labelObserverLatitude, 0, 4);
+		tableLayoutPanel.Controls.Add(textBoxObserverLatitude, 1, 4);
+		tableLayoutPanel.Controls.Add(labelObserverLongitude, 2, 4);
+		tableLayoutPanel.Controls.Add(textBoxObserverLongitude, 3, 4);
+		tableLayoutPanel.Controls.Add(labelResultTitle, 0, 5);
+		tableLayoutPanel.Controls.Add(labelResult, 0, 6);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
 		tableLayoutPanel.Name = "tableLayoutPanel";
@@ -129,351 +130,21 @@ partial class CoordinateTransformationForm
 		tableLayoutPanel.MouseEnter += Control_Enter;
 		tableLayoutPanel.MouseLeave += Control_Leave;
 		// 
-		// kryptonLabelSource
+		// labelSource
 		// 
-		kryptonLabelSource.Anchor = AnchorStyles.Left;
-		kryptonLabelSource.Location = new Point(0, 1);
-		kryptonLabelSource.Margin = new Padding(0);
-		kryptonLabelSource.Name = "kryptonLabelSource";
-		kryptonLabelSource.Size = new Size(83, 20);
-		kryptonLabelSource.TabIndex = 0;
-		kryptonLabelSource.Values.Text = "Convert from";
-		kryptonLabelSource.Enter += Control_Enter;
-		kryptonLabelSource.Leave += Control_Leave;
-		kryptonLabelSource.MouseEnter += Control_Enter;
-		kryptonLabelSource.MouseLeave += Control_Leave;
-		// 
-		// kryptonComboBoxSource
-		// 
-		kryptonComboBoxSource.AccessibleDescription = I18nStrings.CoordinateConversionSourceAccessibleDescription;
-		kryptonComboBoxSource.AccessibleName = I18nStrings.CoordinateConversionSourceLabel;
-		kryptonComboBoxSource.AccessibleRole = AccessibleRole.ComboBox;
-		kryptonComboBoxSource.Dock = DockStyle.Fill;
-		kryptonComboBoxSource.DropDownStyle = ComboBoxStyle.DropDownList;
-		kryptonComboBoxSource.Location = new Point(121, 0);
-		kryptonComboBoxSource.Margin = new Padding(0);
-		kryptonComboBoxSource.Name = "kryptonComboBoxSource";
-		kryptonComboBoxSource.Size = new Size(213, 22);
-		kryptonComboBoxSource.TabIndex = 1;
-		kryptonComboBoxSource.SelectedIndexChanged += CoordinateSelection_Changed;
-		kryptonComboBoxSource.Enter += Control_Enter;
-		kryptonComboBoxSource.Leave += Control_Leave;
-		kryptonComboBoxSource.MouseEnter += Control_Enter;
-		kryptonComboBoxSource.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelTarget
-		// 
-		kryptonLabelTarget.AccessibleDescription = I18nStrings.CoordinateConversionTargetAccessibleDescription;
-		kryptonLabelTarget.AccessibleName = I18nStrings.CoordinateConversionTargetLabel;
-		kryptonLabelTarget.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelTarget.Anchor = AnchorStyles.Left;
-		kryptonLabelTarget.Location = new Point(334, 1);
-		kryptonLabelTarget.Margin = new Padding(0);
-		kryptonLabelTarget.Name = "kryptonLabelTarget";
-		kryptonLabelTarget.Size = new Size(68, 20);
-		kryptonLabelTarget.TabIndex = 2;
-		kryptonLabelTarget.Values.Text = "Convert to";
-		kryptonLabelTarget.Enter += Control_Enter;
-		kryptonLabelTarget.Leave += Control_Leave;
-		kryptonLabelTarget.MouseEnter += Control_Enter;
-		kryptonLabelTarget.MouseLeave += Control_Leave;
-		// 
-		// kryptonComboBoxTarget
-		// 
-		kryptonComboBoxTarget.AccessibleDescription = I18nStrings.CoordinateConversionTargetAccessibleDescription;
-		kryptonComboBoxTarget.AccessibleName = I18nStrings.CoordinateConversionTargetLabel;
-		kryptonComboBoxTarget.AccessibleRole = AccessibleRole.ComboBox;
-		kryptonComboBoxTarget.Dock = DockStyle.Fill;
-		kryptonComboBoxTarget.DropDownStyle = ComboBoxStyle.DropDownList;
-		kryptonComboBoxTarget.Location = new Point(441, 0);
-		kryptonComboBoxTarget.Margin = new Padding(0);
-		kryptonComboBoxTarget.Name = "kryptonComboBoxTarget";
-		kryptonComboBoxTarget.Size = new Size(314, 22);
-		kryptonComboBoxTarget.TabIndex = 3;
-		kryptonComboBoxTarget.SelectedIndexChanged += CoordinateSelection_Changed;
-		kryptonComboBoxTarget.Enter += Control_Enter;
-		kryptonComboBoxTarget.Leave += Control_Leave;
-		kryptonComboBoxTarget.MouseEnter += Control_Enter;
-		kryptonComboBoxTarget.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelFirstCoordinate
-		// 
-		kryptonLabelFirstCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionFirstCoordinateAccessibleDescription;
-		kryptonLabelFirstCoordinate.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
-		kryptonLabelFirstCoordinate.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelFirstCoordinate.Anchor = AnchorStyles.Left;
-		kryptonLabelFirstCoordinate.Location = new Point(0, 25);
-		kryptonLabelFirstCoordinate.Margin = new Padding(0);
-		kryptonLabelFirstCoordinate.Name = "kryptonLabelFirstCoordinate";
-		kryptonLabelFirstCoordinate.Size = new Size(95, 20);
-		kryptonLabelFirstCoordinate.TabIndex = 4;
-		kryptonLabelFirstCoordinate.Values.Text = "First coordinate";
-		kryptonLabelFirstCoordinate.Enter += Control_Enter;
-		kryptonLabelFirstCoordinate.Leave += Control_Leave;
-		kryptonLabelFirstCoordinate.MouseEnter += Control_Enter;
-		kryptonLabelFirstCoordinate.MouseLeave += Control_Leave;
-		// 
-		// kryptonTextBoxFirstCoordinate
-		// 
-		kryptonTextBoxFirstCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionFirstCoordinateAccessibleDescription;
-		kryptonTextBoxFirstCoordinate.AccessibleName = "First coordinate";
-		kryptonTextBoxFirstCoordinate.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxFirstCoordinate.Dock = DockStyle.Fill;
-		kryptonTextBoxFirstCoordinate.Location = new Point(121, 22);
-		kryptonTextBoxFirstCoordinate.Margin = new Padding(0);
-		kryptonTextBoxFirstCoordinate.Name = "kryptonTextBoxFirstCoordinate";
-		kryptonTextBoxFirstCoordinate.Size = new Size(213, 23);
-		kryptonTextBoxFirstCoordinate.TabIndex = 5;
-		kryptonTextBoxFirstCoordinate.Enter += Control_Enter;
-		kryptonTextBoxFirstCoordinate.Leave += Control_Leave;
-		kryptonTextBoxFirstCoordinate.MouseEnter += Control_Enter;
-		kryptonTextBoxFirstCoordinate.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelFirstCoordinateType
-		// 
-		kryptonLabelFirstCoordinateType.AccessibleDescription = I18nStrings.CoordinateConversionInputTypeAccessibleDescription;
-		kryptonLabelFirstCoordinateType.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
-		kryptonLabelFirstCoordinateType.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelFirstCoordinateType.Anchor = AnchorStyles.Left;
-		kryptonLabelFirstCoordinateType.Location = new Point(337, 25);
-		kryptonLabelFirstCoordinateType.Name = "kryptonLabelFirstCoordinateType";
-		kryptonLabelFirstCoordinateType.Size = new Size(54, 20);
-		kryptonLabelFirstCoordinateType.TabIndex = 6;
-		kryptonLabelFirstCoordinateType.Values.Text = "Input as";
-		kryptonLabelFirstCoordinateType.Enter += Control_Enter;
-		kryptonLabelFirstCoordinateType.Leave += Control_Leave;
-		kryptonLabelFirstCoordinateType.MouseEnter += Control_Enter;
-		kryptonLabelFirstCoordinateType.MouseLeave += Control_Leave;
-		// 
-		// kryptonComboBoxFirstCoordinateType
-		// 
-		kryptonComboBoxFirstCoordinateType.AccessibleDescription = I18nStrings.CoordinateConversionInputTypeAccessibleDescription;
-		kryptonComboBoxFirstCoordinateType.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
-		kryptonComboBoxFirstCoordinateType.AccessibleRole = AccessibleRole.ComboBox;
-		kryptonComboBoxFirstCoordinateType.Dock = DockStyle.Fill;
-		kryptonComboBoxFirstCoordinateType.DropDownStyle = ComboBoxStyle.DropDownList;
-		kryptonComboBoxFirstCoordinateType.Location = new Point(441, 22);
-		kryptonComboBoxFirstCoordinateType.Margin = new Padding(0);
-		kryptonComboBoxFirstCoordinateType.Name = "kryptonComboBoxFirstCoordinateType";
-		kryptonComboBoxFirstCoordinateType.Size = new Size(314, 26);
-		kryptonComboBoxFirstCoordinateType.TabIndex = 7;
-		kryptonComboBoxFirstCoordinateType.SelectedIndexChanged += CoordinateSelection_Changed;
-		kryptonComboBoxFirstCoordinateType.Enter += Control_Enter;
-		kryptonComboBoxFirstCoordinateType.Leave += Control_Leave;
-		kryptonComboBoxFirstCoordinateType.MouseEnter += Control_Enter;
-		kryptonComboBoxFirstCoordinateType.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelSecondCoordinate
-		// 
-		kryptonLabelSecondCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionSecondCoordinateAccessibleDescription;
-		kryptonLabelSecondCoordinate.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
-		kryptonLabelSecondCoordinate.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelSecondCoordinate.Anchor = AnchorStyles.Left;
-		kryptonLabelSecondCoordinate.Location = new Point(0, 49);
-		kryptonLabelSecondCoordinate.Margin = new Padding(0);
-		kryptonLabelSecondCoordinate.Name = "kryptonLabelSecondCoordinate";
-		kryptonLabelSecondCoordinate.Size = new Size(113, 20);
-		kryptonLabelSecondCoordinate.TabIndex = 8;
-		kryptonLabelSecondCoordinate.Values.Text = "Second coordinate";
-		kryptonLabelSecondCoordinate.Enter += Control_Enter;
-		kryptonLabelSecondCoordinate.Leave += Control_Leave;
-		kryptonLabelSecondCoordinate.MouseEnter += Control_Enter;
-		kryptonLabelSecondCoordinate.MouseLeave += Control_Leave;
-		// 
-		// kryptonTextBoxSecondCoordinate
-		// 
-		kryptonTextBoxSecondCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionSecondCoordinateAccessibleDescription;
-		kryptonTextBoxSecondCoordinate.AccessibleName = "Second coordinate";
-		kryptonTextBoxSecondCoordinate.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxSecondCoordinate.Dock = DockStyle.Fill;
-		kryptonTextBoxSecondCoordinate.Location = new Point(121, 48);
-		kryptonTextBoxSecondCoordinate.Margin = new Padding(0);
-		kryptonTextBoxSecondCoordinate.Name = "kryptonTextBoxSecondCoordinate";
-		kryptonTextBoxSecondCoordinate.Size = new Size(213, 23);
-		kryptonTextBoxSecondCoordinate.TabIndex = 9;
-		kryptonTextBoxSecondCoordinate.Enter += Control_Enter;
-		kryptonTextBoxSecondCoordinate.Leave += Control_Leave;
-		kryptonTextBoxSecondCoordinate.MouseEnter += Control_Enter;
-		kryptonTextBoxSecondCoordinate.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelAngleUnit
-		// 
-		kryptonLabelAngleUnit.AccessibleDescription = I18nStrings.CoordinateConversionAngleUnitAccessibleDescription;
-		kryptonLabelAngleUnit.AccessibleName = I18nStrings.CoordinateConversionAngleUnitLabel;
-		kryptonLabelAngleUnit.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelAngleUnit.Anchor = AnchorStyles.Left;
-		kryptonLabelAngleUnit.Location = new Point(334, 49);
-		kryptonLabelAngleUnit.Margin = new Padding(0);
-		kryptonLabelAngleUnit.Name = "kryptonLabelAngleUnit";
-		kryptonLabelAngleUnit.Size = new Size(79, 20);
-		kryptonLabelAngleUnit.TabIndex = 10;
-		kryptonLabelAngleUnit.Values.Text = "RA / HA unit";
-		kryptonLabelAngleUnit.Enter += Control_Enter;
-		kryptonLabelAngleUnit.Leave += Control_Leave;
-		kryptonLabelAngleUnit.MouseEnter += Control_Enter;
-		kryptonLabelAngleUnit.MouseLeave += Control_Leave;
-		// 
-		// kryptonComboBoxAngleUnit
-		// 
-		kryptonComboBoxAngleUnit.AccessibleDescription = I18nStrings.CoordinateConversionAngleUnitAccessibleDescription;
-		kryptonComboBoxAngleUnit.AccessibleName = I18nStrings.CoordinateConversionAngleUnitLabel;
-		kryptonComboBoxAngleUnit.AccessibleRole = AccessibleRole.ComboBox;
-		kryptonComboBoxAngleUnit.Dock = DockStyle.Fill;
-		kryptonComboBoxAngleUnit.DropDownStyle = ComboBoxStyle.DropDownList;
-		kryptonComboBoxAngleUnit.Location = new Point(441, 48);
-		kryptonComboBoxAngleUnit.Margin = new Padding(0);
-		kryptonComboBoxAngleUnit.Name = "kryptonComboBoxAngleUnit";
-		kryptonComboBoxAngleUnit.Size = new Size(314, 23);
-		kryptonComboBoxAngleUnit.TabIndex = 11;
-		kryptonComboBoxAngleUnit.Enter += Control_Enter;
-		kryptonComboBoxAngleUnit.Leave += Control_Leave;
-		kryptonComboBoxAngleUnit.MouseEnter += Control_Enter;
-		kryptonComboBoxAngleUnit.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelDateTimeUtc
-		// 
-		kryptonLabelDateTimeUtc.AccessibleDescription = I18nStrings.CoordinateConversionDateTimeAccessibleDescription;
-		kryptonLabelDateTimeUtc.AccessibleName = I18nStrings.CoordinateConversionDateTimeLabel;
-		kryptonLabelDateTimeUtc.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDateTimeUtc.Anchor = AnchorStyles.Left;
-		kryptonLabelDateTimeUtc.Location = new Point(0, 71);
-		kryptonLabelDateTimeUtc.Margin = new Padding(0);
-		kryptonLabelDateTimeUtc.Name = "kryptonLabelDateTimeUtc";
-		kryptonLabelDateTimeUtc.Size = new Size(121, 20);
-		kryptonLabelDateTimeUtc.TabIndex = 12;
-		kryptonLabelDateTimeUtc.Values.Text = "Date and time (UTC)";
-		kryptonLabelDateTimeUtc.Enter += Control_Enter;
-		kryptonLabelDateTimeUtc.Leave += Control_Leave;
-		kryptonLabelDateTimeUtc.MouseEnter += Control_Enter;
-		kryptonLabelDateTimeUtc.MouseLeave += Control_Leave;
-		// 
-		// kryptonDateTimePickerUtc
-		// 
-		kryptonDateTimePickerUtc.AccessibleDescription = I18nStrings.CoordinateConversionDateTimeAccessibleDescription;
-		kryptonDateTimePickerUtc.AccessibleName = I18nStrings.CoordinateConversionDateTimeLabel;
-		kryptonDateTimePickerUtc.AccessibleRole = AccessibleRole.SpinButton;
-		tableLayoutPanel.SetColumnSpan(kryptonDateTimePickerUtc, 3);
-		kryptonDateTimePickerUtc.CustomFormat = "yyyy-MM-dd HH:mm:ss";
-		kryptonDateTimePickerUtc.Dock = DockStyle.Left;
-		kryptonDateTimePickerUtc.Format = DateTimePickerFormat.Custom;
-		kryptonDateTimePickerUtc.Location = new Point(121, 71);
-		kryptonDateTimePickerUtc.Margin = new Padding(0);
-		kryptonDateTimePickerUtc.Name = "kryptonDateTimePickerUtc";
-		kryptonDateTimePickerUtc.ShowUpDown = true;
-		kryptonDateTimePickerUtc.Size = new Size(200, 21);
-		kryptonDateTimePickerUtc.TabIndex = 13;
-		kryptonDateTimePickerUtc.Enter += Control_Enter;
-		kryptonDateTimePickerUtc.Leave += Control_Leave;
-		kryptonDateTimePickerUtc.MouseEnter += Control_Enter;
-		kryptonDateTimePickerUtc.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelObserverLatitude
-		// 
-		kryptonLabelObserverLatitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLatitudeAccessibleDescription;
-		kryptonLabelObserverLatitude.AccessibleName = I18nStrings.CoordinateConversionObserverLatitudeLabel;
-		kryptonLabelObserverLatitude.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelObserverLatitude.Anchor = AnchorStyles.Left;
-		kryptonLabelObserverLatitude.Location = new Point(0, 93);
-		kryptonLabelObserverLatitude.Margin = new Padding(0);
-		kryptonLabelObserverLatitude.Name = "kryptonLabelObserverLatitude";
-		kryptonLabelObserverLatitude.Size = new Size(120, 20);
-		kryptonLabelObserverLatitude.TabIndex = 14;
-		kryptonLabelObserverLatitude.Values.Text = "Observer latitude (°)";
-		kryptonLabelObserverLatitude.Enter += Control_Enter;
-		kryptonLabelObserverLatitude.Leave += Control_Leave;
-		kryptonLabelObserverLatitude.MouseEnter += Control_Enter;
-		kryptonLabelObserverLatitude.MouseLeave += Control_Leave;
-		// 
-		// kryptonTextBoxObserverLatitude
-		// 
-		kryptonTextBoxObserverLatitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLatitudeAccessibleDescription;
-		kryptonTextBoxObserverLatitude.AccessibleName = I18nStrings.CoordinateConversionObserverLatitudeLabel;
-		kryptonTextBoxObserverLatitude.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxObserverLatitude.Dock = DockStyle.Fill;
-		kryptonTextBoxObserverLatitude.Location = new Point(121, 92);
-		kryptonTextBoxObserverLatitude.Margin = new Padding(0);
-		kryptonTextBoxObserverLatitude.Name = "kryptonTextBoxObserverLatitude";
-		kryptonTextBoxObserverLatitude.Size = new Size(213, 23);
-		kryptonTextBoxObserverLatitude.TabIndex = 15;
-		kryptonTextBoxObserverLatitude.Text = "0";
-		kryptonTextBoxObserverLatitude.Enter += Control_Enter;
-		kryptonTextBoxObserverLatitude.Leave += Control_Leave;
-		kryptonTextBoxObserverLatitude.MouseEnter += Control_Enter;
-		kryptonTextBoxObserverLatitude.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelObserverLongitude
-		// 
-		kryptonLabelObserverLongitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLongitudeAccessibleDescription;
-		kryptonLabelObserverLongitude.AccessibleName = I18nStrings.CoordinateConversionObserverLongitudeLabel;
-		kryptonLabelObserverLongitude.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelObserverLongitude.Anchor = AnchorStyles.Left;
-		kryptonLabelObserverLongitude.Location = new Point(334, 93);
-		kryptonLabelObserverLongitude.Margin = new Padding(0);
-		kryptonLabelObserverLongitude.Name = "kryptonLabelObserverLongitude";
-		kryptonLabelObserverLongitude.Size = new Size(107, 20);
-		kryptonLabelObserverLongitude.TabIndex = 16;
-		kryptonLabelObserverLongitude.Values.Text = "Longitude east (°)";
-		kryptonLabelObserverLongitude.Enter += Control_Enter;
-		kryptonLabelObserverLongitude.Leave += Control_Leave;
-		kryptonLabelObserverLongitude.MouseEnter += Control_Enter;
-		kryptonLabelObserverLongitude.MouseLeave += Control_Leave;
-		// 
-		// kryptonTextBoxObserverLongitude
-		// 
-		kryptonTextBoxObserverLongitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLongitudeAccessibleDescription;
-		kryptonTextBoxObserverLongitude.AccessibleName = I18nStrings.CoordinateConversionObserverLongitudeLabel;
-		kryptonTextBoxObserverLongitude.AccessibleRole = AccessibleRole.Text;
-		kryptonTextBoxObserverLongitude.Dock = DockStyle.Fill;
-		kryptonTextBoxObserverLongitude.Location = new Point(441, 92);
-		kryptonTextBoxObserverLongitude.Margin = new Padding(0);
-		kryptonTextBoxObserverLongitude.Name = "kryptonTextBoxObserverLongitude";
-		kryptonTextBoxObserverLongitude.Size = new Size(314, 23);
-		kryptonTextBoxObserverLongitude.TabIndex = 17;
-		kryptonTextBoxObserverLongitude.Text = "0";
-		kryptonTextBoxObserverLongitude.Enter += Control_Enter;
-		kryptonTextBoxObserverLongitude.Leave += Control_Leave;
-		kryptonTextBoxObserverLongitude.MouseEnter += Control_Enter;
-		kryptonTextBoxObserverLongitude.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelResultTitle
-		// 
-		kryptonLabelResultTitle.AccessibleDescription = I18nStrings.CoordinateConversionResultAccessibleDescription;
-		kryptonLabelResultTitle.AccessibleName = I18nStrings.CoordinateConversionResultLabel;
-		kryptonLabelResultTitle.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelResultTitle.Anchor = AnchorStyles.Left;
-		tableLayoutPanel.SetColumnSpan(kryptonLabelResultTitle, 4);
-		kryptonLabelResultTitle.Location = new Point(0, 115);
-		kryptonLabelResultTitle.Margin = new Padding(0);
-		kryptonLabelResultTitle.Name = "kryptonLabelResultTitle";
-		kryptonLabelResultTitle.Size = new Size(204, 20);
-		kryptonLabelResultTitle.TabIndex = 18;
-		kryptonLabelResultTitle.Values.Text = "Result (first and second coordinate)";
-		kryptonLabelResultTitle.Enter += Control_Enter;
-		kryptonLabelResultTitle.Leave += Control_Leave;
-		kryptonLabelResultTitle.MouseEnter += Control_Enter;
-		kryptonLabelResultTitle.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelResult
-		// 
-		kryptonLabelResult.AccessibleDescription = I18nStrings.CoordinateConversionResultAccessibleDescription;
-		kryptonLabelResult.AccessibleName = I18nStrings.CoordinateConversionResultLabel;
-		kryptonLabelResult.AccessibleRole = AccessibleRole.StaticText;
-		tableLayoutPanel.SetColumnSpan(kryptonLabelResult, 4);
-		kryptonLabelResult.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonLabelResult.Dock = DockStyle.Fill;
-		kryptonLabelResult.LabelStyle = LabelStyle.BoldPanel;
-		kryptonLabelResult.Location = new Point(0, 135);
-		kryptonLabelResult.Margin = new Padding(0);
-		kryptonLabelResult.Name = "kryptonLabelResult";
-		kryptonLabelResult.Size = new Size(755, 44);
-		kryptonLabelResult.TabIndex = 19;
-		kryptonLabelResult.Values.Text = "Result...";
-		kryptonLabelResult.Click += CopyToClipboard_DoubleClick;
-		kryptonLabelResult.Enter += Control_Enter;
-		kryptonLabelResult.Leave += Control_Leave;
-		kryptonLabelResult.MouseDown += Control_MouseDown;
-		kryptonLabelResult.MouseEnter += Control_Enter;
-		kryptonLabelResult.MouseLeave += Control_Leave;
+		labelSource.Anchor = AnchorStyles.Left;
+		labelSource.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelSource.Location = new Point(0, 1);
+		labelSource.Margin = new Padding(0);
+		labelSource.Name = "labelSource";
+		labelSource.Size = new Size(83, 20);
+		labelSource.TabIndex = 0;
+		labelSource.Values.Text = "Convert from";
+		labelSource.Enter += Control_Enter;
+		labelSource.Leave += Control_Leave;
+		labelSource.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelSource.MouseEnter += Control_Enter;
+		labelSource.MouseLeave += Control_Leave;
 		// 
 		// contextMenuCopyToClipboard
 		// 
@@ -482,7 +153,7 @@ partial class CoordinateTransformationForm
 		contextMenuCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuCopyToClipboard.AllowClickThrough = true;
 		contextMenuCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { toolStripMenuItemCopyToClipboard });
+		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboard });
 		contextMenuCopyToClipboard.Name = "contextMenuCopyToClipboard";
 		contextMenuCopyToClipboard.Size = new Size(214, 26);
 		contextMenuCopyToClipboard.TabStop = true;
@@ -492,46 +163,397 @@ partial class CoordinateTransformationForm
 		contextMenuCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCopyToClipboard
+		// menuItemCopyToClipboard
 		// 
-		toolStripMenuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCopyToClipboard.AutoToolTip = true;
-		toolStripMenuItemCopyToClipboard.Image = Resources.FatcowIcons16px.fatcow_page_copy_16px;
-		toolStripMenuItemCopyToClipboard.Name = "toolStripMenuItemCopyToClipboard";
-		toolStripMenuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
-		toolStripMenuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
-		toolStripMenuItemCopyToClipboard.Size = new Size(213, 22);
-		toolStripMenuItemCopyToClipboard.Text = "&Copy to clipboard";
-		toolStripMenuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
-		toolStripMenuItemCopyToClipboard.MouseEnter += Control_Enter;
-		toolStripMenuItemCopyToClipboard.MouseLeave += Control_Leave;
+		menuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
+		menuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
+		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboard.AutoToolTip = true;
+		menuItemCopyToClipboard.Image = Resources.FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
+		menuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
+		menuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
+		menuItemCopyToClipboard.Size = new Size(213, 22);
+		menuItemCopyToClipboard.Text = "&Copy to clipboard";
+		menuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
+		menuItemCopyToClipboard.MouseEnter += Control_Enter;
+		menuItemCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// kryptonStatusStrip
+		// comboBoxSource
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "kryptonStatusStrip";
-		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(755, 22);
-		kryptonStatusStrip.TabIndex = 5;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		comboBoxSource.AccessibleDescription = I18nStrings.CoordinateConversionSourceAccessibleDescription;
+		comboBoxSource.AccessibleName = I18nStrings.CoordinateConversionSourceLabel;
+		comboBoxSource.AccessibleRole = AccessibleRole.ComboBox;
+		comboBoxSource.Dock = DockStyle.Fill;
+		comboBoxSource.DropDownStyle = ComboBoxStyle.DropDownList;
+		comboBoxSource.Location = new Point(121, 0);
+		comboBoxSource.Margin = new Padding(0);
+		comboBoxSource.Name = "comboBoxSource";
+		comboBoxSource.Size = new Size(213, 22);
+		comboBoxSource.TabIndex = 1;
+		comboBoxSource.SelectedIndexChanged += CoordinateSelection_Changed;
+		comboBoxSource.Enter += Control_Enter;
+		comboBoxSource.Leave += Control_Leave;
+		comboBoxSource.MouseEnter += Control_Enter;
+		comboBoxSource.MouseLeave += Control_Leave;
+		// 
+		// labelTarget
+		// 
+		labelTarget.AccessibleDescription = I18nStrings.CoordinateConversionTargetAccessibleDescription;
+		labelTarget.AccessibleName = I18nStrings.CoordinateConversionTargetLabel;
+		labelTarget.AccessibleRole = AccessibleRole.StaticText;
+		labelTarget.Anchor = AnchorStyles.Left;
+		labelTarget.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelTarget.Location = new Point(334, 1);
+		labelTarget.Margin = new Padding(0);
+		labelTarget.Name = "labelTarget";
+		labelTarget.Size = new Size(68, 20);
+		labelTarget.TabIndex = 2;
+		labelTarget.Values.Text = "Convert to";
+		labelTarget.Enter += Control_Enter;
+		labelTarget.Leave += Control_Leave;
+		labelTarget.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelTarget.MouseEnter += Control_Enter;
+		labelTarget.MouseLeave += Control_Leave;
+		// 
+		// comboBoxTarget
+		// 
+		comboBoxTarget.AccessibleDescription = I18nStrings.CoordinateConversionTargetAccessibleDescription;
+		comboBoxTarget.AccessibleName = I18nStrings.CoordinateConversionTargetLabel;
+		comboBoxTarget.AccessibleRole = AccessibleRole.ComboBox;
+		comboBoxTarget.Dock = DockStyle.Fill;
+		comboBoxTarget.DropDownStyle = ComboBoxStyle.DropDownList;
+		comboBoxTarget.Location = new Point(441, 0);
+		comboBoxTarget.Margin = new Padding(0);
+		comboBoxTarget.Name = "comboBoxTarget";
+		comboBoxTarget.Size = new Size(314, 22);
+		comboBoxTarget.TabIndex = 3;
+		comboBoxTarget.SelectedIndexChanged += CoordinateSelection_Changed;
+		comboBoxTarget.Enter += Control_Enter;
+		comboBoxTarget.Leave += Control_Leave;
+		comboBoxTarget.MouseEnter += Control_Enter;
+		comboBoxTarget.MouseLeave += Control_Leave;
+		// 
+		// labelFirstCoordinate
+		// 
+		labelFirstCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionFirstCoordinateAccessibleDescription;
+		labelFirstCoordinate.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
+		labelFirstCoordinate.AccessibleRole = AccessibleRole.StaticText;
+		labelFirstCoordinate.Anchor = AnchorStyles.Left;
+		labelFirstCoordinate.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelFirstCoordinate.Location = new Point(0, 25);
+		labelFirstCoordinate.Margin = new Padding(0);
+		labelFirstCoordinate.Name = "labelFirstCoordinate";
+		labelFirstCoordinate.Size = new Size(95, 20);
+		labelFirstCoordinate.TabIndex = 4;
+		labelFirstCoordinate.Values.Text = "First coordinate";
+		labelFirstCoordinate.Enter += Control_Enter;
+		labelFirstCoordinate.Leave += Control_Leave;
+		labelFirstCoordinate.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelFirstCoordinate.MouseEnter += Control_Enter;
+		labelFirstCoordinate.MouseLeave += Control_Leave;
+		// 
+		// textBoxFirstCoordinate
+		// 
+		textBoxFirstCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionFirstCoordinateAccessibleDescription;
+		textBoxFirstCoordinate.AccessibleName = "First coordinate";
+		textBoxFirstCoordinate.AccessibleRole = AccessibleRole.Text;
+		textBoxFirstCoordinate.Dock = DockStyle.Fill;
+		textBoxFirstCoordinate.Location = new Point(121, 22);
+		textBoxFirstCoordinate.Margin = new Padding(0);
+		textBoxFirstCoordinate.Name = "textBoxFirstCoordinate";
+		textBoxFirstCoordinate.Size = new Size(213, 23);
+		textBoxFirstCoordinate.TabIndex = 5;
+		textBoxFirstCoordinate.Enter += Control_Enter;
+		textBoxFirstCoordinate.Leave += Control_Leave;
+		textBoxFirstCoordinate.MouseEnter += Control_Enter;
+		textBoxFirstCoordinate.MouseLeave += Control_Leave;
+		// 
+		// labelFirstCoordinateType
+		// 
+		labelFirstCoordinateType.AccessibleDescription = I18nStrings.CoordinateConversionInputTypeAccessibleDescription;
+		labelFirstCoordinateType.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
+		labelFirstCoordinateType.AccessibleRole = AccessibleRole.StaticText;
+		labelFirstCoordinateType.Anchor = AnchorStyles.Left;
+		labelFirstCoordinateType.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelFirstCoordinateType.Location = new Point(337, 25);
+		labelFirstCoordinateType.Name = "labelFirstCoordinateType";
+		labelFirstCoordinateType.Size = new Size(54, 20);
+		labelFirstCoordinateType.TabIndex = 6;
+		labelFirstCoordinateType.Values.Text = "Input as";
+		labelFirstCoordinateType.Enter += Control_Enter;
+		labelFirstCoordinateType.Leave += Control_Leave;
+		labelFirstCoordinateType.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelFirstCoordinateType.MouseEnter += Control_Enter;
+		labelFirstCoordinateType.MouseLeave += Control_Leave;
+		// 
+		// comboBoxFirstCoordinateType
+		// 
+		comboBoxFirstCoordinateType.AccessibleDescription = I18nStrings.CoordinateConversionInputTypeAccessibleDescription;
+		comboBoxFirstCoordinateType.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
+		comboBoxFirstCoordinateType.AccessibleRole = AccessibleRole.ComboBox;
+		comboBoxFirstCoordinateType.Dock = DockStyle.Fill;
+		comboBoxFirstCoordinateType.DropDownStyle = ComboBoxStyle.DropDownList;
+		comboBoxFirstCoordinateType.Location = new Point(441, 22);
+		comboBoxFirstCoordinateType.Margin = new Padding(0);
+		comboBoxFirstCoordinateType.Name = "comboBoxFirstCoordinateType";
+		comboBoxFirstCoordinateType.Size = new Size(314, 26);
+		comboBoxFirstCoordinateType.TabIndex = 7;
+		comboBoxFirstCoordinateType.SelectedIndexChanged += CoordinateSelection_Changed;
+		comboBoxFirstCoordinateType.Enter += Control_Enter;
+		comboBoxFirstCoordinateType.Leave += Control_Leave;
+		comboBoxFirstCoordinateType.MouseEnter += Control_Enter;
+		comboBoxFirstCoordinateType.MouseLeave += Control_Leave;
+		// 
+		// labelSecondCoordinate
+		// 
+		labelSecondCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionSecondCoordinateAccessibleDescription;
+		labelSecondCoordinate.AccessibleName = I18nStrings.CoordinateConversionInputTypeLabel;
+		labelSecondCoordinate.AccessibleRole = AccessibleRole.StaticText;
+		labelSecondCoordinate.Anchor = AnchorStyles.Left;
+		labelSecondCoordinate.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelSecondCoordinate.Location = new Point(0, 49);
+		labelSecondCoordinate.Margin = new Padding(0);
+		labelSecondCoordinate.Name = "labelSecondCoordinate";
+		labelSecondCoordinate.Size = new Size(113, 20);
+		labelSecondCoordinate.TabIndex = 8;
+		labelSecondCoordinate.Values.Text = "Second coordinate";
+		labelSecondCoordinate.Enter += Control_Enter;
+		labelSecondCoordinate.Leave += Control_Leave;
+		labelSecondCoordinate.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelSecondCoordinate.MouseEnter += Control_Enter;
+		labelSecondCoordinate.MouseLeave += Control_Leave;
+		// 
+		// textBoxSecondCoordinate
+		// 
+		textBoxSecondCoordinate.AccessibleDescription = I18nStrings.CoordinateConversionSecondCoordinateAccessibleDescription;
+		textBoxSecondCoordinate.AccessibleName = "Second coordinate";
+		textBoxSecondCoordinate.AccessibleRole = AccessibleRole.Text;
+		textBoxSecondCoordinate.Dock = DockStyle.Fill;
+		textBoxSecondCoordinate.Location = new Point(121, 48);
+		textBoxSecondCoordinate.Margin = new Padding(0);
+		textBoxSecondCoordinate.Name = "textBoxSecondCoordinate";
+		textBoxSecondCoordinate.Size = new Size(213, 23);
+		textBoxSecondCoordinate.TabIndex = 9;
+		textBoxSecondCoordinate.Enter += Control_Enter;
+		textBoxSecondCoordinate.Leave += Control_Leave;
+		textBoxSecondCoordinate.MouseEnter += Control_Enter;
+		textBoxSecondCoordinate.MouseLeave += Control_Leave;
+		// 
+		// labelAngleUnit
+		// 
+		labelAngleUnit.AccessibleDescription = I18nStrings.CoordinateConversionAngleUnitAccessibleDescription;
+		labelAngleUnit.AccessibleName = I18nStrings.CoordinateConversionAngleUnitLabel;
+		labelAngleUnit.AccessibleRole = AccessibleRole.StaticText;
+		labelAngleUnit.Anchor = AnchorStyles.Left;
+		labelAngleUnit.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelAngleUnit.Location = new Point(334, 49);
+		labelAngleUnit.Margin = new Padding(0);
+		labelAngleUnit.Name = "labelAngleUnit";
+		labelAngleUnit.Size = new Size(79, 20);
+		labelAngleUnit.TabIndex = 10;
+		labelAngleUnit.Values.Text = "RA / HA unit";
+		labelAngleUnit.Enter += Control_Enter;
+		labelAngleUnit.Leave += Control_Leave;
+		labelAngleUnit.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelAngleUnit.MouseEnter += Control_Enter;
+		labelAngleUnit.MouseLeave += Control_Leave;
+		// 
+		// comboBoxAngleUnit
+		// 
+		comboBoxAngleUnit.AccessibleDescription = I18nStrings.CoordinateConversionAngleUnitAccessibleDescription;
+		comboBoxAngleUnit.AccessibleName = I18nStrings.CoordinateConversionAngleUnitLabel;
+		comboBoxAngleUnit.AccessibleRole = AccessibleRole.ComboBox;
+		comboBoxAngleUnit.Dock = DockStyle.Fill;
+		comboBoxAngleUnit.DropDownStyle = ComboBoxStyle.DropDownList;
+		comboBoxAngleUnit.Location = new Point(441, 48);
+		comboBoxAngleUnit.Margin = new Padding(0);
+		comboBoxAngleUnit.Name = "comboBoxAngleUnit";
+		comboBoxAngleUnit.Size = new Size(314, 23);
+		comboBoxAngleUnit.TabIndex = 11;
+		comboBoxAngleUnit.Enter += Control_Enter;
+		comboBoxAngleUnit.Leave += Control_Leave;
+		comboBoxAngleUnit.MouseEnter += Control_Enter;
+		comboBoxAngleUnit.MouseLeave += Control_Leave;
+		// 
+		// labelDateTimeUtc
+		// 
+		labelDateTimeUtc.AccessibleDescription = I18nStrings.CoordinateConversionDateTimeAccessibleDescription;
+		labelDateTimeUtc.AccessibleName = I18nStrings.CoordinateConversionDateTimeLabel;
+		labelDateTimeUtc.AccessibleRole = AccessibleRole.StaticText;
+		labelDateTimeUtc.Anchor = AnchorStyles.Left;
+		labelDateTimeUtc.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelDateTimeUtc.Location = new Point(0, 71);
+		labelDateTimeUtc.Margin = new Padding(0);
+		labelDateTimeUtc.Name = "labelDateTimeUtc";
+		labelDateTimeUtc.Size = new Size(121, 20);
+		labelDateTimeUtc.TabIndex = 12;
+		labelDateTimeUtc.Values.Text = "Date and time (UTC)";
+		labelDateTimeUtc.Enter += Control_Enter;
+		labelDateTimeUtc.Leave += Control_Leave;
+		labelDateTimeUtc.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelDateTimeUtc.MouseEnter += Control_Enter;
+		labelDateTimeUtc.MouseLeave += Control_Leave;
+		// 
+		// dateTimePickerUtc
+		// 
+		dateTimePickerUtc.AccessibleDescription = I18nStrings.CoordinateConversionDateTimeAccessibleDescription;
+		dateTimePickerUtc.AccessibleName = I18nStrings.CoordinateConversionDateTimeLabel;
+		dateTimePickerUtc.AccessibleRole = AccessibleRole.SpinButton;
+		tableLayoutPanel.SetColumnSpan(dateTimePickerUtc, 3);
+		dateTimePickerUtc.CustomFormat = "yyyy-MM-dd HH:mm:ss";
+		dateTimePickerUtc.Dock = DockStyle.Left;
+		dateTimePickerUtc.Format = DateTimePickerFormat.Custom;
+		dateTimePickerUtc.Location = new Point(121, 71);
+		dateTimePickerUtc.Margin = new Padding(0);
+		dateTimePickerUtc.Name = "dateTimePickerUtc";
+		dateTimePickerUtc.ShowUpDown = true;
+		dateTimePickerUtc.Size = new Size(200, 21);
+		dateTimePickerUtc.TabIndex = 13;
+		dateTimePickerUtc.Enter += Control_Enter;
+		dateTimePickerUtc.Leave += Control_Leave;
+		dateTimePickerUtc.MouseEnter += Control_Enter;
+		dateTimePickerUtc.MouseLeave += Control_Leave;
+		// 
+		// labelObserverLatitude
+		// 
+		labelObserverLatitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLatitudeAccessibleDescription;
+		labelObserverLatitude.AccessibleName = I18nStrings.CoordinateConversionObserverLatitudeLabel;
+		labelObserverLatitude.AccessibleRole = AccessibleRole.StaticText;
+		labelObserverLatitude.Anchor = AnchorStyles.Left;
+		labelObserverLatitude.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelObserverLatitude.Location = new Point(0, 93);
+		labelObserverLatitude.Margin = new Padding(0);
+		labelObserverLatitude.Name = "labelObserverLatitude";
+		labelObserverLatitude.Size = new Size(120, 20);
+		labelObserverLatitude.TabIndex = 14;
+		labelObserverLatitude.Values.Text = "Observer latitude (°)";
+		labelObserverLatitude.Enter += Control_Enter;
+		labelObserverLatitude.Leave += Control_Leave;
+		labelObserverLatitude.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelObserverLatitude.MouseEnter += Control_Enter;
+		labelObserverLatitude.MouseLeave += Control_Leave;
+		// 
+		// textBoxObserverLatitude
+		// 
+		textBoxObserverLatitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLatitudeAccessibleDescription;
+		textBoxObserverLatitude.AccessibleName = I18nStrings.CoordinateConversionObserverLatitudeLabel;
+		textBoxObserverLatitude.AccessibleRole = AccessibleRole.Text;
+		textBoxObserverLatitude.Dock = DockStyle.Fill;
+		textBoxObserverLatitude.Location = new Point(121, 92);
+		textBoxObserverLatitude.Margin = new Padding(0);
+		textBoxObserverLatitude.Name = "textBoxObserverLatitude";
+		textBoxObserverLatitude.Size = new Size(213, 23);
+		textBoxObserverLatitude.TabIndex = 15;
+		textBoxObserverLatitude.Text = "0";
+		textBoxObserverLatitude.Enter += Control_Enter;
+		textBoxObserverLatitude.Leave += Control_Leave;
+		textBoxObserverLatitude.MouseEnter += Control_Enter;
+		textBoxObserverLatitude.MouseLeave += Control_Leave;
+		// 
+		// labelObserverLongitude
+		// 
+		labelObserverLongitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLongitudeAccessibleDescription;
+		labelObserverLongitude.AccessibleName = I18nStrings.CoordinateConversionObserverLongitudeLabel;
+		labelObserverLongitude.AccessibleRole = AccessibleRole.StaticText;
+		labelObserverLongitude.Anchor = AnchorStyles.Left;
+		labelObserverLongitude.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelObserverLongitude.Location = new Point(334, 93);
+		labelObserverLongitude.Margin = new Padding(0);
+		labelObserverLongitude.Name = "labelObserverLongitude";
+		labelObserverLongitude.Size = new Size(107, 20);
+		labelObserverLongitude.TabIndex = 16;
+		labelObserverLongitude.Values.Text = "Longitude east (°)";
+		labelObserverLongitude.Enter += Control_Enter;
+		labelObserverLongitude.Leave += Control_Leave;
+		labelObserverLongitude.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelObserverLongitude.MouseEnter += Control_Enter;
+		labelObserverLongitude.MouseLeave += Control_Leave;
+		// 
+		// textBoxObserverLongitude
+		// 
+		textBoxObserverLongitude.AccessibleDescription = I18nStrings.CoordinateConversionObserverLongitudeAccessibleDescription;
+		textBoxObserverLongitude.AccessibleName = I18nStrings.CoordinateConversionObserverLongitudeLabel;
+		textBoxObserverLongitude.AccessibleRole = AccessibleRole.Text;
+		textBoxObserverLongitude.Dock = DockStyle.Fill;
+		textBoxObserverLongitude.Location = new Point(441, 92);
+		textBoxObserverLongitude.Margin = new Padding(0);
+		textBoxObserverLongitude.Name = "textBoxObserverLongitude";
+		textBoxObserverLongitude.Size = new Size(314, 23);
+		textBoxObserverLongitude.TabIndex = 17;
+		textBoxObserverLongitude.Text = "0";
+		textBoxObserverLongitude.Enter += Control_Enter;
+		textBoxObserverLongitude.Leave += Control_Leave;
+		textBoxObserverLongitude.MouseEnter += Control_Enter;
+		textBoxObserverLongitude.MouseLeave += Control_Leave;
+		// 
+		// labelResultTitle
+		// 
+		labelResultTitle.AccessibleDescription = I18nStrings.CoordinateConversionResultAccessibleDescription;
+		labelResultTitle.AccessibleName = I18nStrings.CoordinateConversionResultLabel;
+		labelResultTitle.AccessibleRole = AccessibleRole.StaticText;
+		labelResultTitle.Anchor = AnchorStyles.Left;
+		tableLayoutPanel.SetColumnSpan(labelResultTitle, 4);
+		labelResultTitle.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelResultTitle.Location = new Point(0, 115);
+		labelResultTitle.Margin = new Padding(0);
+		labelResultTitle.Name = "labelResultTitle";
+		labelResultTitle.Size = new Size(204, 20);
+		labelResultTitle.TabIndex = 18;
+		labelResultTitle.Values.Text = "Result (first and second coordinate)";
+		labelResultTitle.Enter += Control_Enter;
+		labelResultTitle.Leave += Control_Leave;
+		labelResultTitle.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelResultTitle.MouseEnter += Control_Enter;
+		labelResultTitle.MouseLeave += Control_Leave;
+		// 
+		// labelResult
+		// 
+		labelResult.AccessibleDescription = I18nStrings.CoordinateConversionResultAccessibleDescription;
+		labelResult.AccessibleName = I18nStrings.CoordinateConversionResultLabel;
+		labelResult.AccessibleRole = AccessibleRole.StaticText;
+		tableLayoutPanel.SetColumnSpan(labelResult, 4);
+		labelResult.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelResult.Dock = DockStyle.Fill;
+		labelResult.LabelStyle = LabelStyle.BoldPanel;
+		labelResult.Location = new Point(0, 135);
+		labelResult.Margin = new Padding(0);
+		labelResult.Name = "labelResult";
+		labelResult.Size = new Size(755, 44);
+		labelResult.TabIndex = 19;
+		labelResult.Values.Text = "Result...";
+		labelResult.Click += CopyToClipboard_DoubleClick;
+		labelResult.Enter += Control_Enter;
+		labelResult.Leave += Control_Leave;
+		labelResult.MouseDoubleClick += CopyToClipboard_DoubleClick;
+		labelResult.MouseDown += Control_MouseDown;
+		labelResult.MouseEnter += Control_Enter;
+		labelResult.MouseLeave += Control_Leave;
+		// 
+		// statusStrip
+		// 
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.Padding = new Padding(1, 0, 16, 0);
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(755, 22);
+		statusStrip.TabIndex = 5;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -540,30 +562,32 @@ partial class CoordinateTransformationForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.Enter += Control_Enter;
+		contextMenuShowControlsInStatusBar.Leave += Control_Leave;
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemShowInformationLabel
+		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "toolStripMenuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -588,7 +612,7 @@ partial class CoordinateTransformationForm
 		// 
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
@@ -632,7 +656,7 @@ partial class CoordinateTransformationForm
 		kryptonToolStrip.AllowItemReorder = true;
 		kryptonToolStrip.Dock = DockStyle.None;
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
-		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripButtonButtonConvert });
+		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { buttonConvert });
 		kryptonToolStrip.Location = new Point(0, 0);
 		kryptonToolStrip.Name = "kryptonToolStrip";
 		kryptonToolStrip.Size = new Size(755, 25);
@@ -645,18 +669,22 @@ partial class CoordinateTransformationForm
 		kryptonToolStrip.MouseEnter += Control_Enter;
 		kryptonToolStrip.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonButtonConvert
+		// buttonConvert
 		// 
-		toolStripButtonButtonConvert.AccessibleDescription = I18nStrings.CoordinateConversionButtonAccessibleDescription;
-		toolStripButtonButtonConvert.AccessibleName = I18nStrings.CoordinateConversionButtonText;
-		toolStripButtonButtonConvert.Image = Resources.FatcowIcons16px.fatcow_update_16px;
-		toolStripButtonButtonConvert.ImageTransparentColor = Color.Magenta;
-		toolStripButtonButtonConvert.Name = "toolStripButtonButtonConvert";
-		toolStripButtonButtonConvert.Size = new Size(69, 22);
-		toolStripButtonButtonConvert.Text = I18nStrings.CoordinateConversionButtonText;
-		toolStripButtonButtonConvert.Click += ButtonConvert_Click;
-		toolStripButtonButtonConvert.MouseEnter += Control_Enter;
-		toolStripButtonButtonConvert.MouseLeave += Control_Leave;
+		buttonConvert.AccessibleDescription = I18nStrings.CoordinateConversionButtonAccessibleDescription;
+		buttonConvert.AccessibleName = I18nStrings.CoordinateConversionButtonText;
+		buttonConvert.Image = Resources.FatcowIcons16px.fatcow_update_16px;
+		buttonConvert.ImageTransparentColor = Color.Magenta;
+		buttonConvert.Name = "buttonConvert";
+		buttonConvert.Size = new Size(69, 22);
+		buttonConvert.Text = I18nStrings.CoordinateConversionButtonText;
+		buttonConvert.Click += Convert_Click;
+		buttonConvert.MouseEnter += Control_Enter;
+		buttonConvert.MouseLeave += Control_Leave;
+		// 
+		// kryptonManager
+		// 
+		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
 		// 
 		// CoordinateTransformationForm
 		// 
@@ -665,6 +693,7 @@ partial class CoordinateTransformationForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(755, 226);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
@@ -674,15 +703,19 @@ partial class CoordinateTransformationForm
 		Text = "Astronomical coordinate conversion";
 		FormClosing += CoordinateTransformationForm_FormClosing;
 		Load += CoordinateTransformationForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		tableLayoutPanel.ResumeLayout(false);
 		tableLayoutPanel.PerformLayout();
-		((ISupportInitialize)kryptonComboBoxSource).EndInit();
-		((ISupportInitialize)kryptonComboBoxTarget).EndInit();
-		((ISupportInitialize)kryptonComboBoxFirstCoordinateType).EndInit();
-		((ISupportInitialize)kryptonComboBoxAngleUnit).EndInit();
 		contextMenuCopyToClipboard.ResumeLayout(false);
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		((ISupportInitialize)comboBoxSource).EndInit();
+		((ISupportInitialize)comboBoxTarget).EndInit();
+		((ISupportInitialize)comboBoxFirstCoordinateType).EndInit();
+		((ISupportInitialize)comboBoxAngleUnit).EndInit();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
@@ -698,34 +731,101 @@ partial class CoordinateTransformationForm
 
 	#endregion
 
-	private KryptonTableLayoutPanel tableLayoutPanel = null!;
-	private KryptonLabel kryptonLabelSource = null!;
-	private KryptonComboBox kryptonComboBoxSource = null!;
-	private KryptonLabel kryptonLabelTarget = null!;
-	private KryptonComboBox kryptonComboBoxTarget = null!;
-	private KryptonLabel kryptonLabelFirstCoordinate = null!;
-	private KryptonTextBox kryptonTextBoxFirstCoordinate = null!;
-	private KryptonLabel kryptonLabelSecondCoordinate = null!;
-	private KryptonTextBox kryptonTextBoxSecondCoordinate = null!;
-	private KryptonLabel kryptonLabelFirstCoordinateType = null!;
-	private KryptonComboBox kryptonComboBoxFirstCoordinateType = null!;
-	private KryptonLabel kryptonLabelAngleUnit = null!;
-	private KryptonComboBox kryptonComboBoxAngleUnit = null!;
-	private KryptonLabel kryptonLabelDateTimeUtc = null!;
-	private KryptonDateTimePicker kryptonDateTimePickerUtc = null!;
-	private KryptonLabel kryptonLabelObserverLatitude = null!;
-	private KryptonTextBox kryptonTextBoxObserverLatitude = null!;
-	private KryptonLabel kryptonLabelObserverLongitude = null!;
-	private KryptonTextBox kryptonTextBoxObserverLongitude = null!;
-	private KryptonLabel kryptonLabelResultTitle = null!;
-	private KryptonLabel kryptonLabelResult = null!;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private ToolStripContainer toolStripContainer;
-	private KryptonToolStrip kryptonToolStrip;
-	private ToolStripButton toolStripButtonButtonConvert;
+	/// <summary>Provides a context menu for copying content to the clipboard.</summary>
 	private ContextMenuStrip contextMenuCopyToClipboard;
-	private ToolStripMenuItem toolStripMenuItemCopyToClipboard;
+
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the source selection control.</summary>
+	private KryptonComboBox comboBoxSource = null!;
+
+	/// <summary>The Krypton combo box used to select the target.</summary>
+	private KryptonComboBox comboBoxTarget = null!;
+
+	/// <summary>Gets or sets the combo box used to select the first coordinate type.</summary>
+	private KryptonComboBox comboBoxFirstCoordinateType = null!;
+
+	/// <summary>The combo box for selecting the angle unit.</summary>
+	private KryptonComboBox comboBoxAngleUnit = null!;
+
+	/// <summary>Gets or sets the date and time picker used to select UTC values.</summary>
+	private KryptonDateTimePicker dateTimePickerUtc = null!;
+
+	/// <summary>Represents the label that identifies the source coordinate or data source.</summary>
+	private KryptonLabel labelSource = null!;
+
+	/// <summary>Represents the label that identifies the target coordinate or data target.</summary>
+	private KryptonLabel labelTarget = null!;
+
+	/// <summary>Gets or sets the label that displays the first coordinate.</summary>
+	private KryptonLabel labelFirstCoordinate = null!;
+
+	/// <summary>Gets or sets the label that displays the second coordinate.</summary>
+	private KryptonLabel labelSecondCoordinate = null!;
+
+	/// <summary>Gets or sets the label that identifies the first coordinate type.</summary>
+	private KryptonLabel labelFirstCoordinateType = null!;
+
+	/// <summary>Gets or sets the label that displays the angle unit.</summary>
+	private KryptonLabel labelAngleUnit = null!;
+
+	/// <summary>Gets or sets the label that displays the UTC date and time.</summary>
+	private KryptonLabel labelDateTimeUtc = null!;
+
+	/// <summary>Label that displays the observer latitude.</summary>
+	private KryptonLabel labelObserverLatitude = null!;
+
+	/// <summary>Gets or sets the label that displays the observer longitude.</summary>
+	private KryptonLabel labelObserverLongitude = null!;
+
+	/// <summary>Gets or sets the label that displays the result title.</summary>
+	private KryptonLabel labelResultTitle = null!;
+
+	/// <summary>Represents the label that displays the calculation result.</summary>
+	private KryptonLabel labelResult = null!;
+
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
+	private KryptonManager kryptonManager;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>The table layout panel that arranges controls in the form.</summary>
+	private KryptonTableLayoutPanel tableLayoutPanel = null!;
+
+	/// <summary>Gets or sets the text box used to enter the first coordinate.</summary>
+	private KryptonTextBox textBoxFirstCoordinate = null!;
+
+	/// <summary>Gets or sets the text box used to enter the second coordinate.</summary>
+	private KryptonTextBox textBoxSecondCoordinate = null!;
+
+	/// <summary>Text box for the observer's latitude.</summary>
+	private KryptonTextBox textBoxObserverLatitude = null!;
+
+	/// <summary>Text box for the observer's longitude.</summary>
+	private KryptonTextBox textBoxObserverLongitude = null!;
+
+	/// <summary>Krypton tool strip used to host toolbar actions.</summary>
+	private KryptonToolStrip kryptonToolStrip;
+
+	/// <summary>Container that supports docking tool strips around a client control.</summary>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Gets or sets the menu item that copies the selected content to the clipboard.</summary>
+	private ToolStripMenuItem menuItemCopyToClipboard;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
+
+	/// <summary>Represents the button that converts coordinates.</summary>
+	private ToolStripButton buttonConvert;
 }
