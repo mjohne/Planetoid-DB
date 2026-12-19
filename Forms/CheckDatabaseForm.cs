@@ -300,7 +300,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <remarks>If the local modified date is not available, a warning message is displayed and nothing is copied to the clipboard.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardDatabaseLocalModifiedDate_Click(object sender, EventArgs e)
+	private void CopyToClipboardDatabaseLocalModifiedDate_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying local modified date to clipboard: {labelModifiedDateValueLocal.Text}");
 		// Ensure that an event source was supplied
@@ -314,7 +314,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <remarks>If the local content length value is not available, a warning message is displayed and nothing is copied to the clipboard.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardDatabaseLocalContentLength_Click(object sender, EventArgs e)
+	private void CopyToClipboardDatabaseLocalContentLength_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying local content length to clipboard: {labelContentLengthValueLocal.Text}");
 		// Ensure that an event source was supplied
@@ -328,7 +328,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <remarks>If the online modified date value is not available, a warning message is displayed and nothing is copied to the clipboard.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardDatabaseOnlineModifiedDate_Click(object sender, EventArgs e)
+	private void CopyToClipboardDatabaseOnlineModifiedDate_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying online modified date to clipboard: {labelModifiedDateValueOnline.Text}");
 		// Ensure that an event source was supplied
@@ -342,7 +342,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <remarks>If the online content length value is not available, a warning message is displayed and nothing is copied to the clipboard.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void MenuItemCopyToClipboardDatabaseOnlineContentLength_Click(object sender, EventArgs e)
+	private void CopyToClipboardDatabaseOnlineContentLength_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying online content length to clipboard: {labelContentLengthValueOnline.Text}");
 		// Ensure that an event source was supplied
@@ -368,7 +368,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <summary>Opens the database URL in the default web browser, copies its address to the clipboard, and plays a send-data sound.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemOpenDatabaseUrlWithWebBrowser_Click(object sender, EventArgs e)
+	private void OpenDatabaseUrlWithWebBrowser_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying database url to clipboard: {databaseUrl}");
 		// Ensure that an event source was supplied
@@ -382,7 +382,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
