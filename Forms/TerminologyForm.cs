@@ -37,7 +37,7 @@ internal partial class TerminologyForm : BaseKryptonForm
 
 	#endregion
 
-	#region Pritected override properties
+	#region Protected override properties
 
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>

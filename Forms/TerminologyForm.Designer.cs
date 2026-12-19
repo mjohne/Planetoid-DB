@@ -52,21 +52,22 @@ partial class TerminologyForm
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(TerminologyForm));
 		toolStripContainer = new ToolStripContainer();
 		statusStrip = new KryptonStatusStrip();
+		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		splitContainer = new SplitContainer();
 		listBox = new KryptonListBox();
 		webBrowser = new KryptonWebBrowser();
 		kryptonManager = new KryptonManager(components);
-		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		menuItemShowInformationLabel = new ToolStripMenuItem();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
 		statusStrip.SuspendLayout();
+		contextMenuShowControlsInStatusBar.SuspendLayout();
 		((ISupportInitialize)splitContainer).BeginInit();
 		splitContainer.Panel1.SuspendLayout();
 		splitContainer.Panel2.SuspendLayout();
-		contextMenuShowControlsInStatusBar.SuspendLayout();
+		splitContainer.SuspendLayout();
 		SuspendLayout();
 		// 
 		// toolStripContainer
@@ -128,13 +129,44 @@ partial class TerminologyForm
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
 		statusStrip.Location = new Point(0, 0);
 		statusStrip.Name = "statusStrip";
-		statusStrip.ProgressBars = null;
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
 		statusStrip.Size = new Size(820, 22);
 		statusStrip.TabIndex = 4;
 		statusStrip.TabStop = true;
 		statusStrip.Text = "Status bar";
+		// 
+		// contextMenuShowControlsInStatusBar
+		// 
+		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
+		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
+		contextMenuShowControlsInStatusBar.TabStop = true;
+		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
+		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
+		// 
+		// menuItemShowInformationLabel
+		// 
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -154,8 +186,9 @@ partial class TerminologyForm
 		splitContainer.AccessibleRole = AccessibleRole.Grouping;
 		splitContainer.Dock = DockStyle.Fill;
 		splitContainer.Location = new Point(0, 0);
+		splitContainer.Name = "splitContainer";
 		// 
-		// 
+		// splitContainer.Panel1
 		// 
 		splitContainer.Panel1.AccessibleDescription = "Shows the web browser with terminology documents";
 		splitContainer.Panel1.AccessibleName = "Webbrowser";
@@ -167,7 +200,7 @@ partial class TerminologyForm
 		splitContainer.Panel1.MouseEnter += Control_Enter;
 		splitContainer.Panel1.MouseLeave += Control_Leave;
 		// 
-		// 
+		// splitContainer.Panel2
 		// 
 		splitContainer.Panel2.AccessibleDescription = "Shows the list of terms";
 		splitContainer.Panel2.AccessibleName = "List of terms";
@@ -216,46 +249,12 @@ partial class TerminologyForm
 		webBrowser.Dock = DockStyle.Fill;
 		webBrowser.Location = new Point(0, 0);
 		webBrowser.Name = "webBrowser";
-		webBrowser.Size = new Size(536, 337);
+		webBrowser.Size = new Size(537, 337);
 		webBrowser.TabIndex = 1;
 		// 
 		// kryptonManager
 		// 
 		kryptonManager.GlobalPaletteMode = PaletteMode.Global;
-		kryptonManager.ToolkitStrings.MessageBoxStrings.LessDetails = "L&ess Details...";
-		kryptonManager.ToolkitStrings.MessageBoxStrings.MoreDetails = "&More Details...";
-		// 
-		// contextMenuShowControlsInStatusBar
-		// 
-		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
-		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
-		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
-		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
-		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
-		contextMenuShowControlsInStatusBar.Size = new Size(198, 48);
-		contextMenuShowControlsInStatusBar.TabStop = true;
-		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
-		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
-		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
-		// 
-		// menuItemShowInformationLabel
-		// 
-		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		menuItemShowInformationLabel.AccessibleName = "Information label";
-		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		menuItemShowInformationLabel.AutoToolTip = true;
-		menuItemShowInformationLabel.Checked = true;
-		menuItemShowInformationLabel.CheckOnClick = true;
-		menuItemShowInformationLabel.CheckState = CheckState.Checked;
-		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		menuItemShowInformationLabel.Size = new Size(197, 22);
-		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
-		menuItemShowInformationLabel.MouseEnter += Control_Enter;
-		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// TerminologyForm
 		// 
@@ -265,13 +264,9 @@ partial class TerminologyForm
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
 		ClientSize = new Size(820, 359);
-		ControlBox = false;
 		Controls.Add(toolStripContainer);
-		FormBorderStyle = FormBorderStyle.SizableToolWindow;
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
-		MaximizeBox = false;
-		MinimizeBox = false;
 		Name = "TerminologyForm";
 		SizeGripStyle = SizeGripStyle.Hide;
 		StartPosition = FormStartPosition.CenterScreen;
@@ -285,22 +280,41 @@ partial class TerminologyForm
 		toolStripContainer.PerformLayout();
 		statusStrip.ResumeLayout(false);
 		statusStrip.PerformLayout();
+		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		splitContainer.Panel1.ResumeLayout(false);
 		splitContainer.Panel2.ResumeLayout(false);
 		((ISupportInitialize)splitContainer).EndInit();
-		contextMenuShowControlsInStatusBar.ResumeLayout(false);
+		splitContainer.ResumeLayout(false);
 		ResumeLayout(false);
 
 	}
 
 	#endregion
-	private KryptonStatusStrip statusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private ToolStripContainer toolStripContainer;
-	private SplitContainer splitContainer;
-	private KryptonListBox listBox;
-	private KryptonWebBrowser webBrowser;
-	private KryptonManager kryptonManager;
+	
+	/// <summary>Stores the context menu used to show controls in the status bar.</summary>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
+	
+	/// <summary>The Krypton list box used to display terminology entries.</summary>
+	private KryptonListBox listBox;
+	
+	/// <summary>Manages Krypton theme and palette settings for the owning form.</summary>
+	private KryptonManager kryptonManager;
+	
+	/// <summary>Gets or sets the Krypton web browser used by the form.</summary>
+	private KryptonWebBrowser webBrowser;
+	
+	/// <summary>The status strip displayed by the form.</summary>
+	private KryptonStatusStrip statusStrip;
+	
+	/// <summary>Container that divides the form into two resizable regions.</summary>
+	private SplitContainer splitContainer;
+	
+	/// <summary>The container that hosts and arranges the form's tool strips.</summary>
+	private ToolStripContainer toolStripContainer;
+	
+	/// <summary>The menu item that displays or hides the information label.</summary>
 	private ToolStripMenuItem menuItemShowInformationLabel;
+	
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	private ToolStripStatusLabel labelInformation;
 }
