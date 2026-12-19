@@ -25,16 +25,24 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class AngleMeasureConversionForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
 	// Prevents the infinite loop from being triggered
-	private bool _isUpdating;
+	private bool isUpdating;
+
+	#endregion
+
+	#region Protected override properties
 
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -52,7 +60,7 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methodes
+	#region Helper methodes
 
 	/// <summary>Gets a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -98,7 +106,7 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 
 	#endregion
 
-	#region Leave as calculate event handlers
+	#region Leave-as-Calculate event handlers
 
 	/// <summary>Updates the rectascension values in decimal and sexagesimal time and angle formats.</summary>
 	/// <param name="sender">The source of the event.</param>
@@ -109,42 +117,42 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
+		if (isUpdating)
 		{
 			return;
 		}
 		try
 		{
-			_isUpdating = true;
+			isUpdating = true;
 
-			if (kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value >= 24)
+			if (numericUpDownRectascensionTimeMeasureSexagesimalHour.Value >= 24)
 			{
-				kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = 0;
-				kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = 0;
+				numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = 0;
+				numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = 0;
 			}
 
-			kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Value = MeasureConverter.SexagesimalTimeToDecimalTime(time: new SexagesimalTime<decimal>(
-						Hours: (int)kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value,
-						Minutes: (int)kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value,
-						Seconds: kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value));
+			numericUpDownRectascensionTimeMeasureDecimalHour.Value = MeasureConverter.SexagesimalTimeToDecimalTime(time: new SexagesimalTime<decimal>(
+						Hours: (int)numericUpDownRectascensionTimeMeasureSexagesimalHour.Value,
+						Minutes: (int)numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value,
+						Seconds: numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value));
 
 			SexagesimalTime<double> sexagesimalTime = new(
-				Hours: (int)kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value,
-				Minutes: (int)kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value,
-				Seconds: (double)kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value);
+				Hours: (int)numericUpDownRectascensionTimeMeasureSexagesimalHour.Value,
+				Minutes: (int)numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value,
+				Seconds: (double)numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value);
 
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = MeasureConverter.SexagesimalTimeToSexagesimalAngle(time: sexagesimalTime).Degrees;
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = MeasureConverter.SexagesimalTimeToSexagesimalAngle(time: sexagesimalTime).Minutes;
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = (decimal)MeasureConverter.SexagesimalTimeToSexagesimalAngle(time: sexagesimalTime).Seconds;
+			numericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = MeasureConverter.SexagesimalTimeToSexagesimalAngle(time: sexagesimalTime).Degrees;
+			numericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = MeasureConverter.SexagesimalTimeToSexagesimalAngle(time: sexagesimalTime).Minutes;
+			numericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = (decimal)MeasureConverter.SexagesimalTimeToSexagesimalAngle(time: sexagesimalTime).Seconds;
 
-			kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Value = MeasureConverter.SexagesimalTimeToDecimalAngle(time: new SexagesimalTime<decimal>(
-				Hours: (int)kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value,
-				Minutes: (int)kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value,
-				Seconds: kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value));
+			numericUpDownRectascensionAngleMeasureDecimalDegree.Value = MeasureConverter.SexagesimalTimeToDecimalAngle(time: new SexagesimalTime<decimal>(
+				Hours: (int)numericUpDownRectascensionTimeMeasureSexagesimalHour.Value,
+				Minutes: (int)numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value,
+				Seconds: numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value));
 		}
 		finally
 		{
-			_isUpdating = false;
+			isUpdating = false;
 		}
 	}
 
@@ -158,43 +166,43 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
+		if (isUpdating)
 		{
 			return;
 		}
 		try
 		{
-			_isUpdating = true;
+			isUpdating = true;
 
-			if (kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Value >= 360)
+			if (numericUpDownRectascensionAngleMeasureSexagesimalDegree.Value >= 360)
 			{
-				kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = 0;
-				kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = 0;
+				numericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = 0;
+				numericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = 0;
 			}
 
 			SexagesimalAngle<double> sexagesimalAngle = new(
-				Degrees: (int)kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Value,
-				Minutes: (int)kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Value,
-				Seconds: (double)kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Value);
+				Degrees: (int)numericUpDownRectascensionAngleMeasureSexagesimalDegree.Value,
+				Minutes: (int)numericUpDownRectascensionAngleMeasureSexagesimalMinute.Value,
+				Seconds: (double)numericUpDownRectascensionAngleMeasureSexagesimalSecond.Value);
 
 			SexagesimalAngle<decimal> sexagesimalAngleDecimal = new(
-				Degrees: (int)kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Value,
-				Minutes: (int)kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Value,
-				Seconds: kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Value);
+				Degrees: (int)numericUpDownRectascensionAngleMeasureSexagesimalDegree.Value,
+				Minutes: (int)numericUpDownRectascensionAngleMeasureSexagesimalMinute.Value,
+				Seconds: numericUpDownRectascensionAngleMeasureSexagesimalSecond.Value);
 
-			kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Value = MeasureConverter.SexagesimalAngleToDecimalAngle(angle: sexagesimalAngleDecimal);
+			numericUpDownRectascensionAngleMeasureDecimalDegree.Value = MeasureConverter.SexagesimalAngleToDecimalAngle(angle: sexagesimalAngleDecimal);
 
 			SexagesimalTime<double> sexagesimalTime = MeasureConverter.SexagesimalAngleToSexagesimalTime(angle: sexagesimalAngle);
 
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value = sexagesimalTime.Hours;
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = sexagesimalTime.Minutes;
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = (decimal)sexagesimalTime.Seconds;
+			numericUpDownRectascensionTimeMeasureSexagesimalHour.Value = sexagesimalTime.Hours;
+			numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = sexagesimalTime.Minutes;
+			numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = (decimal)sexagesimalTime.Seconds;
 
-			kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Value = MeasureConverter.SexagesimalAngleToDecimalTime(angle: sexagesimalAngleDecimal);
+			numericUpDownRectascensionTimeMeasureDecimalHour.Value = MeasureConverter.SexagesimalAngleToDecimalTime(angle: sexagesimalAngleDecimal);
 		}
 		finally
 		{
-			_isUpdating = false;
+			isUpdating = false;
 		}
 	}
 
@@ -208,32 +216,32 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
+		if (isUpdating)
 		{
 			return;
 		}
 		try
 		{
-			_isUpdating = true;
-			decimal decimalHours = kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Value;
+			isUpdating = true;
+			decimal decimalHours = numericUpDownRectascensionTimeMeasureDecimalHour.Value;
 
 			SexagesimalTime<decimal> sexagesimalTime = MeasureConverter.DecimalTimeToSexagesimalTime(decimalHours: decimalHours);
 
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value = sexagesimalTime.Hours;
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = sexagesimalTime.Minutes;
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = sexagesimalTime.Seconds;
+			numericUpDownRectascensionTimeMeasureSexagesimalHour.Value = sexagesimalTime.Hours;
+			numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = sexagesimalTime.Minutes;
+			numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = sexagesimalTime.Seconds;
 
 			SexagesimalAngle<double> sexagesimalAngle = MeasureConverter.DecimalTimeToSexagesimalAngle(decimalHours: (double)decimalHours);
 
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = sexagesimalAngle.Degrees;
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = sexagesimalAngle.Minutes;
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = (decimal)sexagesimalAngle.Seconds;
+			numericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = sexagesimalAngle.Degrees;
+			numericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = sexagesimalAngle.Minutes;
+			numericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = (decimal)sexagesimalAngle.Seconds;
 
-			kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Value = MeasureConverter.DecimalTimeToDecimalAngle(decimalHours: decimalHours);
+			numericUpDownRectascensionAngleMeasureDecimalDegree.Value = MeasureConverter.DecimalTimeToDecimalAngle(decimalHours: decimalHours);
 		}
 		finally
 		{
-			_isUpdating = false;
+			isUpdating = false;
 		}
 	}
 
@@ -247,32 +255,32 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
+		if (isUpdating)
 		{
 			return;
 		}
 		try
 		{
-			_isUpdating = true;
-			decimal decimalDegrees = kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Value;
+			isUpdating = true;
+			decimal decimalDegrees = numericUpDownRectascensionAngleMeasureDecimalDegree.Value;
 
 			SexagesimalAngle<decimal> sexagesimalAngle = MeasureConverter.DecimalAngleToSexagesimalAngle(decimalDegrees: decimalDegrees);
 
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = sexagesimalAngle.Degrees;
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = sexagesimalAngle.Minutes;
-			kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = sexagesimalAngle.Seconds;
+			numericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = sexagesimalAngle.Degrees;
+			numericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = sexagesimalAngle.Minutes;
+			numericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = sexagesimalAngle.Seconds;
 
-			kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Value = MeasureConverter.DecimalAngleToDecimalTime(decimalDegrees: decimalDegrees);
+			numericUpDownRectascensionTimeMeasureDecimalHour.Value = MeasureConverter.DecimalAngleToDecimalTime(decimalDegrees: decimalDegrees);
 
 			SexagesimalTime<double> sexagesimalTime = MeasureConverter.DecimalAngleToSexagesimalTime(decimalDegrees: (double)decimalDegrees);
 
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value = sexagesimalTime.Hours;
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = sexagesimalTime.Minutes;
-			kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = (decimal)sexagesimalTime.Seconds;
+			numericUpDownRectascensionTimeMeasureSexagesimalHour.Value = sexagesimalTime.Hours;
+			numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = sexagesimalTime.Minutes;
+			numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = (decimal)sexagesimalTime.Seconds;
 		}
 		finally
 		{
-			_isUpdating = false;
+			isUpdating = false;
 		}
 	}
 
@@ -286,23 +294,23 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
+		if (isUpdating)
 		{
 			return;
 		}
 		try
 		{
-			_isUpdating = true;
+			isUpdating = true;
 			SexagesimalAngle<decimal> sexagesimalAngle = new(
-				Degrees: (int)kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Value,
-				Minutes: (int)kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Value,
-				Seconds: kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Value);
+				Degrees: (int)numericUpDownDeclinationAngleMeasureSexagesimalDegree.Value,
+				Minutes: (int)numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Value,
+				Seconds: numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Value);
 
-			kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Value = MeasureConverter.SexagesimalAngleToDecimalAngle(angle: sexagesimalAngle);
+			numericUpDownDeclinationAngleMeasureDecimalDegree.Value = MeasureConverter.SexagesimalAngleToDecimalAngle(angle: sexagesimalAngle);
 		}
 		finally
 		{
-			_isUpdating = false;
+			isUpdating = false;
 		}
 	}
 
@@ -316,24 +324,24 @@ internal partial class AngleMeasureConversionForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isUpdating)
+		if (isUpdating)
 		{
 			return;
 		}
 		try
 		{
-			_isUpdating = true;
-			decimal decimalDegrees = kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Value;
+			isUpdating = true;
+			decimal decimalDegrees = numericUpDownDeclinationAngleMeasureDecimalDegree.Value;
 
 			SexagesimalAngle<decimal> sexagesimalAngle = MeasureConverter.DecimalAngleToSexagesimalAngle(decimalDegrees: decimalDegrees);
 
-			kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Value = sexagesimalAngle.Degrees;
-			kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Value = sexagesimalAngle.Minutes;
-			kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Value = sexagesimalAngle.Seconds;
+			numericUpDownDeclinationAngleMeasureSexagesimalDegree.Value = sexagesimalAngle.Degrees;
+			numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Value = sexagesimalAngle.Minutes;
+			numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Value = sexagesimalAngle.Seconds;
 		}
 		finally
 		{
-			_isUpdating = false;
+			isUpdating = false;
 		}
 	}
 

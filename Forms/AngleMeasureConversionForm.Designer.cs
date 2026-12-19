@@ -44,46 +44,46 @@ partial class AngleMeasureConversionForm
 		components = new System.ComponentModel.Container();
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AngleMeasureConversionForm));
 		toolStripContainer = new ToolStripContainer();
-		kryptonStatusStrip = new Krypton.Toolkit.KryptonStatusStrip();
+		statusStrip = new Krypton.Toolkit.KryptonStatusStrip();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonNavigator = new Krypton.Navigator.KryptonNavigator();
 		kryptonPageRectascension = new Krypton.Navigator.KryptonPage();
-		kryptonLabelRectascensionAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionTimeMeasureDecimalHour = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionTimeMeasureSexagesimal = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelRectascensionAngleMeasureDecimal = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelRectascensionTimeMeasureDecimal = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelRectascensionAngleMeasureSexagesimal = new Krypton.Toolkit.KryptonLabel();
+		labelRectascensionAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionAngleMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionAngleMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionTimeMeasureDecimalHour = new Krypton.Toolkit.KryptonLabel();
+		labelRectascensionTimeMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionTimeMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionTimeMeasureSexagesimalHour = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionTimeMeasureDecimalHour = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionTimeMeasureSexagesimal = new Krypton.Toolkit.KryptonLabel();
+		labelRectascensionAngleMeasureDecimal = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownRectascensionTimeMeasureSexagesimalHour = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelRectascensionTimeMeasureDecimal = new Krypton.Toolkit.KryptonLabel();
+		labelRectascensionAngleMeasureSexagesimal = new Krypton.Toolkit.KryptonLabel();
 		kryptonPageDeclination = new Krypton.Navigator.KryptonPage();
-		kryptonLabelDeclinationAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonLabel();
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
-		kryptonLabelDeclinationAngleMeasureDecimal = new Krypton.Toolkit.KryptonLabel();
-		kryptonLabelDeclinationAngleMeasureSexagesimal = new Krypton.Toolkit.KryptonLabel();
+		labelDeclinationAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownDeclinationAngleMeasureDecimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelDeclinationAngleMeasureSexagesimalArcSecond = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelDeclinationAngleMeasureSexagesimalArcMinute = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelDeclinationAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonLabel();
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree = new Krypton.Toolkit.KryptonNumericUpDown();
+		labelDeclinationAngleMeasureDecimal = new Krypton.Toolkit.KryptonLabel();
+		labelDeclinationAngleMeasureSexagesimal = new Krypton.Toolkit.KryptonLabel();
 		kryptonManager = new Krypton.Toolkit.KryptonManager(components);
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		((System.ComponentModel.ISupportInitialize)kryptonNavigator).BeginInit();
 		((System.ComponentModel.ISupportInitialize)kryptonPageRectascension).BeginInit();
 		kryptonPageRectascension.SuspendLayout();
@@ -102,7 +102,7 @@ partial class AngleMeasureConversionForm
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
@@ -140,23 +140,23 @@ partial class AngleMeasureConversionForm
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.ProgressBars = null;
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(412, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.ProgressBars = null;
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(412, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
 		// 
 		// labelInformation
 		// 
@@ -192,26 +192,26 @@ partial class AngleMeasureConversionForm
 		kryptonPageRectascension.AccessibleName = "Rectascension";
 		kryptonPageRectascension.AccessibleRole = AccessibleRole.PageTab;
 		kryptonPageRectascension.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionAngleMeasureDecimalDegree);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionAngleMeasureSexagesimalSecond);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionAngleMeasureSexagesimalMinute);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionAngleMeasureSexagesimalDegree);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionTimeMeasureDecimalHour);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionTimeMeasureSexagesimalSecond);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionTimeMeasureSexagesimalMinute);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionTimeMeasureSexagesimalHour);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionTimeMeasureDecimalHour);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionTimeMeasureSexagesimal);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionAngleMeasureDecimal);
-		kryptonPageRectascension.Controls.Add(kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionTimeMeasureDecimal);
-		kryptonPageRectascension.Controls.Add(kryptonLabelRectascensionAngleMeasureSexagesimal);
+		kryptonPageRectascension.Controls.Add(labelRectascensionAngleMeasureDecimalDegree);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionAngleMeasureDecimalDegree);
+		kryptonPageRectascension.Controls.Add(labelRectascensionAngleMeasureSexagesimalSecond);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionAngleMeasureSexagesimalSecond);
+		kryptonPageRectascension.Controls.Add(labelRectascensionAngleMeasureSexagesimalMinute);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionAngleMeasureSexagesimalMinute);
+		kryptonPageRectascension.Controls.Add(labelRectascensionAngleMeasureSexagesimalDegree);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionAngleMeasureSexagesimalDegree);
+		kryptonPageRectascension.Controls.Add(labelRectascensionTimeMeasureDecimalHour);
+		kryptonPageRectascension.Controls.Add(labelRectascensionTimeMeasureSexagesimalSecond);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionTimeMeasureSexagesimalSecond);
+		kryptonPageRectascension.Controls.Add(labelRectascensionTimeMeasureSexagesimalMinute);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionTimeMeasureSexagesimalMinute);
+		kryptonPageRectascension.Controls.Add(labelRectascensionTimeMeasureSexagesimalHour);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionTimeMeasureDecimalHour);
+		kryptonPageRectascension.Controls.Add(labelRectascensionTimeMeasureSexagesimal);
+		kryptonPageRectascension.Controls.Add(labelRectascensionAngleMeasureDecimal);
+		kryptonPageRectascension.Controls.Add(numericUpDownRectascensionTimeMeasureSexagesimalHour);
+		kryptonPageRectascension.Controls.Add(labelRectascensionTimeMeasureDecimal);
+		kryptonPageRectascension.Controls.Add(labelRectascensionAngleMeasureSexagesimal);
 		kryptonPageRectascension.Flags = 65534;
 		kryptonPageRectascension.LastVisibleSet = true;
 		kryptonPageRectascension.MinimumSize = new Size(150, 50);
@@ -223,351 +223,351 @@ partial class AngleMeasureConversionForm
 		kryptonPageRectascension.ToolTipTitle = "Page ToolTip";
 		kryptonPageRectascension.UniqueName = "d600c4ce625049c796ae7fdd83c1db0f";
 		// 
-		// kryptonLabelRectascensionAngleMeasureDecimalDegree
+		// labelRectascensionAngleMeasureDecimalDegree
 		// 
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.Location = new Point(317, 97);
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.Name = "kryptonLabelRectascensionAngleMeasureDecimalDegree";
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.Size = new Size(49, 20);
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.TabIndex = 10;
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionAngleMeasureDecimalDegree.Values.Text = "degree";
+		labelRectascensionAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureDecimalDegree.AccessibleName = "Step size (days)";
+		labelRectascensionAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureDecimalDegree.Location = new Point(317, 97);
+		labelRectascensionAngleMeasureDecimalDegree.Name = "labelRectascensionAngleMeasureDecimalDegree";
+		labelRectascensionAngleMeasureDecimalDegree.Size = new Size(49, 20);
+		labelRectascensionAngleMeasureDecimalDegree.TabIndex = 10;
+		labelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
+		labelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionAngleMeasureDecimalDegree.Values.Text = "degree";
 		// 
-		// kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree
+		// numericUpDownRectascensionAngleMeasureDecimalDegree
 		// 
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.AllowDecimals = true;
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.DecimalPlaces = 10;
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Location = new Point(169, 97);
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Name = "kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree";
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Size = new Size(142, 22);
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.TabIndex = 9;
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree.ValueChanged += RectascensionFromAngleMeasureDecimal_Calculate;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureDecimalDegree.AccessibleName = "Step size";
+		numericUpDownRectascensionAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.AllowDecimals = true;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.DecimalPlaces = 10;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Location = new Point(169, 97);
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Name = "numericUpDownRectascensionAngleMeasureDecimalDegree";
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Size = new Size(142, 22);
+		numericUpDownRectascensionAngleMeasureDecimalDegree.TabIndex = 9;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureDecimalDegree.ValueChanged += RectascensionFromAngleMeasureDecimal_Calculate;
 		// 
-		// kryptonLabelRectascensionAngleMeasureSexagesimalSecond
+		// labelRectascensionAngleMeasureSexagesimalSecond
 		// 
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.Location = new Point(362, 68);
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.Name = "kryptonLabelRectascensionAngleMeasureSexagesimalSecond";
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.Size = new Size(16, 20);
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.TabIndex = 7;
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionAngleMeasureSexagesimalSecond.Values.Text = "''";
+		labelRectascensionAngleMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureSexagesimalSecond.AccessibleName = "Step size (days)";
+		labelRectascensionAngleMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureSexagesimalSecond.Location = new Point(362, 68);
+		labelRectascensionAngleMeasureSexagesimalSecond.Name = "labelRectascensionAngleMeasureSexagesimalSecond";
+		labelRectascensionAngleMeasureSexagesimalSecond.Size = new Size(16, 20);
+		labelRectascensionAngleMeasureSexagesimalSecond.TabIndex = 7;
+		labelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
+		labelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionAngleMeasureSexagesimalSecond.Values.Text = "''";
 		// 
-		// kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond
+		// numericUpDownRectascensionAngleMeasureSexagesimalSecond
 		// 
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Location = new Point(317, 68);
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Name = "kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Size = new Size(43, 22);
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.TabIndex = 6;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.AccessibleName = "Step size";
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Location = new Point(317, 68);
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Name = "numericUpDownRectascensionAngleMeasureSexagesimalSecond";
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Size = new Size(43, 22);
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.TabIndex = 6;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelRectascensionAngleMeasureSexagesimalMinute
+		// labelRectascensionAngleMeasureSexagesimalMinute
 		// 
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.Location = new Point(290, 68);
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.Name = "kryptonLabelRectascensionAngleMeasureSexagesimalMinute";
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.Size = new Size(13, 20);
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.TabIndex = 5;
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionAngleMeasureSexagesimalMinute.Values.Text = "'";
+		labelRectascensionAngleMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureSexagesimalMinute.AccessibleName = "Step size (days)";
+		labelRectascensionAngleMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureSexagesimalMinute.Location = new Point(290, 68);
+		labelRectascensionAngleMeasureSexagesimalMinute.Name = "labelRectascensionAngleMeasureSexagesimalMinute";
+		labelRectascensionAngleMeasureSexagesimalMinute.Size = new Size(13, 20);
+		labelRectascensionAngleMeasureSexagesimalMinute.TabIndex = 5;
+		labelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
+		labelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionAngleMeasureSexagesimalMinute.Values.Text = "'";
 		// 
-		// kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute
+		// numericUpDownRectascensionAngleMeasureSexagesimalMinute
 		// 
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Location = new Point(241, 68);
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Name = "kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Size = new Size(43, 22);
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.TabIndex = 4;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.AccessibleName = "Step size";
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Location = new Point(241, 68);
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Name = "numericUpDownRectascensionAngleMeasureSexagesimalMinute";
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Size = new Size(43, 22);
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.TabIndex = 4;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelRectascensionAngleMeasureSexagesimalDegree
+		// labelRectascensionAngleMeasureSexagesimalDegree
 		// 
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.Location = new Point(218, 68);
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.Name = "kryptonLabelRectascensionAngleMeasureSexagesimalDegree";
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.Size = new Size(15, 20);
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.TabIndex = 3;
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionAngleMeasureSexagesimalDegree.Values.Text = "°";
+		labelRectascensionAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureSexagesimalDegree.AccessibleName = "Step size (days)";
+		labelRectascensionAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureSexagesimalDegree.Location = new Point(218, 68);
+		labelRectascensionAngleMeasureSexagesimalDegree.Name = "labelRectascensionAngleMeasureSexagesimalDegree";
+		labelRectascensionAngleMeasureSexagesimalDegree.Size = new Size(15, 20);
+		labelRectascensionAngleMeasureSexagesimalDegree.TabIndex = 3;
+		labelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
+		labelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionAngleMeasureSexagesimalDegree.Values.Text = "°";
 		// 
-		// kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree
+		// numericUpDownRectascensionAngleMeasureSexagesimalDegree
 		// 
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Location = new Point(169, 68);
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Name = "kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Size = new Size(43, 22);
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.TabIndex = 2;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Left;
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.AccessibleName = "Step size";
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Location = new Point(169, 68);
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Name = "numericUpDownRectascensionAngleMeasureSexagesimalDegree";
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Size = new Size(43, 22);
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.TabIndex = 2;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Left;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelRectascensionTimeMeasureDecimalHour
+		// labelRectascensionTimeMeasureDecimalHour
 		// 
-		kryptonLabelRectascensionTimeMeasureDecimalHour.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureDecimalHour.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureDecimalHour.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionTimeMeasureDecimalHour.Location = new Point(317, 40);
-		kryptonLabelRectascensionTimeMeasureDecimalHour.Name = "kryptonLabelRectascensionTimeMeasureDecimalHour";
-		kryptonLabelRectascensionTimeMeasureDecimalHour.Size = new Size(36, 20);
-		kryptonLabelRectascensionTimeMeasureDecimalHour.TabIndex = 0;
-		kryptonLabelRectascensionTimeMeasureDecimalHour.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureDecimalHour.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionTimeMeasureDecimalHour.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureDecimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionTimeMeasureDecimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
-		kryptonLabelRectascensionTimeMeasureDecimalHour.Values.Text = "hour";
+		labelRectascensionTimeMeasureDecimalHour.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureDecimalHour.AccessibleName = "Step size (days)";
+		labelRectascensionTimeMeasureDecimalHour.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureDecimalHour.Location = new Point(317, 40);
+		labelRectascensionTimeMeasureDecimalHour.Name = "labelRectascensionTimeMeasureDecimalHour";
+		labelRectascensionTimeMeasureDecimalHour.Size = new Size(36, 20);
+		labelRectascensionTimeMeasureDecimalHour.TabIndex = 0;
+		labelRectascensionTimeMeasureDecimalHour.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureDecimalHour.ToolTipValues.EnableToolTips = true;
+		labelRectascensionTimeMeasureDecimalHour.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionTimeMeasureDecimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionTimeMeasureDecimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Right;
+		labelRectascensionTimeMeasureDecimalHour.Values.Text = "hour";
 		// 
-		// kryptonLabelRectascensionTimeMeasureSexagesimalSecond
+		// labelRectascensionTimeMeasureSexagesimalSecond
 		// 
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.Location = new Point(362, 12);
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.Name = "kryptonLabelRectascensionTimeMeasureSexagesimalSecond";
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.Size = new Size(16, 20);
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.TabIndex = 7;
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonLabelRectascensionTimeMeasureSexagesimalSecond.Values.Text = "s";
+		labelRectascensionTimeMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimalSecond.AccessibleName = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimalSecond.Location = new Point(362, 12);
+		labelRectascensionTimeMeasureSexagesimalSecond.Name = "labelRectascensionTimeMeasureSexagesimalSecond";
+		labelRectascensionTimeMeasureSexagesimalSecond.Size = new Size(16, 20);
+		labelRectascensionTimeMeasureSexagesimalSecond.TabIndex = 7;
+		labelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
+		labelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		labelRectascensionTimeMeasureSexagesimalSecond.Values.Text = "s";
 		// 
-		// kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond
+		// numericUpDownRectascensionTimeMeasureSexagesimalSecond
 		// 
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Location = new Point(317, 12);
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Name = "kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Size = new Size(43, 22);
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.TabIndex = 6;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.AccessibleName = "Step size";
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Location = new Point(317, 12);
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Name = "numericUpDownRectascensionTimeMeasureSexagesimalSecond";
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Size = new Size(43, 22);
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.TabIndex = 6;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelRectascensionTimeMeasureSexagesimalMinute
+		// labelRectascensionTimeMeasureSexagesimalMinute
 		// 
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.Location = new Point(290, 12);
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.Name = "kryptonLabelRectascensionTimeMeasureSexagesimalMinute";
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.Size = new Size(21, 20);
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.TabIndex = 5;
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonLabelRectascensionTimeMeasureSexagesimalMinute.Values.Text = "m";
+		labelRectascensionTimeMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimalMinute.AccessibleName = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimalMinute.Location = new Point(290, 12);
+		labelRectascensionTimeMeasureSexagesimalMinute.Name = "labelRectascensionTimeMeasureSexagesimalMinute";
+		labelRectascensionTimeMeasureSexagesimalMinute.Size = new Size(21, 20);
+		labelRectascensionTimeMeasureSexagesimalMinute.TabIndex = 5;
+		labelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
+		labelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		labelRectascensionTimeMeasureSexagesimalMinute.Values.Text = "m";
 		// 
-		// kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute
+		// numericUpDownRectascensionTimeMeasureSexagesimalMinute
 		// 
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Location = new Point(241, 12);
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Name = "kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Size = new Size(43, 22);
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.TabIndex = 4;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.AccessibleName = "Step size";
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Location = new Point(241, 12);
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Name = "numericUpDownRectascensionTimeMeasureSexagesimalMinute";
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Size = new Size(43, 22);
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.TabIndex = 4;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelRectascensionTimeMeasureSexagesimalHour
+		// labelRectascensionTimeMeasureSexagesimalHour
 		// 
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.Location = new Point(218, 12);
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.Name = "kryptonLabelRectascensionTimeMeasureSexagesimalHour";
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.Size = new Size(17, 20);
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.TabIndex = 3;
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonLabelRectascensionTimeMeasureSexagesimalHour.Values.Text = "h";
+		labelRectascensionTimeMeasureSexagesimalHour.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimalHour.AccessibleName = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimalHour.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimalHour.Location = new Point(218, 12);
+		labelRectascensionTimeMeasureSexagesimalHour.Name = "labelRectascensionTimeMeasureSexagesimalHour";
+		labelRectascensionTimeMeasureSexagesimalHour.Size = new Size(17, 20);
+		labelRectascensionTimeMeasureSexagesimalHour.TabIndex = 3;
+		labelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.EnableToolTips = true;
+		labelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		labelRectascensionTimeMeasureSexagesimalHour.Values.Text = "h";
 		// 
-		// kryptonNumericUpDownRectascensionTimeMeasureDecimalHour
+		// numericUpDownRectascensionTimeMeasureDecimalHour
 		// 
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.AllowDecimals = true;
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.DecimalPlaces = 10;
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Location = new Point(169, 40);
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Maximum = new decimal(new int[] { 24, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Name = "kryptonNumericUpDownRectascensionTimeMeasureDecimalHour";
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Size = new Size(142, 22);
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.TabIndex = 9;
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Left;
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureDecimalHour.ValueChanged += RectascensionFromTimeMeasureDecimal_Calculate;
+		numericUpDownRectascensionTimeMeasureDecimalHour.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureDecimalHour.AccessibleName = "Step size";
+		numericUpDownRectascensionTimeMeasureDecimalHour.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionTimeMeasureDecimalHour.AllowDecimals = true;
+		numericUpDownRectascensionTimeMeasureDecimalHour.DecimalPlaces = 10;
+		numericUpDownRectascensionTimeMeasureDecimalHour.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureDecimalHour.Location = new Point(169, 40);
+		numericUpDownRectascensionTimeMeasureDecimalHour.Maximum = new decimal(new int[] { 24, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureDecimalHour.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureDecimalHour.Name = "numericUpDownRectascensionTimeMeasureDecimalHour";
+		numericUpDownRectascensionTimeMeasureDecimalHour.Size = new Size(142, 22);
+		numericUpDownRectascensionTimeMeasureDecimalHour.TabIndex = 9;
+		numericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Left;
+		numericUpDownRectascensionTimeMeasureDecimalHour.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureDecimalHour.ValueChanged += RectascensionFromTimeMeasureDecimal_Calculate;
 		// 
-		// kryptonLabelRectascensionTimeMeasureSexagesimal
+		// labelRectascensionTimeMeasureSexagesimal
 		// 
-		kryptonLabelRectascensionTimeMeasureSexagesimal.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimal.AccessibleName = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionTimeMeasureSexagesimal.Location = new Point(11, 13);
-		kryptonLabelRectascensionTimeMeasureSexagesimal.Name = "kryptonLabelRectascensionTimeMeasureSexagesimal";
-		kryptonLabelRectascensionTimeMeasureSexagesimal.Size = new Size(155, 20);
-		kryptonLabelRectascensionTimeMeasureSexagesimal.TabIndex = 0;
-		kryptonLabelRectascensionTimeMeasureSexagesimal.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelRectascensionTimeMeasureSexagesimal.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionTimeMeasureSexagesimal.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelRectascensionTimeMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionTimeMeasureSexagesimal.Values.Text = "Sexagesimal time measure";
+		labelRectascensionTimeMeasureSexagesimal.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimal.AccessibleName = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimal.Location = new Point(11, 13);
+		labelRectascensionTimeMeasureSexagesimal.Name = "labelRectascensionTimeMeasureSexagesimal";
+		labelRectascensionTimeMeasureSexagesimal.Size = new Size(155, 20);
+		labelRectascensionTimeMeasureSexagesimal.TabIndex = 0;
+		labelRectascensionTimeMeasureSexagesimal.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelRectascensionTimeMeasureSexagesimal.ToolTipValues.EnableToolTips = true;
+		labelRectascensionTimeMeasureSexagesimal.ToolTipValues.Heading = "Step size (days)";
+		labelRectascensionTimeMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionTimeMeasureSexagesimal.Values.Text = "Sexagesimal time measure";
 		// 
-		// kryptonLabelRectascensionAngleMeasureDecimal
+		// labelRectascensionAngleMeasureDecimal
 		// 
-		kryptonLabelRectascensionAngleMeasureDecimal.AccessibleDescription = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
-		kryptonLabelRectascensionAngleMeasureDecimal.AccessibleName = "Elevation (m)";
-		kryptonLabelRectascensionAngleMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionAngleMeasureDecimal.Location = new Point(11, 101);
-		kryptonLabelRectascensionAngleMeasureDecimal.Name = "kryptonLabelRectascensionAngleMeasureDecimal";
-		kryptonLabelRectascensionAngleMeasureDecimal.Size = new Size(137, 20);
-		kryptonLabelRectascensionAngleMeasureDecimal.TabIndex = 8;
-		kryptonLabelRectascensionAngleMeasureDecimal.ToolTipValues.Description = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
-		kryptonLabelRectascensionAngleMeasureDecimal.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionAngleMeasureDecimal.ToolTipValues.Heading = "Elevation (m)";
-		kryptonLabelRectascensionAngleMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionAngleMeasureDecimal.Values.Text = "Decimal angle measure";
+		labelRectascensionAngleMeasureDecimal.AccessibleDescription = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
+		labelRectascensionAngleMeasureDecimal.AccessibleName = "Elevation (m)";
+		labelRectascensionAngleMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureDecimal.Location = new Point(11, 101);
+		labelRectascensionAngleMeasureDecimal.Name = "labelRectascensionAngleMeasureDecimal";
+		labelRectascensionAngleMeasureDecimal.Size = new Size(137, 20);
+		labelRectascensionAngleMeasureDecimal.TabIndex = 8;
+		labelRectascensionAngleMeasureDecimal.ToolTipValues.Description = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
+		labelRectascensionAngleMeasureDecimal.ToolTipValues.EnableToolTips = true;
+		labelRectascensionAngleMeasureDecimal.ToolTipValues.Heading = "Elevation (m)";
+		labelRectascensionAngleMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionAngleMeasureDecimal.Values.Text = "Decimal angle measure";
 		// 
-		// kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour
+		// numericUpDownRectascensionTimeMeasureSexagesimalHour
 		// 
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.AccessibleName = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Location = new Point(169, 13);
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Maximum = new decimal(new int[] { 24, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Name = "kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Size = new Size(43, 22);
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.TabIndex = 2;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.AccessibleDescription = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.AccessibleName = "Step size";
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Location = new Point(169, 13);
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Maximum = new decimal(new int[] { 24, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Name = "numericUpDownRectascensionTimeMeasureSexagesimalHour";
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Size = new Size(43, 22);
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.TabIndex = 2;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.EnableToolTips = true;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Heading = "Step size";
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelRectascensionTimeMeasureDecimal
+		// labelRectascensionTimeMeasureDecimal
 		// 
-		kryptonLabelRectascensionTimeMeasureDecimal.AccessibleDescription = "Sets the geographic latitude of the observer in degrees (north positive)";
-		kryptonLabelRectascensionTimeMeasureDecimal.AccessibleName = "Latitude (°, north +)";
-		kryptonLabelRectascensionTimeMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionTimeMeasureDecimal.Location = new Point(11, 44);
-		kryptonLabelRectascensionTimeMeasureDecimal.Name = "kryptonLabelRectascensionTimeMeasureDecimal";
-		kryptonLabelRectascensionTimeMeasureDecimal.Size = new Size(132, 20);
-		kryptonLabelRectascensionTimeMeasureDecimal.TabIndex = 8;
-		kryptonLabelRectascensionTimeMeasureDecimal.ToolTipValues.Description = "Sets the geographic latitude of the observer in degrees (north positive)";
-		kryptonLabelRectascensionTimeMeasureDecimal.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionTimeMeasureDecimal.ToolTipValues.Heading = "Latitude (°, north +)";
-		kryptonLabelRectascensionTimeMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionTimeMeasureDecimal.Values.Text = "Decimal time measure";
+		labelRectascensionTimeMeasureDecimal.AccessibleDescription = "Sets the geographic latitude of the observer in degrees (north positive)";
+		labelRectascensionTimeMeasureDecimal.AccessibleName = "Latitude (°, north +)";
+		labelRectascensionTimeMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureDecimal.Location = new Point(11, 44);
+		labelRectascensionTimeMeasureDecimal.Name = "labelRectascensionTimeMeasureDecimal";
+		labelRectascensionTimeMeasureDecimal.Size = new Size(132, 20);
+		labelRectascensionTimeMeasureDecimal.TabIndex = 8;
+		labelRectascensionTimeMeasureDecimal.ToolTipValues.Description = "Sets the geographic latitude of the observer in degrees (north positive)";
+		labelRectascensionTimeMeasureDecimal.ToolTipValues.EnableToolTips = true;
+		labelRectascensionTimeMeasureDecimal.ToolTipValues.Heading = "Latitude (°, north +)";
+		labelRectascensionTimeMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionTimeMeasureDecimal.Values.Text = "Decimal time measure";
 		// 
-		// kryptonLabelRectascensionAngleMeasureSexagesimal
+		// labelRectascensionAngleMeasureSexagesimal
 		// 
-		kryptonLabelRectascensionAngleMeasureSexagesimal.AccessibleDescription = "Sets the geographic longitude of the observer in degrees (east positive)";
-		kryptonLabelRectascensionAngleMeasureSexagesimal.AccessibleName = "Longitude (°, east +)";
-		kryptonLabelRectascensionAngleMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelRectascensionAngleMeasureSexagesimal.Location = new Point(11, 70);
-		kryptonLabelRectascensionAngleMeasureSexagesimal.Name = "kryptonLabelRectascensionAngleMeasureSexagesimal";
-		kryptonLabelRectascensionAngleMeasureSexagesimal.Size = new Size(161, 20);
-		kryptonLabelRectascensionAngleMeasureSexagesimal.TabIndex = 1;
-		kryptonLabelRectascensionAngleMeasureSexagesimal.ToolTipValues.Description = "Sets the geographic longitude of the observer in degrees (east positive)";
-		kryptonLabelRectascensionAngleMeasureSexagesimal.ToolTipValues.EnableToolTips = true;
-		kryptonLabelRectascensionAngleMeasureSexagesimal.ToolTipValues.Heading = "Longitude (°, east +)";
-		kryptonLabelRectascensionAngleMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelRectascensionAngleMeasureSexagesimal.Values.Text = "Sexagesimal angle measure";
+		labelRectascensionAngleMeasureSexagesimal.AccessibleDescription = "Sets the geographic longitude of the observer in degrees (east positive)";
+		labelRectascensionAngleMeasureSexagesimal.AccessibleName = "Longitude (°, east +)";
+		labelRectascensionAngleMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureSexagesimal.Location = new Point(11, 70);
+		labelRectascensionAngleMeasureSexagesimal.Name = "labelRectascensionAngleMeasureSexagesimal";
+		labelRectascensionAngleMeasureSexagesimal.Size = new Size(161, 20);
+		labelRectascensionAngleMeasureSexagesimal.TabIndex = 1;
+		labelRectascensionAngleMeasureSexagesimal.ToolTipValues.Description = "Sets the geographic longitude of the observer in degrees (east positive)";
+		labelRectascensionAngleMeasureSexagesimal.ToolTipValues.EnableToolTips = true;
+		labelRectascensionAngleMeasureSexagesimal.ToolTipValues.Heading = "Longitude (°, east +)";
+		labelRectascensionAngleMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelRectascensionAngleMeasureSexagesimal.Values.Text = "Sexagesimal angle measure";
 		// 
 		// kryptonPageDeclination
 		// 
@@ -575,16 +575,16 @@ partial class AngleMeasureConversionForm
 		kryptonPageDeclination.AccessibleName = "Declination";
 		kryptonPageDeclination.AccessibleRole = AccessibleRole.PageTab;
 		kryptonPageDeclination.AutoHiddenSlideSize = new Size(200, 200);
-		kryptonPageDeclination.Controls.Add(kryptonLabelDeclinationAngleMeasureDecimalDegree);
-		kryptonPageDeclination.Controls.Add(kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree);
-		kryptonPageDeclination.Controls.Add(kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond);
-		kryptonPageDeclination.Controls.Add(kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond);
-		kryptonPageDeclination.Controls.Add(kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute);
-		kryptonPageDeclination.Controls.Add(kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute);
-		kryptonPageDeclination.Controls.Add(kryptonLabelDeclinationAngleMeasureSexagesimalDegree);
-		kryptonPageDeclination.Controls.Add(kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree);
-		kryptonPageDeclination.Controls.Add(kryptonLabelDeclinationAngleMeasureDecimal);
-		kryptonPageDeclination.Controls.Add(kryptonLabelDeclinationAngleMeasureSexagesimal);
+		kryptonPageDeclination.Controls.Add(labelDeclinationAngleMeasureDecimalDegree);
+		kryptonPageDeclination.Controls.Add(numericUpDownDeclinationAngleMeasureDecimalDegree);
+		kryptonPageDeclination.Controls.Add(labelDeclinationAngleMeasureSexagesimalArcSecond);
+		kryptonPageDeclination.Controls.Add(numericUpDownDeclinationAngleMeasureSexagesimalArcSecond);
+		kryptonPageDeclination.Controls.Add(labelDeclinationAngleMeasureSexagesimalArcMinute);
+		kryptonPageDeclination.Controls.Add(numericUpDownDeclinationAngleMeasureSexagesimalArcMinute);
+		kryptonPageDeclination.Controls.Add(labelDeclinationAngleMeasureSexagesimalDegree);
+		kryptonPageDeclination.Controls.Add(numericUpDownDeclinationAngleMeasureSexagesimalDegree);
+		kryptonPageDeclination.Controls.Add(labelDeclinationAngleMeasureDecimal);
+		kryptonPageDeclination.Controls.Add(labelDeclinationAngleMeasureSexagesimal);
 		kryptonPageDeclination.Flags = 65534;
 		kryptonPageDeclination.LastVisibleSet = true;
 		kryptonPageDeclination.MinimumSize = new Size(150, 50);
@@ -596,179 +596,179 @@ partial class AngleMeasureConversionForm
 		kryptonPageDeclination.ToolTipTitle = "Page ToolTip";
 		kryptonPageDeclination.UniqueName = "8e821287c0c14c91a58df1170f04b87f";
 		// 
-		// kryptonLabelDeclinationAngleMeasureDecimalDegree
+		// labelDeclinationAngleMeasureDecimalDegree
 		// 
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.AccessibleName = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.Location = new Point(317, 40);
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.Name = "kryptonLabelDeclinationAngleMeasureDecimalDegree";
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.Size = new Size(49, 20);
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.TabIndex = 9;
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelDeclinationAngleMeasureDecimalDegree.Values.Text = "degree";
+		labelDeclinationAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureDecimalDegree.AccessibleName = "Step size (days)";
+		labelDeclinationAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureDecimalDegree.Location = new Point(317, 40);
+		labelDeclinationAngleMeasureDecimalDegree.Name = "labelDeclinationAngleMeasureDecimalDegree";
+		labelDeclinationAngleMeasureDecimalDegree.Size = new Size(49, 20);
+		labelDeclinationAngleMeasureDecimalDegree.TabIndex = 9;
+		labelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
+		labelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size (days)";
+		labelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelDeclinationAngleMeasureDecimalDegree.Values.Text = "degree";
 		// 
-		// kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree
+		// numericUpDownDeclinationAngleMeasureDecimalDegree
 		// 
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.AccessibleName = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.AllowDecimals = true;
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.DecimalPlaces = 10;
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Location = new Point(169, 40);
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Maximum = new decimal(new int[] { 90, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Minimum = new decimal(new int[] { 90, 0, 0, int.MinValue });
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Name = "kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree";
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Size = new Size(142, 22);
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.TabIndex = 8;
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree.ValueChanged += DeclinationFromAngleMeasureDecimal_Calculate;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureDecimalDegree.AccessibleName = "Step size";
+		numericUpDownDeclinationAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.AllowDecimals = true;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.DecimalPlaces = 10;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Location = new Point(169, 40);
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Maximum = new decimal(new int[] { 90, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Minimum = new decimal(new int[] { 90, 0, 0, int.MinValue });
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Name = "numericUpDownDeclinationAngleMeasureDecimalDegree";
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Size = new Size(142, 22);
+		numericUpDownDeclinationAngleMeasureDecimalDegree.TabIndex = 8;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.EnableToolTips = true;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size";
+		numericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureDecimalDegree.ValueChanged += DeclinationFromAngleMeasureDecimal_Calculate;
 		// 
-		// kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond
+		// labelDeclinationAngleMeasureSexagesimalArcSecond
 		// 
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleName = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.Location = new Point(362, 12);
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.Name = "kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.Size = new Size(16, 20);
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.TabIndex = 6;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.EnableToolTips = true;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond.Values.Text = "''";
+		labelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleName = "Step size (days)";
+		labelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.Location = new Point(362, 12);
+		labelDeclinationAngleMeasureSexagesimalArcSecond.Name = "labelDeclinationAngleMeasureSexagesimalArcSecond";
+		labelDeclinationAngleMeasureSexagesimalArcSecond.Size = new Size(16, 20);
+		labelDeclinationAngleMeasureSexagesimalArcSecond.TabIndex = 6;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.EnableToolTips = true;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Heading = "Step size (days)";
+		labelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.Values.Text = "''";
 		// 
-		// kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond
+		// numericUpDownDeclinationAngleMeasureSexagesimalArcSecond
 		// 
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.AccessibleName = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Location = new Point(317, 12);
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Name = "kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Size = new Size(43, 22);
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.TabIndex = 5;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.AccessibleDescription = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.AccessibleName = "Step size";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Location = new Point(317, 12);
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Name = "numericUpDownDeclinationAngleMeasureSexagesimalArcSecond";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Size = new Size(43, 22);
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.TabIndex = 5;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.EnableToolTips = true;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Heading = "Step size";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute
+		// labelDeclinationAngleMeasureSexagesimalArcMinute
 		// 
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleName = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.Location = new Point(290, 12);
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.Name = "kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.Size = new Size(13, 20);
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.TabIndex = 4;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.EnableToolTips = true;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute.Values.Text = "'";
+		labelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleName = "Step size (days)";
+		labelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.Location = new Point(290, 12);
+		labelDeclinationAngleMeasureSexagesimalArcMinute.Name = "labelDeclinationAngleMeasureSexagesimalArcMinute";
+		labelDeclinationAngleMeasureSexagesimalArcMinute.Size = new Size(13, 20);
+		labelDeclinationAngleMeasureSexagesimalArcMinute.TabIndex = 4;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.EnableToolTips = true;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Heading = "Step size (days)";
+		labelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.Values.Text = "'";
 		// 
-		// kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute
+		// numericUpDownDeclinationAngleMeasureSexagesimalArcMinute
 		// 
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.AccessibleName = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Location = new Point(241, 12);
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Name = "kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Size = new Size(43, 22);
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.TabIndex = 3;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.AccessibleDescription = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.AccessibleName = "Step size";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Location = new Point(241, 12);
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Name = "numericUpDownDeclinationAngleMeasureSexagesimalArcMinute";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Size = new Size(43, 22);
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.TabIndex = 3;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.EnableToolTips = true;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Heading = "Step size";
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelDeclinationAngleMeasureSexagesimalDegree
+		// labelDeclinationAngleMeasureSexagesimalDegree
 		// 
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.AccessibleName = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.Location = new Point(218, 12);
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.Name = "kryptonLabelDeclinationAngleMeasureSexagesimalDegree";
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.Size = new Size(15, 20);
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.TabIndex = 2;
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size (days)";
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonLabelDeclinationAngleMeasureSexagesimalDegree.Values.Text = "°";
+		labelDeclinationAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureSexagesimalDegree.AccessibleName = "Step size (days)";
+		labelDeclinationAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimalDegree.Location = new Point(218, 12);
+		labelDeclinationAngleMeasureSexagesimalDegree.Name = "labelDeclinationAngleMeasureSexagesimalDegree";
+		labelDeclinationAngleMeasureSexagesimalDegree.Size = new Size(15, 20);
+		labelDeclinationAngleMeasureSexagesimalDegree.TabIndex = 2;
+		labelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
+		labelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
+		labelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size (days)";
+		labelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		labelDeclinationAngleMeasureSexagesimalDegree.Values.Text = "°";
 		// 
-		// kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree
+		// numericUpDownDeclinationAngleMeasureSexagesimalDegree
 		// 
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleName = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.SpinButton;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Location = new Point(169, 12);
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Maximum = new decimal(new int[] { 89, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Minimum = new decimal(new int[] { 89, 0, 0, int.MinValue });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Name = "kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Size = new Size(43, 22);
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.TabIndex = 1;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size";
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
-		kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleName = "Step size";
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.SpinButton;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Increment = new decimal(new int[] { 1, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Location = new Point(169, 12);
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Maximum = new decimal(new int[] { 89, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Minimum = new decimal(new int[] { 89, 0, 0, int.MinValue });
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Name = "numericUpDownDeclinationAngleMeasureSexagesimalDegree";
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Size = new Size(43, 22);
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.TabIndex = 1;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Description = "Sets the step size in days";
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.EnableToolTips = true;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size";
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = Krypton.Toolkit.PlacementMode.Top;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Value = new decimal(new int[] { 0, 0, 0, 0 });
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
 		// 
-		// kryptonLabelDeclinationAngleMeasureDecimal
+		// labelDeclinationAngleMeasureDecimal
 		// 
-		kryptonLabelDeclinationAngleMeasureDecimal.AccessibleDescription = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
-		kryptonLabelDeclinationAngleMeasureDecimal.AccessibleName = "Elevation (m)";
-		kryptonLabelDeclinationAngleMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDeclinationAngleMeasureDecimal.Location = new Point(11, 44);
-		kryptonLabelDeclinationAngleMeasureDecimal.Name = "kryptonLabelDeclinationAngleMeasureDecimal";
-		kryptonLabelDeclinationAngleMeasureDecimal.Size = new Size(137, 20);
-		kryptonLabelDeclinationAngleMeasureDecimal.TabIndex = 7;
-		kryptonLabelDeclinationAngleMeasureDecimal.ToolTipValues.Description = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
-		kryptonLabelDeclinationAngleMeasureDecimal.ToolTipValues.EnableToolTips = true;
-		kryptonLabelDeclinationAngleMeasureDecimal.ToolTipValues.Heading = "Elevation (m)";
-		kryptonLabelDeclinationAngleMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelDeclinationAngleMeasureDecimal.Values.Text = "Decimal angle measure";
+		labelDeclinationAngleMeasureDecimal.AccessibleDescription = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
+		labelDeclinationAngleMeasureDecimal.AccessibleName = "Elevation (m)";
+		labelDeclinationAngleMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureDecimal.Location = new Point(11, 44);
+		labelDeclinationAngleMeasureDecimal.Name = "labelDeclinationAngleMeasureDecimal";
+		labelDeclinationAngleMeasureDecimal.Size = new Size(137, 20);
+		labelDeclinationAngleMeasureDecimal.TabIndex = 7;
+		labelDeclinationAngleMeasureDecimal.ToolTipValues.Description = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
+		labelDeclinationAngleMeasureDecimal.ToolTipValues.EnableToolTips = true;
+		labelDeclinationAngleMeasureDecimal.ToolTipValues.Heading = "Elevation (m)";
+		labelDeclinationAngleMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelDeclinationAngleMeasureDecimal.Values.Text = "Decimal angle measure";
 		// 
-		// kryptonLabelDeclinationAngleMeasureSexagesimal
+		// labelDeclinationAngleMeasureSexagesimal
 		// 
-		kryptonLabelDeclinationAngleMeasureSexagesimal.AccessibleDescription = "Sets the geographic longitude of the observer in degrees (east positive)";
-		kryptonLabelDeclinationAngleMeasureSexagesimal.AccessibleName = "Longitude (°, east +)";
-		kryptonLabelDeclinationAngleMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelDeclinationAngleMeasureSexagesimal.Location = new Point(11, 13);
-		kryptonLabelDeclinationAngleMeasureSexagesimal.Name = "kryptonLabelDeclinationAngleMeasureSexagesimal";
-		kryptonLabelDeclinationAngleMeasureSexagesimal.Size = new Size(161, 20);
-		kryptonLabelDeclinationAngleMeasureSexagesimal.TabIndex = 0;
-		kryptonLabelDeclinationAngleMeasureSexagesimal.ToolTipValues.Description = "Sets the geographic longitude of the observer in degrees (east positive)";
-		kryptonLabelDeclinationAngleMeasureSexagesimal.ToolTipValues.EnableToolTips = true;
-		kryptonLabelDeclinationAngleMeasureSexagesimal.ToolTipValues.Heading = "Longitude (°, east +)";
-		kryptonLabelDeclinationAngleMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelDeclinationAngleMeasureSexagesimal.Values.Text = "Sexagesimal angle measure";
+		labelDeclinationAngleMeasureSexagesimal.AccessibleDescription = "Sets the geographic longitude of the observer in degrees (east positive)";
+		labelDeclinationAngleMeasureSexagesimal.AccessibleName = "Longitude (°, east +)";
+		labelDeclinationAngleMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimal.Location = new Point(11, 13);
+		labelDeclinationAngleMeasureSexagesimal.Name = "labelDeclinationAngleMeasureSexagesimal";
+		labelDeclinationAngleMeasureSexagesimal.Size = new Size(161, 20);
+		labelDeclinationAngleMeasureSexagesimal.TabIndex = 0;
+		labelDeclinationAngleMeasureSexagesimal.ToolTipValues.Description = "Sets the geographic longitude of the observer in degrees (east positive)";
+		labelDeclinationAngleMeasureSexagesimal.ToolTipValues.EnableToolTips = true;
+		labelDeclinationAngleMeasureSexagesimal.ToolTipValues.Heading = "Longitude (°, east +)";
+		labelDeclinationAngleMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelDeclinationAngleMeasureSexagesimal.Values.Text = "Sexagesimal angle measure";
 		// 
 		// kryptonManager
 		// 
@@ -783,6 +783,7 @@ partial class AngleMeasureConversionForm
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(412, 184);
 		ControlBox = false;
 		Controls.Add(toolStripContainer);
@@ -801,8 +802,8 @@ partial class AngleMeasureConversionForm
 		toolStripContainer.ContentPanel.ResumeLayout(false);
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		((System.ComponentModel.ISupportInitialize)kryptonNavigator).EndInit();
 		((System.ComponentModel.ISupportInitialize)kryptonPageRectascension).EndInit();
 		kryptonPageRectascension.ResumeLayout(false);
@@ -814,42 +815,118 @@ partial class AngleMeasureConversionForm
 	}
 
 	#endregion
+	
+	private KryptonLabel labelRectascensionAngleMeasureDecimal;
+	
+	/// <summary>Displays the right ascension angle measure in sexagesimal format.</summary>
+	private KryptonLabel labelRectascensionAngleMeasureSexagesimal;
+	
+	/// <summary>Label displaying the right ascension time in decimal form.</summary>
+	private KryptonLabel labelRectascensionTimeMeasureDecimal;
+	
+	/// <summary>Gets or sets the label that displays the right ascension time in sexagesimal measure.</summary>
+	private KryptonLabel labelRectascensionTimeMeasureSexagesimal;
+	
+	/// <summary>Displays the seconds component of a right ascension time in sexagesimal format.</summary>
+	private KryptonLabel labelRectascensionTimeMeasureSexagesimalSecond;
+	
+	/// <summary>Gets or sets the label that displays the minutes component of rectascension time in sexagesimal format.</summary>
+	private KryptonLabel labelRectascensionTimeMeasureSexagesimalMinute;
+	
+	/// <summary>Displays the sexagesimal hour unit for right ascension time.</summary>
+	private KryptonLabel labelRectascensionTimeMeasureSexagesimalHour;
+	
+	/// <summary>Displays the right ascension angle in decimal degrees.</summary>
+	private KryptonLabel labelRectascensionAngleMeasureDecimalDegree;
+	
+	/// <summary>Displays the sexagesimal second component of the rectascension angle.</summary>
+	private KryptonLabel labelRectascensionAngleMeasureSexagesimalSecond;
+	
+	/// <summary>Represents the label that displays the sexagesimal minute component of the rectascension angle measure.</summary>
+	private KryptonLabel labelRectascensionAngleMeasureSexagesimalMinute;
+	
+	/// <summary>Displays the right ascension angle measurement in sexagesimal degrees.</summary>
+	private KryptonLabel labelRectascensionAngleMeasureSexagesimalDegree;
+	
+	/// <summary>Displays the right ascension time measure in decimal hours.</summary>
+	private KryptonLabel labelRectascensionTimeMeasureDecimalHour;
+	
+	/// <summary>Represents the label for the declination angle decimal-degree measurement.</summary>
+	private KryptonLabel labelDeclinationAngleMeasureDecimalDegree;
+	
+	/// <summary>Gets or sets the label that displays the declination angle measurement in sexagesimal arcseconds.</summary>
+	private KryptonLabel labelDeclinationAngleMeasureSexagesimalArcSecond;
+	
+	/// <summary>Represents the label for the sexagesimal arc-minute measure of the declination angle.</summary>
+	private KryptonLabel labelDeclinationAngleMeasureSexagesimalArcMinute;
+	
+	/// <summary>Label for displaying the declination angle in sexagesimal degrees.</summary>
+	private KryptonLabel labelDeclinationAngleMeasureSexagesimalDegree;
+	
+	/// <summary>Displays the declination angle in decimal measure.</summary>
+	private KryptonLabel labelDeclinationAngleMeasureDecimal;
+	
+	/// <summary>Gets or sets the label that displays the declination angle in sexagesimal measure.</summary>
+	private KryptonLabel labelDeclinationAngleMeasureSexagesimal;
 
-	private ToolStripContainer toolStripContainer;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonLabel kryptonLabelRectascensionAngleMeasureDecimal;
-	private KryptonLabel kryptonLabelRectascensionAngleMeasureSexagesimal;
-	private KryptonLabel kryptonLabelRectascensionTimeMeasureDecimal;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionTimeMeasureSexagesimalHour;
-	private KryptonLabel kryptonLabelRectascensionTimeMeasureSexagesimal;
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
 	private KryptonManager kryptonManager;
+	
+	/// <summary>The Krypton navigator control used by the form.</summary>
 	private KryptonNavigator kryptonNavigator;
+	
+	/// <summary>Gets or sets the numeric control used to measure right ascension time in sexagesimal hours.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionTimeMeasureSexagesimalHour;
+	
+	/// <summary>Gets or sets the right ascension time value in decimal hours.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionTimeMeasureDecimalHour;
+	
+	/// <summary>Gets or sets the numeric control for the sexagesimal second value of the rectascension time measure.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionTimeMeasureSexagesimalSecond;
+	
+	/// <summary>Gets or sets the sexagesimal minute value for right ascension.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionTimeMeasureSexagesimalMinute;
+	
+	/// <summary>Gets or sets the decimal-degree value used to measure the right ascension angle.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionAngleMeasureDecimalDegree;
+	
+	/// <summary>Represents the sexagesimal seconds control for the right ascension angle measure.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionAngleMeasureSexagesimalSecond;
+	
+	/// <summary>Gets or sets the sexagesimal minute value for the right ascension angle.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionAngleMeasureSexagesimalMinute;
+	
+	/// <summary>Gets or sets the numeric control used to specify the sexagesimal degree angle measure for right ascension.</summary>
+	private KryptonNumericUpDown numericUpDownRectascensionAngleMeasureSexagesimalDegree;
+	
+	/// <summary>Gets or sets the declination angle measured in decimal degrees.</summary>
+	private KryptonNumericUpDown numericUpDownDeclinationAngleMeasureDecimalDegree;
+	
+	/// <summary>Gets or sets the declination angle arc-second component in sexagesimal measure.</summary>
+	private KryptonNumericUpDown numericUpDownDeclinationAngleMeasureSexagesimalArcSecond;
+	
+	/// <summary>Gets or sets the declination angle measure sexagesimal arc-minute value.</summary>
+	private KryptonNumericUpDown numericUpDownDeclinationAngleMeasureSexagesimalArcMinute;
+	
+	/// <summary>Gets or sets the sexagesimal degree component of the declination angle.</summary>
+	private KryptonNumericUpDown numericUpDownDeclinationAngleMeasureSexagesimalDegree;
+	
+	/// <summary>Stores the Krypton page used to display right ascension.</summary>
 	private KryptonPage kryptonPageRectascension;
+	
+	/// <summary>Represents the Krypton page used to display declination controls.</summary>
 	private KryptonPage kryptonPageDeclination;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionTimeMeasureDecimalHour;
-	private KryptonLabel kryptonLabelRectascensionTimeMeasureSexagesimalSecond;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionTimeMeasureSexagesimalSecond;
-	private KryptonLabel kryptonLabelRectascensionTimeMeasureSexagesimalMinute;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionTimeMeasureSexagesimalMinute;
-	private KryptonLabel kryptonLabelRectascensionTimeMeasureSexagesimalHour;
-	private KryptonLabel kryptonLabelRectascensionAngleMeasureDecimalDegree;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionAngleMeasureDecimalDegree;
-	private KryptonLabel kryptonLabelRectascensionAngleMeasureSexagesimalSecond;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionAngleMeasureSexagesimalSecond;
-	private KryptonLabel kryptonLabelRectascensionAngleMeasureSexagesimalMinute;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionAngleMeasureSexagesimalMinute;
-	private KryptonLabel kryptonLabelRectascensionAngleMeasureSexagesimalDegree;
-	private KryptonNumericUpDown kryptonNumericUpDownRectascensionAngleMeasureSexagesimalDegree;
-	private KryptonLabel kryptonLabelRectascensionTimeMeasureDecimalHour;
-	private KryptonLabel kryptonLabelDeclinationAngleMeasureDecimalDegree;
-	private KryptonNumericUpDown kryptonNumericUpDownDeclinationAngleMeasureDecimalDegree;
-	private KryptonLabel kryptonLabelDeclinationAngleMeasureSexagesimalArcSecond;
-	private KryptonNumericUpDown kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcSecond;
-	private KryptonLabel kryptonLabelDeclinationAngleMeasureSexagesimalArcMinute;
-	private KryptonNumericUpDown kryptonNumericUpDownDeclinationAngleMeasureSexagesimalArcMinute;
-	private KryptonLabel kryptonLabelDeclinationAngleMeasureSexagesimalDegree;
-	private KryptonNumericUpDown kryptonNumericUpDownDeclinationAngleMeasureSexagesimalDegree;
-	private KryptonLabel kryptonLabelDeclinationAngleMeasureDecimal;
-	private KryptonLabel kryptonLabelDeclinationAngleMeasureSexagesimal;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
+	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
 }
