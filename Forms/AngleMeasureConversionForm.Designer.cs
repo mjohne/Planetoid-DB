@@ -45,10 +45,14 @@ partial class AngleMeasureConversionForm
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AngleMeasureConversionForm));
 		toolStripContainer = new ToolStripContainer();
 		statusStrip = new KryptonStatusStrip();
+		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonNavigator = new KryptonNavigator();
 		kryptonPageRectascension = new KryptonPage();
 		labelRectascensionAngleMeasureDecimalDegree = new KryptonLabel();
+		contextMenuCopyToClipboard = new ContextMenuStrip(components);
+		menuItemCopyToClipboard = new ToolStripMenuItem();
 		numericUpDownRectascensionAngleMeasureDecimalDegree = new KryptonNumericUpDown();
 		labelRectascensionAngleMeasureSexagesimalSecond = new KryptonLabel();
 		numericUpDownRectascensionAngleMeasureSexagesimalSecond = new KryptonNumericUpDown();
@@ -84,10 +88,12 @@ partial class AngleMeasureConversionForm
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
 		statusStrip.SuspendLayout();
+		contextMenuShowControlsInStatusBar.SuspendLayout();
 		((System.ComponentModel.ISupportInitialize)kryptonNavigator).BeginInit();
 		kryptonNavigator.SuspendLayout();
 		((System.ComponentModel.ISupportInitialize)kryptonPageRectascension).BeginInit();
 		kryptonPageRectascension.SuspendLayout();
+		contextMenuCopyToClipboard.SuspendLayout();
 		((System.ComponentModel.ISupportInitialize)kryptonPageDeclination).BeginInit();
 		kryptonPageDeclination.SuspendLayout();
 		SuspendLayout();
@@ -138,6 +144,10 @@ partial class AngleMeasureConversionForm
 		toolStripContainer.TopToolStripPanel.AccessibleName = "Top panel";
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.TopToolStripPanelVisible = false;
+		toolStripContainer.Enter += Control_Enter;
+		toolStripContainer.Leave += Control_Leave;
+		toolStripContainer.MouseEnter += Control_Enter;
+		toolStripContainer.MouseLeave += Control_Leave;
 		// 
 		// statusStrip
 		// 
@@ -146,6 +156,7 @@ partial class AngleMeasureConversionForm
 		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
 		statusStrip.AllowClickThrough = true;
 		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
 		statusStrip.Dock = DockStyle.None;
 		statusStrip.Font = new Font("Segoe UI", 9F);
 		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
@@ -157,6 +168,44 @@ partial class AngleMeasureConversionForm
 		statusStrip.TabIndex = 0;
 		statusStrip.TabStop = true;
 		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
+		// 
+		// contextMenuShowControlsInStatusBar
+		// 
+		contextMenuShowControlsInStatusBar.AccessibleDescription = "Shows the context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleName = "Context menu for the visibility of controls in the status bar";
+		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
+		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
+		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
+		contextMenuShowControlsInStatusBar.TabStop = true;
+		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.Enter += Control_Enter;
+		contextMenuShowControlsInStatusBar.Leave += Control_Leave;
+		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
+		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
+		// 
+		// menuItemShowInformationLabel
+		// 
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -168,6 +217,10 @@ partial class AngleMeasureConversionForm
 		labelInformation.Name = "labelInformation";
 		labelInformation.Size = new Size(144, 17);
 		labelInformation.Text = "some information here";
+		labelInformation.DoubleClick += CopyToClipboard_DoubleClick;
+		labelInformation.MouseDown += Control_MouseDown;
+		labelInformation.MouseEnter += Control_Enter;
+		labelInformation.MouseLeave += Control_Leave;
 		// 
 		// kryptonNavigator
 		// 
@@ -182,6 +235,10 @@ partial class AngleMeasureConversionForm
 		kryptonNavigator.Size = new Size(412, 162);
 		kryptonNavigator.TabIndex = 0;
 		kryptonNavigator.Text = "Navigator of angle measure conversion";
+		kryptonNavigator.Enter += Control_Enter;
+		kryptonNavigator.Leave += Control_Leave;
+		kryptonNavigator.MouseEnter += Control_Enter;
+		kryptonNavigator.MouseLeave += Control_Leave;
 		// 
 		// kryptonPageRectascension
 		// 
@@ -219,12 +276,17 @@ partial class AngleMeasureConversionForm
 		kryptonPageRectascension.TextTitle = "Rectascension";
 		kryptonPageRectascension.ToolTipTitle = "Page ToolTip";
 		kryptonPageRectascension.UniqueName = "d600c4ce625049c796ae7fdd83c1db0f";
+		kryptonPageRectascension.Enter += Control_Enter;
+		kryptonPageRectascension.Leave += Control_Leave;
+		kryptonPageRectascension.MouseEnter += Control_Enter;
+		kryptonPageRectascension.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionAngleMeasureDecimalDegree
 		// 
 		labelRectascensionAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionAngleMeasureDecimalDegree.AccessibleName = "Step size (days)";
 		labelRectascensionAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureDecimalDegree.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionAngleMeasureDecimalDegree.Location = new Point(317, 97);
 		labelRectascensionAngleMeasureDecimalDegree.Name = "labelRectascensionAngleMeasureDecimalDegree";
 		labelRectascensionAngleMeasureDecimalDegree.Size = new Size(49, 20);
@@ -234,6 +296,45 @@ partial class AngleMeasureConversionForm
 		labelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size (days)";
 		labelRectascensionAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionAngleMeasureDecimalDegree.Values.Text = "degree";
+		labelRectascensionAngleMeasureDecimalDegree.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionAngleMeasureDecimalDegree.Enter += Control_Enter;
+		labelRectascensionAngleMeasureDecimalDegree.Leave += Control_Leave;
+		labelRectascensionAngleMeasureDecimalDegree.MouseDown += Control_MouseDown;
+		labelRectascensionAngleMeasureDecimalDegree.MouseEnter += Control_Enter;
+		labelRectascensionAngleMeasureDecimalDegree.MouseLeave += Control_Leave;
+		// 
+		// contextMenuCopyToClipboard
+		// 
+		contextMenuCopyToClipboard.AccessibleDescription = "Shows the context menu for copying information to the clipboard";
+		contextMenuCopyToClipboard.AccessibleName = "Context menu for copying information to the clipboard";
+		contextMenuCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
+		contextMenuCopyToClipboard.AllowClickThrough = true;
+		contextMenuCopyToClipboard.Font = new Font("Segoe UI", 9F);
+		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboard });
+		contextMenuCopyToClipboard.Name = "contextMenuStrip";
+		contextMenuCopyToClipboard.Size = new Size(214, 26);
+		contextMenuCopyToClipboard.TabStop = true;
+		contextMenuCopyToClipboard.Text = "Copy to clipboard";
+		contextMenuCopyToClipboard.Enter += Control_Enter;
+		contextMenuCopyToClipboard.Leave += Control_Leave;
+		contextMenuCopyToClipboard.MouseEnter += Control_Enter;
+		contextMenuCopyToClipboard.MouseLeave += Control_Leave;
+		// 
+		// menuItemCopyToClipboard
+		// 
+		menuItemCopyToClipboard.AccessibleDescription = "Copies the text/value to the clipboard";
+		menuItemCopyToClipboard.AccessibleName = "Copy to clipboard";
+		menuItemCopyToClipboard.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboard.AutoToolTip = true;
+		menuItemCopyToClipboard.Image = Resources.FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboard.Name = "menuItemCopyToClipboard";
+		menuItemCopyToClipboard.ShortcutKeyDisplayString = "Strg+C";
+		menuItemCopyToClipboard.ShortcutKeys = Keys.Control | Keys.C;
+		menuItemCopyToClipboard.Size = new Size(213, 22);
+		menuItemCopyToClipboard.Text = "&Copy to clipboard";
+		menuItemCopyToClipboard.Click += CopyToClipboard_DoubleClick;
+		menuItemCopyToClipboard.MouseEnter += Control_Enter;
+		menuItemCopyToClipboard.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionAngleMeasureDecimalDegree
 		// 
@@ -252,12 +353,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size";
 		numericUpDownRectascensionAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionAngleMeasureDecimalDegree.ValueChanged += RectascensionFromAngleMeasureDecimal_Calculate;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Enter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.Leave += Control_Leave;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.MouseEnter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureDecimalDegree.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionAngleMeasureSexagesimalSecond
 		// 
 		labelRectascensionAngleMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionAngleMeasureSexagesimalSecond.AccessibleName = "Step size (days)";
 		labelRectascensionAngleMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureSexagesimalSecond.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionAngleMeasureSexagesimalSecond.Location = new Point(362, 68);
 		labelRectascensionAngleMeasureSexagesimalSecond.Name = "labelRectascensionAngleMeasureSexagesimalSecond";
 		labelRectascensionAngleMeasureSexagesimalSecond.Size = new Size(16, 20);
@@ -267,6 +373,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Heading = "Step size (days)";
 		labelRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionAngleMeasureSexagesimalSecond.Values.Text = "''";
+		labelRectascensionAngleMeasureSexagesimalSecond.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionAngleMeasureSexagesimalSecond.Enter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimalSecond.Leave += Control_Leave;
+		labelRectascensionAngleMeasureSexagesimalSecond.MouseDown += Control_MouseDown;
+		labelRectascensionAngleMeasureSexagesimalSecond.MouseEnter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimalSecond.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionAngleMeasureSexagesimalSecond
 		// 
@@ -284,12 +396,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Right;
 		numericUpDownRectascensionAngleMeasureSexagesimalSecond.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Enter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.Leave += Control_Leave;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.MouseEnter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureSexagesimalSecond.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionAngleMeasureSexagesimalMinute
 		// 
 		labelRectascensionAngleMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionAngleMeasureSexagesimalMinute.AccessibleName = "Step size (days)";
 		labelRectascensionAngleMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureSexagesimalMinute.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionAngleMeasureSexagesimalMinute.Location = new Point(290, 68);
 		labelRectascensionAngleMeasureSexagesimalMinute.Name = "labelRectascensionAngleMeasureSexagesimalMinute";
 		labelRectascensionAngleMeasureSexagesimalMinute.Size = new Size(13, 20);
@@ -299,6 +416,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size (days)";
 		labelRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionAngleMeasureSexagesimalMinute.Values.Text = "'";
+		labelRectascensionAngleMeasureSexagesimalMinute.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionAngleMeasureSexagesimalMinute.Enter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimalMinute.Leave += Control_Leave;
+		labelRectascensionAngleMeasureSexagesimalMinute.MouseDown += Control_MouseDown;
+		labelRectascensionAngleMeasureSexagesimalMinute.MouseEnter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimalMinute.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionAngleMeasureSexagesimalMinute
 		// 
@@ -315,12 +438,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Heading = "Step size";
 		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionAngleMeasureSexagesimalMinute.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Enter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.Leave += Control_Leave;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.MouseEnter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureSexagesimalMinute.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionAngleMeasureSexagesimalDegree
 		// 
 		labelRectascensionAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionAngleMeasureSexagesimalDegree.AccessibleName = "Step size (days)";
 		labelRectascensionAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionAngleMeasureSexagesimalDegree.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionAngleMeasureSexagesimalDegree.Location = new Point(218, 68);
 		labelRectascensionAngleMeasureSexagesimalDegree.Name = "labelRectascensionAngleMeasureSexagesimalDegree";
 		labelRectascensionAngleMeasureSexagesimalDegree.Size = new Size(15, 20);
@@ -330,6 +458,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Heading = "Step size (days)";
 		labelRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionAngleMeasureSexagesimalDegree.Values.Text = "°";
+		labelRectascensionAngleMeasureSexagesimalDegree.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionAngleMeasureSexagesimalDegree.Enter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimalDegree.Leave += Control_Leave;
+		labelRectascensionAngleMeasureSexagesimalDegree.MouseDown += Control_MouseDown;
+		labelRectascensionAngleMeasureSexagesimalDegree.MouseEnter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimalDegree.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionAngleMeasureSexagesimalDegree
 		// 
@@ -347,12 +481,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Left;
 		numericUpDownRectascensionAngleMeasureSexagesimalDegree.ValueChanged += RectascensionFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Enter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.Leave += Control_Leave;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.MouseEnter += Control_Enter;
+		numericUpDownRectascensionAngleMeasureSexagesimalDegree.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionTimeMeasureDecimalHour
 		// 
 		labelRectascensionTimeMeasureDecimalHour.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionTimeMeasureDecimalHour.AccessibleName = "Step size (days)";
 		labelRectascensionTimeMeasureDecimalHour.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureDecimalHour.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionTimeMeasureDecimalHour.Location = new Point(317, 40);
 		labelRectascensionTimeMeasureDecimalHour.Name = "labelRectascensionTimeMeasureDecimalHour";
 		labelRectascensionTimeMeasureDecimalHour.Size = new Size(36, 20);
@@ -363,12 +502,19 @@ partial class AngleMeasureConversionForm
 		labelRectascensionTimeMeasureDecimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionTimeMeasureDecimalHour.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Right;
 		labelRectascensionTimeMeasureDecimalHour.Values.Text = "hour";
+		labelRectascensionTimeMeasureDecimalHour.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionTimeMeasureDecimalHour.Enter += Control_Enter;
+		labelRectascensionTimeMeasureDecimalHour.Leave += Control_Leave;
+		labelRectascensionTimeMeasureDecimalHour.MouseDown += Control_MouseDown;
+		labelRectascensionTimeMeasureDecimalHour.MouseEnter += Control_Enter;
+		labelRectascensionTimeMeasureDecimalHour.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionTimeMeasureSexagesimalSecond
 		// 
 		labelRectascensionTimeMeasureSexagesimalSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionTimeMeasureSexagesimalSecond.AccessibleName = "Step size (days)";
 		labelRectascensionTimeMeasureSexagesimalSecond.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimalSecond.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionTimeMeasureSexagesimalSecond.Location = new Point(362, 12);
 		labelRectascensionTimeMeasureSexagesimalSecond.Name = "labelRectascensionTimeMeasureSexagesimalSecond";
 		labelRectascensionTimeMeasureSexagesimalSecond.Size = new Size(16, 20);
@@ -379,6 +525,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		labelRectascensionTimeMeasureSexagesimalSecond.Values.Text = "s";
+		labelRectascensionTimeMeasureSexagesimalSecond.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionTimeMeasureSexagesimalSecond.Enter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimalSecond.Leave += Control_Leave;
+		labelRectascensionTimeMeasureSexagesimalSecond.MouseDown += Control_MouseDown;
+		labelRectascensionTimeMeasureSexagesimalSecond.MouseEnter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimalSecond.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionTimeMeasureSexagesimalSecond
 		// 
@@ -396,12 +548,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		numericUpDownRectascensionTimeMeasureSexagesimalSecond.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Enter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.Leave += Control_Leave;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.MouseEnter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureSexagesimalSecond.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionTimeMeasureSexagesimalMinute
 		// 
 		labelRectascensionTimeMeasureSexagesimalMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionTimeMeasureSexagesimalMinute.AccessibleName = "Step size (days)";
 		labelRectascensionTimeMeasureSexagesimalMinute.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimalMinute.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionTimeMeasureSexagesimalMinute.Location = new Point(290, 12);
 		labelRectascensionTimeMeasureSexagesimalMinute.Name = "labelRectascensionTimeMeasureSexagesimalMinute";
 		labelRectascensionTimeMeasureSexagesimalMinute.Size = new Size(21, 20);
@@ -412,6 +569,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		labelRectascensionTimeMeasureSexagesimalMinute.Values.Text = "m";
+		labelRectascensionTimeMeasureSexagesimalMinute.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionTimeMeasureSexagesimalMinute.Enter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimalMinute.Leave += Control_Leave;
+		labelRectascensionTimeMeasureSexagesimalMinute.MouseDown += Control_MouseDown;
+		labelRectascensionTimeMeasureSexagesimalMinute.MouseEnter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimalMinute.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionTimeMeasureSexagesimalMinute
 		// 
@@ -429,12 +592,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		numericUpDownRectascensionTimeMeasureSexagesimalMinute.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Enter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.Leave += Control_Leave;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.MouseEnter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureSexagesimalMinute.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionTimeMeasureSexagesimalHour
 		// 
 		labelRectascensionTimeMeasureSexagesimalHour.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionTimeMeasureSexagesimalHour.AccessibleName = "Step size (days)";
 		labelRectascensionTimeMeasureSexagesimalHour.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimalHour.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionTimeMeasureSexagesimalHour.Location = new Point(218, 12);
 		labelRectascensionTimeMeasureSexagesimalHour.Name = "labelRectascensionTimeMeasureSexagesimalHour";
 		labelRectascensionTimeMeasureSexagesimalHour.Size = new Size(17, 20);
@@ -445,6 +613,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionTimeMeasureSexagesimalHour.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		labelRectascensionTimeMeasureSexagesimalHour.Values.Text = "h";
+		labelRectascensionTimeMeasureSexagesimalHour.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionTimeMeasureSexagesimalHour.Enter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimalHour.Leave += Control_Leave;
+		labelRectascensionTimeMeasureSexagesimalHour.MouseDown += Control_MouseDown;
+		labelRectascensionTimeMeasureSexagesimalHour.MouseEnter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimalHour.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionTimeMeasureDecimalHour
 		// 
@@ -464,12 +638,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionTimeMeasureDecimalHour.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Left;
 		numericUpDownRectascensionTimeMeasureDecimalHour.ValueChanged += RectascensionFromTimeMeasureDecimal_Calculate;
+		numericUpDownRectascensionTimeMeasureDecimalHour.Enter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureDecimalHour.Leave += Control_Leave;
+		numericUpDownRectascensionTimeMeasureDecimalHour.MouseEnter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureDecimalHour.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionTimeMeasureSexagesimal
 		// 
 		labelRectascensionTimeMeasureSexagesimal.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelRectascensionTimeMeasureSexagesimal.AccessibleName = "Step size (days)";
 		labelRectascensionTimeMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
+		labelRectascensionTimeMeasureSexagesimal.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelRectascensionTimeMeasureSexagesimal.Location = new Point(11, 13);
 		labelRectascensionTimeMeasureSexagesimal.Name = "labelRectascensionTimeMeasureSexagesimal";
 		labelRectascensionTimeMeasureSexagesimal.Size = new Size(155, 20);
@@ -479,13 +658,20 @@ partial class AngleMeasureConversionForm
 		labelRectascensionTimeMeasureSexagesimal.ToolTipValues.Heading = "Step size (days)";
 		labelRectascensionTimeMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionTimeMeasureSexagesimal.Values.Text = "Sexagesimal time measure";
+		labelRectascensionTimeMeasureSexagesimal.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionTimeMeasureSexagesimal.Enter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimal.Leave += Control_Leave;
+		labelRectascensionTimeMeasureSexagesimal.MouseDown += Control_MouseDown;
+		labelRectascensionTimeMeasureSexagesimal.MouseEnter += Control_Enter;
+		labelRectascensionTimeMeasureSexagesimal.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionAngleMeasureDecimal
 		// 
 		labelRectascensionAngleMeasureDecimal.AccessibleDescription = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
 		labelRectascensionAngleMeasureDecimal.AccessibleName = "Elevation (m)";
 		labelRectascensionAngleMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
-		labelRectascensionAngleMeasureDecimal.Location = new Point(11, 101);
+		labelRectascensionAngleMeasureDecimal.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelRectascensionAngleMeasureDecimal.Location = new Point(11, 97);
 		labelRectascensionAngleMeasureDecimal.Name = "labelRectascensionAngleMeasureDecimal";
 		labelRectascensionAngleMeasureDecimal.Size = new Size(137, 20);
 		labelRectascensionAngleMeasureDecimal.TabIndex = 8;
@@ -494,6 +680,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionAngleMeasureDecimal.ToolTipValues.Heading = "Elevation (m)";
 		labelRectascensionAngleMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionAngleMeasureDecimal.Values.Text = "Decimal angle measure";
+		labelRectascensionAngleMeasureDecimal.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionAngleMeasureDecimal.Enter += Control_Enter;
+		labelRectascensionAngleMeasureDecimal.Leave += Control_Leave;
+		labelRectascensionAngleMeasureDecimal.MouseDown += Control_MouseDown;
+		labelRectascensionAngleMeasureDecimal.MouseEnter += Control_Enter;
+		labelRectascensionAngleMeasureDecimal.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownRectascensionTimeMeasureSexagesimalHour
 		// 
@@ -511,13 +703,18 @@ partial class AngleMeasureConversionForm
 		numericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownRectascensionTimeMeasureSexagesimalHour.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		numericUpDownRectascensionTimeMeasureSexagesimalHour.ValueChanged += RectascensionFromTimeMeasureSexagesimal_Calculate;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Enter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.Leave += Control_Leave;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.MouseEnter += Control_Enter;
+		numericUpDownRectascensionTimeMeasureSexagesimalHour.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionTimeMeasureDecimal
 		// 
 		labelRectascensionTimeMeasureDecimal.AccessibleDescription = "Sets the geographic latitude of the observer in degrees (north positive)";
 		labelRectascensionTimeMeasureDecimal.AccessibleName = "Latitude (°, north +)";
 		labelRectascensionTimeMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
-		labelRectascensionTimeMeasureDecimal.Location = new Point(11, 44);
+		labelRectascensionTimeMeasureDecimal.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelRectascensionTimeMeasureDecimal.Location = new Point(11, 40);
 		labelRectascensionTimeMeasureDecimal.Name = "labelRectascensionTimeMeasureDecimal";
 		labelRectascensionTimeMeasureDecimal.Size = new Size(132, 20);
 		labelRectascensionTimeMeasureDecimal.TabIndex = 8;
@@ -526,13 +723,20 @@ partial class AngleMeasureConversionForm
 		labelRectascensionTimeMeasureDecimal.ToolTipValues.Heading = "Latitude (°, north +)";
 		labelRectascensionTimeMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionTimeMeasureDecimal.Values.Text = "Decimal time measure";
+		labelRectascensionTimeMeasureDecimal.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionTimeMeasureDecimal.Enter += Control_Enter;
+		labelRectascensionTimeMeasureDecimal.Leave += Control_Leave;
+		labelRectascensionTimeMeasureDecimal.MouseDown += Control_MouseDown;
+		labelRectascensionTimeMeasureDecimal.MouseEnter += Control_Enter;
+		labelRectascensionTimeMeasureDecimal.MouseLeave += Control_Leave;
 		// 
 		// labelRectascensionAngleMeasureSexagesimal
 		// 
 		labelRectascensionAngleMeasureSexagesimal.AccessibleDescription = "Sets the geographic longitude of the observer in degrees (east positive)";
 		labelRectascensionAngleMeasureSexagesimal.AccessibleName = "Longitude (°, east +)";
 		labelRectascensionAngleMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
-		labelRectascensionAngleMeasureSexagesimal.Location = new Point(11, 70);
+		labelRectascensionAngleMeasureSexagesimal.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelRectascensionAngleMeasureSexagesimal.Location = new Point(11, 68);
 		labelRectascensionAngleMeasureSexagesimal.Name = "labelRectascensionAngleMeasureSexagesimal";
 		labelRectascensionAngleMeasureSexagesimal.Size = new Size(161, 20);
 		labelRectascensionAngleMeasureSexagesimal.TabIndex = 1;
@@ -541,6 +745,12 @@ partial class AngleMeasureConversionForm
 		labelRectascensionAngleMeasureSexagesimal.ToolTipValues.Heading = "Longitude (°, east +)";
 		labelRectascensionAngleMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelRectascensionAngleMeasureSexagesimal.Values.Text = "Sexagesimal angle measure";
+		labelRectascensionAngleMeasureSexagesimal.DoubleClick += CopyToClipboard_DoubleClick;
+		labelRectascensionAngleMeasureSexagesimal.Enter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimal.Leave += Control_Leave;
+		labelRectascensionAngleMeasureSexagesimal.MouseDown += Control_MouseDown;
+		labelRectascensionAngleMeasureSexagesimal.MouseEnter += Control_Enter;
+		labelRectascensionAngleMeasureSexagesimal.MouseLeave += Control_Leave;
 		// 
 		// kryptonPageDeclination
 		// 
@@ -568,12 +778,17 @@ partial class AngleMeasureConversionForm
 		kryptonPageDeclination.TextTitle = "Declination";
 		kryptonPageDeclination.ToolTipTitle = "Page ToolTip";
 		kryptonPageDeclination.UniqueName = "8e821287c0c14c91a58df1170f04b87f";
+		kryptonPageDeclination.Enter += Control_Enter;
+		kryptonPageDeclination.Leave += Control_Leave;
+		kryptonPageDeclination.MouseEnter += Control_Enter;
+		kryptonPageDeclination.MouseLeave += Control_Leave;
 		// 
 		// labelDeclinationAngleMeasureDecimalDegree
 		// 
 		labelDeclinationAngleMeasureDecimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelDeclinationAngleMeasureDecimalDegree.AccessibleName = "Step size (days)";
 		labelDeclinationAngleMeasureDecimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureDecimalDegree.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelDeclinationAngleMeasureDecimalDegree.Location = new Point(317, 40);
 		labelDeclinationAngleMeasureDecimalDegree.Name = "labelDeclinationAngleMeasureDecimalDegree";
 		labelDeclinationAngleMeasureDecimalDegree.Size = new Size(49, 20);
@@ -583,6 +798,12 @@ partial class AngleMeasureConversionForm
 		labelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size (days)";
 		labelDeclinationAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelDeclinationAngleMeasureDecimalDegree.Values.Text = "degree";
+		labelDeclinationAngleMeasureDecimalDegree.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDeclinationAngleMeasureDecimalDegree.Enter += Control_Enter;
+		labelDeclinationAngleMeasureDecimalDegree.Leave += Control_Leave;
+		labelDeclinationAngleMeasureDecimalDegree.MouseDown += Control_MouseDown;
+		labelDeclinationAngleMeasureDecimalDegree.MouseEnter += Control_Enter;
+		labelDeclinationAngleMeasureDecimalDegree.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownDeclinationAngleMeasureDecimalDegree
 		// 
@@ -602,12 +823,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Heading = "Step size";
 		numericUpDownDeclinationAngleMeasureDecimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownDeclinationAngleMeasureDecimalDegree.ValueChanged += DeclinationFromAngleMeasureDecimal_Calculate;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Enter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.Leave += Control_Leave;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.MouseEnter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureDecimalDegree.MouseLeave += Control_Leave;
 		// 
 		// labelDeclinationAngleMeasureSexagesimalArcSecond
 		// 
 		labelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleName = "Step size (days)";
 		labelDeclinationAngleMeasureSexagesimalArcSecond.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelDeclinationAngleMeasureSexagesimalArcSecond.Location = new Point(362, 12);
 		labelDeclinationAngleMeasureSexagesimalArcSecond.Name = "labelDeclinationAngleMeasureSexagesimalArcSecond";
 		labelDeclinationAngleMeasureSexagesimalArcSecond.Size = new Size(16, 20);
@@ -618,6 +844,12 @@ partial class AngleMeasureConversionForm
 		labelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		labelDeclinationAngleMeasureSexagesimalArcSecond.Values.Text = "''";
+		labelDeclinationAngleMeasureSexagesimalArcSecond.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.Enter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.Leave += Control_Leave;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.MouseDown += Control_MouseDown;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.MouseEnter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimalArcSecond.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownDeclinationAngleMeasureSexagesimalArcSecond
 		// 
@@ -635,12 +867,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Enter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.Leave += Control_Leave;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.MouseEnter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcSecond.MouseLeave += Control_Leave;
 		// 
 		// labelDeclinationAngleMeasureSexagesimalArcMinute
 		// 
 		labelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleName = "Step size (days)";
 		labelDeclinationAngleMeasureSexagesimalArcMinute.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelDeclinationAngleMeasureSexagesimalArcMinute.Location = new Point(290, 12);
 		labelDeclinationAngleMeasureSexagesimalArcMinute.Name = "labelDeclinationAngleMeasureSexagesimalArcMinute";
 		labelDeclinationAngleMeasureSexagesimalArcMinute.Size = new Size(13, 20);
@@ -651,6 +888,12 @@ partial class AngleMeasureConversionForm
 		labelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		labelDeclinationAngleMeasureSexagesimalArcMinute.Values.Text = "'";
+		labelDeclinationAngleMeasureSexagesimalArcMinute.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.Enter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.Leave += Control_Leave;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.MouseDown += Control_MouseDown;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.MouseEnter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimalArcMinute.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownDeclinationAngleMeasureSexagesimalArcMinute
 		// 
@@ -668,12 +911,17 @@ partial class AngleMeasureConversionForm
 		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Enter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.Leave += Control_Leave;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.MouseEnter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureSexagesimalArcMinute.MouseLeave += Control_Leave;
 		// 
 		// labelDeclinationAngleMeasureSexagesimalDegree
 		// 
 		labelDeclinationAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days (decimal values allowed, e.g. 0.0416667 = 1 hour)";
 		labelDeclinationAngleMeasureSexagesimalDegree.AccessibleName = "Step size (days)";
 		labelDeclinationAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimalDegree.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelDeclinationAngleMeasureSexagesimalDegree.Location = new Point(218, 12);
 		labelDeclinationAngleMeasureSexagesimalDegree.Name = "labelDeclinationAngleMeasureSexagesimalDegree";
 		labelDeclinationAngleMeasureSexagesimalDegree.Size = new Size(15, 20);
@@ -684,13 +932,19 @@ partial class AngleMeasureConversionForm
 		labelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		labelDeclinationAngleMeasureSexagesimalDegree.Values.Text = "°";
+		labelDeclinationAngleMeasureSexagesimalDegree.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDeclinationAngleMeasureSexagesimalDegree.Enter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimalDegree.Leave += Control_Leave;
+		labelDeclinationAngleMeasureSexagesimalDegree.MouseDown += Control_MouseDown;
+		labelDeclinationAngleMeasureSexagesimalDegree.MouseEnter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimalDegree.MouseLeave += Control_Leave;
 		// 
 		// numericUpDownDeclinationAngleMeasureSexagesimalDegree
 		// 
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleDescription = "Sets the step size in days";
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleName = "Step size";
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.AccessibleRole = AccessibleRole.SpinButton;
-		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Location = new Point(169, 12);
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Location = new Point(169, 13);
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Maximum = new decimal(new int[] { 89, 0, 0, 0 });
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Minimum = new decimal(new int[] { 89, 0, 0, int.MinValue });
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Name = "numericUpDownDeclinationAngleMeasureSexagesimalDegree";
@@ -702,13 +956,18 @@ partial class AngleMeasureConversionForm
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ToolTipValues.ToolTipPosition.PlacementMode = PlacementMode.Top;
 		numericUpDownDeclinationAngleMeasureSexagesimalDegree.ValueChanged += DeclinationFromAngleMeasureSexagesimal_Calculate;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Enter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.Leave += Control_Leave;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.MouseEnter += Control_Enter;
+		numericUpDownDeclinationAngleMeasureSexagesimalDegree.MouseLeave += Control_Leave;
 		// 
 		// labelDeclinationAngleMeasureDecimal
 		// 
 		labelDeclinationAngleMeasureDecimal.AccessibleDescription = "Sets the elevation of the observer above the WGS84 ellipsoid in meters";
 		labelDeclinationAngleMeasureDecimal.AccessibleName = "Elevation (m)";
 		labelDeclinationAngleMeasureDecimal.AccessibleRole = AccessibleRole.StaticText;
-		labelDeclinationAngleMeasureDecimal.Location = new Point(11, 44);
+		labelDeclinationAngleMeasureDecimal.ContextMenuStrip = contextMenuCopyToClipboard;
+		labelDeclinationAngleMeasureDecimal.Location = new Point(11, 40);
 		labelDeclinationAngleMeasureDecimal.Name = "labelDeclinationAngleMeasureDecimal";
 		labelDeclinationAngleMeasureDecimal.Size = new Size(137, 20);
 		labelDeclinationAngleMeasureDecimal.TabIndex = 7;
@@ -717,12 +976,19 @@ partial class AngleMeasureConversionForm
 		labelDeclinationAngleMeasureDecimal.ToolTipValues.Heading = "Elevation (m)";
 		labelDeclinationAngleMeasureDecimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelDeclinationAngleMeasureDecimal.Values.Text = "Decimal angle measure";
+		labelDeclinationAngleMeasureDecimal.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDeclinationAngleMeasureDecimal.Enter += Control_Enter;
+		labelDeclinationAngleMeasureDecimal.Leave += Control_Leave;
+		labelDeclinationAngleMeasureDecimal.MouseDown += Control_MouseDown;
+		labelDeclinationAngleMeasureDecimal.MouseEnter += Control_Enter;
+		labelDeclinationAngleMeasureDecimal.MouseLeave += Control_Leave;
 		// 
 		// labelDeclinationAngleMeasureSexagesimal
 		// 
 		labelDeclinationAngleMeasureSexagesimal.AccessibleDescription = "Sets the geographic longitude of the observer in degrees (east positive)";
 		labelDeclinationAngleMeasureSexagesimal.AccessibleName = "Longitude (°, east +)";
 		labelDeclinationAngleMeasureSexagesimal.AccessibleRole = AccessibleRole.StaticText;
+		labelDeclinationAngleMeasureSexagesimal.ContextMenuStrip = contextMenuCopyToClipboard;
 		labelDeclinationAngleMeasureSexagesimal.Location = new Point(11, 13);
 		labelDeclinationAngleMeasureSexagesimal.Name = "labelDeclinationAngleMeasureSexagesimal";
 		labelDeclinationAngleMeasureSexagesimal.Size = new Size(161, 20);
@@ -732,6 +998,12 @@ partial class AngleMeasureConversionForm
 		labelDeclinationAngleMeasureSexagesimal.ToolTipValues.Heading = "Longitude (°, east +)";
 		labelDeclinationAngleMeasureSexagesimal.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
 		labelDeclinationAngleMeasureSexagesimal.Values.Text = "Sexagesimal angle measure";
+		labelDeclinationAngleMeasureSexagesimal.DoubleClick += CopyToClipboard_DoubleClick;
+		labelDeclinationAngleMeasureSexagesimal.Enter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimal.Leave += Control_Leave;
+		labelDeclinationAngleMeasureSexagesimal.MouseDown += Control_MouseDown;
+		labelDeclinationAngleMeasureSexagesimal.MouseEnter += Control_Enter;
+		labelDeclinationAngleMeasureSexagesimal.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -754,6 +1026,10 @@ partial class AngleMeasureConversionForm
 		Text = "Degree measure conversion";
 		FormClosing += AngleMeasureConversionForm_FormClosing;
 		Load += AngleMeasureConversionForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
@@ -761,11 +1037,13 @@ partial class AngleMeasureConversionForm
 		toolStripContainer.PerformLayout();
 		statusStrip.ResumeLayout(false);
 		statusStrip.PerformLayout();
+		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		((System.ComponentModel.ISupportInitialize)kryptonNavigator).EndInit();
 		kryptonNavigator.ResumeLayout(false);
 		((System.ComponentModel.ISupportInitialize)kryptonPageRectascension).EndInit();
 		kryptonPageRectascension.ResumeLayout(false);
 		kryptonPageRectascension.PerformLayout();
+		contextMenuCopyToClipboard.ResumeLayout(false);
 		((System.ComponentModel.ISupportInitialize)kryptonPageDeclination).EndInit();
 		kryptonPageDeclination.ResumeLayout(false);
 		kryptonPageDeclination.PerformLayout();
@@ -887,4 +1165,8 @@ partial class AngleMeasureConversionForm
 	/// <summary>Gets or sets the status label that displays informational text.</summary>
 	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
 	private ToolStripStatusLabel labelInformation;
+	private ContextMenuStrip contextMenuCopyToClipboard;
+	private ToolStripMenuItem menuItemCopyToClipboard;
+	private ContextMenuStrip contextMenuShowControlsInStatusBar;
+	private ToolStripMenuItem menuItemShowInformationLabel;
 }
