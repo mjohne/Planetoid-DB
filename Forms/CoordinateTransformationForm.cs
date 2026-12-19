@@ -29,13 +29,11 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class CoordinateTransformationForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used to log messages and errors for the class.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>The list of astronomical coordinate systems available for conversion.</summary>
 	/// <remarks>This array defines the order in which the coordinate systems appear in the source and target combo boxes.</remarks>
@@ -47,6 +45,16 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		AstronomicalCoordinateSystem.Galactic,
 		AstronomicalCoordinateSystem.Supergalactic
 	];
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -63,7 +71,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		// Set the form's title text using the localized string for coordinate conversion.
 		Text = I18nStrings.CoordinateConversionTitle;
 		// Populate the source and target combo boxes with the available astronomical coordinate systems.
-		kryptonComboBoxSource.Items.AddRange(items:
+		comboBoxSource.Items.AddRange(items:
 		[
 			I18nStrings.CoordinateConversionHorizontalSystem,
 			I18nStrings.CoordinateConversionEquatorialJ2000System,
@@ -72,7 +80,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 			I18nStrings.CoordinateConversionGalacticSystem,
 			I18nStrings.CoordinateConversionSupergalacticSystem
 		]);
-		kryptonComboBoxTarget.Items.AddRange(items:
+		comboBoxTarget.Items.AddRange(items:
 		[
 			I18nStrings.CoordinateConversionHorizontalSystem,
 			I18nStrings.CoordinateConversionEquatorialJ2000System,
@@ -82,25 +90,25 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 			I18nStrings.CoordinateConversionSupergalacticSystem
 		]);
 		// Populate the angle unit combo box with options for hours and degrees.
-		kryptonComboBoxAngleUnit.Items.AddRange(items: [I18nStrings.CoordinateConversionHoursUnit, I18nStrings.CoordinateConversionDegreesUnit]);
+		comboBoxAngleUnit.Items.AddRange(items: [I18nStrings.CoordinateConversionHoursUnit, I18nStrings.CoordinateConversionDegreesUnit]);
 		// Populate the first coordinate type combo box with options for right ascension and hour angle.
-		kryptonComboBoxFirstCoordinateType.Items.AddRange(items: [I18nStrings.CoordinateConversionRightAscension, I18nStrings.CoordinateConversionHourAngle]);
+		comboBoxFirstCoordinateType.Items.AddRange(items: [I18nStrings.CoordinateConversionRightAscension, I18nStrings.CoordinateConversionHourAngle]);
 		// Set the text for various labels on the form using localized strings.
-		kryptonLabelSource.Text = I18nStrings.CoordinateConversionSourceLabel;
-		kryptonLabelTarget.Text = I18nStrings.CoordinateConversionTargetLabel;
-		kryptonLabelFirstCoordinateType.Text = I18nStrings.CoordinateConversionInputTypeLabel;
-		kryptonLabelAngleUnit.Text = I18nStrings.CoordinateConversionAngleUnitLabel;
-		kryptonLabelDateTimeUtc.Text = I18nStrings.CoordinateConversionDateTimeLabel;
-		kryptonLabelObserverLatitude.Text = I18nStrings.CoordinateConversionObserverLatitudeLabel;
-		kryptonLabelObserverLongitude.Text = I18nStrings.CoordinateConversionObserverLongitudeLabel;
-		kryptonLabelResultTitle.Text = I18nStrings.CoordinateConversionResultLabel;
-		toolStripButtonButtonConvert.Text = I18nStrings.CoordinateConversionButtonText;
+		labelSource.Text = I18nStrings.CoordinateConversionSourceLabel;
+		labelTarget.Text = I18nStrings.CoordinateConversionTargetLabel;
+		labelFirstCoordinateType.Text = I18nStrings.CoordinateConversionInputTypeLabel;
+		labelAngleUnit.Text = I18nStrings.CoordinateConversionAngleUnitLabel;
+		labelDateTimeUtc.Text = I18nStrings.CoordinateConversionDateTimeLabel;
+		labelObserverLatitude.Text = I18nStrings.CoordinateConversionObserverLatitudeLabel;
+		labelObserverLongitude.Text = I18nStrings.CoordinateConversionObserverLongitudeLabel;
+		labelResultTitle.Text = I18nStrings.CoordinateConversionResultLabel;
+		buttonConvert.Text = I18nStrings.CoordinateConversionButtonText;
 		// Set the default selections for the combo boxes and date/time picker.
-		kryptonComboBoxSource.SelectedIndex = (int)AstronomicalCoordinateSystem.EquatorialJ2000;
-		kryptonComboBoxTarget.SelectedIndex = (int)AstronomicalCoordinateSystem.Galactic;
-		kryptonComboBoxAngleUnit.SelectedIndex = 0;
-		kryptonComboBoxFirstCoordinateType.SelectedIndex = 0;
-		kryptonDateTimePickerUtc.Value = DateTime.UtcNow;
+		comboBoxSource.SelectedIndex = (int)AstronomicalCoordinateSystem.EquatorialJ2000;
+		comboBoxTarget.SelectedIndex = (int)AstronomicalCoordinateSystem.Galactic;
+		comboBoxAngleUnit.SelectedIndex = 0;
+		comboBoxFirstCoordinateType.SelectedIndex = 0;
+		dateTimePickerUtc.Value = DateTime.UtcNow;
 		// Update the coordinate labels based on the initial selections in the combo boxes.
 		UpdateCoordinateLabels();
 		// Log that the form has been initialized successfully
@@ -109,7 +117,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 
 	#endregion
 
-	#region helpers
+	#region Helper methods
 
 	/// <summary>Releases the resources used by the form.</summary>
 	/// <param name="disposing"><see langword="true"/> to release managed resources; otherwise, <see langword="false"/>.</param>
@@ -144,7 +152,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		{
 			// Log that the Enter key was pressed and the conversion will be triggered.
 			logger.Info("Enter key pressed. Triggering conversion.");
-			toolStripButtonButtonConvert.PerformClick();
+			buttonConvert.PerformClick();
 			return true;
 		}
 		// Call the base implementation for other keys.
@@ -158,7 +166,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		// Log the update of coordinate labels for debugging purposes.
 		logger.Info("Updating coordinate labels based on selected source and target coordinate systems.");
 		// Ensure that both source and target coordinate systems are selected before proceeding.
-		if (kryptonComboBoxSource.SelectedIndex < 0 || kryptonComboBoxTarget.SelectedIndex < 0)
+		if (comboBoxSource.SelectedIndex < 0 || comboBoxTarget.SelectedIndex < 0)
 		{
 			// Log a warning if either source or target coordinate system is not selected.
 			logger.Warn("Source or target coordinate system not selected. Cannot update labels.");
@@ -166,32 +174,32 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 			return;
 		}
 		// Log the selected source and target coordinate systems for debugging purposes.
-		logger.Info($"Selected source coordinate system: {coordinateSystems[kryptonComboBoxSource.SelectedIndex]}, Selected target coordinate system: {coordinateSystems[kryptonComboBoxTarget.SelectedIndex]}");
+		logger.Info($"Selected source coordinate system: {coordinateSystems[comboBoxSource.SelectedIndex]}, Selected target coordinate system: {coordinateSystems[comboBoxTarget.SelectedIndex]}");
 		// Retrieve the selected source and target coordinate systems.
-		AstronomicalCoordinateSystem source = coordinateSystems[kryptonComboBoxSource.SelectedIndex];
-		AstronomicalCoordinateSystem target = coordinateSystems[kryptonComboBoxTarget.SelectedIndex];
+		AstronomicalCoordinateSystem source = coordinateSystems[comboBoxSource.SelectedIndex];
+		AstronomicalCoordinateSystem target = coordinateSystems[comboBoxTarget.SelectedIndex];
 		// Update the labels for the first and second coordinates based on the selected source coordinate system.
-		kryptonLabelFirstCoordinate.Text = FirstCoordinateName(system: source);
-		kryptonLabelSecondCoordinate.Text = SecondCoordinateName(system: source);
+		labelFirstCoordinate.Text = FirstCoordinateName(system: source);
+		labelSecondCoordinate.Text = SecondCoordinateName(system: source);
 		// Set the accessible names for the coordinate text boxes to match their corresponding labels for accessibility purposes.
-		kryptonTextBoxFirstCoordinate.AccessibleName = kryptonLabelFirstCoordinate.Text;
-		kryptonTextBoxSecondCoordinate.AccessibleName = kryptonLabelSecondCoordinate.Text;
+		textBoxFirstCoordinate.AccessibleName = labelFirstCoordinate.Text;
+		textBoxSecondCoordinate.AccessibleName = labelSecondCoordinate.Text;
 		// Enable or disable the angle unit controls based on the selected source coordinate system.
-		kryptonLabelAngleUnit.Enabled = source is AstronomicalCoordinateSystem.EquatorialJ2000 or AstronomicalCoordinateSystem.EquatorialOfDate;
-		kryptonComboBoxAngleUnit.Enabled = kryptonLabelAngleUnit.Enabled;
+		labelAngleUnit.Enabled = source is AstronomicalCoordinateSystem.EquatorialJ2000 or AstronomicalCoordinateSystem.EquatorialOfDate;
+		comboBoxAngleUnit.Enabled = labelAngleUnit.Enabled;
 		// Enable or disable the first coordinate type controls based on the selected source coordinate system.
-		kryptonLabelFirstCoordinateType.Enabled = source == AstronomicalCoordinateSystem.EquatorialOfDate;
-		kryptonComboBoxFirstCoordinateType.Enabled = kryptonLabelFirstCoordinateType.Enabled;
+		labelFirstCoordinateType.Enabled = source == AstronomicalCoordinateSystem.EquatorialOfDate;
+		comboBoxFirstCoordinateType.Enabled = labelFirstCoordinateType.Enabled;
 		// Enable or disable the observer latitude controls based on the selected source and target coordinate systems.
-		kryptonLabelObserverLatitude.Enabled = source == AstronomicalCoordinateSystem.Horizontal
+		labelObserverLatitude.Enabled = source == AstronomicalCoordinateSystem.Horizontal
 			|| target == AstronomicalCoordinateSystem.Horizontal
-			|| (source == AstronomicalCoordinateSystem.EquatorialOfDate && kryptonComboBoxFirstCoordinateType.SelectedIndex == 1);
+			|| (source == AstronomicalCoordinateSystem.EquatorialOfDate && comboBoxFirstCoordinateType.SelectedIndex == 1);
 		// Enable or disable the observer longitude controls based on the observer latitude controls.
-		kryptonTextBoxObserverLatitude.Enabled = kryptonLabelObserverLatitude.Enabled;
-		kryptonLabelObserverLongitude.Enabled = kryptonLabelObserverLatitude.Enabled;
-		kryptonTextBoxObserverLongitude.Enabled = kryptonLabelObserverLatitude.Enabled;
+		textBoxObserverLatitude.Enabled = labelObserverLatitude.Enabled;
+		labelObserverLongitude.Enabled = labelObserverLatitude.Enabled;
+		textBoxObserverLongitude.Enabled = labelObserverLatitude.Enabled;
 		// Clear the result label to ensure that previous results do not persist when the coordinate systems are changed.
-		kryptonLabelResult.Text = string.Empty;
+		labelResult.Text = string.Empty;
 	}
 
 	/// <summary>Gets the name of the first coordinate for a given astronomical coordinate system.</summary>
@@ -211,7 +219,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		{
 			AstronomicalCoordinateSystem.Horizontal => I18nStrings.CoordinateConversionAzimuthLabel,
 			AstronomicalCoordinateSystem.EquatorialJ2000 => I18nStrings.CoordinateConversionRightAscensionLabel,
-			AstronomicalCoordinateSystem.EquatorialOfDate => kryptonComboBoxFirstCoordinateType.SelectedIndex == 1
+			AstronomicalCoordinateSystem.EquatorialOfDate => comboBoxFirstCoordinateType.SelectedIndex == 1
 				? I18nStrings.CoordinateConversionHourAngleLabel
 				: I18nStrings.CoordinateConversionRightAscensionLabel,
 			AstronomicalCoordinateSystem.Ecliptic => I18nStrings.CoordinateConversionEclipticLongitudeLabel,
@@ -373,7 +381,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method retrieves the selected source and target coordinate systems, parses the input coordinates, and performs the conversion. It handles validation errors and displays appropriate messages to the user.</remarks>
-	private void ButtonConvert_Click(object? sender, EventArgs e)
+	private void Convert_Click(object? sender, EventArgs e)
 	{
 		// Log the button click event for debugging purposes.
 		logger.Info("Convert button clicked.");
@@ -382,22 +390,22 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Validate that both source and target coordinate systems are selected.
-		AstronomicalCoordinateSystem source = coordinateSystems[kryptonComboBoxSource.SelectedIndex];
-		AstronomicalCoordinateSystem target = coordinateSystems[kryptonComboBoxTarget.SelectedIndex];
+		AstronomicalCoordinateSystem source = coordinateSystems[comboBoxSource.SelectedIndex];
+		AstronomicalCoordinateSystem target = coordinateSystems[comboBoxTarget.SelectedIndex];
 		// Determine if the input coordinate system is equatorial (J2000 or of date).
 		bool isEquatorialInput = source is AstronomicalCoordinateSystem.EquatorialJ2000 or AstronomicalCoordinateSystem.EquatorialOfDate;
 		// Determine if the first coordinate input is in hours (for right ascension or hour angle).
-		bool inputIsHours = isEquatorialInput && kryptonComboBoxAngleUnit.SelectedIndex == 0;
+		bool inputIsHours = isEquatorialInput && comboBoxAngleUnit.SelectedIndex == 0;
 		// Determine if the first coordinate input is an hour angle (only applicable for equatorial coordinates of date).
-		bool inputIsHourAngle = source == AstronomicalCoordinateSystem.EquatorialOfDate && kryptonComboBoxFirstCoordinateType.SelectedIndex == 1;
+		bool inputIsHourAngle = source == AstronomicalCoordinateSystem.EquatorialOfDate && comboBoxFirstCoordinateType.SelectedIndex == 1;
 		//
-		if (!TryParseCoordinate(text: kryptonTextBoxFirstCoordinate.Text, isHours: inputIsHours, value: out double firstCoordinate)
-			|| !TryParseCoordinate(text: kryptonTextBoxSecondCoordinate.Text, isHours: false, value: out double secondCoordinate))
+		if (!TryParseCoordinate(text: textBoxFirstCoordinate.Text, isHours: inputIsHours, value: out double firstCoordinate)
+			|| !TryParseCoordinate(text: textBoxSecondCoordinate.Text, isHours: false, value: out double secondCoordinate))
 		{
 			// Log the invalid input for debugging purposes.
-			logger.Warn($"Invalid coordinate input: FirstCoordinate='{kryptonTextBoxFirstCoordinate.Text}', SecondCoordinate='{kryptonTextBoxSecondCoordinate.Text}'");
+			logger.Warn($"Invalid coordinate input: FirstCoordinate='{textBoxFirstCoordinate.Text}', SecondCoordinate='{textBoxSecondCoordinate.Text}'");
 			// Display an error message to the user indicating invalid input.
-			kryptonLabelResult.Text = I18nStrings.CoordinateConversionInvalidInput;
+			labelResult.Text = I18nStrings.CoordinateConversionInvalidInput;
 			// Exit the method early due to invalid input.
 			return;
 		}
@@ -410,13 +418,13 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		double observerLongitude = 0.0;
 		// Validate and parse observer latitude and longitude if needed.
 		if (needsObserver
-			&& (!TryParseNumber(text: kryptonTextBoxObserverLatitude.Text, value: out observerLatitude)
-				|| !TryParseNumber(text: kryptonTextBoxObserverLongitude.Text, value: out observerLongitude)))
+			&& (!TryParseNumber(text: textBoxObserverLatitude.Text, value: out observerLatitude)
+				|| !TryParseNumber(text: textBoxObserverLongitude.Text, value: out observerLongitude)))
 		{
 			// Log the invalid observer input for debugging purposes.
-			logger.Warn($"Invalid observer input: ObserverLatitude='{kryptonTextBoxObserverLatitude.Text}', ObserverLongitude='{kryptonTextBoxObserverLongitude.Text}'");
+			logger.Warn($"Invalid observer input: ObserverLatitude='{textBoxObserverLatitude.Text}', ObserverLongitude='{textBoxObserverLongitude.Text}'");
 			// Display an error message to the user indicating invalid observer input.
-			kryptonLabelResult.Text = I18nStrings.CoordinateConversionInvalidObserverInput;
+			labelResult.Text = I18nStrings.CoordinateConversionInvalidObserverInput;
 			// Exit the method early due to invalid observer input.
 			return;
 		}
@@ -424,19 +432,19 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		try
 		{
 			// Log the conversion attempt for debugging purposes.
-			logger.Info($"Attempting coordinate conversion: Source={source}, Target={target}, FirstCoordinate={firstCoordinate}, SecondCoordinate={secondCoordinate}, ObserverLatitude={observerLatitude}, ObserverLongitude={observerLongitude}, DateTimeUtc={kryptonDateTimePickerUtc.Value}");
+			logger.Info($"Attempting coordinate conversion: Source={source}, Target={target}, FirstCoordinate={firstCoordinate}, SecondCoordinate={secondCoordinate}, ObserverLatitude={observerLatitude}, ObserverLongitude={observerLongitude}, DateTimeUtc={dateTimePickerUtc.Value}");
 			// Convert the coordinates using the AstronomicalCoordinateConverter service.
 			(double firstAngle, double secondAngle) = AstronomicalCoordinateConverter.Convert(
 				firstAngleDegrees: inputIsHours ? firstCoordinate * 15.0 : firstCoordinate,
 				secondAngleDegrees: secondCoordinate,
 				source: source,
 				target: target,
-				dateTimeUtc: DateTime.SpecifyKind(value: kryptonDateTimePickerUtc.Value, kind: DateTimeKind.Utc),
+				dateTimeUtc: DateTime.SpecifyKind(value: dateTimePickerUtc.Value, kind: DateTimeKind.Utc),
 				observerLatitudeDegrees: observerLatitude,
 				observerLongitudeDegrees: observerLongitude,
 				firstCoordinateIsHourAngle: inputIsHourAngle);
 			// Display the conversion result to the user.
-			kryptonLabelResult.Text = FormatResult(firstAngleDegrees: firstAngle, secondAngleDegrees: secondAngle, target: target);
+			labelResult.Text = FormatResult(firstAngleDegrees: firstAngle, secondAngleDegrees: secondAngle, target: target);
 		}
 		// Catch specific exceptions related to invalid coordinates and display appropriate error messages.
 		catch (ArgumentException)
@@ -444,7 +452,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 			// Log the argument exception for debugging purposes.
 			logger.Error("ArgumentException occurred during coordinate conversion.");
 			// Display an error message to the user indicating invalid coordinates.
-			kryptonLabelResult.Text = I18nStrings.CoordinateConversionInvalidCoordinates;
+			labelResult.Text = I18nStrings.CoordinateConversionInvalidCoordinates;
 		}
 		// Catch any other exceptions that may occur during the conversion process and log them for debugging purposes.
 		catch (FormatException)
@@ -452,14 +460,14 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 			// Log the format exception for debugging purposes.
 			logger.Error("FormatException occurred during coordinate conversion.");
 			// Display an error message to the user indicating invalid coordinates.
-			kryptonLabelResult.Text = I18nStrings.CoordinateConversionInvalidCoordinates;
+			labelResult.Text = I18nStrings.CoordinateConversionInvalidCoordinates;
 		}
 	}
 
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -467,14 +475,14 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
 
 	#endregion
 
-	#region ListView event handlers
+	#region Changed event handlers
 
 	/// <summary>Updates the coordinate labels and enables hour-angle input only for equatorial coordinates of date.</summary>
 	/// <param name="sender">The event source.</param>
@@ -483,7 +491,7 @@ internal partial class CoordinateTransformationForm : BaseKryptonForm
 	private void CoordinateSelection_Changed(object? sender, EventArgs e)
 	{
 		// Log the coordinate selection change for debugging purposes.
-		logger.Info($"Coordinate selection changed: SourceIndex={kryptonComboBoxSource.SelectedIndex}, TargetIndex={kryptonComboBoxTarget.SelectedIndex}");
+		logger.Info($"Coordinate selection changed: SourceIndex={comboBoxSource.SelectedIndex}, TargetIndex={comboBoxTarget.SelectedIndex}");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
