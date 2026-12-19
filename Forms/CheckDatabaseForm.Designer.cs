@@ -377,7 +377,7 @@ partial class CheckDatabaseForm
 		labelModifiedDateValueOnline.MouseEnter += Control_Enter;
 		labelModifiedDateValueOnline.MouseLeave += Control_Leave;
 		// 
-		// tableLayoutPanel
+		// tableLayoutPanelEncounterVelocity
 		// 
 		tableLayoutPanel.AccessibleDescription = "Groups the data";
 		tableLayoutPanel.AccessibleName = "Group pane";
@@ -399,7 +399,7 @@ partial class CheckDatabaseForm
 		tableLayoutPanel.Controls.Add(labelUpdateNeeded, 0, 3);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
-		tableLayoutPanel.Name = "tableLayoutPanel";
+		tableLayoutPanel.Name = "tableLayoutPanelEncounterVelocity";
 		tableLayoutPanel.PanelBackStyle = PaletteBackStyle.FormMain;
 		tableLayoutPanel.RowCount = 4;
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
@@ -1097,7 +1097,7 @@ partial class CheckDatabaseForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(197, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
 		menuItemShowInformationLabel.MouseEnter += Control_Enter;
 		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
@@ -1172,7 +1172,7 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Name = "menuItemCopyToClipboardDatabaseLocalModifiedDate";
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.Text = "Database local &modified date";
-		menuItemCopyToClipboardDatabaseLocalModifiedDate.Click += MenuItemCopyToClipboardDatabaseLocalModifiedDate_Click;
+		menuItemCopyToClipboardDatabaseLocalModifiedDate.Click += CopyToClipboardDatabaseLocalModifiedDate_Click;
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseLocalModifiedDate.MouseLeave += Control_Leave;
 		// 
@@ -1186,7 +1186,7 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseLocalContentLength.Name = "menuItemCopyToClipboardDatabaseLocalContentLength";
 		menuItemCopyToClipboardDatabaseLocalContentLength.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseLocalContentLength.Text = "Database local &content length";
-		menuItemCopyToClipboardDatabaseLocalContentLength.Click += MenuItemCopyToClipboardDatabaseLocalContentLength_Click;
+		menuItemCopyToClipboardDatabaseLocalContentLength.Click += CopyToClipboardDatabaseLocalContentLength_Click;
 		menuItemCopyToClipboardDatabaseLocalContentLength.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseLocalContentLength.MouseLeave += Control_Leave;
 		// 
@@ -1200,7 +1200,7 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Name = "menuItemCopyToClipboardDatabaseOnlineModifiedDate";
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Text = "Database online modified &date";
-		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Click += MenuItemCopyToClipboardDatabaseOnlineModifiedDate_Click;
+		menuItemCopyToClipboardDatabaseOnlineModifiedDate.Click += CopyToClipboardDatabaseOnlineModifiedDate_Click;
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseOnlineModifiedDate.MouseLeave += Control_Leave;
 		// 
@@ -1214,7 +1214,7 @@ partial class CheckDatabaseForm
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Name = "menuItemCopyToClipboardDatabaseOnlineContentLength";
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Size = new Size(239, 22);
 		menuItemCopyToClipboardDatabaseOnlineContentLength.Text = "Database online content &length";
-		menuItemCopyToClipboardDatabaseOnlineContentLength.Click += MenuItemCopyToClipboardDatabaseOnlineContentLength_Click;
+		menuItemCopyToClipboardDatabaseOnlineContentLength.Click += CopyToClipboardDatabaseOnlineContentLength_Click;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseEnter += Control_Enter;
 		menuItemCopyToClipboardDatabaseOnlineContentLength.MouseLeave += Control_Leave;
 		// 
@@ -1273,7 +1273,7 @@ partial class CheckDatabaseForm
 		menuItemOpenDatabaseUrlWithWebBrowser.Name = "menuItemOpenDatabaseUrlWithWebBrowser";
 		menuItemOpenDatabaseUrlWithWebBrowser.Size = new Size(249, 22);
 		menuItemOpenDatabaseUrlWithWebBrowser.Text = "&Open database with web browser";
-		menuItemOpenDatabaseUrlWithWebBrowser.Click += MenuItemOpenDatabaseUrlWithWebBrowser_Click;
+		menuItemOpenDatabaseUrlWithWebBrowser.Click += OpenDatabaseUrlWithWebBrowser_Click;
 		menuItemOpenDatabaseUrlWithWebBrowser.MouseEnter += Control_Enter;
 		menuItemOpenDatabaseUrlWithWebBrowser.MouseLeave += Control_Leave;
 		// 
