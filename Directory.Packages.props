@@ -11,13 +11,13 @@
     <PackageVersion Include="HarfBuzzSharp.NativeAssets.macOS" Version="15.0.0.100" />
     <PackageVersion Include="HarfBuzzSharp.NativeAssets.Win32" Version="15.0.0.100" />
     <PackageVersion Include="Krypton.Docking" Version="110.26.12.336" />
-    <PackageVersion Include="Krypton.Docking.Nightly" Version="120.26.12.348-alpha" />
+    <PackageVersion Include="Krypton.Docking.Nightly" Version="120.26.12.350-alpha" />
     <PackageVersion Include="Krypton.Navigator" Version="110.26.11.334" />
-    <PackageVersion Include="Krypton.Navigator.Nightly" Version="120.26.12.348-alpha" />
+    <PackageVersion Include="Krypton.Navigator.Nightly" Version="120.26.12.350-alpha" />
     <PackageVersion Include="Krypton.Ribbon" Version="110.26.12.336" />
-    <PackageVersion Include="Krypton.Ribbon.Nightly" Version="120.26.12.348-alpha" />
+    <PackageVersion Include="Krypton.Ribbon.Nightly" Version="120.26.12.350-alpha" />
     <PackageVersion Include="Krypton.Standard.Toolkit" Version="110.26.11.334" />
-    <PackageVersion Include="Krypton.Standard.Toolkit.Nightly" Version="120.26.12.347-alpha" />
+    <PackageVersion Include="Krypton.Standard.Toolkit.Nightly" Version="120.26.12.350-alpha" />
     <PackageVersion Include="Krypton.Toolkit" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit.Nightly" Version="120.26.12.348-alpha" />
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.AdvancedDataGridView" Version="110.26.11.334" />
@@ -85,7 +85,7 @@
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.VirtualTreeColumnView" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Toolkit.Suite.Extended.Wizard" Version="110.26.11.334" />
     <PackageVersion Include="Krypton.Workspace" Version="110.26.12.336" />
-    <PackageVersion Include="Krypton.Workspace.Nightly" Version="120.26.12.348-alpha" />
+    <PackageVersion Include="Krypton.Workspace.Nightly" Version="120.26.12.350-alpha" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="NLog" Version="6.2.2" />
@@ -117,6 +117,6 @@
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
-    <PackageVersion Include="ZipStorer" Version="5.0.0" />
+    <PackageVersion Include="ZipStorer" Version="5.1.1" />
   </ItemGroup>
 </Project>
