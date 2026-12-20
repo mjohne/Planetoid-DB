@@ -29,6 +29,12 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class DatabaseInformationForm : BaseKryptonForm
 {
+	#region Fields
+
+	/// <summary>NLog logger instance for the class.</summary>
+	/// <remarks>This logger is used to log messages for the form.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
 	#region Export override properties
 
 	/// <summary>Gets the table layout panel used for export operations.</summary>
@@ -45,15 +51,17 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 
 	#endregion
 
-	/// <summary>NLog logger instance for the class.</summary>
-	/// <remarks>This logger is used to log messages for the form.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+	#region Protected override properties
 
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	#region constructor
+	#endregion
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="DatabaseInformationForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -69,7 +77,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -97,7 +105,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Fired when the database information form loads. Populates UI labels with file information for the configured MPCORB.DAT file and displays detected file attributes.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -193,7 +201,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard button is clicked.</remarks>
-	private void ToolStripDropDownButtonCopyToClipboard_Click(object sender, EventArgs e)
+	private void CopyToClipboard_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Copy to clipboard button clicked. Showing context menu.");
 		// Ensure that an event source was supplied
@@ -207,7 +215,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the save to file button is clicked.</remarks>
-	private void ToolStripButtonSaveToFile_Click(object sender, EventArgs e)
+	private void SaveToFile_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Save to file button clicked. Showing context menu.");
 		// Ensure that an event source was supplied
@@ -221,7 +229,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard menu item for the database name is clicked.</remarks>
-	private void MenuitemCopyToClipboardName_Click(object sender, EventArgs e)
+	private void CopyToClipboardName_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copy to clipboard for database name clicked: {labelNameValue.Text}");
 		// Ensure that an event source was supplied
@@ -235,7 +243,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard menu item for the database path is clicked.</remarks>
-	private void MenuitemCopyToClipboardPath_Click(object sender, EventArgs e)
+	private void CopyToClipboardPath_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copy to clipboard for database path clicked: {labelDirectoryValue.Text}");
 		// Ensure that an event source was supplied
@@ -249,7 +257,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard menu item for the database size is clicked.</remarks>
-	private void MenuitemCopyToClipboardSize_Click(object sender, EventArgs e)
+	private void CopyToClipboardSize_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copy to clipboard for database size clicked: {labelSizeValue.Text}");
 		// Ensure that an event source was supplied
@@ -263,7 +271,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard menu item for the database creation date is clicked.</remarks>
-	private void MenuitemCopyToClipboardCreationDate_Click(object sender, EventArgs e)
+	private void CopyToClipboardCreationDate_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copy to clipboard for database creation date clicked: {labelDateCreatedValue.Text}");
 		// Ensure that an event source was supplied
@@ -277,7 +285,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard menu item for the database last access date is clicked.</remarks>
-	private void MenuitemCopyToClipboardLastAccessDate_Click(object sender, EventArgs e)
+	private void CopyToClipboardLastAccessDate_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copy to clipboard for database last access date clicked: {labelDateAccessedValue.Text}");
 		// Ensure that an event source was supplied
@@ -291,7 +299,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard menu item for the database last write date is clicked.</remarks>
-	private void MenuitemCopyToClipboardLastWriteDate_Click(object sender, EventArgs e)
+	private void CopyToClipboardLastWriteDate_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copy to clipboard for database last write date clicked: {labelDateWrittenValue.Text}");
 		// Ensure that an event source was supplied
@@ -305,7 +313,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the copy to clipboard menu item for the database attributes is clicked.</remarks>
-	private void MenuitemCopyToClipboardAttributes_Click(object sender, EventArgs e)
+	private void CopyToClipboardAttributes_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copy to clipboard for database attributes clicked: {labelAttributesValue.Text}");
 		// Ensure that an event source was supplied
@@ -318,7 +326,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -326,7 +334,7 @@ internal partial class DatabaseInformationForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
