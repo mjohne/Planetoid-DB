@@ -1521,7 +1521,7 @@ partial class FilterForm
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
 		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStrip);
 		// 
-		// kryptonToolStrip
+		// toolStrip
 		// 
 		kryptonToolStrip.AccessibleDescription = "Toolbar of main functions";
 		kryptonToolStrip.AccessibleName = "Toolbar of main functions";
@@ -1532,7 +1532,7 @@ partial class FilterForm
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
 		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripButtonApply, toolStripButtonCancel, toolStripButtonReset });
 		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "kryptonToolStrip";
+		kryptonToolStrip.Name = "toolStrip";
 		kryptonToolStrip.Size = new Size(514, 25);
 		kryptonToolStrip.Stretch = true;
 		kryptonToolStrip.TabIndex = 0;

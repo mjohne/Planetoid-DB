@@ -881,7 +881,7 @@ partial class BulkObservationsDownloadErrorsForm
 		kryptonPanelMain.MouseEnter += Control_Enter;
 		kryptonPanelMain.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStrip
+		// toolStrip
 		// 
 		kryptonToolStrip.AccessibleDescription = "Just a toolbar";
 		kryptonToolStrip.AccessibleName = "Toolbar";
@@ -892,7 +892,7 @@ partial class BulkObservationsDownloadErrorsForm
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
 		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonSaveList });
 		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "kryptonToolStrip";
+		kryptonToolStrip.Name = "toolStrip";
 		kryptonToolStrip.Size = new Size(984, 25);
 		kryptonToolStrip.Stretch = true;
 		kryptonToolStrip.TabIndex = 0;

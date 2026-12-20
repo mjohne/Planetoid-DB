@@ -32,6 +32,87 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 {
+	#region Constants
+
+	/// <summary>Base URL used to query the Minor Planet Center database for a specific object.</summary>
+	/// <remarks>This URL is used to construct the full query URL by appending the minor planet identifier.</remarks>
+	private const string MpcBaseUrl = "https://www.minorplanetcenter.net/db_search/show_object?object_id=";
+
+	/// <summary>Base URL of the Minor Planet Center website, used to resolve relative download links.</summary>
+	/// <remarks>This URL is used to construct absolute URLs for resources that are specified with relative paths on the MPC website.</remarks>
+	private const string MpcRootUrl = "https://www.minorplanetcenter.net";
+
+	/// <summary>Sub-directory under the user profile folder where downloaded observation files are saved.</summary>
+	/// <remarks>Files are saved as <c>%USERPROFILE%\Planetoid-DB\Observations\Data\&lt;filename&gt;</c>.</remarks>
+	private const string ObservationsDataSubPath = "Planetoid-DB/Observations/Data";
+
+	#endregion
+
+	#region Fields
+
+	/// <summary>NLog logger instance for the class.</summary>
+	/// <remarks>This logger is used to log messages for the form.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary><see cref="HttpClient"/> instance for HTTP requests.</summary>
+	/// <remarks>This <see cref="HttpClient"/> instance is initialized in the constructor and disposed when the form closes.</remarks>
+	private readonly HttpClient httpClient;
+
+	/// <summary>The read-only list of raw MPCORB database records to process.</summary>
+	/// <remarks>Each element is one line from the MPCORB file. Passed in by the caller via the constructor.</remarks>
+	private readonly IReadOnlyList<string> planetoids;
+
+	/// <summary>Cancellation token source for the running download task.</summary>
+	/// <remarks>Set to <c>null</c> when no download is running.</remarks>
+	private CancellationTokenSource? cancellationTokenSource;
+
+	/// <summary>The currently running download task.</summary>
+	/// <remarks>Used to ensure proper cleanup by waiting for the task to complete before disposing resources.</remarks>
+	private Task? downloadTask;
+
+	/// <summary>Indicates whether the form is being disposed.</summary>
+	/// <remarks>Checked before HttpClient operations to prevent ObjectDisposedException.</remarks>
+	private volatile bool isDisposing;
+
+	/// <summary>Indicates whether the download is currently paused.</summary>
+	/// <remarks>Checked before processing each planetoid. Set to <c>true</c> by the Start/Pause button when the download is active, and back to <c>false</c> on resume.</remarks>
+	private volatile bool isPaused;
+
+	/// <summary>Used to signal that a paused download should resume.</summary>
+	/// <remarks>Created when the download is paused and completed (set) when the user presses the Start/Resume button.</remarks>
+	private TaskCompletionSource<bool>? resumeTcs;
+
+	/// <summary>Stopwatch used to measure total elapsed time since the download started.</summary>
+	/// <remarks>Started when the download begins and stopped when it finishes or is cancelled.</remarks>
+	private readonly Stopwatch elapsedStopwatch = new();
+
+	/// <summary>Timer that fires every second to refresh the elapsed/estimated time display.</summary>
+	/// <remarks>Started and stopped together with the download operation.</remarks>
+	private readonly System.Windows.Forms.Timer uiTimer;
+
+	/// <summary>Total number of bytes downloaded across all files in the current run.</summary>
+	/// <remarks>Reset to zero at the start of each new download session.</remarks>
+	private long totalBytesDownloaded;
+
+	/// <summary>Byte size of the file that is currently being downloaded.</summary>
+	/// <remarks>Updated whenever the HTTP response <c>Content-Length</c> header is known.</remarks>
+	private long currentFileSize;
+
+	/// <summary>Number of download errors that occurred during the current session.</summary>
+	/// <remarks>Incremented whenever fetching or saving a file fails. The failed file is skipped and downloading continues with the next planetoid.</remarks>
+	private int errorCount;
+
+	/// <summary>In-memory list of detailed download errors for the current session.</summary>
+	/// <remarks>Cleared automatically whenever a new bulk download is started.</remarks>
+	private readonly List<BulkObservationsDownloadErrorEntry> downloadErrors = [];
+
+	/// <summary>Gets the compiled regular expression for matching the download link in the MPC observations section.</summary>
+	/// <returns>A <see cref="Regex"/> instance for matching download links.</returns>
+	[GeneratedRegex(pattern: @"<a\s+href=""([^""]+)""\s+target=""_blank"">download</a>", options: RegexOptions.IgnoreCase)]
+	private static partial Regex DownloadLinkRegex();
+
+	#endregion
+
 	#region Export override properties
 
 	/// <summary>Gets the table layout panel used for export operations.</summary>
@@ -48,84 +129,15 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 
 	#endregion
 
-	/// <summary>NLog logger instance for the class.</summary>
-	/// <remarks>This logger is used to log messages for the form.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Base URL used to query the Minor Planet Center database for a specific object.</summary>
-	/// <remarks>This URL is used to construct the full query URL by appending the minor planet identifier.</remarks>
-	private const string MpcBaseUrl = "https://www.minorplanetcenter.net/db_search/show_object?object_id=";
-
-	/// <summary>Base URL of the Minor Planet Center website, used to resolve relative download links.</summary>
-	/// <remarks>This URL is used to construct absolute URLs for resources that are specified with relative paths on the MPC website.</remarks>
-	private const string MpcRootUrl = "https://www.minorplanetcenter.net";
-
-	/// <summary>Sub-directory under the user profile folder where downloaded observation files are saved.</summary>
-	/// <remarks>Files are saved as <c>%USERPROFILE%\Planetoid-DB\Observations\Data\&lt;filename&gt;</c>.</remarks>
-	private const string ObservationsDataSubPath = "Planetoid-DB/Observations/Data";
-
-	/// <summary><see cref="HttpClient"/> instance for HTTP requests.</summary>
-	/// <remarks>This <see cref="HttpClient"/> instance is initialized in the constructor and disposed when the form closes.</remarks>
-	private readonly HttpClient _httpClient;
-
-	/// <summary>The read-only list of raw MPCORB database records to process.</summary>
-	/// <remarks>Each element is one line from the MPCORB file. Passed in by the caller via the constructor.</remarks>
-	private readonly IReadOnlyList<string> _planetoids;
-
-	/// <summary>Cancellation token source for the running download task.</summary>
-	/// <remarks>Set to <c>null</c> when no download is running.</remarks>
-	private CancellationTokenSource? _cancellationTokenSource;
-
-	/// <summary>The currently running download task.</summary>
-	/// <remarks>Used to ensure proper cleanup by waiting for the task to complete before disposing resources.</remarks>
-	private Task? _downloadTask;
-
-	/// <summary>Indicates whether the form is being disposed.</summary>
-	/// <remarks>Checked before HttpClient operations to prevent ObjectDisposedException.</remarks>
-	private volatile bool _isDisposing;
-
-	/// <summary>Indicates whether the download is currently paused.</summary>
-	/// <remarks>Checked before processing each planetoid. Set to <c>true</c> by the Start/Pause button when the download is active, and back to <c>false</c> on resume.</remarks>
-	private volatile bool _isPaused;
-
-	/// <summary>Used to signal that a paused download should resume.</summary>
-	/// <remarks>Created when the download is paused and completed (set) when the user presses the Start/Resume button.</remarks>
-	private TaskCompletionSource<bool>? _resumeTcs;
-
-	/// <summary>Stopwatch used to measure total elapsed time since the download started.</summary>
-	/// <remarks>Started when the download begins and stopped when it finishes or is cancelled.</remarks>
-	private readonly Stopwatch _elapsedStopwatch = new();
-
-	/// <summary>Timer that fires every second to refresh the elapsed/estimated time display.</summary>
-	/// <remarks>Started and stopped together with the download operation.</remarks>
-	private readonly System.Windows.Forms.Timer _uiTimer;
-
-	/// <summary>Total number of bytes downloaded across all files in the current run.</summary>
-	/// <remarks>Reset to zero at the start of each new download session.</remarks>
-	private long _totalBytesDownloaded;
-
-	/// <summary>Byte size of the file that is currently being downloaded.</summary>
-	/// <remarks>Updated whenever the HTTP response <c>Content-Length</c> header is known.</remarks>
-	private long _currentFileSize;
-
-	/// <summary>Number of download errors that occurred during the current session.</summary>
-	/// <remarks>Incremented whenever fetching or saving a file fails. The failed file is skipped and downloading continues with the next planetoid.</remarks>
-	private int _errorCount;
-
-	/// <summary>In-memory list of detailed download errors for the current session.</summary>
-	/// <remarks>Cleared automatically whenever a new bulk download is started.</remarks>
-	private readonly List<BulkObservationsDownloadErrorEntry> _downloadErrors = [];
+	#region Protected override properties
 
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	/// <summary>Gets the compiled regular expression for matching the download link in the MPC observations section.</summary>
-	/// <returns>A <see cref="Regex"/> instance for matching download links.</returns>
-	[GeneratedRegex(pattern: @"<a\s+href=""([^""]+)""\s+target=""_blank"">download</a>", options: RegexOptions.IgnoreCase)]
-	private static partial Regex DownloadLinkRegex();
+	#endregion
 
-	#region constructor
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="BulkObservationsDataDownloaderForm"/> class.</summary>
 	/// <param name="planetoids">The list of all planetoid database records to process.</param>
@@ -134,15 +146,15 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 	{
 		logger.Info(message: "Initializing BulkObservationsDataDownloaderForm...");
 		InitializeComponent();
-		_planetoids = planetoids;
+		this.planetoids = planetoids;
 		// Initialize HttpClient with reasonable timeout
-		_httpClient = new HttpClient
+		httpClient = new HttpClient
 		{
 			Timeout = TimeSpan.FromSeconds(value: 60)
 		};
 		// Configure UI timer (fires every second to update elapsed/estimated time labels)
-		_uiTimer = new System.Windows.Forms.Timer { Interval = 1000 };
-		_uiTimer.Tick += UiTimer_Tick;
+		uiTimer = new System.Windows.Forms.Timer { Interval = 1000 };
+		uiTimer.Tick += UiTimer_Tick;
 		// Enable double buffering for the TableLayoutPanel to prevent flickering
 		DoubleBufferingHelper.EnableDoubleBuffering(control: tableLayoutPanel);
 		logger.Info(message: $"BulkObservationsDataDownloaderForm initialized with {planetoids.Count} planetoid records.");
@@ -150,7 +162,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -170,7 +182,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		}
 		// Clamp to valid spinner bounds
 		decimal value = Math.Max(val1: 1, val2: minimum);
-		numericUpDownMinimum.Minimum = value;
+		numericUpDownMinimum.KryptonNumericUpDownControl.Minimum = value;
 		numericUpDownMinimum.Value = value;
 	}
 
@@ -187,7 +199,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		}
 		// Clamp to a positive value
 		decimal value = Math.Max(val1: 1, val2: maximum);
-		numericUpDownMaximum.Maximum = value;
+		numericUpDownMaximum.KryptonNumericUpDownControl.Maximum = value;
 		numericUpDownMaximum.Value = value;
 	}
 
@@ -237,8 +249,8 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		ArgumentException.ThrowIfNullOrEmpty(argument: url);
 		ArgumentException.ThrowIfNullOrEmpty(argument: errorType);
 		ArgumentException.ThrowIfNullOrEmpty(argument: errorDescription);
-		_errorCount++;
-		_downloadErrors.Add(item: new BulkObservationsDownloadErrorEntry(Timestamp: DateTime.Now, Url: string.IsNullOrWhiteSpace(value: url) ? "-" : url, ErrorType: errorType, ErrorDescription: errorDescription));
+		errorCount++;
+		downloadErrors.Add(item: new BulkObservationsDownloadErrorEntry(Timestamp: DateTime.Now, Url: string.IsNullOrWhiteSpace(value: url) ? "-" : url, ErrorType: errorType, ErrorDescription: errorDescription));
 	}
 
 	/// <summary>Updates the progress bar percentage and taskbar progress for the given file counts.</summary>
@@ -256,10 +268,10 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		// Calculate the percentage of completion
 		int percentage = Math.Clamp(value: downloaded * 100 / total, min: 0, max: 100);
 		// Avoid unnecessary UI updates
-		if (kryptonProgressBar.Value != percentage)
+		if (progressBar.Value != percentage)
 		{
-			kryptonProgressBar.Value = percentage;
-			kryptonProgressBar.Text = $"{percentage}%";
+			progressBar.Value = percentage;
+			progressBar.Text = $"{percentage}%";
 			TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)percentage, progressMax: 100);
 		}
 	}
@@ -276,8 +288,8 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		ArgumentOutOfRangeException.ThrowIfNegative(value: total);
 		labelStatusValue.Text = status;
 		labelFileCountValue.Text = $"{downloaded}/{total}";
-		labelFileSizeValue.Text = $"{_currentFileSize:N0} / {_totalBytesDownloaded:N0} {I18nStrings.BytesText}";
-		labelErrorCountValue.Text = _errorCount.ToString(provider: CultureInfo.CurrentCulture);
+		labelFileSizeValue.Text = $"{currentFileSize:N0} / {totalBytesDownloaded:N0} {I18nStrings.BytesText}";
+		labelErrorCountValue.Text = errorCount.ToString(provider: CultureInfo.CurrentCulture);
 	}
 
 	/// <summary>Resets all status labels and the progress bar to their initial idle state.</summary>
@@ -290,8 +302,8 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		labelFileSizeValue.Text = "-";
 		labelTimeValue.Text = "-";
 		labelErrorCountValue.Text = "0";
-		kryptonProgressBar.Value = 0;
-		kryptonProgressBar.Text = "0%";
+		progressBar.Value = 0;
+		progressBar.Text = "0%";
 		TaskbarProgress.SetValue(windowHandle: Handle, progressValue: 0, progressMax: 100);
 	}
 
@@ -313,17 +325,17 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		int maximum = (int)numericUpDownMaximum.Value;
 		int total = maximum - minimum + 1;
 		int downloaded = 0;
-		_errorCount = 0;
-		_totalBytesDownloaded = 0;
-		_currentFileSize = 0;
+		errorCount = 0;
+		totalBytesDownloaded = 0;
+		currentFileSize = 0;
 		// Build and ensure the target directory exists
 		string targetDirectory = Path.Combine(
 			Environment.GetFolderPath(folder: Environment.SpecialFolder.UserProfile),
 			ObservationsDataSubPath.Replace(oldChar: '/', newChar: Path.DirectorySeparatorChar));
 		_ = Directory.CreateDirectory(path: targetDirectory);
 		// Start the elapsed-time stopwatch
-		_elapsedStopwatch.Restart();
-		_uiTimer.Start();
+		elapsedStopwatch.Restart();
+		uiTimer.Start();
 		try
 		{
 			for (int i = minimum; i <= maximum; i++)
@@ -331,21 +343,21 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 				// Check for cancellation before each iteration
 				token.ThrowIfCancellationRequested();
 				// Suspend here if the user has paused
-				if (_isPaused)
+				if (isPaused)
 				{
 					labelStatusValue.Text = "Paused";
-					await (_resumeTcs?.Task ?? Task.CompletedTask).ConfigureAwait(continueOnCapturedContext: true);
+					await (resumeTcs?.Task ?? Task.CompletedTask).ConfigureAwait(continueOnCapturedContext: true);
 				}
 				// Re-check after resume
 				token.ThrowIfCancellationRequested();
 				// Convert 1-based position to 0-based list index, guard against out-of-range
 				int listIndex = i - 1;
-				if (listIndex < 0 || listIndex >= _planetoids.Count)
+				if (listIndex < 0 || listIndex >= planetoids.Count)
 				{
 					continue;
 				}
 				// Extract the packed minor planet number (first 7 characters) from the database record
-				string record = _planetoids[index: listIndex];
+				string record = planetoids[index: listIndex];
 				string packedNumber = record.Length >= 7 ? record[..7].Trim() : record.Trim();
 				if (string.IsNullOrWhiteSpace(value: packedNumber))
 				{
@@ -356,7 +368,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 				try
 				{
 					// Check if we're disposing before starting HTTP operations
-					if (_isDisposing)
+					if (isDisposing)
 					{
 						token.ThrowIfCancellationRequested();
 					}
@@ -369,7 +381,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 					// Fetch the HTML page for the planetoid
 					Uri pageUri = new(pageUrl, UriKind.Absolute);
 					// Use GetStringAsync to retrieve the HTML content as a string
-					string html = await _httpClient.GetStringAsync(requestUri: pageUri, cancellationToken: token).ConfigureAwait(continueOnCapturedContext: true);
+					string html = await httpClient.GetStringAsync(requestUri: pageUri, cancellationToken: token).ConfigureAwait(continueOnCapturedContext: true);
 					// Locate the Observations section heading
 					int observationsHeadingIndex = html.IndexOf(value: "<h2>Observations</h2>", comparisonType: StringComparison.Ordinal);
 					if (observationsHeadingIndex < 0)
@@ -400,17 +412,17 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 					UpdateStatusLabels(status: downloadStatus, downloaded: downloaded, total: total);
 					logger.Debug(message: downloadStatus);
 					// Check if we're disposing before starting download
-					if (_isDisposing)
+					if (isDisposing)
 					{
 						token.ThrowIfCancellationRequested();
 					}
 					// Download the file and save it to disk
 					Uri downloadUri = new(absoluteUrl, UriKind.Absolute);
 					// Use GetAsync with ResponseHeadersRead to start streaming the content without buffering the entire response
-					using HttpResponseMessage response = await _httpClient.GetAsync(requestUri: downloadUri, completionOption: HttpCompletionOption.ResponseHeadersRead, cancellationToken: token).ConfigureAwait(continueOnCapturedContext: true);
+					using HttpResponseMessage response = await httpClient.GetAsync(requestUri: downloadUri, completionOption: HttpCompletionOption.ResponseHeadersRead, cancellationToken: token).ConfigureAwait(continueOnCapturedContext: true);
 					_ = response.EnsureSuccessStatusCode();
 					// Track file size for the status display
-					_currentFileSize = response.Content.Headers.ContentLength ?? 0;
+					currentFileSize = response.Content.Headers.ContentLength ?? 0;
 					Stream contentStream = await response.Content.ReadAsStreamAsync(cancellationToken: token).ConfigureAwait(continueOnCapturedContext: true);
 					FileStream fileStream = new(path: localFilePath, mode: FileMode.Create, access: FileAccess.Write, share: FileShare.None, bufferSize: 8192, useAsync: true);
 					// Use await using to ensure streams are disposed properly
@@ -422,7 +434,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 						await contentStream.CopyToAsync(destination: fileStream, cancellationToken: token).ConfigureAwait(continueOnCapturedContext: true);
 
 						// Accumulate the total bytes after saving
-						_totalBytesDownloaded += _currentFileSize > 0 ? _currentFileSize : fileStream.Length;
+						totalBytesDownloaded += currentFileSize > 0 ? currentFileSize : fileStream.Length;
 						downloaded++;
 						UpdateProgress(downloaded: downloaded, total: total);
 						UpdateStatusLabels(status: $"Saved: {fileName}", downloaded: downloaded, total: total);
@@ -435,7 +447,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 					// Propagate cancellation so the outer try/catch can handle it
 					throw;
 				}
-				catch (ObjectDisposedException ex) when (_isDisposing)
+				catch (ObjectDisposedException ex) when (isDisposing)
 				{
 					// HttpClient was disposed during shutdown - treat as cancellation
 					logger.Error(exception: ex, message: $"HttpClient disposed during shutdown for '{packedNumber}': {ex.Message}");
@@ -449,21 +461,21 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 				}
 			}
 			// All iterations completed
-			string doneMsg = $"Done. {downloaded}/{total} files downloaded, {_errorCount} error(s).";
+			string doneMsg = $"Done. {downloaded}/{total} files downloaded, {errorCount} error(s).";
 			labelStatusValue.Text = doneMsg;
 			SetStatusBar(label: labelInformation, text: doneMsg);
 			logger.Info(message: doneMsg);
 		}
 		finally
 		{
-			_elapsedStopwatch.Stop();
-			_uiTimer.Stop();
+			elapsedStopwatch.Stop();
+			uiTimer.Stop();
 		}
 	}
 
 	#endregion
 
-	#region timer event handler
+	#region Timer event handler
 
 	/// <summary>Updates the elapsed / estimated remaining time label every second while a download is active.</summary>
 	/// <param name="sender">Event source (the timer).</param>
@@ -479,22 +491,22 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 			logger.Warn(message: "UI timer tick fired after form was disposed; skipping update.");
 			return;
 		}
-		TimeSpan elapsed = _elapsedStopwatch.Elapsed;
+		TimeSpan elapsed = elapsedStopwatch.Elapsed;
 		labelTimeValue.Text = $"{elapsed:hh\\:mm\\:ss}";
 	}
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
-	/// <summary>Handles the form Load event. Initialises the spinners and clears the status bar.</summary>
+	/// <summary>Handles the form Load event. Initializes the spinners and clears the status bar.</summary>
 	/// <param name="sender">Event source (the form).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The spinner bounds are clamped to the number of loaded planetoid records.</remarks>
 	private void BulkObservationsDataDownloaderForm_Load(object sender, EventArgs e)
 	{
 		// Log the form load event
-		logger.Info(message: "BulkObservationsDataDownloaderForm loaded; initialising spinners and clearing status bar.");
+		logger.Info(message: "BulkObservationsDataDownloaderForm loaded; initializing spinners and clearing status bar.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
@@ -503,18 +515,18 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		AudioPlayback.PlayOpenSound();
 		// Clear the status bar on load
 		ClearStatusBar(label: labelInformation);
-		// Initialise spinner maximum to the number of loaded records (if not already set by the caller)
-		if (_planetoids.Count > 0)
+		// Initialize spinner maximum to the number of loaded records (if not already set by the caller)
+		if (planetoids.Count > 0)
 		{
-			decimal count = _planetoids.Count;
+			decimal count = planetoids.Count;
 			// Only override if the caller has not already called SetMaximum with a meaningful value
 			if (numericUpDownMaximum.Value <= 1 && count > 1)
 			{
-				numericUpDownMaximum.Maximum = count;
+				numericUpDownMaximum.KryptonNumericUpDownControl.Maximum = count;
 				numericUpDownMaximum.Value = count;
 				logger.Info(message: $"Spinner maximum initialized to {count}.");
 			}
-			logger.Info(message: $"BulkObservationsDataDownloaderForm loaded with {_planetoids.Count} planetoid records.");
+			logger.Info(message: $"BulkObservationsDataDownloaderForm loaded with {planetoids.Count} planetoid records.");
 		}
 		else
 		{
@@ -537,17 +549,17 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		// Play the close sound in the background to indicate that the form is closing
 		AudioPlayback.PlayCloseSound();
 		// Signal cancellation to the running download
-		_cancellationTokenSource?.Cancel();
+		cancellationTokenSource?.Cancel();
 		// Resume any awaiting pause so the download task can observe the cancellation
-		_isPaused = false;
-		_ = _resumeTcs?.TrySetResult(result: true);
+		isPaused = false;
+		_ = resumeTcs?.TrySetResult(result: true);
 		// Stop the UI timer
-		_uiTimer.Stop();
+		uiTimer.Stop();
 	}
 
 	#endregion
 
-	#region click event handlers
+	#region Click event handlers
 
 	/// <summary>Handles the Click event of the Start/Pause button.</summary>
 	/// <param name="sender">Event source (the button).</param>
@@ -557,7 +569,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 	///   <item><description>Running → pauses the download; the button text changes to "Resume".</description></item>
 	///   <item><description>Paused → resumes the download; the button text reverts to "Pause".</description></item>
 	/// </list></remarks>
-	private async void ButtonStart_Click(object sender, EventArgs e)
+	private async void Start_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Start/Pause button clicked.");
 		// Ensure that an event source was supplied
@@ -565,10 +577,10 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If a download is active and not paused, pause it
-		if (_cancellationTokenSource != null && !_isPaused)
+		if (cancellationTokenSource != null && !isPaused)
 		{
-			_isPaused = true;
-			_resumeTcs = new TaskCompletionSource<bool>();
+			isPaused = true;
+			resumeTcs = new TaskCompletionSource<bool>();
 			buttonStart.Text = "&Resume";
 			buttonStart.Image = FatcowIcons16px.fatcow_control_play_blue_16px;
 			SetStatusBar(label: labelInformation, text: "Download paused.");
@@ -576,11 +588,11 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 			return;
 		}
 		// If paused, resume the download
-		if (_cancellationTokenSource != null && _isPaused)
+		if (cancellationTokenSource != null && isPaused)
 		{
-			_isPaused = false;
-			TaskCompletionSource<bool>? tcs = _resumeTcs;
-			_resumeTcs = null;
+			isPaused = false;
+			TaskCompletionSource<bool>? tcs = resumeTcs;
+			resumeTcs = null;
 			logger.Info(message: "Resuming download.");
 			_ = tcs?.TrySetResult(result: true);
 			buttonStart.Text = "&Pause";
@@ -589,7 +601,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 			return;
 		}
 		// Validate that there is data to process
-		if (_planetoids.Count == 0)
+		if (planetoids.Count == 0)
 		{
 			logger.Error(message: "No planetoid data available; download cannot start.");
 			_ = KryptonMessageBox.Show(owner: this, text: "No planetoid data available.", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
@@ -603,10 +615,10 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 			return;
 		}
 		// Start a new download session
-		_downloadErrors.Clear();
+		downloadErrors.Clear();
 		ResetStatusLabels();
-		_cancellationTokenSource = new CancellationTokenSource();
-		CancellationToken token = _cancellationTokenSource.Token;
+		cancellationTokenSource = new CancellationTokenSource();
+		CancellationToken token = cancellationTokenSource.Token;
 		buttonStart.Text = "&Pause";
 		buttonStart.Image = FatcowIcons16px.fatcow_control_pause_16px;
 		buttonCancel.Enabled = true;
@@ -616,8 +628,8 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		// Run the download in a background task to keep the UI responsive
 		try
 		{
-			_downloadTask = DownloadAllAsync(token: token);
-			await _downloadTask.ConfigureAwait(continueOnCapturedContext: true);
+			downloadTask = DownloadAllAsync(token: token);
+			await downloadTask.ConfigureAwait(continueOnCapturedContext: true);
 		}
 		// Handle cancellation gracefully
 		catch (OperationCanceledException)
@@ -641,11 +653,11 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 			buttonCancel.Enabled = false;
 			numericUpDownMinimum.Enabled = true;
 			numericUpDownMaximum.Enabled = true;
-			_cancellationTokenSource?.Dispose();
-			_cancellationTokenSource = null;
-			_isPaused = false;
-			_resumeTcs = null;
-			_downloadTask = null;
+			cancellationTokenSource?.Dispose();
+			cancellationTokenSource = null;
+			isPaused = false;
+			resumeTcs = null;
+			downloadTask = null;
 		}
 	}
 
@@ -653,7 +665,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>If the download is currently paused, the pause is released first so the task can observe the cancellation token.</remarks>
-	private void ButtonCancel_Click(object sender, EventArgs e)
+	private void Cancel_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Cancel button clicked; cancelling download.");
 		// Ensure that an event source was supplied
@@ -661,14 +673,14 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If currently paused, unblock the awaiting task before cancelling
-		if (_isPaused)
+		if (isPaused)
 		{
-			_isPaused = false;
-			TaskCompletionSource<bool>? tcs = _resumeTcs;
-			_resumeTcs = null;
+			isPaused = false;
+			TaskCompletionSource<bool>? tcs = resumeTcs;
+			resumeTcs = null;
 			_ = tcs?.TrySetResult(result: true);
 		}
-		_cancellationTokenSource?.Cancel();
+		cancellationTokenSource?.Cancel();
 		buttonCancel.Enabled = false;
 		SetStatusBar(label: labelInformation, text: "Cancelling…");
 	}
@@ -676,21 +688,21 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 	/// <summary>Handles the Click event of the error log button and displays all captured download errors.</summary>
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-	private void ButtonErrorLog_Click(object sender, EventArgs e)
+	private void ShowErrorLog_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Error log button clicked; displaying download errors.");
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		using BulkObservationsDownloadErrorsForm form = new(entries: _downloadErrors);
+		using BulkObservationsDownloadErrorsForm form = new(entries: downloadErrors);
 		_ = form.ShowDialog(owner: this);
 	}
 
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -698,7 +710,7 @@ internal partial class BulkObservationsDataDownloaderForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
