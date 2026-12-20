@@ -727,7 +727,7 @@ internal partial class ExportDataSheetForm : BaseKryptonForm
 
 	#region SelectedIndexChanged event handlers
 
-	/// <summary>Handles the SelectedIndexChanged event of the orbital elements checklist. Enables or disables the export buttons depending on whether any items are checked.</summary>
+	/// <summary>Handles the ListView_SelectedIndexChanged event of the orbital elements checklist. Enables or disables the export buttons depending on whether any items are checked.</summary>
 	/// <param name="sender">Event source (the checked list box).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to enable or disable the export buttons based on the selection state of the orbital elements.</remarks>

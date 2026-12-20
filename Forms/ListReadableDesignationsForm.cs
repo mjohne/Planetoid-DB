@@ -168,10 +168,10 @@ internal partial class ListReadableDesignationsForm : BaseKryptonForm
 		return true;
 	}
 
-	/// <summary>Handles the ListView <c>SelectedIndexChanged</c> event. Updates the status bar with the selected planetoid's index and readable designation, enables the Go to object button if necessary and stores the currently selected index.</summary>
+	/// <summary>Handles the ListView <c>ListView_SelectedIndexChanged</c> event. Updates the status bar with the selected planetoid's index and readable designation, enables the Go to object button if necessary and stores the currently selected index.</summary>
 	/// <param name="sender">Event source (expected to be the list view).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to handle the SelectedIndexChanged event of the ListView.</remarks>
+	/// <remarks>This method is used to handle the ListView_SelectedIndexChanged event of the ListView.</remarks>
 	private void SelectedIndexChanged(object? sender, EventArgs? e)
 	{
 		// If no item is selected, clear the status bar and disable the Go to object button

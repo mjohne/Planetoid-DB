@@ -576,7 +576,7 @@ internal partial class MaxoidsOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#region SelectedIndexChanged event handlers
 
-	/// <summary>Handles the ListView <c>SelectedIndexChanged</c> event.</summary>
+	/// <summary>Handles the ListView <c>ListView_SelectedIndexChanged</c> event.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>Enables the "Go to object" button when a row is selected.</remarks>

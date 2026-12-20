@@ -145,7 +145,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// Select the first element for the X-axis by default, and the second for the Y-axis (if available).
 		if (toolStripComboBoxXAxis.Items.Count > 0)
 		{
-			// Trigger SelectedIndexChanged to refresh the chart with the default selection.
+			// Trigger ListView_SelectedIndexChanged to refresh the chart with the default selection.
 			toolStripComboBoxXAxis.SelectedIndex = 0;
 		}
 		if (toolStripComboBoxYAxis.Items.Count > 1)
@@ -720,7 +720,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 
 	#region SelectedIndexChanged event handlers
 
-	/// <summary>Handles the SelectedIndexChanged event of the X-axis drop-down.</summary>
+	/// <summary>Handles the ListView_SelectedIndexChanged event of the X-axis drop-down.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the selection change.</param>
 	/// <remarks>The empty chart is redrawn so the title and axes immediately reflect the current X-axis selection.</remarks>
@@ -734,7 +734,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		logger.Info(message: "X-axis selection changed to {0}. Updating scatter plot.", argument: SelectedXDefinition?.DisplayName ?? "None");
 	}
 
-	/// <summary>Handles the SelectedIndexChanged event of the Y-axis drop-down.</summary>
+	/// <summary>Handles the ListView_SelectedIndexChanged event of the Y-axis drop-down.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the selection change.</param>
 	/// <remarks>The empty chart is redrawn so the title and axes immediately reflect the current Y-axis selection.</remarks>
