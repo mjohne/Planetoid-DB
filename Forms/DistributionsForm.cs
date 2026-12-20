@@ -202,7 +202,7 @@ internal partial class DistributionsForm : BaseKryptonForm
 		// Select the first orbital element definition by default, if any are available.
 		if (toolStripComboBoxOrbitElement.Items.Count > 0)
 		{
-			// Trigger the SelectedIndexChanged event to populate the step-size ComboBox based on the first definition's options.
+			// Trigger the ListView_SelectedIndexChanged event to populate the step-size ComboBox based on the first definition's options.
 			toolStripComboBoxOrbitElement.SelectedIndex = 0;
 		}
 	}
@@ -746,7 +746,7 @@ internal partial class DistributionsForm : BaseKryptonForm
 
 	#region SelectedIndexChanged event handlers
 
-	/// <summary>Handles the SelectedIndexChanged event of the orbital-element drop-down.</summary>
+	/// <summary>Handles the ListView_SelectedIndexChanged event of the orbital-element drop-down.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the selection change.</param>
 	/// <remarks>The step-size drop-down is repopulated with values that are meaningful for the selected histogram definition.</remarks>
@@ -786,7 +786,7 @@ internal partial class DistributionsForm : BaseKryptonForm
 		}
 	}
 
-	/// <summary>Handles the SelectedIndexChanged event of the step-size drop-down.</summary>
+	/// <summary>Handles the ListView_SelectedIndexChanged event of the step-size drop-down.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the selection change.</param>
 	/// <remarks>The empty chart is redrawn so the title and axes immediately reflect the current selection even before a run is started.</remarks>

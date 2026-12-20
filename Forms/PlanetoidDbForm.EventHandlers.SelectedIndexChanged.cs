@@ -1,8 +1,8 @@
 /*
- * File:        PlanetoidDbForm.EventHandlers.SelectedIndexChanged.cs
+ * File:        PlanetoidDbForm.EventHandlers.ListView_SelectedIndexChanged.cs
  * Project:     Planetoid-DB
  * Namespace:   Planetoid_DB.Forms
- * Description: Partial class containing SelectedIndexChanged event handler methods for the PlanetoidDbForm.
+ * Description: Partial class containing ListView_SelectedIndexChanged event handler methods for the PlanetoidDbForm.
  *
  * Author:      Michael Johne
  * Company:     Mijo Software
@@ -16,7 +16,7 @@
 namespace Planetoid_DB.Forms;
 
 /// <summary>Partial class containing event handler methods for the <see cref="PlanetoidDbForm"/>.</summary>
-/// <remarks>This file contains all SelectedIndexChanged event handlers.</remarks>
+/// <remarks>This file contains all ListView_SelectedIndexChanged event handlers.</remarks>
 public partial class PlanetoidDbForm
 {
 	/// <summary>Restarts the selection debounce timer.</summary>

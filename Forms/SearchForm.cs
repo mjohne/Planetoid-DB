@@ -738,7 +738,7 @@ internal partial class SearchForm : BaseKryptonForm
 		};
 	}
 
-	/// <summary>Handles the SelectedIndexChanged event of the results ListView.</summary>
+	/// <summary>Handles the ListView_SelectedIndexChanged event of the results ListView.</summary>
 	/// <param name="sender">The source of the event, typically the ListView.</param>
 	/// <param name="e">The event data associated with the selection change.</param>
 	/// <remarks>Enables or disables the Go To Object toolbar button based on whether an item is currently selected in the list view.</remarks>

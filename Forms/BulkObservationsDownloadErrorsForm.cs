@@ -13,6 +13,8 @@
  * See LICENSE file in the project root for license information.
  */
 
+using Krypton.Toolkit;
+
 using NLog;
 
 using Planetoid_DB.Helpers;
@@ -27,11 +29,41 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonForm
 {
+	#region Fields and properties
+
+	/// <summary>List of bulk download error entries.</summary>
+	/// <remarks>This list contains all the error records passed to the form.</remarks>
+	private readonly IReadOnlyList<BulkObservationsDownloadErrorEntry> errorEntries = [];
+
+	/// <summary>NLog logger instance for the class.</summary>
+	/// <remarks>This logger is used to log messages for the <see cref="BulkObservationsDownloadErrorsForm"/> class.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>Stores the index of the currently sorted column.</summary>
+	/// <remarks>This field stores the index of the currently sorted column.</remarks>
+	private int sortColumn = -1;
+
+	/// <summary>The value indicates how items in the currently sorted column are ordered.</summary>
+	/// <remarks>This field stores the current sort order of the list view.</remarks>
+	private SortOrder sortOrder = SortOrder.None;
+
+	/// <summary>Stores the sorted indices for virtual mode to maintain sorting order.</summary>
+	/// <remarks>This list maps the virtual list view indices to the actual database indices based on the current sort criteria.</remarks>
+	private List<int>? sortedIndices;
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
 	#region Export override properties
 
 	/// <summary>Gets the ListView control used for export operations.</summary>
 	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
+	protected override KryptonListView? ExportKryptonListView => listView;
 
 	/// <summary>Gets the title used for exported data.</summary>
 	/// <remarks>Overrides the base export title for this form's content.</remarks>
@@ -51,35 +83,9 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 
 	#endregion
 
-	#region Fields and Properties
-
-	/// <summary>List of bulk download error entries.</summary>
-	/// <remarks>This list contains all the error records passed to the form.</remarks>
-	private readonly IReadOnlyList<BulkObservationsDownloadErrorEntry> errorEntries = [];
-
-	/// <summary>NLog logger instance for the class.</summary>
-	/// <remarks>This logger is used to log messages for the <see cref="BulkObservationsDownloadErrorsForm"/> class.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
-	/// <summary>Stores the index of the currently sorted column.</summary>
-	/// <remarks>This field stores the index of the currently sorted column.</remarks>
-	private int sortColumn = -1;
-
-	/// <summary>The value indicates how items in the currently sorted column are ordered.</summary>
-	/// <remarks>This field stores the current sort order of the list view.</remarks>
-	private SortOrder sortOrder = SortOrder.None;
-
-	/// <summary>Stores the sorted indices for virtual mode to maintain sorting order.</summary>
-	/// <remarks>This list maps the virtual list view indices to the actual database indices based on the current sort criteria.</remarks>
-	private List<int>? sortedIndices;
-
 	#endregion
 
-	#region Helpers
+	#region Helper methods
 
 	/// <summary>Returns a string representation of the current object for debugging purposes.</summary>
 	/// <returns>A string representation of the current object.</returns>
@@ -188,7 +194,7 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 		InitializeComponent();
 
 		errorEntries = entries;
-		kryptonStatusStrip.Text = $"{errorEntries.Count} error(s)";
+		statusStrip.Text = $"{errorEntries.Count} error(s)";
 
 		listView.BeginUpdate();
 		listView.VirtualMode = true;
@@ -200,7 +206,41 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 
 	#endregion
 
-	#region ListView event handlers
+	#region Form event handlers
+
+	/// <summary>Handles the form load event.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	private void BulkObservationsDownloadErrorsForm_Load(object sender, EventArgs e)
+	{
+		// Log the form load event
+		logger.Info(message: "BulkObservationsDownloadErrorsForm is loading.");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Play the open sound in the background to indicate that the form has been opened
+		AudioPlayback.PlayOpenSound();
+	}
+
+	/// <summary>Handles closing of the bulk observations download errors form.</summary>
+	/// <param name="sender">The source of the form-closing event.</param>
+	/// <param name="e">The event data associated with the form-closing event.</param>
+	private void BulkObservationsDownloadErrorsForm_FormClosing(object sender, FormClosingEventArgs e)
+	{
+		// Log the closing event and cancel any active download
+		logger.Info(message: "BulkObservationsDownloadErrorsForm is closing.");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		// Play the close sound in the background to indicate that the form is closing
+		AudioPlayback.PlayCloseSound();
+	}
+
+	#endregion
+
+	#region ListView_ColumnClick event handlers
 
 	/// <summary>Handles the ColumnClick event for the ListView to sort columns alphanumerically.</summary>
 	/// <param name="sender">Event source (the ListView).</param>
@@ -208,8 +248,11 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 	/// <remarks>This method determines the sort order and initiates the sorting process for the selected column.</remarks>
 	private void ListView_ColumnClick(object? sender, ColumnClickEventArgs e)
 	{
-		ArgumentNullException.ThrowIfNull(argument: e);
+		// Log the closing event and cancel any active download
 		logger.Info(message: $"Column {e.Column} clicked for sorting.");
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+
 		if (listView.VirtualListSize == 0)
 		{
 			logger.Warn(message: "Attempted to sort an empty virtual list on column click.");
@@ -222,13 +265,21 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 		SortVirtualList();
 	}
 
+	#endregion
+
+	#region RetrieveVirtualItem event handlers
+
 	/// <summary>Handles the retrieval of virtual items for the ListView. Dynamically creates ListViewItems when they are needed for display.</summary>
 	/// <param name="sender">Event source (the ListView).</param>
 	/// <param name="e">The <see cref="RetrieveVirtualItemEventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to retrieve virtual items for the ListView.</remarks>
 	private void ListView_RetrieveVirtualItem(object sender, RetrieveVirtualItemEventArgs e)
 	{
+		// Log the closing event and cancel any active download
+		logger.Info(message: "ListView_RetrieveVirtualItem.");
+		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 
 		int realIndex = sortedIndices != null && e.ItemIndex < sortedIndices.Count
@@ -254,12 +305,18 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 		_ = e.Item.SubItems.Add(text: "Invalid Data");
 	}
 
-	/// <summary>Handles the ListView <c>SelectedIndexChanged</c> event. Updates the status bar with the selected error details.</summary>
+	#endregion
+
+	#region SelectedIndexChanged event handlers
+
+	/// <summary>Handles the ListView <c>ListView_SelectedIndexChanged</c> event. Updates the status bar with the selected error details.</summary>
 	/// <param name="sender">Event source (expected to be the list view).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
-	/// <remarks>This method is used to handle the SelectedIndexChanged event of the ListView.</remarks>
-	private void SelectedIndexChanged(object? sender, EventArgs? e)
+	/// <remarks>This method is used to handle the ListView_SelectedIndexChanged event of the ListView.</remarks>
+	private void ListView_SelectedIndexChanged(object? sender, EventArgs? e)
 	{
+		// Log the closing event and cancel any active download
+		logger.Info(message: "ListView_SelectedIndexChanged.");
 		int? dbIndex = GetSelectedDatabaseIndex();
 		if (dbIndex.HasValue && dbIndex.Value >= 0 && dbIndex.Value < errorEntries.Count)
 		{
@@ -272,30 +329,12 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 
 	#endregion
 
-	#region Form event handlers
-
-	private void BulkObservationsDownloadErrorsForm_Load(object sender, EventArgs e)
-	{
-		logger.Info(message: "BulkObservationsDownloadErrorsForm is loading.");
-		AudioPlayback.PlayOpenSound();
-	}
-
-	private void BulkObservationsDownloadErrorsForm_FormClosing(object sender, FormClosingEventArgs e)
-	{
-		ArgumentNullException.ThrowIfNull(argument: sender);
-		ArgumentNullException.ThrowIfNull(argument: e);
-		logger.Info(message: "BulkObservationsDownloadErrorsForm is closing.");
-		AudioPlayback.PlayCloseSound();
-	}
-
-	#endregion
-
-	#region Click even hndlers
+	#region Click event handlers
 
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -303,11 +342,10 @@ internal sealed partial class BulkObservationsDownloadErrorsForm : BaseKryptonFo
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
-
 
 	#endregion
 }
