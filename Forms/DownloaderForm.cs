@@ -33,6 +33,8 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class DownloaderForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
@@ -50,22 +52,31 @@ internal partial class DownloaderForm : BaseKryptonForm
 
 	/// <summary>Temporary filename (including path) used to store the downloaded gzip file.</summary>
 	/// <remarks>This temporary file is used to store the downloaded gzip file before extraction.</remarks>
-	private readonly string _filenameTemp = Settings.Default.systemFilenameTemp;
+	private readonly string filenameTemp = Settings.Default.systemFilenameTemp;
 
 	/// <summary>Source URLs to download the files from. Provided by the caller when the form is created.</summary>
-	private readonly string[] _urls;
+	private readonly string[] urls;
 
 	/// <summary>Cancellation token source used to cancel an ongoing download operation. May be null when no download is active.</summary>
 	/// <remarks>This token is used to cancel the download operation if needed.</remarks>
 	private CancellationTokenSource? cancellationTokenSource;
 
+	/// <summary>
+	/// Indicates whether the form should close automatically.
+	/// </summary>
+	private readonly bool isAutoClose;
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	private readonly bool isAutoClose;
+	#endregion
 
-	#region constructor
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="DownloaderForm"/> class. Prepares HTTP client and UI, stores the download <paramref name="url"/>, derives the extraction path and starts the download workflow.</summary>
 	/// <param name="url">The URL to download the file from.</param>
@@ -92,7 +103,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 			logger.Fatal(message: $"URL is not in a valid format: {url}");
 			throw new ArgumentException(message: "URL is not in a valid format.", paramName: nameof(url));
 		}
-		_urls = [url];
+		urls = [url];
 		isAutoClose = autoClose;
 	}
 
@@ -120,13 +131,13 @@ internal partial class DownloaderForm : BaseKryptonForm
 				throw new ArgumentException(message: $"URL is not in a valid format: {url}", paramName: nameof(urls));
 			}
 		}
-		_urls = urls;
+		this.urls = urls;
 		isAutoClose = autoClose;
 	}
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -136,7 +147,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 	/// <summary>Extracts the filename from the given URL and returns the full destination path within the temporary file directory.</summary>
 	/// <param name="url">The absolute URL from which to extract the filename.</param>
 	/// <returns>The full destination path combining the temporary file directory and the filename from the URL, or <see langword="null"/> if the URL is invalid or contains no filename.</returns>
-	/// <remarks>Uses <see cref="Uri.LocalPath"/> to extract the filename. The result is combined with the directory of <see cref="_filenameTemp"/>.</remarks>
+	/// <remarks>Uses <see cref="Uri.LocalPath"/> to extract the filename. The result is combined with the directory of <see cref="filenameTemp"/>.</remarks>
 	private string? GetFileFromUrl(string url)
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(argument: url);
@@ -155,7 +166,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 			return null;
 		}
 		// Combine the filename with the directory of the temporary file and return the full path
-		return Path.Combine(path1: Path.GetDirectoryName(path: _filenameTemp) ?? string.Empty, path2: fileName);
+		return Path.Combine(path1: Path.GetDirectoryName(path: filenameTemp) ?? string.Empty, path2: fileName);
 	}
 
 	/// <summary>Extracts a GZIP-compressed file to the specified output file.</summary>
@@ -238,10 +249,10 @@ internal partial class DownloaderForm : BaseKryptonForm
 		int percentage = (int)(info.CurrentBytes * 100 / info.TotalBytes);
 		percentage = Math.Clamp(value: percentage, min: 0, max: 100);
 		// Update the progress bar only if the percentage has changed
-		if (kryptonProgressBarDownload.Value != percentage)
+		if (progressBarDownload.Value != percentage)
 		{
-			kryptonProgressBarDownload.Value = percentage;
-			kryptonProgressBarDownload.Text = $"{percentage}%";
+			progressBarDownload.Value = percentage;
+			progressBarDownload.Text = $"{percentage}%";
 			// Update the Windows taskbar progress indicator if the form handle is created
 			if (IsHandleCreated)
 			{
@@ -262,7 +273,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 	private async Task StartDownloadAsync()
 	{
 		// Validate that the temporary filename is set; if not, show an error message and return early
-		if (string.IsNullOrWhiteSpace(value: _filenameTemp))
+		if (string.IsNullOrWhiteSpace(value: filenameTemp))
 		{
 			logger.Warn(message: "Temporary filename is not set. Cannot proceed with download.");
 			ShowErrorMessage(message: "Please select a save location!");
@@ -272,8 +283,8 @@ internal partial class DownloaderForm : BaseKryptonForm
 		try
 		{
 			// Disable the Download button and enable the Cancel button
-			toolStripButtonDownload.Enabled = false;
-			toolStripButtonCancel.Enabled = true;
+			buttonDownload.Enabled = false;
+			buttonCancel.Enabled = true;
 			// Create a new CancellationTokenSource for this download operation
 			cancellationTokenSource = new CancellationTokenSource();
 			CancellationToken token = cancellationTokenSource.Token;
@@ -281,13 +292,13 @@ internal partial class DownloaderForm : BaseKryptonForm
 			Progress<DownloadProgressInfo> progress = new(handler: UpdateProgress);
 			string title = Text;
 			int numb = 0;
-			foreach (string currentUrl in _urls)
+			foreach (string currentUrl in urls)
 			{
 				// Log the start of the download operation with the URL and temporary filename
-				logger.Info(message: "Starting download. Url={Url}, TempFile={TempFile}", argument1: currentUrl, argument2: _filenameTemp);
+				logger.Info(message: "Starting download. Url={Url}, TempFile={TempFile}", argument1: currentUrl, argument2: filenameTemp);
 
 				numb++;
-				Text = $"{title} ({numb}/{_urls.Length})";
+				Text = $"{title} ({numb}/{urls.Length})";
 
 				bool isServerReachable = await HasInternetAsync(client: httpClient, url: currentUrl).ConfigureAwait(continueOnCapturedContext: true);
 				if (!isServerReachable)
@@ -298,34 +309,34 @@ internal partial class DownloaderForm : BaseKryptonForm
 				}
 
 				// Reset UI for the current file
-				kryptonProgressBarDownload.Value = 0;
-				kryptonProgressBarDownload.Text = "0%";
-				kryptonProgressBarDownload.Style = ProgressBarStyle.Continuous;
+				progressBarDownload.Value = 0;
+				progressBarDownload.Text = "0%";
+				progressBarDownload.Style = ProgressBarStyle.Continuous;
 
 				// Derive the extraction file path for the current URL
 				Uri parsedUri = new(uriString: currentUrl);
 				string localPath = parsedUri.LocalPath;
-				string extractFilePath = Path.Combine(path1: Path.GetDirectoryName(path: _filenameTemp) ?? string.Empty, path2: Path.GetFileNameWithoutExtension(path: localPath));
+				string extractFilePath = Path.Combine(path1: Path.GetDirectoryName(path: filenameTemp) ?? string.Empty, path2: Path.GetFileNameWithoutExtension(path: localPath));
 				// Start the download operation asynchronously
-				await DownloadFileAsync(fileUrl: currentUrl, destinationPath: _filenameTemp, progress: progress, token: token).ConfigureAwait(continueOnCapturedContext: true);
+				await DownloadFileAsync(fileUrl: currentUrl, destinationPath: filenameTemp, progress: progress, token: token).ConfigureAwait(continueOnCapturedContext: true);
 				// After download, check if the file is a GZIP archive and extract it; otherwise, move the file to the destination path
 				if (Path.GetExtension(path: currentUrl).Equals(value: ".gz", comparisonType: StringComparison.OrdinalIgnoreCase))
 				{
 					// If the downloaded file is a GZIP archive, update the status label and progress bar style, then extract it
 					labelStatusValue.Text = "Extracting...";
-					kryptonProgressBarDownload.Style = ProgressBarStyle.Marquee;
+					progressBarDownload.Style = ProgressBarStyle.Marquee;
 					// Extract the GZIP file to the specified output path
-					await ExtractGzipFileAsync(gzipFilePath: _filenameTemp, outputFilePath: extractFilePath, token: token).ConfigureAwait(continueOnCapturedContext: true);
+					await ExtractGzipFileAsync(gzipFilePath: filenameTemp, outputFilePath: extractFilePath, token: token).ConfigureAwait(continueOnCapturedContext: true);
 				}
 				// If the file is not a GZIP archive, move it to the destination path derived from the URL
 				else
 				{
 					// Determine the destination file path based on the URL or use the extractFilePath as a fallback
 					string destFilePath = GetFileFromUrl(url: currentUrl) ?? extractFilePath;
-					if (!string.Equals(a: _filenameTemp, b: destFilePath, comparisonType: StringComparison.OrdinalIgnoreCase))
+					if (!string.Equals(a: filenameTemp, b: destFilePath, comparisonType: StringComparison.OrdinalIgnoreCase))
 					{
 						// Move the downloaded file to the destination path only if it's different from the temporary filename (case-insensitive comparison)
-						File.Move(sourceFileName: _filenameTemp, destFileName: destFilePath, overwrite: true);
+						File.Move(sourceFileName: filenameTemp, destFileName: destFilePath, overwrite: true);
 					}
 				}
 			}
@@ -359,24 +370,24 @@ internal partial class DownloaderForm : BaseKryptonForm
 		finally
 		{
 			// Attempt to delete the temporary file if it exists, logging a warning if deletion fails
-			if (File.Exists(path: _filenameTemp))
+			if (File.Exists(path: filenameTemp))
 			{
-				try { File.Delete(path: _filenameTemp); }
+				try { File.Delete(path: filenameTemp); }
 				catch (Exception ex) { logger.Warn(exception: ex, message: "Failed to delete temporary file."); }
 			}
 			// Reset the UI controls to their initial state if the form is not disposed
 			if (!IsDisposed)
 			{
-				toolStripButtonDownload.Enabled = true;
-				toolStripButtonCancel.Enabled = false;
+				buttonDownload.Enabled = true;
+				buttonCancel.Enabled = false;
 				labelDateValue.Text = "-";
 				labelSizeValue.Text = "-";
 				labelSourceValue.Text = "-";
 				labelTimeValue.Text = "-";
 				labelDownloadSpeedValue.Text = "-";
-				kryptonProgressBarDownload.Value = 0;
-				kryptonProgressBarDownload.Text = "0%";
-				kryptonProgressBarDownload.Style = ProgressBarStyle.Blocks;
+				progressBarDownload.Value = 0;
+				progressBarDownload.Text = "0%";
+				progressBarDownload.Style = ProgressBarStyle.Blocks;
 			}
 			// Dispose of the cancellation token source and set it to null to free resources
 			cancellationTokenSource?.Dispose();
@@ -540,7 +551,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 	/// <param name="sender">The event source (the Download button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the Download button is clicked.</remarks>
-	private async void ButtonDownload_Click(object sender, EventArgs e)
+	private async void Download_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Download button clicked. Starting download workflow.");
 		// Ensure that an event source was supplied
@@ -554,7 +565,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 	/// <param name="sender">The event source (the Cancel button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the Cancel button is clicked.</remarks>
-	private void ButtonCancel_Click(object sender, EventArgs e)
+	private void Cancel_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Cancel button clicked. Canceling download workflow.");
 		// Ensure that an event source was supplied
@@ -567,7 +578,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -575,7 +586,7 @@ internal partial class DownloaderForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}

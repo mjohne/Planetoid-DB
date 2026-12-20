@@ -14046,7 +14046,7 @@ partial class PlanetoidDbForm
 		labelIsInnerMarsOrbitData.MouseLeave += (this.Control_Leave);
 		labelIsInnerMarsOrbitData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// kryptonToolStripIcons
+		// toolStripIcons
 		// 
 		kryptonToolStripIcons.AccessibleDescription = "Toolbar of main functions";
 		kryptonToolStripIcons.AccessibleName = "Toolbar of main functions";
@@ -14058,7 +14058,7 @@ partial class PlanetoidDbForm
 		kryptonToolStripIcons.Items.AddRange(new ToolStripItem[] { buttonOpenLocalMpcorbDat, buttonExportEntry, buttonPrint, separator14, buttonArchive, buttonCompareDatabases, separator15, dropDownButtonCopyToClipboard, buttonSearch, separator4, buttonDatabaseInformation, buttonTableMode, buttonTerminology, separator3, splitButtonTopTenRecords, buttonDistributions, buttonScatterPlots, dropDownButtonOrbit, separator5, dropDownButtonExternalDataPages, separator17, dropDownButtonCheckUpdates, dropDownButtonDownloadDatabases, separator1, buttonAbout, buttonLicense, buttonOpenWebsitePDB, buttonAcknowledgements, buttonLogViewer });
 		kryptonToolStripIcons.LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow;
 		kryptonToolStripIcons.Location = new Point(0, 24);
-		kryptonToolStripIcons.Name = "kryptonToolStripIcons";
+		kryptonToolStripIcons.Name = "toolStripIcons";
 		kryptonToolStripIcons.Size = new Size(1264, 25);
 		kryptonToolStripIcons.Stretch = true;
 		kryptonToolStripIcons.TabIndex = 1;
