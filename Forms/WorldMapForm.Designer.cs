@@ -182,7 +182,7 @@ partial class WorldMapForm
 		webView.MouseEnter += Control_Enter;
 		webView.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStrip
+		// toolStrip
 		// 
 		kryptonToolStrip.AccessibleDescription = "Toolbar of main functions";
 		kryptonToolStrip.AccessibleName = "Toolbar of main functions";
@@ -193,7 +193,7 @@ partial class WorldMapForm
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
 		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { buttonCommitCoordinates, buttonCancel, separator1, textBoxSearch, buttonSearch, separator2, labelCoordinates });
 		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "kryptonToolStrip";
+		kryptonToolStrip.Name = "toolStrip";
 		kryptonToolStrip.Size = new Size(1000, 25);
 		kryptonToolStrip.Stretch = true;
 		kryptonToolStrip.TabIndex = 0;

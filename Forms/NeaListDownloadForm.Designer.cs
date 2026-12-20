@@ -313,7 +313,7 @@ partial class NeaListDownloadForm
 		labelInformation.MouseEnter += Control_Enter;
 		labelInformation.MouseLeave += Control_Enter;
 		// 
-		// tableLayoutPanel
+		// tableLayoutPanelEncounterVelocity
 		// 
 		tableLayoutPanel.AccessibleDescription = "Groups the download buttons";
 		tableLayoutPanel.AccessibleName = "Table layout for download buttons";
@@ -450,7 +450,7 @@ partial class NeaListDownloadForm
 		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus15Days, 1, 0);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
-		tableLayoutPanel.Name = "tableLayoutPanel";
+		tableLayoutPanel.Name = "tableLayoutPanelEncounterVelocity";
 		tableLayoutPanel.RowCount = 31;
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
@@ -3281,7 +3281,7 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus15Days.MouseEnter += Control_Enter;
 		kryptonButtonDownloadNeaListTodayPlus15Days.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStrip
+		// toolStrip
 		// 
 		kryptonToolStrip.AccessibleDescription = "Toolbar of bulk downloads";
 		kryptonToolStrip.AccessibleName = "Toolbar of bulk downloads";
@@ -3292,7 +3292,7 @@ partial class NeaListDownloadForm
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
 		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonBulkDownloadNeaLists });
 		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "kryptonToolStrip";
+		kryptonToolStrip.Name = "toolStrip";
 		kryptonToolStrip.Size = new Size(731, 25);
 		kryptonToolStrip.Stretch = true;
 		kryptonToolStrip.TabIndex = 0;
