@@ -1083,7 +1083,7 @@ internal partial class RegionCheckerForm
 		kryptonLabelDateTimeBegin.MouseEnter += Control_Enter;
 		kryptonLabelDateTimeBegin.MouseLeave += Control_Leave;
 		// 
-		// toolStrip
+		// toolStripIcons
 		// 
 		kryptonToolStrip.AccessibleDescription = "Toolbar of generating list";
 		kryptonToolStrip.AccessibleName = "Toolbar of generating list";
@@ -1094,12 +1094,12 @@ internal partial class RegionCheckerForm
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
 		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripButtonCheck, toolStripSeparator2, toolStripButtonGoToObject, toolStripDropDownButtonSaveList, toolStripSeparator3, toolStripLabelProgress, kryptonProgressBarToolStripItem });
 		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "toolStrip";
+		kryptonToolStrip.Name = "toolStripIcons";
 		kryptonToolStrip.Size = new Size(666, 25);
 		kryptonToolStrip.Stretch = true;
 		kryptonToolStrip.TabIndex = 0;
 		kryptonToolStrip.TabStop = true;
-		kryptonToolStrip.Text = "toolStrip";
+		kryptonToolStrip.Text = "toolStripIcons";
 		kryptonToolStrip.Enter += Control_Enter;
 		kryptonToolStrip.Leave += Control_Leave;
 		kryptonToolStrip.MouseEnter += Control_Enter;

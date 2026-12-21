@@ -647,7 +647,7 @@ partial class CoordinateTransformationForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// toolStrip
+		// toolStripIcons
 		// 
 		kryptonToolStrip.AccessibleDescription = "Toolbar of main functions";
 		kryptonToolStrip.AccessibleName = "Toolbar of main functions";
@@ -658,7 +658,7 @@ partial class CoordinateTransformationForm
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
 		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { buttonConvert });
 		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "toolStrip";
+		kryptonToolStrip.Name = "toolStripIcons";
 		kryptonToolStrip.Size = new Size(755, 25);
 		kryptonToolStrip.Stretch = true;
 		kryptonToolStrip.TabIndex = 0;

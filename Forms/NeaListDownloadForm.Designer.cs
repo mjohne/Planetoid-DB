@@ -3281,7 +3281,7 @@ partial class NeaListDownloadForm
 		kryptonButtonDownloadNeaListTodayPlus15Days.MouseEnter += Control_Enter;
 		kryptonButtonDownloadNeaListTodayPlus15Days.MouseLeave += Control_Leave;
 		// 
-		// toolStrip
+		// toolStripIcons
 		// 
 		kryptonToolStrip.AccessibleDescription = "Toolbar of bulk downloads";
 		kryptonToolStrip.AccessibleName = "Toolbar of bulk downloads";
@@ -3292,7 +3292,7 @@ partial class NeaListDownloadForm
 		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
 		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonBulkDownloadNeaLists });
 		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "toolStrip";
+		kryptonToolStrip.Name = "toolStripIcons";
 		kryptonToolStrip.Size = new Size(731, 25);
 		kryptonToolStrip.Stretch = true;
 		kryptonToolStrip.TabIndex = 0;

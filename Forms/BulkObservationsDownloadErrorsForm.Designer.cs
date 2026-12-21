@@ -888,7 +888,7 @@ partial class BulkObservationsDownloadErrorsForm
 		panelMain.MouseEnter += Control_Enter;
 		panelMain.MouseLeave += Control_Leave;
 		// 
-		// toolStrip
+		// toolStripIcons
 		// 
 		toolStrip.AccessibleDescription = "Just a toolbar";
 		toolStrip.AccessibleName = "Toolbar";
@@ -899,7 +899,7 @@ partial class BulkObservationsDownloadErrorsForm
 		toolStrip.Font = new Font("Segoe UI", 9F);
 		toolStrip.Items.AddRange(new ToolStripItem[] { dropDownButtonSaveList });
 		toolStrip.Location = new Point(0, 0);
-		toolStrip.Name = "toolStrip";
+		toolStrip.Name = "toolStripIcons";
 		toolStrip.Size = new Size(984, 25);
 		toolStrip.Stretch = true;
 		toolStrip.TabIndex = 0;

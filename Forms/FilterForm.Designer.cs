@@ -1537,7 +1537,7 @@ partial class FilterForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// toolStrip
+		// toolStripIcons
 		// 
 		toolStrip.AccessibleDescription = "Toolbar of main functions";
 		toolStrip.AccessibleName = "Toolbar of main functions";
@@ -1548,7 +1548,7 @@ partial class FilterForm
 		toolStrip.Font = new Font("Segoe UI", 9F);
 		toolStrip.Items.AddRange(new ToolStripItem[] { buttonApply, buttonCancel, buttonReset });
 		toolStrip.Location = new Point(0, 0);
-		toolStrip.Name = "toolStrip";
+		toolStrip.Name = "toolStripIcons";
 		toolStrip.Size = new Size(484, 25);
 		toolStrip.Stretch = true;
 		toolStrip.TabIndex = 0;
