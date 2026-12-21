@@ -1144,7 +1144,7 @@ partial class OrbitalResonancesOfAllMinorPlanetsForm
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonFilterResonances
+		// buttonFilterResonances
 		// 
 		toolStripButtonFilterResonances.AccessibleDescription = "Filter to show only resonances";
 		toolStripButtonFilterResonances.AccessibleName = "Filter resonances";
@@ -1152,7 +1152,7 @@ partial class OrbitalResonancesOfAllMinorPlanetsForm
 		toolStripButtonFilterResonances.CheckOnClick = true;
 		toolStripButtonFilterResonances.Enabled = false;
 		toolStripButtonFilterResonances.Image = FatcowIcons16px.fatcow_filter_reapply_16px;
-		toolStripButtonFilterResonances.Name = "toolStripButtonFilterResonances";
+		toolStripButtonFilterResonances.Name = "buttonFilterResonances";
 		toolStripButtonFilterResonances.Size = new Size(115, 22);
 		toolStripButtonFilterResonances.Text = "Filter resonances";
 		toolStripButtonFilterResonances.CheckedChanged += PlanetButton_CheckedChanged;

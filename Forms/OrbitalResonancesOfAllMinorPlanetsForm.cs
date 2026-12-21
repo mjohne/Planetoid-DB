@@ -51,10 +51,6 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-	/// <summary>Cache for displaying planetoid records</summary>
-	/// <remarks>This field is used to cache planetoid records for display purposes.</remarks>
-	private readonly List<PlanetoidRecord> displayCache = [];
-
 	/// <summary>Stores the index of the currently sorted column.</summary>
 	/// <remarks>This field stores the index of the currently sorted column.</remarks>
 	private int sortColumn = -1;

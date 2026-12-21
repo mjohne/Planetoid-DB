@@ -13,6 +13,8 @@
  * See LICENSE file in the project root for license information.
  */
 
+using Krypton.Toolkit;
+
 using NLog;
 
 using Planetoid_DB.Helpers;
@@ -28,29 +30,19 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the ListView control used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "Orbital resonances";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "Orbital-Resonances";
-
-	#endregion
-
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+	#region Constants
 
 	/// <summary>The deviation threshold in percent below which an orbital ratio is considered a near-resonance.</summary>
 	/// <remarks>This constant defines the percentage deviation threshold for determining whether an orbital ratio is considered a near-resonance. If the deviation of the actual orbital ratio from the ideal resonance ratio is less than this threshold, it will be classified as a resonance in the list view.</remarks>
 	private const double ResonanceThresholdPercent = 1.0;
+
+	#endregion
+
+	#region Fields
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
 	/// <summary>The semi-major axis of the planetoid in AU, used to calculate orbital resonances.</summary>
 	/// <remarks>Set this value via <see cref="SetSemiMajorAxis"/> before the form is shown.</remarks>
@@ -59,10 +51,6 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 	/// <summary>All computed orbital resonances.</summary>
 	/// <remarks>This field holds all resonances to allow filtering the list view.</remarks>
 	private List<DerivedElements.OrbitalResonance> allResonances = [];
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>Stores the index of the currently sorted column.</summary>
 	/// <remarks>This field stores the index of the currently sorted column.</remarks>
@@ -78,7 +66,33 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 	/// <remarks>This field stores the current sort order of the list view.</remarks>
 	private SortOrder sortOrder = SortOrder.None;
 
-	#region constructor
+	#region Export override properties
+
+	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
+	protected override KryptonListView? ExportKryptonListView => listView;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "Orbital resonances";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "Orbital-Resonances";
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="OrbitalResonancesOfOneMinorPlanetForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -94,7 +108,7 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -117,7 +131,7 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 		listView.BeginUpdate();
 		listView.Items.Clear();
 		// Determine whether to filter the list to show only resonances based on the state of the filter button; iterate through all computed resonances and add them to the list view, applying filtering and coloring based on resonance status
-		bool filterOnlyResonances = toolStripButtonFilterResonances.Checked;
+		bool filterOnlyResonances = buttonFilterResonances.Checked;
 		foreach (DerivedElements.OrbitalResonance resonance in allResonances)
 		{
 			// Determine if the current resonance is considered a true resonance based on the deviation percentage and the defined threshold; this will be used for filtering and coloring the list view items
@@ -149,13 +163,13 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the form Load event. Clears the status bar, computes orbital resonances for the stored semi-major axis and populates the list view.</summary>
 	/// <param name="sender">Event source (the form).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>If an error occurs during calculation, it is logged and an error message is shown to the user.</remarks>
-	private void OrbitalResonanceForm_Load(object sender, EventArgs e)
+	private void OrbitalResonancesOfOneMinorPlanetForm_Load(object sender, EventArgs e)
 	{
 		// Log that the form has been loaded
 		logger.Info(message: "OrbitalResonancesOfOneMinorPlanetForm loaded successfully.");
@@ -195,7 +209,7 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 
 	#endregion
 
-	#region ListView event handlers
+	#region ColumnClick event handlers
 
 	/// <summary>Handles the ColumnClick event for the ListView to sort columns alphanumerically.</summary>
 	/// <param name="sender">Event source (the ListView).</param>
@@ -262,7 +276,7 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the tool strip button.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	/// <remarks>When the button is clicked, it checks the state of the button (checked or unchecked) and calls the PopulateListView method to refresh the list view based on the current filter setting. If the button is checked, only rows representing true resonances will be shown; if unchecked, all rows will be displayed.</remarks>
-	private void ToolStripButtonFilterResonances_Click(object sender, EventArgs e)
+	private void FilterResonances_Click(object sender, EventArgs e)
 	{
 		// Toggle the checked state of the filter button to switch between showing all rows and only resonance rows
 		// Ensure that an event source was supplied
@@ -278,7 +292,7 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>All sub-items of the selected row are joined with a tab character before being placed on the clipboard. If no row is selected the method returns without action.</remarks>
-	private void ToolStripMenuItemCopyToClipboard_Click(object sender, EventArgs e)
+	private void CopyToClipboard_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -295,6 +309,22 @@ internal partial class OrbitalResonancesOfOneMinorPlanetForm : BaseKryptonForm
 		string text = string.Join(separator: "\t", values: subItemTexts);
 		logger.Info(message: $"Copying to clipboard: {text}");
 		CopyToClipboard(text: text);
+	}
+
+	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
+	{
+		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
+		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
+		// Log the new state of the visibility of the information label
+		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
 
 	#endregion
