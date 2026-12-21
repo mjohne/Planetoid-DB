@@ -14188,12 +14188,12 @@ partial class PlanetoidDbForm
 		buttonSearch.MouseLeave += (this.Control_Leave);
 		buttonSearch.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// separator4
+		// separator2
 		// 
 		separator4.AccessibleDescription = "Just a separator";
 		separator4.AccessibleName = "Just a separator";
 		separator4.AccessibleRole = AccessibleRole.Separator;
-		separator4.Name = "separator4";
+		separator4.Name = "separator2";
 		separator4.Size = new Size(6, 25);
 		separator4.MouseEnter += (this.Control_Enter);
 		separator4.MouseLeave += (this.Control_Leave);
@@ -14292,12 +14292,12 @@ partial class PlanetoidDbForm
 		buttonScatterPlots.MouseLeave += (this.Control_Leave);
 		buttonScatterPlots.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// separator5
+		// separator3
 		// 
 		separator5.AccessibleDescription = "Just a separator";
 		separator5.AccessibleName = "Just a separator";
 		separator5.AccessibleRole = AccessibleRole.Separator;
-		separator5.Name = "separator5";
+		separator5.Name = "separator3";
 		separator5.Size = new Size(6, 25);
 		separator5.MouseEnter += (this.Control_Enter);
 		separator5.MouseLeave += (this.Control_Leave);

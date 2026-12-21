@@ -355,7 +355,7 @@ internal partial class CheckDatabaseForm : BaseKryptonForm
 	/// <summary>Copies the configured database URL to the clipboard.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemCopyToClipboardDatabaseUrl_Click(object sender, EventArgs e)
+	private void CopyToClipboardDatabaseUrl_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Copying database url to clipboard: {databaseUrl}");
 		// Ensure that an event source was supplied
