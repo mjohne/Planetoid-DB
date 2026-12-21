@@ -31,25 +31,7 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class ObservationsForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the ListView control used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "List of observations";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "Observations";
-
-	#endregion
-
-	/// <summary>NLog logger instance for the class.</summary>
-	/// <remarks>This logger is used to log messages for the form.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+	#region Constants
 
 	/// <summary>Base URL used to query the Minor Planet Center database for a specific object.</summary>
 	/// <remarks>This URL is used to construct the full query URL by appending the minor planet identifier.</remarks>
@@ -58,18 +40,6 @@ internal partial class ObservationsForm : BaseKryptonForm
 	/// <summary>Base URL of the Minor Planet Center website, used to resolve relative download links.</summary>
 	/// <remarks>This URL is used to construct absolute URLs for resources that are specified with relative paths on the MPC website.</remarks>
 	private const string MpcRootUrl = "https://www.minorplanetcenter.net";
-
-	/// <summary>The packed minor planet number or provisional designation used to query the MPC database.</summary>
-	/// <remarks>This value is set via <see cref="SetIndexData"/> before the form is shown.</remarks>
-	private string indexData = string.Empty;
-
-	/// <summary>Shared <see cref="HttpClient"/> for HTTP requests. Reused to avoid socket exhaustion.</summary>
-	/// <remarks>This <see cref="HttpClient"/> instance is shared across the application to improve performance and reduce resource usage.</remarks>
-	private static readonly HttpClient httpClient = new()
-	{
-		// Set a reasonable timeout for HTTP requests to prevent hanging indefinitely
-		Timeout = TimeSpan.FromSeconds(seconds: 30)
-	};
 
 	/// <summary>Minimum number of characters an observation line must have to be parsed.</summary>
 	/// <remarks>MPC observation records are fixed-width 80-character lines. Lines shorter than this are skipped.</remarks>
@@ -139,9 +109,99 @@ internal partial class ObservationsForm : BaseKryptonForm
 	/// <remarks>This constant is used to validate or format observatory codes to ensure consistency across the application.</remarks>
 	private const int ObservatoryCodeLength = 3;
 
+	#endregion
+
+	#region Fields
+
+	/// <summary>NLog logger instance for the class.</summary>
+	/// <remarks>This logger is used to log messages for the form.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>The packed minor planet number or provisional designation used to query the MPC database.</summary>
+	/// <remarks>This value is set via <see cref="SetIndexData"/> before the form is shown.</remarks>
+	private string indexData = string.Empty;
+
+	/// <summary>Shared <see cref="HttpClient"/> for HTTP requests. Reused to avoid socket exhaustion.</summary>
+	/// <remarks>This <see cref="HttpClient"/> instance is shared across the application to improve performance and reduce resource usage.</remarks>
+	private static readonly HttpClient httpClient = new()
+	{
+		// Set a reasonable timeout for HTTP requests to prevent hanging indefinitely
+		Timeout = TimeSpan.FromSeconds(seconds: 30)
+	};
+
 	/// <summary>Lazy-initialized lookup dictionary that maps observatory codes to their location names.</summary>
 	/// <remarks>Built once from the <c>ObservatoryCodes</c> resource on first access.</remarks>
 	private static readonly Lazy<Dictionary<string, string>> _observatoryCodeLookup = new(valueFactory: BuildObservatoryCodeLookup);
+
+	/// <summary>Stores the index of the currently sorted column.</summary>
+	/// <remarks>This field is used to keep track of which column is currently being used for sorting in the ListView.</remarks>
+	private int sortColumn = -1;
+
+	/// <summary>The value indicates how items in the currently sorted column are ordered.</summary>
+	/// <remarks>This field is used to determine the sort order (ascending, descending, or none) for the currently sorted column.</remarks>
+	private SortOrder sortOrder = SortOrder.None;
+
+	/// <summary>Gets the compiled regular expression for matching the download link in the MPC observations section.</summary>
+	/// <returns>A <see cref="Regex"/> instance for matching download links.</returns>
+	[GeneratedRegex(pattern: @"<a\s+href=""([^""]+)""\s+target=""_blank"">download</a>", options: RegexOptions.IgnoreCase)]
+	private static partial Regex DownloadLinkRegex();
+
+	#region Export override properties
+
+	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
+	protected override KryptonListView? ExportKryptonListView => listView;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "List of observations";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "Observations";
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#endregion
+
+	#region constructor
+
+	/// <summary>Initializes a new instance of the <see cref="ObservationsForm"/> class.</summary>
+	/// <remarks>This constructor initializes the form components.</remarks>
+	public ObservationsForm()
+	{
+		// Log the initialization of the ObservationsForm to provide feedback in the application logs
+		logger.Info(message: "Initializing ObservationsForm...");
+		// Call the method to initialize the form's components, setting up the user interface elements and event handlers
+		InitializeComponent();
+		// Log that the ObservationsForm has been initialized successfully, indicating that the form is ready for use
+		logger.Info(message: "ObservationsForm initialized.");
+	}
+
+	#endregion
+
+	#region Helper methods
+
+	/// <summary>Returns a short debugger display string for this instance.</summary>
+	/// <returns>A string representation of the current instance for use in the debugger.</returns>
+	/// <remarks>This property is used to provide a visual representation of the object in the debugger.</remarks>
+	private string DebuggerDisplay => ToString() ?? string.Empty;
+
+	/// <summary>Sets the minor planet index data used to query the MPC observations page.</summary>
+	/// <param name="indexData">The packed minor planet number or provisional designation.</param>
+	/// <remarks>Call this method before showing the form so that the observation data is available on load.</remarks>
+	public void SetIndexData(string indexData)
+	{
+		this.indexData = indexData;
+	}
 
 	/// <summary>Builds the observatory code lookup dictionary from the embedded resource.</summary>
 	/// <returns>A dictionary mapping observatory code strings to their location descriptions.</returns>
@@ -181,54 +241,6 @@ internal partial class ObservationsForm : BaseKryptonForm
 		return lookup;
 	}
 
-	/// <summary>Stores the index of the currently sorted column.</summary>
-	/// <remarks>This field is used to keep track of which column is currently being used for sorting in the ListView.</remarks>
-	private int sortColumn = -1;
-
-	/// <summary>The value indicates how items in the currently sorted column are ordered.</summary>
-	/// <remarks>This field is used to determine the sort order (ascending, descending, or none) for the currently sorted column.</remarks>
-	private SortOrder sortOrder = SortOrder.None;
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
-	/// <summary>Gets the compiled regular expression for matching the download link in the MPC observations section.</summary>
-	/// <returns>A <see cref="Regex"/> instance for matching download links.</returns>
-	[GeneratedRegex(pattern: @"<a\s+href=""([^""]+)""\s+target=""_blank"">download</a>", options: RegexOptions.IgnoreCase)]
-	private static partial Regex DownloadLinkRegex();
-
-	#region constructor
-
-	/// <summary>Initializes a new instance of the <see cref="ObservationsForm"/> class.</summary>
-	/// <remarks>This constructor initializes the form components.</remarks>
-	public ObservationsForm()
-	{
-		// Log the initialization of the ObservationsForm to provide feedback in the application logs
-		logger.Info(message: "Initializing ObservationsForm...");
-		// Call the method to initialize the form's components, setting up the user interface elements and event handlers
-		InitializeComponent();
-		// Log that the ObservationsForm has been initialized successfully, indicating that the form is ready for use
-		logger.Info(message: "ObservationsForm initialized.");
-	}
-
-	#endregion
-
-	#region helper methods
-
-	/// <summary>Returns a short debugger display string for this instance.</summary>
-	/// <returns>A string representation of the current instance for use in the debugger.</returns>
-	/// <remarks>This property is used to provide a visual representation of the object in the debugger.</remarks>
-	private string DebuggerDisplay => ToString() ?? string.Empty;
-
-	/// <summary>Sets the minor planet index data used to query the MPC observations page.</summary>
-	/// <param name="indexData">The packed minor planet number or provisional designation.</param>
-	/// <remarks>Call this method before showing the form so that the observation data is available on load.</remarks>
-	public void SetIndexData(string indexData)
-	{
-		this.indexData = indexData;
-	}
-
 	/// <summary>Fetches and parses the observation data from the MPC website, then populates the ListView.</summary>
 	/// <remarks>This method performs an HTTP GET request to the MPC website, locates the observations download link, fetches the observation text file, and parses each line into the 8 observation fields.</remarks>
 	private async Task LoadObservationsAsync()
@@ -250,18 +262,18 @@ internal partial class ObservationsForm : BaseKryptonForm
 			Cursor.Current = Cursors.WaitCursor;
 			// Fetch the HTML page for the object
 			Uri pageUri = new(uriString: MpcBaseUrl + Uri.EscapeDataString(stringToEscape: indexData), uriKind: UriKind.Absolute);
-			kryptonProgressBar.Text = "Loading observation data from " + pageUri;
-			kryptonProgressBar.Style = ProgressBarStyle.Marquee;
+			progressBar.Text = "Loading observation data from " + pageUri;
+			progressBar.Style = ProgressBarStyle.Marquee;
 			string html = await httpClient.GetStringAsync(requestUri: pageUri).ConfigureAwait(continueOnCapturedContext: true);
-			kryptonProgressBar.Text = "Parsing observation data...";
+			progressBar.Text = "Parsing observation data...";
 			// Locate the <h2>Observations</h2> section and find the download link after it
 			int observationsHeadingIndex = html.IndexOf(value: "<h2>Observations</h2>", comparisonType: StringComparison.Ordinal);
 			// If the heading is not found, show an error message and return early
 			if (observationsHeadingIndex < 0)
 			{
 				// If the Observations section is not found, show an error message and return early
-				kryptonProgressBar.Style = ProgressBarStyle.Continuous;
-				kryptonProgressBar.Text = "Observations section not found.";
+				progressBar.Style = ProgressBarStyle.Continuous;
+				progressBar.Text = "Observations section not found.";
 				ShowErrorMessage(message: "Could not find the Observations section on the MPC page.");
 				return;
 			}
@@ -273,8 +285,8 @@ internal partial class ObservationsForm : BaseKryptonForm
 			if (!downloadMatch.Success)
 			{
 				// If the download link is not found, show an error message and return early
-				kryptonProgressBar.Style = ProgressBarStyle.Continuous;
-				kryptonProgressBar.Text = "Observations download link not found.";
+				progressBar.Style = ProgressBarStyle.Continuous;
+				progressBar.Text = "Observations download link not found.";
 				ShowErrorMessage(message: "Could not find the observations download link on the MPC page.");
 				return;
 			}
@@ -332,8 +344,8 @@ internal partial class ObservationsForm : BaseKryptonForm
 				listView.EndUpdate();
 			}
 			// Show summary information after loading
-			kryptonProgressBar.Style = ProgressBarStyle.Continuous;
-			kryptonProgressBar.Text = "Observation data loaded.";
+			progressBar.Style = ProgressBarStyle.Continuous;
+			progressBar.Text = "Observation data loaded.";
 			// Display the number of observations and the date range of the observations in a message box
 			int count = listView.Items.Count;
 			// If there are observations, show the first and last observation dates; otherwise, indicate that no observations were found
@@ -438,16 +450,16 @@ internal partial class ObservationsForm : BaseKryptonForm
 	{
 		// Clear the status bar and disable relevant UI controls while loading is in progress
 		ClearStatusBar(label: labelInformation);
-		toolStripButtonReload.Enabled = false;
-		toolStripDropDownButtonSaveList.Enabled = false;
+		buttonReload.Enabled = false;
+		dropDownButtonSaveList.Enabled = false;
 		await LoadObservationsAsync().ConfigureAwait(continueOnCapturedContext: true);
-		toolStripButtonReload.Enabled = true;
-		toolStripDropDownButtonSaveList.Enabled = true;
+		buttonReload.Enabled = true;
+		dropDownButtonSaveList.Enabled = true;
 	}
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the Load event of the form.</summary>
 	/// <param name="sender">The event source.</param>
@@ -485,7 +497,7 @@ internal partial class ObservationsForm : BaseKryptonForm
 
 	#endregion
 
-	#region ListView event handlers
+	#region ColumnClick event handlers
 
 	/// <summary>Handles the ColumnClick event for the ListView to sort columns alphanumerically.</summary>
 	/// <param name="sender">Event source (the ListView).</param>
@@ -547,7 +559,7 @@ internal partial class ObservationsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the Reload button.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	/// <remarks>When the Reload button is clicked, this event handler clears the status bar and initiates the loading of observatory codes by calling the LoadObservatoryCodes method.</remarks>
-	private void ToolStripButtonReload_Click(object sender, EventArgs e)
+	private void Reload_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Reloading observatory codes.");
 		// Ensure that an event source was supplied
@@ -562,7 +574,7 @@ internal partial class ObservationsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the Observatory Codes button.</param>
 	/// <param name="e">An <see cref="EventArgs"/> object that contains the event data.</param>
 	/// <remarks>Opens the <see cref="ObservatoryCodesForm"/> as a modal dialog to display the list of observatory codes.</remarks>
-	private void ToolStripButtonObservatoryCodes_Click(object sender, EventArgs e)
+	private void ObservatoryCodes_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Opening ObservatoryCodesForm.");
 		// Ensure that an event source was supplied
@@ -578,7 +590,7 @@ internal partial class ObservationsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -586,7 +598,7 @@ internal partial class ObservationsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}

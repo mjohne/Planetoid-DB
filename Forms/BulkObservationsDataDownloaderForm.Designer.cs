@@ -1141,7 +1141,7 @@ partial class BulkObservationsDataDownloaderForm
 		toolStripContainer.MouseEnter += Control_Enter;
 		toolStripContainer.MouseLeave += Control_Leave;
 		// 
-		// toolStrip
+		// toolStripIcons
 		// 
 		toolStrip.AccessibleDescription = "Just a toolbar";
 		toolStrip.AccessibleName = "Toolbar";
@@ -1152,7 +1152,7 @@ partial class BulkObservationsDataDownloaderForm
 		toolStrip.Font = new Font("Segoe UI", 9F);
 		toolStrip.Items.AddRange(new ToolStripItem[] { labelMinimum, numericUpDownMinimum, labelMaximum, numericUpDownMaximum, separator1, buttonStart, buttonCancel, buttonShowErrorLog, separator2, labelProgress, progressBar });
 		toolStrip.Location = new Point(0, 0);
-		toolStrip.Name = "toolStrip";
+		toolStrip.Name = "toolStripIcons";
 		toolStrip.Size = new Size(675, 26);
 		toolStrip.Stretch = true;
 		toolStrip.TabIndex = 0;
