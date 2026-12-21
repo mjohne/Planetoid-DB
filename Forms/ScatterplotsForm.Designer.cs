@@ -23,8 +23,6 @@ using ScottPlot.WinForms;
 
 using System.ComponentModel;
 
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-
 namespace Planetoid_DB.Forms;
 
 /// <summary>Provides a user interface for plotting planetoids as a scatter plot of two user-selected orbital elements or derived properties.</summary>
@@ -42,9 +40,9 @@ partial class ScatterplotsForm
 	{
 		if (disposing)
 		{
-			_cancellationTokenSource?.Cancel();
-			_cancellationTokenSource?.Dispose();
-			_cancellationTokenSource = null;
+			cancellationTokenSource?.Cancel();
+			cancellationTokenSource?.Dispose();
+			cancellationTokenSource = null;
 			components?.Dispose();
 		}
 		base.Dispose(disposing: disposing);
@@ -57,52 +55,52 @@ partial class ScatterplotsForm
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(ScatterplotsForm));
 		toolStripContainer = new ToolStripContainer();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		kryptonPanelMain = new KryptonPanel();
+		panelMain = new KryptonPanel();
 		splitContainerMain = new SplitContainer();
-		kryptonPanelChart = new KryptonPanel();
+		panelChart = new KryptonPanel();
 		formsPlotScatterplot = new FormsPlot();
-		listViewResults = new System.Windows.Forms.ListView();
+		listViewResults = new KryptonListView();
 		columnHeaderX = new ColumnHeader();
 		columnHeaderY = new ColumnHeader();
-		kryptonToolStripProgress = new KryptonToolStrip();
-		toolStripLabelProgress = new ToolStripLabel();
-		kryptonProgressBar = new KryptonProgressBarToolStripItem();
-		kryptonToolStripToolbar = new KryptonToolStrip();
-		toolStripButtonStartCancel = new ToolStripButton();
-		toolStripSeparator1 = new ToolStripSeparator();
-		toolStripLabelLiveDisplay = new ToolStripLabel();
-		toolStripButtonLiveDisplay = new ToolStripButton();
-		toolStripSeparator2 = new ToolStripSeparator();
-		toolStripLabelXAxis = new ToolStripLabel();
-		toolStripComboBoxXAxis = new ToolStripComboBox();
-		toolStripSeparator3 = new ToolStripSeparator();
-		toolStripLabelYAxis = new ToolStripLabel();
-		toolStripComboBoxYAxis = new ToolStripComboBox();
-		toolStripSeparator4 = new ToolStripSeparator();
-		toolStripButtonLogScaleX = new ToolStripButton();
-		toolStripSeparator5 = new ToolStripSeparator();
-		toolStripButtonLogScaleY = new ToolStripButton();
+		toolStripProgress = new KryptonToolStrip();
+		labelProgress = new ToolStripLabel();
+		progressBar = new KryptonProgressBarToolStripItem();
+		toolStripToolbar = new KryptonToolStrip();
+		buttonStartCancel = new ToolStripButton();
+		separator1 = new ToolStripSeparator();
+		labelLiveDisplay = new ToolStripLabel();
+		buttonLiveDisplay = new ToolStripButton();
+		separator2 = new ToolStripSeparator();
+		labelXAxis = new ToolStripLabel();
+		comboBoxXAxis = new ToolStripComboBox();
+		separator3 = new ToolStripSeparator();
+		labelYAxis = new ToolStripLabel();
+		comboBoxYAxis = new ToolStripComboBox();
+		separator4 = new ToolStripSeparator();
+		buttonLogScaleX = new ToolStripButton();
+		separator5 = new ToolStripSeparator();
+		buttonLogScaleY = new ToolStripButton();
 		kryptonManager = new KryptonManager(components);
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		((ISupportInitialize)splitContainerMain).BeginInit();
 		splitContainerMain.Panel1.SuspendLayout();
 		splitContainerMain.Panel2.SuspendLayout();
 		splitContainerMain.SuspendLayout();
-		((ISupportInitialize)kryptonPanelChart).BeginInit();
-		kryptonPanelChart.SuspendLayout();
-		kryptonToolStripProgress.SuspendLayout();
-		kryptonToolStripToolbar.SuspendLayout();
+		((ISupportInitialize)panelChart).BeginInit();
+		panelChart.SuspendLayout();
+		toolStripProgress.SuspendLayout();
+		toolStripToolbar.SuspendLayout();
 		SuspendLayout();
 		// 
 		// toolStripContainer
@@ -116,14 +114,14 @@ partial class ScatterplotsForm
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
 		toolStripContainer.ContentPanel.AccessibleDescription = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Size = new Size(872, 436);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
@@ -149,8 +147,8 @@ partial class ScatterplotsForm
 		toolStripContainer.TopToolStripPanel.AccessibleDescription = "Top panel";
 		toolStripContainer.TopToolStripPanel.AccessibleName = "Top panel";
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStripProgress);
-		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStripToolbar);
+		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripToolbar);
+		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripProgress);
 		toolStripContainer.Enter += Control_Enter;
 		toolStripContainer.Leave += Control_Leave;
 		toolStripContainer.MouseEnter += Control_Enter;
@@ -158,27 +156,27 @@ partial class ScatterplotsForm
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(872, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(872, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -187,30 +185,32 @@ partial class ScatterplotsForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.Enter += Control_Enter;
+		contextMenuShowControlsInStatusBar.Leave += Control_Leave;
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -227,23 +227,23 @@ partial class ScatterplotsForm
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Contains the scatter plot and the data points list";
-		kryptonPanelMain.AccessibleName = "Main panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(splitContainerMain);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(872, 436);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Text = "Main panel";
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Leave;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Leave;
+		panelMain.AccessibleDescription = "Contains the scatter plot and the data points list";
+		panelMain.AccessibleName = "Main panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(splitContainerMain);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(872, 436);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Text = "Main panel";
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
 		// splitContainerMain
 		// 
@@ -257,7 +257,7 @@ partial class ScatterplotsForm
 		// splitContainerMain.Panel1
 		// 
 		splitContainerMain.Panel1.AutoScroll = true;
-		splitContainerMain.Panel1.Controls.Add(kryptonPanelChart);
+		splitContainerMain.Panel1.Controls.Add(panelChart);
 		// 
 		// splitContainerMain.Panel2
 		// 
@@ -271,25 +271,25 @@ partial class ScatterplotsForm
 		splitContainerMain.MouseEnter += Control_Enter;
 		splitContainerMain.MouseLeave += Control_Leave;
 		// 
-		// kryptonPanelChart
+		// panelChart
 		// 
-		kryptonPanelChart.AccessibleDescription = "Displays the scatter plot using ScottPlot";
-		kryptonPanelChart.AccessibleName = "Scatter plot panel";
-		kryptonPanelChart.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelChart.AutoScroll = true;
-		kryptonPanelChart.Controls.Add(formsPlotScatterplot);
-		kryptonPanelChart.Dock = DockStyle.Fill;
-		kryptonPanelChart.Location = new Point(0, 0);
-		kryptonPanelChart.Name = "kryptonPanelChart";
-		kryptonPanelChart.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelChart.Size = new Size(436, 436);
-		kryptonPanelChart.TabIndex = 0;
-		kryptonPanelChart.TabStop = true;
-		kryptonPanelChart.Text = "Scatter plot panel";
-		kryptonPanelChart.Enter += Control_Enter;
-		kryptonPanelChart.Leave += Control_Leave;
-		kryptonPanelChart.MouseEnter += Control_Enter;
-		kryptonPanelChart.MouseLeave += Control_Leave;
+		panelChart.AccessibleDescription = "Displays the scatter plot using ScottPlot";
+		panelChart.AccessibleName = "Scatter plot panel";
+		panelChart.AccessibleRole = AccessibleRole.Pane;
+		panelChart.AutoScroll = true;
+		panelChart.Controls.Add(formsPlotScatterplot);
+		panelChart.Dock = DockStyle.Fill;
+		panelChart.Location = new Point(0, 0);
+		panelChart.Name = "panelChart";
+		panelChart.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelChart.Size = new Size(436, 436);
+		panelChart.TabIndex = 0;
+		panelChart.TabStop = true;
+		panelChart.Text = "Scatter plot panel";
+		panelChart.Enter += Control_Enter;
+		panelChart.Leave += Control_Leave;
+		panelChart.MouseEnter += Control_Enter;
+		panelChart.MouseLeave += Control_Leave;
 		// 
 		// formsPlotScatterplot
 		// 
@@ -321,7 +321,6 @@ partial class ScatterplotsForm
 		listViewResults.ShowItemToolTips = true;
 		listViewResults.Size = new Size(432, 436);
 		listViewResults.TabIndex = 0;
-		listViewResults.UseCompatibleStateImageBehavior = false;
 		listViewResults.View = View.Details;
 		listViewResults.VirtualMode = true;
 		listViewResults.RetrieveVirtualItem += ListViewResults_RetrieveVirtualItem;
@@ -342,245 +341,245 @@ partial class ScatterplotsForm
 		columnHeaderY.TextAlign = HorizontalAlignment.Right;
 		columnHeaderY.Width = 200;
 		// 
-		// kryptonToolStripProgress
+		// toolStripProgress
 		// 
-		kryptonToolStripProgress.AccessibleDescription = "Shows the progress of the scatter plot creation";
-		kryptonToolStripProgress.AccessibleName = "Progress toolbar";
-		kryptonToolStripProgress.AccessibleRole = AccessibleRole.ToolBar;
-		kryptonToolStripProgress.AllowClickThrough = true;
-		kryptonToolStripProgress.AllowItemReorder = true;
-		kryptonToolStripProgress.Dock = DockStyle.None;
-		kryptonToolStripProgress.Font = new Font("Segoe UI", 9F);
-		kryptonToolStripProgress.Items.AddRange(new ToolStripItem[] { toolStripLabelProgress, kryptonProgressBar });
-		kryptonToolStripProgress.Location = new Point(0, 0);
-		kryptonToolStripProgress.Name = "kryptonToolStripProgress";
-		kryptonToolStripProgress.Size = new Size(872, 25);
-		kryptonToolStripProgress.Stretch = true;
-		kryptonToolStripProgress.TabIndex = 1;
-		kryptonToolStripProgress.TabStop = true;
-		kryptonToolStripProgress.Text = "Progress toolbar";
-		kryptonToolStripProgress.Enter += Control_Enter;
-		kryptonToolStripProgress.Leave += Control_Leave;
-		kryptonToolStripProgress.MouseEnter += Control_Enter;
-		kryptonToolStripProgress.MouseLeave += Control_Leave;
+		toolStripProgress.AccessibleDescription = "Shows the progress of the scatter plot creation";
+		toolStripProgress.AccessibleName = "Progress toolbar";
+		toolStripProgress.AccessibleRole = AccessibleRole.ToolBar;
+		toolStripProgress.AllowClickThrough = true;
+		toolStripProgress.AllowItemReorder = true;
+		toolStripProgress.Dock = DockStyle.None;
+		toolStripProgress.Font = new Font("Segoe UI", 9F);
+		toolStripProgress.Items.AddRange(new ToolStripItem[] { labelProgress, progressBar });
+		toolStripProgress.Location = new Point(0, 25);
+		toolStripProgress.Name = "toolStripProgress";
+		toolStripProgress.Size = new Size(872, 25);
+		toolStripProgress.Stretch = true;
+		toolStripProgress.TabIndex = 1;
+		toolStripProgress.TabStop = true;
+		toolStripProgress.Text = "Progress toolbar";
+		toolStripProgress.Enter += Control_Enter;
+		toolStripProgress.Leave += Control_Leave;
+		toolStripProgress.MouseEnter += Control_Enter;
+		toolStripProgress.MouseLeave += Control_Leave;
 		// 
 		// labelProgress
 		// 
-		toolStripLabelProgress.AccessibleDescription = "Shows the current progress";
-		toolStripLabelProgress.AccessibleName = "Progress label";
-		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "labelProgress";
-		toolStripLabelProgress.Size = new Size(52, 22);
-		toolStripLabelProgress.Text = "Progress";
-		toolStripLabelProgress.MouseEnter += Control_Enter;
-		toolStripLabelProgress.MouseLeave += Control_Leave;
+		labelProgress.AccessibleDescription = "Shows the current progress";
+		labelProgress.AccessibleName = "Progress label";
+		labelProgress.AccessibleRole = AccessibleRole.StaticText;
+		labelProgress.AutoToolTip = true;
+		labelProgress.Name = "labelProgress";
+		labelProgress.Size = new Size(52, 22);
+		labelProgress.Text = "Progress";
+		labelProgress.MouseEnter += Control_Enter;
+		labelProgress.MouseLeave += Control_Leave;
 		// 
 		// progressBar
 		// 
-		kryptonProgressBar.AccessibleDescription = "Shows the progress of the scatter plot creation";
-		kryptonProgressBar.AccessibleName = "Progress bar";
-		kryptonProgressBar.AutoSize = false;
-		kryptonProgressBar.Margin = new Padding(5, 2, 1, 2);
-		kryptonProgressBar.Name = "progressBar";
-		kryptonProgressBar.Size = new Size(700, 19);
-		kryptonProgressBar.Text = "0%";
-		kryptonProgressBar.ToolTipText = "Shows the progress of the scatter plot creation";
-		kryptonProgressBar.Values.Text = "0%";
-		kryptonProgressBar.Enter += Control_Enter;
-		kryptonProgressBar.Leave += Control_Leave;
-		kryptonProgressBar.MouseEnter += Control_Enter;
-		kryptonProgressBar.MouseLeave += Control_Leave;
-		kryptonProgressBar.UseValueAsText = true;
+		progressBar.AccessibleDescription = "Shows the progress of the scatter plot creation";
+		progressBar.AccessibleName = "Progress bar";
+		progressBar.AutoSize = false;
+		progressBar.Margin = new Padding(5, 2, 1, 2);
+		progressBar.Name = "progressBar";
+		progressBar.Size = new Size(700, 19);
+		progressBar.Text = "0%";
+		progressBar.ToolTipText = "Shows the progress of the scatter plot creation";
+		progressBar.UseValueAsText = true;
+		progressBar.Values.Text = "0%";
+		progressBar.Enter += Control_Enter;
+		progressBar.Leave += Control_Leave;
+		progressBar.MouseEnter += Control_Enter;
+		progressBar.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStripToolbar
+		// toolStripToolbar
 		// 
-		kryptonToolStripToolbar.AccessibleDescription = "Toolbar for creating the scatter plot";
-		kryptonToolStripToolbar.AccessibleName = "Scatter plot toolbar";
-		kryptonToolStripToolbar.AccessibleRole = AccessibleRole.ToolBar;
-		kryptonToolStripToolbar.AllowClickThrough = true;
-		kryptonToolStripToolbar.AllowItemReorder = true;
-		kryptonToolStripToolbar.Dock = DockStyle.None;
-		kryptonToolStripToolbar.Font = new Font("Segoe UI", 9F);
-		kryptonToolStripToolbar.Items.AddRange(new ToolStripItem[] { toolStripButtonStartCancel, toolStripSeparator1, toolStripLabelLiveDisplay, toolStripButtonLiveDisplay, toolStripSeparator2, toolStripLabelXAxis, toolStripComboBoxXAxis, toolStripSeparator3, toolStripLabelYAxis, toolStripComboBoxYAxis, toolStripSeparator4, toolStripButtonLogScaleX, toolStripSeparator5, toolStripButtonLogScaleY });
-		kryptonToolStripToolbar.Location = new Point(0, 25);
-		kryptonToolStripToolbar.Name = "kryptonToolStripToolbar";
-		kryptonToolStripToolbar.Size = new Size(872, 25);
-		kryptonToolStripToolbar.Stretch = true;
-		kryptonToolStripToolbar.TabIndex = 0;
-		kryptonToolStripToolbar.TabStop = true;
-		kryptonToolStripToolbar.Text = "Scatter plot toolbar";
-		kryptonToolStripToolbar.Enter += Control_Enter;
-		kryptonToolStripToolbar.Leave += Control_Leave;
-		kryptonToolStripToolbar.MouseEnter += Control_Enter;
-		kryptonToolStripToolbar.MouseLeave += Control_Leave;
+		toolStripToolbar.AccessibleDescription = "Toolbar for creating the scatter plot";
+		toolStripToolbar.AccessibleName = "Scatter plot toolbar";
+		toolStripToolbar.AccessibleRole = AccessibleRole.ToolBar;
+		toolStripToolbar.AllowClickThrough = true;
+		toolStripToolbar.AllowItemReorder = true;
+		toolStripToolbar.Dock = DockStyle.None;
+		toolStripToolbar.Font = new Font("Segoe UI", 9F);
+		toolStripToolbar.Items.AddRange(new ToolStripItem[] { buttonStartCancel, separator1, labelLiveDisplay, buttonLiveDisplay, separator2, labelXAxis, comboBoxXAxis, separator3, labelYAxis, comboBoxYAxis, separator4, buttonLogScaleX, separator5, buttonLogScaleY });
+		toolStripToolbar.Location = new Point(0, 0);
+		toolStripToolbar.Name = "toolStripToolbar";
+		toolStripToolbar.Size = new Size(872, 25);
+		toolStripToolbar.Stretch = true;
+		toolStripToolbar.TabIndex = 0;
+		toolStripToolbar.TabStop = true;
+		toolStripToolbar.Text = "Scatter plot toolbar";
+		toolStripToolbar.Enter += Control_Enter;
+		toolStripToolbar.Leave += Control_Leave;
+		toolStripToolbar.MouseEnter += Control_Enter;
+		toolStripToolbar.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonStartCancel
+		// buttonStartCancel
 		// 
-		toolStripButtonStartCancel.AccessibleDescription = "Starts or cancels the scatter plot creation";
-		toolStripButtonStartCancel.AccessibleName = "Start or cancel scatter plot creation";
-		toolStripButtonStartCancel.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonStartCancel.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripButtonStartCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStartCancel.Name = "toolStripButtonStartCancel";
-		toolStripButtonStartCancel.Size = new Size(51, 22);
-		toolStripButtonStartCancel.Text = "&Start";
-		toolStripButtonStartCancel.Click += ToolStripButtonStartCancel_Click;
-		toolStripButtonStartCancel.MouseEnter += Control_Enter;
-		toolStripButtonStartCancel.MouseLeave += Control_Leave;
+		buttonStartCancel.AccessibleDescription = "Starts or cancels the scatter plot creation";
+		buttonStartCancel.AccessibleName = "Start or cancel scatter plot creation";
+		buttonStartCancel.AccessibleRole = AccessibleRole.PushButton;
+		buttonStartCancel.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		buttonStartCancel.ImageTransparentColor = Color.Magenta;
+		buttonStartCancel.Name = "buttonStartCancel";
+		buttonStartCancel.Size = new Size(51, 22);
+		buttonStartCancel.Text = "&Start";
+		buttonStartCancel.Click += StartCancel_Click;
+		buttonStartCancel.MouseEnter += Control_Enter;
+		buttonStartCancel.MouseLeave += Control_Leave;
 		// 
 		// separator1
 		// 
-		toolStripSeparator1.AccessibleDescription = "Just a separator";
-		toolStripSeparator1.AccessibleName = "Just a separator";
-		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "separator1";
-		toolStripSeparator1.Size = new Size(6, 25);
-		toolStripSeparator1.MouseEnter += Control_Enter;
-		toolStripSeparator1.MouseLeave += Control_Leave;
+		separator1.AccessibleDescription = "Just a separator";
+		separator1.AccessibleName = "Just a separator";
+		separator1.AccessibleRole = AccessibleRole.Separator;
+		separator1.Name = "separator1";
+		separator1.Size = new Size(6, 25);
+		separator1.MouseEnter += Control_Enter;
+		separator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelLiveDisplay
+		// labelLiveDisplay
 		// 
-		toolStripLabelLiveDisplay.AccessibleDescription = "Shows the live-display setting";
-		toolStripLabelLiveDisplay.AccessibleName = "Live display label";
-		toolStripLabelLiveDisplay.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelLiveDisplay.Name = "toolStripLabelLiveDisplay";
-		toolStripLabelLiveDisplay.Size = new Size(68, 22);
-		toolStripLabelLiveDisplay.Text = "Live display";
-		toolStripLabelLiveDisplay.MouseEnter += Control_Enter;
-		toolStripLabelLiveDisplay.MouseLeave += Control_Leave;
+		labelLiveDisplay.AccessibleDescription = "Shows the live-display setting";
+		labelLiveDisplay.AccessibleName = "Live display label";
+		labelLiveDisplay.AccessibleRole = AccessibleRole.StaticText;
+		labelLiveDisplay.Name = "labelLiveDisplay";
+		labelLiveDisplay.Size = new Size(68, 22);
+		labelLiveDisplay.Text = "Live display";
+		labelLiveDisplay.MouseEnter += Control_Enter;
+		labelLiveDisplay.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonLiveDisplay
+		// buttonLiveDisplay
 		// 
-		toolStripButtonLiveDisplay.AccessibleDescription = "Toggles live updates in the scatter plot";
-		toolStripButtonLiveDisplay.AccessibleName = "Live display toggle";
-		toolStripButtonLiveDisplay.AccessibleRole = AccessibleRole.CheckButton;
-		toolStripButtonLiveDisplay.Checked = true;
-		toolStripButtonLiveDisplay.CheckOnClick = true;
-		toolStripButtonLiveDisplay.CheckState = CheckState.Checked;
-		toolStripButtonLiveDisplay.DisplayStyle = ToolStripItemDisplayStyle.Text;
-		toolStripButtonLiveDisplay.Name = "toolStripButtonLiveDisplay";
-		toolStripButtonLiveDisplay.Size = new Size(27, 22);
-		toolStripButtonLiveDisplay.Text = "On";
-		toolStripButtonLiveDisplay.CheckedChanged += ToolStripButtonLiveDisplay_CheckedChanged;
-		toolStripButtonLiveDisplay.MouseEnter += Control_Enter;
-		toolStripButtonLiveDisplay.MouseLeave += Control_Leave;
+		buttonLiveDisplay.AccessibleDescription = "Toggles live updates in the scatter plot";
+		buttonLiveDisplay.AccessibleName = "Live display toggle";
+		buttonLiveDisplay.AccessibleRole = AccessibleRole.CheckButton;
+		buttonLiveDisplay.Checked = true;
+		buttonLiveDisplay.CheckOnClick = true;
+		buttonLiveDisplay.CheckState = CheckState.Checked;
+		buttonLiveDisplay.DisplayStyle = ToolStripItemDisplayStyle.Text;
+		buttonLiveDisplay.Name = "buttonLiveDisplay";
+		buttonLiveDisplay.Size = new Size(27, 22);
+		buttonLiveDisplay.Text = "On";
+		buttonLiveDisplay.CheckedChanged += LiveDisplay_CheckedChanged;
+		buttonLiveDisplay.MouseEnter += Control_Enter;
+		buttonLiveDisplay.MouseLeave += Control_Leave;
 		// 
 		// separator2
 		// 
-		toolStripSeparator2.AccessibleDescription = "Just a separator";
-		toolStripSeparator2.AccessibleName = "Just a separator";
-		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "separator2";
-		toolStripSeparator2.Size = new Size(6, 25);
-		toolStripSeparator2.MouseEnter += Control_Enter;
-		toolStripSeparator2.MouseLeave += Control_Leave;
+		separator2.AccessibleDescription = "Just a separator";
+		separator2.AccessibleName = "Just a separator";
+		separator2.AccessibleRole = AccessibleRole.Separator;
+		separator2.Name = "separator2";
+		separator2.Size = new Size(6, 25);
+		separator2.MouseEnter += Control_Enter;
+		separator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelXAxis
+		// labelXAxis
 		// 
-		toolStripLabelXAxis.AccessibleDescription = "Shows the selected orbital element for the X axis";
-		toolStripLabelXAxis.AccessibleName = "X axis label";
-		toolStripLabelXAxis.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelXAxis.Name = "toolStripLabelXAxis";
-		toolStripLabelXAxis.Size = new Size(37, 22);
-		toolStripLabelXAxis.Text = "X axis";
-		toolStripLabelXAxis.MouseEnter += Control_Enter;
-		toolStripLabelXAxis.MouseLeave += Control_Leave;
+		labelXAxis.AccessibleDescription = "Shows the selected orbital element for the X axis";
+		labelXAxis.AccessibleName = "X axis label";
+		labelXAxis.AccessibleRole = AccessibleRole.StaticText;
+		labelXAxis.Name = "labelXAxis";
+		labelXAxis.Size = new Size(37, 22);
+		labelXAxis.Text = "X axis";
+		labelXAxis.MouseEnter += Control_Enter;
+		labelXAxis.MouseLeave += Control_Leave;
 		// 
-		// toolStripComboBoxXAxis
+		// comboBoxXAxis
 		// 
-		toolStripComboBoxXAxis.AccessibleDescription = "Selects the orbital element or property for the X axis";
-		toolStripComboBoxXAxis.AccessibleName = "X axis element selection";
-		toolStripComboBoxXAxis.AutoToolTip = true;
-		toolStripComboBoxXAxis.DropDownStyle = ComboBoxStyle.DropDownList;
-		toolStripComboBoxXAxis.Name = "toolStripComboBoxXAxis";
-		toolStripComboBoxXAxis.Size = new Size(190, 25);
-		toolStripComboBoxXAxis.SelectedIndexChanged += ToolStripComboBoxXAxis_SelectedIndexChanged;
-		toolStripComboBoxXAxis.MouseEnter += Control_Enter;
-		toolStripComboBoxXAxis.MouseLeave += Control_Leave;
+		comboBoxXAxis.AccessibleDescription = "Selects the orbital element or property for the X axis";
+		comboBoxXAxis.AccessibleName = "X axis element selection";
+		comboBoxXAxis.AutoToolTip = true;
+		comboBoxXAxis.DropDownStyle = ComboBoxStyle.DropDownList;
+		comboBoxXAxis.Name = "comboBoxXAxis";
+		comboBoxXAxis.Size = new Size(190, 25);
+		comboBoxXAxis.SelectedIndexChanged += XAxis_SelectedIndexChanged;
+		comboBoxXAxis.MouseEnter += Control_Enter;
+		comboBoxXAxis.MouseLeave += Control_Leave;
 		// 
 		// separator3
 		// 
-		toolStripSeparator3.AccessibleDescription = "Just a separator";
-		toolStripSeparator3.AccessibleName = "Just a separator";
-		toolStripSeparator3.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator3.Name = "separator3";
-		toolStripSeparator3.Size = new Size(6, 25);
-		toolStripSeparator3.MouseEnter += Control_Enter;
-		toolStripSeparator3.MouseLeave += Control_Leave;
+		separator3.AccessibleDescription = "Just a separator";
+		separator3.AccessibleName = "Just a separator";
+		separator3.AccessibleRole = AccessibleRole.Separator;
+		separator3.Name = "separator3";
+		separator3.Size = new Size(6, 25);
+		separator3.MouseEnter += Control_Enter;
+		separator3.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelYAxis
+		// labelYAxis
 		// 
-		toolStripLabelYAxis.AccessibleDescription = "Shows the selected orbital element for the Y axis";
-		toolStripLabelYAxis.AccessibleName = "Y axis label";
-		toolStripLabelYAxis.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelYAxis.Name = "toolStripLabelYAxis";
-		toolStripLabelYAxis.Size = new Size(37, 22);
-		toolStripLabelYAxis.Text = "Y axis";
-		toolStripLabelYAxis.MouseEnter += Control_Enter;
-		toolStripLabelYAxis.MouseLeave += Control_Leave;
+		labelYAxis.AccessibleDescription = "Shows the selected orbital element for the Y axis";
+		labelYAxis.AccessibleName = "Y axis label";
+		labelYAxis.AccessibleRole = AccessibleRole.StaticText;
+		labelYAxis.Name = "labelYAxis";
+		labelYAxis.Size = new Size(37, 22);
+		labelYAxis.Text = "Y axis";
+		labelYAxis.MouseEnter += Control_Enter;
+		labelYAxis.MouseLeave += Control_Leave;
 		// 
-		// toolStripComboBoxYAxis
+		// comboBoxYAxis
 		// 
-		toolStripComboBoxYAxis.AccessibleDescription = "Selects the orbital element or property for the Y axis";
-		toolStripComboBoxYAxis.AccessibleName = "Y axis element selection";
-		toolStripComboBoxYAxis.AutoToolTip = true;
-		toolStripComboBoxYAxis.DropDownStyle = ComboBoxStyle.DropDownList;
-		toolStripComboBoxYAxis.Name = "toolStripComboBoxYAxis";
-		toolStripComboBoxYAxis.Size = new Size(190, 25);
-		toolStripComboBoxYAxis.SelectedIndexChanged += ToolStripComboBoxYAxis_SelectedIndexChanged;
-		toolStripComboBoxYAxis.MouseEnter += Control_Enter;
-		toolStripComboBoxYAxis.MouseLeave += Control_Leave;
+		comboBoxYAxis.AccessibleDescription = "Selects the orbital element or property for the Y axis";
+		comboBoxYAxis.AccessibleName = "Y axis element selection";
+		comboBoxYAxis.AutoToolTip = true;
+		comboBoxYAxis.DropDownStyle = ComboBoxStyle.DropDownList;
+		comboBoxYAxis.Name = "comboBoxYAxis";
+		comboBoxYAxis.Size = new Size(190, 25);
+		comboBoxYAxis.SelectedIndexChanged += YAxis_SelectedIndexChanged;
+		comboBoxYAxis.MouseEnter += Control_Enter;
+		comboBoxYAxis.MouseLeave += Control_Leave;
 		// 
-		// stripSeparator4
+		// separator4
 		// 
-		toolStripSeparator4.AccessibleDescription = "Just a separator";
-		toolStripSeparator4.AccessibleName = "Just a separator";
-		toolStripSeparator4.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator4.Name = "stripSeparator4";
-		toolStripSeparator4.Size = new Size(6, 25);
-		toolStripSeparator4.MouseEnter += Control_Enter;
-		toolStripSeparator4.MouseLeave += Control_Leave;
+		separator4.AccessibleDescription = "Just a separator";
+		separator4.AccessibleName = "Just a separator";
+		separator4.AccessibleRole = AccessibleRole.Separator;
+		separator4.Name = "separator4";
+		separator4.Size = new Size(6, 25);
+		separator4.MouseEnter += Control_Enter;
+		separator4.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonLogScaleX
+		// buttonLogScaleX
 		// 
-		toolStripButtonLogScaleX.AccessibleDescription = "Toggles logarithmic scale on the X axis";
-		toolStripButtonLogScaleX.AccessibleName = "X axis logarithmic scale toggle";
-		toolStripButtonLogScaleX.AccessibleRole = AccessibleRole.CheckButton;
-		toolStripButtonLogScaleX.CheckOnClick = true;
-		toolStripButtonLogScaleX.DisplayStyle = ToolStripItemDisplayStyle.Text;
-		toolStripButtonLogScaleX.Name = "toolStripButtonLogScaleX";
-		toolStripButtonLogScaleX.Size = new Size(67, 22);
-		toolStripButtonLogScaleX.Text = "X log scale";
-		toolStripButtonLogScaleX.ToolTipText = "Toggle logarithmic scale on the X axis";
-		toolStripButtonLogScaleX.CheckedChanged += ToolStripButtonLogScaleX_CheckedChanged;
-		toolStripButtonLogScaleX.MouseEnter += Control_Enter;
-		toolStripButtonLogScaleX.MouseLeave += Control_Leave;
+		buttonLogScaleX.AccessibleDescription = "Toggles logarithmic scale on the X axis";
+		buttonLogScaleX.AccessibleName = "X axis logarithmic scale toggle";
+		buttonLogScaleX.AccessibleRole = AccessibleRole.CheckButton;
+		buttonLogScaleX.CheckOnClick = true;
+		buttonLogScaleX.DisplayStyle = ToolStripItemDisplayStyle.Text;
+		buttonLogScaleX.Name = "buttonLogScaleX";
+		buttonLogScaleX.Size = new Size(67, 22);
+		buttonLogScaleX.Text = "X log scale";
+		buttonLogScaleX.ToolTipText = "Toggle logarithmic scale on the X axis";
+		buttonLogScaleX.CheckedChanged += LogScaleX_CheckedChanged;
+		buttonLogScaleX.MouseEnter += Control_Enter;
+		buttonLogScaleX.MouseLeave += Control_Leave;
 		// 
-		// stripSeparator5
+		// separator5
 		// 
-		toolStripSeparator5.AccessibleDescription = "Just a separator";
-		toolStripSeparator5.AccessibleName = "Just a separator";
-		toolStripSeparator5.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator5.Name = "stripSeparator5";
-		toolStripSeparator5.Size = new Size(6, 25);
-		toolStripSeparator5.MouseEnter += Control_Enter;
-		toolStripSeparator5.MouseLeave += Control_Leave;
+		separator5.AccessibleDescription = "Just a separator";
+		separator5.AccessibleName = "Just a separator";
+		separator5.AccessibleRole = AccessibleRole.Separator;
+		separator5.Name = "separator5";
+		separator5.Size = new Size(6, 25);
+		separator5.MouseEnter += Control_Enter;
+		separator5.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonLogScaleY
+		// buttonLogScaleY
 		// 
-		toolStripButtonLogScaleY.AccessibleDescription = "Toggles logarithmic scale on the Y axis";
-		toolStripButtonLogScaleY.AccessibleName = "Y axis logarithmic scale toggle";
-		toolStripButtonLogScaleY.AccessibleRole = AccessibleRole.CheckButton;
-		toolStripButtonLogScaleY.CheckOnClick = true;
-		toolStripButtonLogScaleY.DisplayStyle = ToolStripItemDisplayStyle.Text;
-		toolStripButtonLogScaleY.Name = "toolStripButtonLogScaleY";
-		toolStripButtonLogScaleY.Size = new Size(67, 22);
-		toolStripButtonLogScaleY.Text = "Y log scale";
-		toolStripButtonLogScaleY.ToolTipText = "Toggle logarithmic scale on the Y axis";
-		toolStripButtonLogScaleY.CheckedChanged += ToolStripButtonLogScaleY_CheckedChanged;
-		toolStripButtonLogScaleY.MouseEnter += Control_Enter;
-		toolStripButtonLogScaleY.MouseLeave += Control_Leave;
+		buttonLogScaleY.AccessibleDescription = "Toggles logarithmic scale on the Y axis";
+		buttonLogScaleY.AccessibleName = "Y axis logarithmic scale toggle";
+		buttonLogScaleY.AccessibleRole = AccessibleRole.CheckButton;
+		buttonLogScaleY.CheckOnClick = true;
+		buttonLogScaleY.DisplayStyle = ToolStripItemDisplayStyle.Text;
+		buttonLogScaleY.Name = "buttonLogScaleY";
+		buttonLogScaleY.Size = new Size(67, 22);
+		buttonLogScaleY.Text = "Y log scale";
+		buttonLogScaleY.ToolTipText = "Toggle logarithmic scale on the Y axis";
+		buttonLogScaleY.CheckedChanged += LogScaleY_CheckedChanged;
+		buttonLogScaleY.MouseEnter += Control_Enter;
+		buttonLogScaleY.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -593,6 +592,7 @@ partial class ScatterplotsForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(872, 508);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
@@ -602,6 +602,10 @@ partial class ScatterplotsForm
 		Text = "Orbit elements scatter plot";
 		FormClosing += ScatterplotsForm_FormClosing;
 		Load += ScatterplotsForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
@@ -609,53 +613,120 @@ partial class ScatterplotsForm
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
 		splitContainerMain.Panel1.ResumeLayout(false);
 		splitContainerMain.Panel2.ResumeLayout(false);
 		((ISupportInitialize)splitContainerMain).EndInit();
 		splitContainerMain.ResumeLayout(false);
-		((ISupportInitialize)kryptonPanelChart).EndInit();
-		kryptonPanelChart.ResumeLayout(false);
-		kryptonToolStripProgress.ResumeLayout(false);
-		kryptonToolStripProgress.PerformLayout();
-		kryptonToolStripToolbar.ResumeLayout(false);
-		kryptonToolStripToolbar.PerformLayout();
+		((ISupportInitialize)panelChart).EndInit();
+		panelChart.ResumeLayout(false);
+		toolStripProgress.ResumeLayout(false);
+		toolStripProgress.PerformLayout();
+		toolStripToolbar.ResumeLayout(false);
+		toolStripToolbar.PerformLayout();
 		ResumeLayout(false);
 	}
 
-	private ToolStripContainer toolStripContainer;
-	private KryptonPanel kryptonPanelMain;
-	private SplitContainer splitContainerMain;
-	private KryptonPanel kryptonPanelChart;
-	private FormsPlot formsPlotScatterplot;
-	private System.Windows.Forms.ListView listViewResults;
+	/// <summary>Gets or sets the column header for the X-axis values.</summary>
 	private ColumnHeader columnHeaderX;
+	
+	/// <summary>Gets or sets the column header for the Y-axis values.</summary>
 	private ColumnHeader columnHeaderY;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonToolStrip kryptonToolStripToolbar;
-	private ToolStripButton toolStripButtonStartCancel;
-	private ToolStripSeparator toolStripSeparator1;
-	private ToolStripLabel toolStripLabelLiveDisplay;
-	private ToolStripButton toolStripButtonLiveDisplay;
-	private ToolStripSeparator toolStripSeparator2;
-	private ToolStripLabel toolStripLabelXAxis;
-	private ToolStripComboBox toolStripComboBoxXAxis;
-	private ToolStripSeparator toolStripSeparator3;
-	private ToolStripLabel toolStripLabelYAxis;
-	private ToolStripComboBox toolStripComboBoxYAxis;
-	private ToolStripSeparator toolStripSeparator4;
-	private ToolStripButton toolStripButtonLogScaleX;
-	private ToolStripSeparator toolStripSeparator5;
-	private ToolStripButton toolStripButtonLogScaleY;
-	private KryptonToolStrip kryptonToolStripProgress;
-	private ToolStripLabel toolStripLabelProgress;
-	private KryptonProgressBarToolStripItem kryptonProgressBar;
-	private KryptonManager kryptonManager;
+
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	
+	/// <summary>Stores the scatterplot form plot control.</summary>
+	private FormsPlot formsPlotScatterplot;
+	
+	/// <summary>Gets or sets the Krypton list view used to display query results.</summary>
+	private KryptonListView listViewResults;
+
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
+	private KryptonManager kryptonManager;
+	
+	/// <summary>Represents the main Krypton panel container.</summary>
+	private KryptonPanel panelMain;
+	
+	/// <summary>Represents the panel that contains the chart.</summary>
+	private KryptonPanel panelChart;
+	
+	/// <summary>Progress bar displayed in the tool strip.</summary>
+	private KryptonProgressBarToolStripItem progressBar;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
+	private KryptonStatusStrip statusStrip;
+	
+	/// <summary>Provides the toolbar for the form.</summary>
+	private KryptonToolStrip toolStripToolbar;
+	
+	/// <summary>Gets or sets the tool strip used to display progress.</summary>
+	private KryptonToolStrip toolStripProgress;
+	
+	/// <summary>Gets or sets the main split container used by the form.</summary>
+	private SplitContainer splitContainerMain;
+	
+	/// <summary>Gets or sets the toolbar button used to start or cancel the operation.</summary>
+	private ToolStripButton buttonStartCancel;
+	
+	/// <summary>Represents the toolbar button that enables or disables live display updates.</summary>
+	private ToolStripButton buttonLiveDisplay;
+	
+	/// <summary>Gets or sets the tool strip button that toggles logarithmic scaling for the x-axis.</summary>
+	private ToolStripButton buttonLogScaleX;
+	
+	/// <summary>Gets or sets the tool strip button used to toggle logarithmic scaling for the Y-axis.</summary>
+	private ToolStripButton buttonLogScaleY;
+	
+	/// <summary>Gets or sets the combo box used to select the X-axis variable.</summary>
+	private ToolStripComboBox comboBoxXAxis;
+
+	/// <summary>Gets or sets the combo box used to select the Y-axis variable.</summary>
+	private ToolStripComboBox comboBoxYAxis;
+
+	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
+	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
+	private ToolStripContainer toolStripContainer;
+	
+	/// <summary>Represents the status label that displays live information.</summary>
+	private ToolStripLabel labelLiveDisplay;
+	
+	/// <summary>Represents the label for the X-axis.</summary>
+	private ToolStripLabel labelXAxis;
+
+	/// <summary>Represents the label for the Y-axis.</summary>
+	private ToolStripLabel labelYAxis;
+	
+	/// <summary>Gets or sets the label that displays progress.</summary>
+	private ToolStripLabel labelProgress;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
+	
+	/// <summary>Represents a separator between toolbar items.</summary>
+	private ToolStripSeparator separator1;
+
+	/// <summary>Represents a separator between toolbar items.</summary>
+	private ToolStripSeparator separator2;
+
+	/// <summary>Represents a separator between toolbar items.</summary>
+	private ToolStripSeparator separator3;
+
+	/// <summary>Represents a separator between toolbar items.</summary>
+	private ToolStripSeparator separator4;
+
+	/// <summary>Represents a separator between toolbar items.</summary>
+	private ToolStripSeparator separator5;
 }

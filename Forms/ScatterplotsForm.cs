@@ -33,31 +33,39 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class ScatterplotsForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used to record errors and cancellation events from the scatter-plot generation workflow.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>Stores the source MPCORB records passed in by the main form.</summary>
+	/// <remarks>A local copy of the required raw data is supplied by the main program so this form can generate its scatter plot independently.</remarks>
+	private readonly IReadOnlyList<string> planetoids;
+
+	/// <summary>Stores the currently running cancellation token source.</summary>
+	/// <remarks>This field is non-null only while scatter-plot creation is in progress.</remarks>
+	private CancellationTokenSource? cancellationTokenSource;
+
+	/// <summary>Stores the currently displayed scatter-plot results.</summary>
+	/// <remarks>The list is refreshed whenever the diagram and the ListView are updated.</remarks>
+	private List<ScatterPoint> currentResults = [];
+
+	/// <summary>Stores the X-axis definition used for the currently displayed results.</summary>
+	private ScatterDefinition? currentXDefinition;
+
+	/// <summary>Stores the Y-axis definition used for the currently displayed results.</summary>
+	private ScatterDefinition? currentYDefinition;
+
+	#endregion
+
+	#region Protected override properties
 
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	/// <summary>Stores the source MPCORB records passed in by the main form.</summary>
-	/// <remarks>A local copy of the required raw data is supplied by the main program so this form can generate its scatter plot independently.</remarks>
-	private readonly IReadOnlyList<string> _planetoids;
-
-	/// <summary>Stores the currently running cancellation token source.</summary>
-	/// <remarks>This field is non-null only while scatter-plot creation is in progress.</remarks>
-	private CancellationTokenSource? _cancellationTokenSource;
-
-	/// <summary>Stores the currently displayed scatter-plot results.</summary>
-	/// <remarks>The list is refreshed whenever the diagram and the ListView are updated.</remarks>
-	private List<ScatterPoint> _currentResults = [];
-
-	/// <summary>Stores the X-axis definition used for the currently displayed results.</summary>
-	private ScatterDefinition? _currentXDefinition;
-
-	/// <summary>Stores the Y-axis definition used for the currently displayed results.</summary>
-	private ScatterDefinition? _currentYDefinition;
+	#endregion
 
 	#region Constructor
 
@@ -71,14 +79,14 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// Initialize the form's components and controls, including the ScottPlot chart and the ListView.
 		InitializeComponent();
 		// Store the supplied planetoid data for scatter-plot generation.
-		_planetoids = planetoids;
+		this.planetoids = planetoids;
 		// Set up the X-axis and Y-axis element selections based on predefined scatter-plot definitions.
 		InitializeSelections();
 		// Initialize the progress bar and taskbar progress indicator to a known state.
 		UpdateRunningState(isRunning: false);
 		ResetDisplayedResults();
 		// The form is now ready for user interaction, and the logger can record any subsequent events.
-		logger.Info(message: "ScatterplotsForm initialized with {0} planetoids.", argument: _planetoids.Count);
+		logger.Info(message: "ScatterplotsForm initialized with {0} planetoids.", argument: this.planetoids.Count);
 	}
 
 	#endregion
@@ -132,30 +140,30 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	{
 		logger.Info(message: "Initializing scatter-plot axis selections.");
 		// Clear and repopulate the X-axis element ComboBox with all available scatter-plot definitions.
-		toolStripComboBoxXAxis.Items.Clear();
+		comboBoxXAxis.Items.Clear();
 		// Clear and repopulate the Y-axis element ComboBox with all available scatter-plot definitions.
-		toolStripComboBoxYAxis.Items.Clear();
+		comboBoxYAxis.Items.Clear();
 		List<ScatterDefinition> definitions = CreateScatterDefinitions;
 		// Add each definition to both the X-axis and Y-axis ComboBoxes.
 		foreach (ScatterDefinition definition in definitions)
 		{
-			_ = toolStripComboBoxXAxis.Items.Add(item: definition);
-			_ = toolStripComboBoxYAxis.Items.Add(item: definition);
+			_ = comboBoxXAxis.Items.Add(item: definition);
+			_ = comboBoxYAxis.Items.Add(item: definition);
 		}
 		// Select the first element for the X-axis by default, and the second for the Y-axis (if available).
-		if (toolStripComboBoxXAxis.Items.Count > 0)
+		if (comboBoxXAxis.Items.Count > 0)
 		{
 			// Trigger ListView_SelectedIndexChanged to refresh the chart with the default selection.
-			toolStripComboBoxXAxis.SelectedIndex = 0;
+			comboBoxXAxis.SelectedIndex = 0;
 		}
-		if (toolStripComboBoxYAxis.Items.Count > 1)
+		if (comboBoxYAxis.Items.Count > 1)
 		{
 			// Select the second item as the default Y-axis so that both axes show different elements by default.
-			toolStripComboBoxYAxis.SelectedIndex = 1;
+			comboBoxYAxis.SelectedIndex = 1;
 		}
-		else if (toolStripComboBoxYAxis.Items.Count > 0)
+		else if (comboBoxYAxis.Items.Count > 0)
 		{
-			toolStripComboBoxYAxis.SelectedIndex = 0;
+			comboBoxYAxis.SelectedIndex = 0;
 		}
 	}
 
@@ -167,7 +175,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		get
 		{
 			logger.Info(message: "Retrieving selected X-axis definition from ComboBox.");
-			return toolStripComboBoxXAxis.SelectedItem as ScatterDefinition;
+			return comboBoxXAxis.SelectedItem as ScatterDefinition;
 		}
 	}
 
@@ -180,7 +188,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		get
 		{
 			logger.Info(message: "Retrieving selected Y-axis definition from ComboBox.");
-			return toolStripComboBoxYAxis.SelectedItem as ScatterDefinition;
+			return comboBoxYAxis.SelectedItem as ScatterDefinition;
 		}
 	}
 
@@ -190,15 +198,15 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	private void UpdateRunningState(bool isRunning)
 	{
 		// Update the start/cancel button text and icon based on the running state.
-		toolStripButtonStartCancel.Text = isRunning ? "&Cancel" : "&Start";
+		buttonStartCancel.Text = isRunning ? "&Cancel" : "&Start";
 		// The icons are from the Fatcow set, which is included in the project resources.
-		toolStripButtonStartCancel.Image = isRunning
+		buttonStartCancel.Image = isRunning
 			? Resources.FatcowIcons16px.fatcow_cancel_16px
 			: Resources.FatcowIcons16px.fatcow_page_white_text_16px;
 		// Enable or disable the axis element selections and the live display option based on whether scatter-plot generation is currently running.
-		toolStripComboBoxXAxis.Enabled = !isRunning;
-		toolStripComboBoxYAxis.Enabled = !isRunning;
-		toolStripButtonLiveDisplay.Enabled = !isRunning;
+		comboBoxXAxis.Enabled = !isRunning;
+		comboBoxYAxis.Enabled = !isRunning;
+		buttonLiveDisplay.Enabled = !isRunning;
 	}
 
 	/// <summary>Resets the displayed ListView and chart results.</summary>
@@ -206,12 +214,12 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	private void ResetDisplayedResults()
 	{
 		// Clear the current results list and the ListView items.
-		_currentResults = [];
-		_currentXDefinition = null;
-		_currentYDefinition = null;
+		currentResults = [];
+		currentXDefinition = null;
+		currentYDefinition = null;
 		listViewResults.VirtualListSize = 0;
 		// Update the scatter plot to reflect the cleared results.
-		_ = UpdateScatterPlot(xDefinition: SelectedXDefinition, yDefinition: SelectedYDefinition, results: _currentResults);
+		_ = UpdateScatterPlot(xDefinition: SelectedXDefinition, yDefinition: SelectedYDefinition, results: currentResults);
 	}
 
 	/// <summary>Updates the progress bar value and taskbar progress indicator.</summary>
@@ -222,8 +230,8 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// Clamp the input percentage to ensure it stays within the valid range of 0 to 100.
 		int clampedPercent = Math.Clamp(value: percent, min: 0, max: 100);
 		// Update the Krypton progress bar with the clamped percentage value and display it as text.
-		kryptonProgressBar.Value = clampedPercent;
-		kryptonProgressBar.Values.Text = $"{clampedPercent}%";
+		progressBar.Value = clampedPercent;
+		progressBar.Values.Text = $"{clampedPercent}%";
 		// Update the taskbar progress indicator for this window, if supported and if the form's handle has been created.
 		if (IsHandleCreated)
 		{
@@ -236,14 +244,14 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	/// <param name="yDefinition">The definition for the Y-axis orbital element.</param>
 	/// <param name="results">The data points to display.</param>
 	/// <returns>The number of data points excluded from the plot because of a non-positive value under the active log scale.</returns>
-	/// <remarks>The method keeps the chart and the tabular view synchronised.</remarks>
+	/// <remarks>The method keeps the chart and the tabular view synchronized.</remarks>
 	private int ApplyResults(ScatterDefinition? xDefinition, ScatterDefinition? yDefinition, List<ScatterPoint> results)
 	{
-		_currentResults = results;
-		_currentXDefinition = xDefinition;
-		_currentYDefinition = yDefinition;
+		currentResults = results;
+		currentXDefinition = xDefinition;
+		currentYDefinition = yDefinition;
 		// VirtualMode: only set the count; no ListViewItem objects are created.
-		listViewResults.VirtualListSize = _currentResults.Count;
+		listViewResults.VirtualListSize = currentResults.Count;
 		listViewResults.Invalidate();
 		return UpdateScatterPlot(xDefinition: xDefinition, yDefinition: yDefinition, results: results);
 	}
@@ -269,8 +277,8 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// If valid definitions are provided and there are results to display, create a scatter plot.
 		if (xDefinition is not null && yDefinition is not null && results.Count > 0)
 		{
-			bool logX = toolStripButtonLogScaleX.Checked;
-			bool logY = toolStripButtonLogScaleY.Checked;
+			bool logX = buttonLogScaleX.Checked;
+			bool logY = buttonLogScaleY.Checked;
 			// Extract the X and Y coordinate arrays from the data points in a single pass.
 			// When log scale is active, values are log10-transformed so the axis spacing is logarithmic.
 			List<double> xList = [with(capacity: results.Count)];
@@ -312,7 +320,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// Apply logarithmic scale on the X axis if the toggle button is checked:
 		// X values are already log10-transformed in UpdateScatterPlot when log scale is active.
 		// Replace the tick generator with one that formats ticks as powers of 10.
-		if (toolStripButtonLogScaleX.Checked)
+		if (buttonLogScaleX.Checked)
 		{
 			ScottPlot.TickGenerators.NumericAutomatic logTicks = new()
 			{
@@ -326,7 +334,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 			formsPlotScatterplot.Plot.Axes.Bottom.TickGenerator = new ScottPlot.TickGenerators.NumericAutomatic();
 		}
 		// Apply logarithmic scale on the Y axis if the toggle button is checked.
-		if (toolStripButtonLogScaleY.Checked)
+		if (buttonLogScaleY.Checked)
 		{
 			ScottPlot.TickGenerators.NumericAutomatic logTicks = new()
 			{
@@ -355,18 +363,12 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	/// <param name="cancellationToken">The token used to cancel the operation.</param>
 	/// <returns>A list of final scatter-plot data points.</returns>
 	/// <remarks>The method scans the supplied MPCORB lines once, extracts X and Y values for each planetoid, and optionally reports intermediate snapshots for live rendering.</remarks>
-	private List<ScatterPoint> BuildScatterData(
-		ScatterDefinition xDefinition,
-		ScatterDefinition yDefinition,
-		bool enableLiveDisplay,
-		IProgress<int> progress,
-		IProgress<List<ScatterPoint>> liveResults,
-		CancellationToken cancellationToken)
+	private List<ScatterPoint> BuildScatterData(ScatterDefinition xDefinition, ScatterDefinition yDefinition, bool enableLiveDisplay, IProgress<int> progress, IProgress<List<ScatterPoint>> liveResults, CancellationToken cancellationToken)
 	{
 		// Accumulate the collected data points for all planetoids in a list.
 		List<ScatterPoint> points = [];
 		// The total number of planetoids is used to determine how frequently to report progress and live updates.
-		int total = _planetoids.Count;
+		int total = planetoids.Count;
 		int progressInterval = Math.Max(val1: 1, val2: total / 100);
 		int liveInterval = Math.Max(val1: 1, val2: total / 25);
 		// Iterate through each planetoid record, extract both X and Y values using the definitions' ValueSelectors.
@@ -375,9 +377,9 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 			// Check for cancellation at the start of each iteration.
 			cancellationToken.ThrowIfCancellationRequested();
 			// Extract the X value from the current planetoid record.
-			double? xValue = xDefinition.ValueSelector(arg: _planetoids[index: i]);
+			double? xValue = xDefinition.ValueSelector(arg: planetoids[index: i]);
 			// Extract the Y value from the current planetoid record.
-			double? yValue = yDefinition.ValueSelector(arg: _planetoids[index: i]);
+			double? yValue = yDefinition.ValueSelector(arg: planetoids[index: i]);
 			// If both values are valid finite numbers, add the data point to the list.
 			if (xValue.HasValue && double.IsFinite(d: xValue.Value)
 				&& yValue.HasValue && double.IsFinite(d: yValue.Value))
@@ -585,7 +587,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		logger.Info(message: "ScatterplotsForm is closing. Cancelling any running scatter-plot generation task.");
-		_cancellationTokenSource?.Cancel();
+		cancellationTokenSource?.Cancel();
 		// Play the close sound in the background to indicate that the form is closing
 		AudioPlayback.PlayCloseSound();
 	}
@@ -614,21 +616,21 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the click.</param>
 	/// <remarks>When no task is running the handler starts scatter-plot generation; otherwise it requests cancellation.</remarks>
-	private async void ToolStripButtonStartCancel_Click(object sender, EventArgs e)
+	private async void StartCancel_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If a scatter-plot generation task is currently running, request cancellation and return immediately.
-		if (_cancellationTokenSource != null)
+		if (cancellationTokenSource != null)
 		{
-			_cancellationTokenSource.Cancel();
+			cancellationTokenSource.Cancel();
 			logger.Info("User requested cancellation of the scatter-plot generation task.");
 			return;
 		}
 		// Validate that there is planetoid data available before attempting to generate a scatter plot.
-		if (_planetoids.Count == 0)
+		if (planetoids.Count == 0)
 		{
 			logger.Warn("Scatter-plot generation requested but no planetoid data is available.");
 			_ = KryptonMessageBox.Show(owner: this, text: "No planetoid data available.", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
@@ -651,9 +653,9 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// Update the UI to reflect that a scatter-plot generation task is now running.
 		UpdateRunningState(isRunning: true);
 		// Determine whether live display is enabled based on the state of the corresponding button.
-		bool enableLiveDisplay = toolStripButtonLiveDisplay.Checked;
+		bool enableLiveDisplay = buttonLiveDisplay.Checked;
 		// Create a new CancellationTokenSource for the scatter-plot generation task.
-		_cancellationTokenSource = new CancellationTokenSource();
+		cancellationTokenSource = new CancellationTokenSource();
 		try
 		{
 			// Create progress reporters for updating the progress bar and live results.
@@ -668,11 +670,11 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 					enableLiveDisplay: enableLiveDisplay,
 					progress: progress,
 					liveResults: liveResults,
-					cancellationToken: _cancellationTokenSource.Token),
-				cancellationToken: _cancellationTokenSource.Token).ConfigureAwait(continueOnCapturedContext: true);
+					cancellationToken: cancellationTokenSource.Token),
+				cancellationToken: cancellationTokenSource.Token).ConfigureAwait(continueOnCapturedContext: true);
 			// Once the scatter-plot generation is complete, apply the final results to the chart and ListView.
 			int excluded = ApplyResults(xDefinition: xDefinition, yDefinition: yDefinition, results: finalResults);
-			// Update the information label to summarise the results of the scatter-plot generation.
+			// Update the information label to summarize the results of the scatter-plot generation.
 			labelInformation.Text = finalResults.Count == 0
 				? "No planetoid values were available for the selected scatter plot."
 				: excluded > 0
@@ -694,8 +696,8 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// In the finally block, ensure that the CancellationTokenSource is disposed of and set to null.
 		finally
 		{
-			_cancellationTokenSource?.Dispose();
-			_cancellationTokenSource = null;
+			cancellationTokenSource?.Dispose();
+			cancellationTokenSource = null;
 			UpdateRunningState(isRunning: false);
 		}
 	}
@@ -703,7 +705,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -711,7 +713,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
@@ -724,13 +726,13 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the selection change.</param>
 	/// <remarks>The empty chart is redrawn so the title and axes immediately reflect the current X-axis selection.</remarks>
-	private void ToolStripComboBoxXAxis_SelectedIndexChanged(object sender, EventArgs e)
+	private void XAxis_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = UpdateScatterPlot(xDefinition: SelectedXDefinition, yDefinition: SelectedYDefinition, results: _currentResults);
+		_ = UpdateScatterPlot(xDefinition: SelectedXDefinition, yDefinition: SelectedYDefinition, results: currentResults);
 		logger.Info(message: "X-axis selection changed to {0}. Updating scatter plot.", argument: SelectedXDefinition?.DisplayName ?? "None");
 	}
 
@@ -738,47 +740,51 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the selection change.</param>
 	/// <remarks>The empty chart is redrawn so the title and axes immediately reflect the current Y-axis selection.</remarks>
-	private void ToolStripComboBoxYAxis_SelectedIndexChanged(object sender, EventArgs e)
+	private void YAxis_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		_ = UpdateScatterPlot(xDefinition: SelectedXDefinition, yDefinition: SelectedYDefinition, results: _currentResults);
+		_ = UpdateScatterPlot(xDefinition: SelectedXDefinition, yDefinition: SelectedYDefinition, results: currentResults);
 		logger.Info(message: "Y-axis selection changed to {0}. Updating scatter plot.", argument: SelectedYDefinition?.DisplayName ?? "None");
 	}
+
+	#endregion
+
+	#region CheckedChanged event handlers
 
 	/// <summary>Handles the CheckedChanged event of the live-display button.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the check-state change.</param>
 	/// <remarks>The button text mirrors the current state so users can immediately see whether live updates are enabled.</remarks>
-	private void ToolStripButtonLiveDisplay_CheckedChanged(object sender, EventArgs e)
+	private void LiveDisplay_CheckedChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		toolStripButtonLiveDisplay.Text = toolStripButtonLiveDisplay.Checked ? "On" : "Off";
-		logger.Info(message: "Live display toggled to {0}.", argument: toolStripButtonLiveDisplay.Checked ? "On" : "Off");
+		buttonLiveDisplay.Text = buttonLiveDisplay.Checked ? "On" : "Off";
+		logger.Info(message: "Live display toggled to {0}.", argument: buttonLiveDisplay.Checked ? "On" : "Off");
 	}
 
 	/// <summary>Handles the CheckedChanged event of the X-axis logarithmic scale button.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the check-state change.</param>
 	/// <remarks>Immediately redraws the chart with the updated axis scale without requiring a new data run.</remarks>
-	private void ToolStripButtonLogScaleX_CheckedChanged(object sender, EventArgs e)
+	private void LogScaleX_CheckedChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		int excluded = UpdateScatterPlot(xDefinition: _currentXDefinition, yDefinition: _currentYDefinition, results: _currentResults);
-		if (_currentResults.Count > 0)
+		int excluded = UpdateScatterPlot(xDefinition: currentXDefinition, yDefinition: currentYDefinition, results: currentResults);
+		if (currentResults.Count > 0)
 		{
 			labelInformation.Text = excluded > 0
-				? $"{_currentResults.Count - excluded:N0} of {_currentResults.Count:N0} points plotted ({excluded:N0} excluded: non-positive value for log scale)."
-				: $"Scatter plot updated with {_currentResults.Count:N0} plotted planetoids.";
-			logger.Info(message: "X-axis log scale changed. Scatter plot updated with {Plotted:N0} points, {Excluded:N0} excluded due to non-positive values.", argument1: _currentResults.Count - excluded, argument2: excluded);
+				? $"{currentResults.Count - excluded:N0} of {currentResults.Count:N0} points plotted ({excluded:N0} excluded: non-positive value for log scale)."
+				: $"Scatter plot updated with {currentResults.Count:N0} plotted planetoids.";
+			logger.Info(message: "X-axis log scale changed. Scatter plot updated with {Plotted:N0} points, {Excluded:N0} excluded due to non-positive values.", argument1: currentResults.Count - excluded, argument2: excluded);
 		}
 	}
 
@@ -786,25 +792,25 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the check-state change.</param>
 	/// <remarks>Immediately redraws the chart with the updated axis scale without requiring a new data run.</remarks>
-	private void ToolStripButtonLogScaleY_CheckedChanged(object sender, EventArgs e)
+	private void LogScaleY_CheckedChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		int excluded = UpdateScatterPlot(xDefinition: _currentXDefinition, yDefinition: _currentYDefinition, results: _currentResults);
-		if (_currentResults.Count > 0)
+		int excluded = UpdateScatterPlot(xDefinition: currentXDefinition, yDefinition: currentYDefinition, results: currentResults);
+		if (currentResults.Count > 0)
 		{
 			labelInformation.Text = excluded > 0
-				? $"{_currentResults.Count - excluded:N0} of {_currentResults.Count:N0} points plotted ({excluded:N0} excluded: non-positive value for log scale)."
-				: $"Scatter plot updated with {_currentResults.Count:N0} plotted planetoids.";
-			logger.Info(message: "Y-axis log scale changed. Scatter plot updated with {Plotted:N0} points, {Excluded:N0} excluded due to non-positive values.", argument1: _currentResults.Count - excluded, argument2: excluded);
+				? $"{currentResults.Count - excluded:N0} of {currentResults.Count:N0} points plotted ({excluded:N0} excluded: non-positive value for log scale)."
+				: $"Scatter plot updated with {currentResults.Count:N0} plotted planetoids.";
+			logger.Info(message: "Y-axis log scale changed. Scatter plot updated with {Plotted:N0} points, {Excluded:N0} excluded due to non-positive values.", argument1: currentResults.Count - excluded, argument2: excluded);
 		}
 	}
 
 	#endregion
 
-	#region ListView event handlers
+	#region RetrieveVirtualItem event handlers
 
 	/// <summary>Handles the RetrieveVirtualItem event of the ListView to supply items on demand.</summary>
 	/// <param name="sender">The source of the event.</param>
@@ -817,7 +823,7 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Validate the requested index to ensure it is within the bounds of the current results list.
-		if (e.ItemIndex < 0 || e.ItemIndex >= _currentResults.Count)
+		if (e.ItemIndex < 0 || e.ItemIndex >= currentResults.Count)
 		{
 			// If the index is out of bounds, provide an empty ListViewItem to avoid exceptions.
 			logger.Warn(message: "RetrieveVirtualItem called with an invalid item index {Index}. No action will be taken.", argument: e.ItemIndex);
@@ -825,13 +831,13 @@ internal partial class ScatterplotsForm : BaseKryptonForm
 			return;
 		}
 		// Retrieve the ScatterPoint corresponding to the requested index and create a ListViewItem for display.
-		ScatterPoint point = _currentResults[e.ItemIndex];
-		ListViewItem item = new(text: FormatNumericValue(value: point.X) + (_currentXDefinition?.UnitSuffix ?? string.Empty))
+		ScatterPoint point = currentResults[e.ItemIndex];
+		ListViewItem item = new(text: FormatNumericValue(value: point.X) + (currentXDefinition?.UnitSuffix ?? string.Empty))
 		{
-			ToolTipText = $"X: {FormatNumericValue(value: point.X)}{_currentXDefinition?.UnitSuffix}, Y: {FormatNumericValue(value: point.Y)}{_currentYDefinition?.UnitSuffix}"
+			ToolTipText = $"X: {FormatNumericValue(value: point.X)}{currentXDefinition?.UnitSuffix}, Y: {FormatNumericValue(value: point.Y)}{currentYDefinition?.UnitSuffix}"
 		};
 		// Add the Y value as a subitem, formatted with the appropriate unit suffix.
-		_ = item.SubItems.Add(text: FormatNumericValue(value: point.Y) + (_currentYDefinition?.UnitSuffix ?? string.Empty));
+		_ = item.SubItems.Add(text: FormatNumericValue(value: point.Y) + (currentYDefinition?.UnitSuffix ?? string.Empty));
 		e.Item = item;
 	}
 
