@@ -2214,7 +2214,7 @@ partial class RecordsForm
 		toolStripSeparator3.MouseEnter += Control_Enter;
 		toolStripSeparator3.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStripProgress
+		// toolStripProgress
 		// 
 		kryptonToolStripProgress.AccessibleDescription = "Toolbar of progress";
 		kryptonToolStripProgress.AccessibleName = "Toolbar of progress";
@@ -2225,7 +2225,7 @@ partial class RecordsForm
 		kryptonToolStripProgress.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripProgress.Items.AddRange(new ToolStripItem[] { toolStripLabelProgress, kryptonProgressBar });
 		kryptonToolStripProgress.Location = new Point(0, 25);
-		kryptonToolStripProgress.Name = "kryptonToolStripProgress";
+		kryptonToolStripProgress.Name = "toolStripProgress";
 		kryptonToolStripProgress.Size = new Size(542, 25);
 		kryptonToolStripProgress.Stretch = true;
 		kryptonToolStripProgress.TabIndex = 2;

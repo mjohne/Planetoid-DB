@@ -271,7 +271,7 @@ partial class DistributionsForm
 		splitContainerMain.MouseEnter += Control_Enter;
 		splitContainerMain.MouseLeave += Control_Leave;
 		// 
-		// kryptonPanelChart
+		// panelChart
 		// 
 		kryptonPanelChart.AccessibleDescription = "Displays the histogram using ScottPlot";
 		kryptonPanelChart.AccessibleName = "Histogram panel";
@@ -280,7 +280,7 @@ partial class DistributionsForm
 		kryptonPanelChart.Controls.Add(formsPlotHistogram);
 		kryptonPanelChart.Dock = DockStyle.Fill;
 		kryptonPanelChart.Location = new Point(0, 0);
-		kryptonPanelChart.Name = "kryptonPanelChart";
+		kryptonPanelChart.Name = "panelChart";
 		kryptonPanelChart.PanelBackStyle = PaletteBackStyle.FormMain;
 		kryptonPanelChart.Size = new Size(436, 436);
 		kryptonPanelChart.TabIndex = 0;
@@ -353,7 +353,7 @@ partial class DistributionsForm
 		columnHeaderCount.TextAlign = HorizontalAlignment.Right;
 		columnHeaderCount.Width = 100;
 		// 
-		// kryptonToolStripProgress
+		// toolStripProgress
 		// 
 		kryptonToolStripProgress.AccessibleDescription = "Shows the progress of the histogram creation";
 		kryptonToolStripProgress.AccessibleName = "Progress toolbar";
@@ -364,7 +364,7 @@ partial class DistributionsForm
 		kryptonToolStripProgress.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripProgress.Items.AddRange(new ToolStripItem[] { toolStripLabelProgress, kryptonProgressBar });
 		kryptonToolStripProgress.Location = new Point(0, 0);
-		kryptonToolStripProgress.Name = "kryptonToolStripProgress";
+		kryptonToolStripProgress.Name = "toolStripProgress";
 		kryptonToolStripProgress.Size = new Size(872, 25);
 		kryptonToolStripProgress.Stretch = true;
 		kryptonToolStripProgress.TabIndex = 1;
@@ -402,7 +402,7 @@ partial class DistributionsForm
 		kryptonProgressBar.MouseLeave += Control_Leave;
 		kryptonProgressBar.UseValueAsText = true;
 		// 
-		// kryptonToolStripToolbar
+		// toolStripToolbar
 		// 
 		kryptonToolStripToolbar.AccessibleDescription = "Toolbar for creating the histogram";
 		kryptonToolStripToolbar.AccessibleName = "Histogram toolbar";
@@ -413,7 +413,7 @@ partial class DistributionsForm
 		kryptonToolStripToolbar.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripToolbar.Items.AddRange(new ToolStripItem[] { toolStripButtonStartCancel, toolStripSeparator1, toolStripLabelLiveDisplay, toolStripButtonLiveDisplay, toolStripSeparator2, toolStripButtonLogScale, toolStripSeparator3, toolStripLabelOrbitElement, toolStripComboBoxOrbitElement, toolStripLabelStepSize, toolStripComboBoxStepSize });
 		kryptonToolStripToolbar.Location = new Point(0, 25);
-		kryptonToolStripToolbar.Name = "kryptonToolStripToolbar";
+		kryptonToolStripToolbar.Name = "toolStripToolbar";
 		kryptonToolStripToolbar.Size = new Size(872, 25);
 		kryptonToolStripToolbar.Stretch = true;
 		kryptonToolStripToolbar.TabIndex = 0;
@@ -424,14 +424,14 @@ partial class DistributionsForm
 		kryptonToolStripToolbar.MouseEnter += Control_Enter;
 		kryptonToolStripToolbar.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonStartCancel
+		// buttonStartCancel
 		// 
 		toolStripButtonStartCancel.AccessibleDescription = "Starts or cancels the histogram creation";
 		toolStripButtonStartCancel.AccessibleName = "Start or cancel histogram creation";
 		toolStripButtonStartCancel.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonStartCancel.Image = FatcowIcons16px.fatcow_page_white_text_16px;
 		toolStripButtonStartCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStartCancel.Name = "toolStripButtonStartCancel";
+		toolStripButtonStartCancel.Name = "buttonStartCancel";
 		toolStripButtonStartCancel.Size = new Size(51, 22);
 		toolStripButtonStartCancel.Text = "&Start";
 		toolStripButtonStartCancel.Click += ToolStripButtonStartCancel_Click;
@@ -448,18 +448,18 @@ partial class DistributionsForm
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripLabelLiveDisplay
+		// labelLiveDisplay
 		// 
 		toolStripLabelLiveDisplay.AccessibleDescription = "Shows the live-display setting";
 		toolStripLabelLiveDisplay.AccessibleName = "Live display label";
 		toolStripLabelLiveDisplay.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelLiveDisplay.Name = "toolStripLabelLiveDisplay";
+		toolStripLabelLiveDisplay.Name = "labelLiveDisplay";
 		toolStripLabelLiveDisplay.Size = new Size(68, 22);
 		toolStripLabelLiveDisplay.Text = "Live display";
 		toolStripLabelLiveDisplay.MouseEnter += Control_Enter;
 		toolStripLabelLiveDisplay.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonLiveDisplay
+		// buttonLiveDisplay
 		// 
 		toolStripButtonLiveDisplay.AccessibleDescription = "Toggles live updates in the list and the histogram";
 		toolStripButtonLiveDisplay.AccessibleName = "Live display toggle";
@@ -468,7 +468,7 @@ partial class DistributionsForm
 		toolStripButtonLiveDisplay.CheckOnClick = true;
 		toolStripButtonLiveDisplay.CheckState = CheckState.Checked;
 		toolStripButtonLiveDisplay.DisplayStyle = ToolStripItemDisplayStyle.Text;
-		toolStripButtonLiveDisplay.Name = "toolStripButtonLiveDisplay";
+		toolStripButtonLiveDisplay.Name = "buttonLiveDisplay";
 		toolStripButtonLiveDisplay.Size = new Size(27, 22);
 		toolStripButtonLiveDisplay.Text = "On";
 		toolStripButtonLiveDisplay.CheckedChanged += ToolStripButtonLiveDisplay_CheckedChanged;

@@ -1003,7 +1003,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		toolStripMenuItemSaveAsChm.MouseEnter += Control_Enter;
 		toolStripMenuItemSaveAsChm.MouseLeave += Control_Leave;
 		// 
-		// kryptonToolStripProgress
+		// toolStripProgress
 		// 
 		kryptonToolStripProgress.AccessibleDescription = "Toolbar of progress";
 		kryptonToolStripProgress.AccessibleName = "Toolbar of progress";
@@ -1014,7 +1014,7 @@ partial class OrbitElementsGroupingForm : BaseKryptonForm
 		kryptonToolStripProgress.Font = new Font("Segoe UI", 9F);
 		kryptonToolStripProgress.Items.AddRange(new ToolStripItem[] { toolStripLabelProgress, kryptonProgressBar });
 		kryptonToolStripProgress.Location = new Point(0, 26);
-		kryptonToolStripProgress.Name = "kryptonToolStripProgress";
+		kryptonToolStripProgress.Name = "toolStripProgress";
 		kryptonToolStripProgress.Size = new Size(617, 26);
 		kryptonToolStripProgress.Stretch = true;
 		kryptonToolStripProgress.TabIndex = 1;
