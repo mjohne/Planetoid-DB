@@ -50,7 +50,7 @@ partial class FilterForm
 	{
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(FilterForm));
-		kryptonPanelMain = new KryptonPanel();
+		panelMain = new KryptonPanel();
 		tableLayoutPanel = new KryptonTableLayoutPanel();
 		labelHeaderReset = new KryptonLabel();
 		labelHeaderMaximum = new KryptonLabel();
@@ -104,43 +104,47 @@ partial class FilterForm
 		buttonResetInclination = new KryptonButton();
 		buttonResetOrbitalEccentricity = new KryptonButton();
 		labelHeaderElement = new KryptonLabel();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonManager = new KryptonManager(components);
 		toolStripContainer = new ToolStripContainer();
-		kryptonToolStrip = new KryptonToolStrip();
-		toolStripButtonApply = new ToolStripButton();
-		toolStripButtonCancel = new ToolStripButton();
-		toolStripButtonReset = new ToolStripButton();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		toolStrip = new KryptonToolStrip();
+		buttonApply = new ToolStripButton();
+		buttonCancel = new ToolStripButton();
+		buttonReset = new ToolStripButton();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonToolStrip.SuspendLayout();
+		toolStrip.SuspendLayout();
 		SuspendLayout();
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(tableLayoutPanel);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.Size = new Size(514, 290);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(tableLayoutPanel);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.Size = new Size(484, 290);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
-		// tableLayoutPanelEncounterVelocity
+		// tableLayoutPanel
 		// 
 		tableLayoutPanel.AccessibleDescription = "Groups the data";
 		tableLayoutPanel.AccessibleName = "pane";
@@ -205,7 +209,7 @@ partial class FilterForm
 		tableLayoutPanel.Controls.Add(labelHeaderElement, 0, 0);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
-		tableLayoutPanel.Name = "tableLayoutPanelEncounterVelocity";
+		tableLayoutPanel.Name = "tableLayoutPanel";
 		tableLayoutPanel.PanelBackStyle = PaletteBackStyle.FormMain;
 		tableLayoutPanel.RowCount = 14;
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
@@ -222,7 +226,7 @@ partial class FilterForm
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
 		tableLayoutPanel.RowStyles.Add(new RowStyle());
-		tableLayoutPanel.Size = new Size(514, 290);
+		tableLayoutPanel.Size = new Size(484, 290);
 		tableLayoutPanel.TabIndex = 0;
 		tableLayoutPanel.TabStop = true;
 		// 
@@ -236,7 +240,7 @@ partial class FilterForm
 		labelHeaderReset.Location = new Point(440, 0);
 		labelHeaderReset.Margin = new Padding(0);
 		labelHeaderReset.Name = "labelHeaderReset";
-		labelHeaderReset.Size = new Size(74, 20);
+		labelHeaderReset.Size = new Size(44, 20);
 		labelHeaderReset.TabIndex = 3;
 		labelHeaderReset.ToolTipValues.Description = "Shows the header of the reset buttons.";
 		labelHeaderReset.ToolTipValues.EnableToolTips = true;
@@ -309,7 +313,7 @@ partial class FilterForm
 		buttonResetRmsResidual.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetRmsResidual.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetRmsResidual.Values.Text = "";
-		buttonResetRmsResidual.Click += ButtonResetRmsResidual_Click;
+		buttonResetRmsResidual.Click += ResetRmsResidual_Click;
 		buttonResetRmsResidual.Enter += Control_Enter;
 		buttonResetRmsResidual.Leave += Control_Leave;
 		buttonResetRmsResidual.MouseEnter += Control_Enter;
@@ -332,7 +336,7 @@ partial class FilterForm
 		buttonResetNumberOfObservations.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetNumberOfObservations.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetNumberOfObservations.Values.Text = "";
-		buttonResetNumberOfObservations.Click += ButtonResetNumberOfObservations_Click;
+		buttonResetNumberOfObservations.Click += ResetNumberOfObservations_Click;
 		buttonResetNumberOfObservations.Enter += Control_Enter;
 		buttonResetNumberOfObservations.Leave += Control_Leave;
 		buttonResetNumberOfObservations.MouseEnter += Control_Enter;
@@ -355,7 +359,7 @@ partial class FilterForm
 		buttonNumberOfOppositions.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonNumberOfOppositions.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonNumberOfOppositions.Values.Text = "";
-		buttonNumberOfOppositions.Click += ButtonNumberOfOppositions_Click;
+		buttonNumberOfOppositions.Click += ResetNumberOfOppositions_Click;
 		buttonNumberOfOppositions.Enter += Control_Enter;
 		buttonNumberOfOppositions.Leave += Control_Leave;
 		buttonNumberOfOppositions.MouseEnter += Control_Enter;
@@ -378,7 +382,7 @@ partial class FilterForm
 		buttonResetSlopeParameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetSlopeParameter.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetSlopeParameter.Values.Text = "";
-		buttonResetSlopeParameter.Click += ButtonResetSlopeParameter_Click;
+		buttonResetSlopeParameter.Click += ResetSlopeParameter_Click;
 		buttonResetSlopeParameter.Enter += Control_Enter;
 		buttonResetSlopeParameter.Leave += Control_Leave;
 		buttonResetSlopeParameter.MouseEnter += Control_Enter;
@@ -401,7 +405,7 @@ partial class FilterForm
 		buttonResetAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetAbsoluteMagnitude.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetAbsoluteMagnitude.Values.Text = "";
-		buttonResetAbsoluteMagnitude.Click += ButtonResetAbsoluteMagnitude_Click;
+		buttonResetAbsoluteMagnitude.Click += ResetAbsoluteMagnitude_Click;
 		buttonResetAbsoluteMagnitude.Enter += Control_Enter;
 		buttonResetAbsoluteMagnitude.Leave += Control_Leave;
 		buttonResetAbsoluteMagnitude.MouseEnter += Control_Enter;
@@ -424,7 +428,7 @@ partial class FilterForm
 		buttonResetSemiMajorAxis.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetSemiMajorAxis.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetSemiMajorAxis.Values.Text = "";
-		buttonResetSemiMajorAxis.Click += ButtonResetSemiMajorAxis_Click;
+		buttonResetSemiMajorAxis.Click += ResetSemiMajorAxis_Click;
 		buttonResetSemiMajorAxis.Enter += Control_Enter;
 		buttonResetSemiMajorAxis.Leave += Control_Leave;
 		buttonResetSemiMajorAxis.MouseEnter += Control_Enter;
@@ -470,7 +474,7 @@ partial class FilterForm
 		buttonResetLongitudeOfTheAscendingNode.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetLongitudeOfTheAscendingNode.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetLongitudeOfTheAscendingNode.Values.Text = "";
-		buttonResetLongitudeOfTheAscendingNode.Click += ButtonResetLongitudeOfTheAscendingNode_Click;
+		buttonResetLongitudeOfTheAscendingNode.Click += ResetLongitudeOfTheAscendingNode_Click;
 		buttonResetLongitudeOfTheAscendingNode.Enter += Control_Enter;
 		buttonResetLongitudeOfTheAscendingNode.Leave += Control_Leave;
 		buttonResetLongitudeOfTheAscendingNode.MouseEnter += Control_Enter;
@@ -493,7 +497,7 @@ partial class FilterForm
 		buttonResetArgumentOfThePerihelion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetArgumentOfThePerihelion.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetArgumentOfThePerihelion.Values.Text = "";
-		buttonResetArgumentOfThePerihelion.Click += ButtonResetArgumentOfThePerihelion_Click;
+		buttonResetArgumentOfThePerihelion.Click += ResetArgumentOfThePerihelion_Click;
 		buttonResetArgumentOfThePerihelion.Enter += Control_Enter;
 		buttonResetArgumentOfThePerihelion.Leave += Control_Leave;
 		buttonResetArgumentOfThePerihelion.MouseEnter += Control_Enter;
@@ -516,7 +520,7 @@ partial class FilterForm
 		buttonResetMeanAnomalyAtTheEpoch.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetMeanAnomalyAtTheEpoch.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetMeanAnomalyAtTheEpoch.Values.Text = "";
-		buttonResetMeanAnomalyAtTheEpoch.Click += ButtonResetMeanAnomalyAtTheEpoch_Click;
+		buttonResetMeanAnomalyAtTheEpoch.Click += ResetMeanAnomalyAtTheEpoch_Click;
 		buttonResetMeanAnomalyAtTheEpoch.Enter += Control_Enter;
 		buttonResetMeanAnomalyAtTheEpoch.Leave += Control_Leave;
 		buttonResetMeanAnomalyAtTheEpoch.MouseEnter += Control_Enter;
@@ -540,7 +544,7 @@ partial class FilterForm
 		numericUpDownMaximumRmsResidual.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumRmsResidual.ToolTipValues.Heading = "Maximum of r.m.s. residual";
 		numericUpDownMaximumRmsResidual.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumRmsResidual.ValueChanged += NumericUpDownMaximumRmsResidual_ValueChanged;
+		numericUpDownMaximumRmsResidual.ValueChanged += MaximumRmsResidual_ValueChanged;
 		numericUpDownMaximumRmsResidual.Enter += Control_Enter;
 		numericUpDownMaximumRmsResidual.Leave += Control_Leave;
 		numericUpDownMaximumRmsResidual.MouseEnter += Control_Enter;
@@ -562,7 +566,7 @@ partial class FilterForm
 		numericUpDownMaximumNumberOfObservations.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumNumberOfObservations.ToolTipValues.Heading = "Maximum of number of observations";
 		numericUpDownMaximumNumberOfObservations.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumNumberOfObservations.ValueChanged += NumericUpDownMaximumNumberOfObservations_ValueChanged;
+		numericUpDownMaximumNumberOfObservations.ValueChanged += MaximumNumberOfObservations_ValueChanged;
 		numericUpDownMaximumNumberOfObservations.Enter += Control_Enter;
 		numericUpDownMaximumNumberOfObservations.Leave += Control_Leave;
 		numericUpDownMaximumNumberOfObservations.MouseEnter += Control_Enter;
@@ -584,7 +588,7 @@ partial class FilterForm
 		numericUpDownMaximumNumberOfOppositions.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumNumberOfOppositions.ToolTipValues.Heading = "Maximum of number of oppositions";
 		numericUpDownMaximumNumberOfOppositions.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumNumberOfOppositions.ValueChanged += NumericUpDownMaximumNumberOfOppositions_ValueChanged;
+		numericUpDownMaximumNumberOfOppositions.ValueChanged += MaximumNumberOfOppositions_ValueChanged;
 		numericUpDownMaximumNumberOfOppositions.Enter += Control_Enter;
 		numericUpDownMaximumNumberOfOppositions.Leave += Control_Leave;
 		numericUpDownMaximumNumberOfOppositions.MouseEnter += Control_Enter;
@@ -608,7 +612,7 @@ partial class FilterForm
 		numericUpDownMaximumSlopeParameter.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumSlopeParameter.ToolTipValues.Heading = "Maximum of slope parameter";
 		numericUpDownMaximumSlopeParameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumSlopeParameter.ValueChanged += NumericUpDownMaximumSlopeParameter_ValueChanged;
+		numericUpDownMaximumSlopeParameter.ValueChanged += MaximumSlopeParameter_ValueChanged;
 		numericUpDownMaximumSlopeParameter.Enter += Control_Enter;
 		numericUpDownMaximumSlopeParameter.Leave += Control_Leave;
 		numericUpDownMaximumSlopeParameter.MouseEnter += Control_Enter;
@@ -632,7 +636,7 @@ partial class FilterForm
 		numericUpDownMaximumAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumAbsoluteMagnitude.ToolTipValues.Heading = "Maximum of absolute magnitude";
 		numericUpDownMaximumAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumAbsoluteMagnitude.ValueChanged += NumericUpDownMaximumAbsoluteMagnitude_ValueChanged;
+		numericUpDownMaximumAbsoluteMagnitude.ValueChanged += MaximumAbsoluteMagnitude_ValueChanged;
 		numericUpDownMaximumAbsoluteMagnitude.Enter += Control_Enter;
 		numericUpDownMaximumAbsoluteMagnitude.Leave += Control_Leave;
 		numericUpDownMaximumAbsoluteMagnitude.MouseEnter += Control_Enter;
@@ -656,7 +660,7 @@ partial class FilterForm
 		numericUpDownMaximumSemiMajorAxis.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumSemiMajorAxis.ToolTipValues.Heading = "Maximum of semi-major axis";
 		numericUpDownMaximumSemiMajorAxis.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumSemiMajorAxis.ValueChanged += NumericUpDownMaximumSemiMajorAxis_ValueChanged;
+		numericUpDownMaximumSemiMajorAxis.ValueChanged += MaximumSemiMajorAxis_ValueChanged;
 		numericUpDownMaximumSemiMajorAxis.Enter += Control_Enter;
 		numericUpDownMaximumSemiMajorAxis.Leave += Control_Leave;
 		numericUpDownMaximumSemiMajorAxis.MouseEnter += Control_Enter;
@@ -680,7 +684,7 @@ partial class FilterForm
 		numericUpDownMaximumMeanDailyMotion.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumMeanDailyMotion.ToolTipValues.Heading = "Maximum of mean daily motion";
 		numericUpDownMaximumMeanDailyMotion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumMeanDailyMotion.ValueChanged += NumericUpDownMaximumMeanDailyMotion_ValueChanged;
+		numericUpDownMaximumMeanDailyMotion.ValueChanged += MaximumMeanDailyMotion_ValueChanged;
 		numericUpDownMaximumMeanDailyMotion.Enter += Control_Enter;
 		numericUpDownMaximumMeanDailyMotion.Leave += Control_Leave;
 		numericUpDownMaximumMeanDailyMotion.MouseEnter += Control_Enter;
@@ -704,7 +708,7 @@ partial class FilterForm
 		numericUpDownMaximumOrbitalEccentricity.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumOrbitalEccentricity.ToolTipValues.Heading = "Maximum of orbital eccentricity";
 		numericUpDownMaximumOrbitalEccentricity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumOrbitalEccentricity.ValueChanged += NumericUpDownMaximumOrbitalEccentricity_ValueChanged;
+		numericUpDownMaximumOrbitalEccentricity.ValueChanged += MaximumOrbitalEccentricity_ValueChanged;
 		numericUpDownMaximumOrbitalEccentricity.Enter += Control_Enter;
 		numericUpDownMaximumOrbitalEccentricity.Leave += Control_Leave;
 		numericUpDownMaximumOrbitalEccentricity.MouseEnter += Control_Enter;
@@ -728,7 +732,7 @@ partial class FilterForm
 		numericUpDownMaximumInclination.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumInclination.ToolTipValues.Heading = "Maximum of inclination to the ecliptic";
 		numericUpDownMaximumInclination.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumInclination.ValueChanged += NumericUpDownMaximumInclination_ValueChanged;
+		numericUpDownMaximumInclination.ValueChanged += MaximumInclination_ValueChanged;
 		numericUpDownMaximumInclination.Enter += Control_Enter;
 		numericUpDownMaximumInclination.Leave += Control_Leave;
 		numericUpDownMaximumInclination.MouseEnter += Control_Enter;
@@ -752,7 +756,7 @@ partial class FilterForm
 		numericUpDownMaximumLongitudeOfTheAscendingNode.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.ToolTipValues.Heading = "Maximum of longitude of the ascending node";
 		numericUpDownMaximumLongitudeOfTheAscendingNode.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumLongitudeOfTheAscendingNode.ValueChanged += NumericUpDownMaximumLongitudeOfTheAscendingNode_ValueChanged;
+		numericUpDownMaximumLongitudeOfTheAscendingNode.ValueChanged += MaximumLongitudeOfTheAscendingNode_ValueChanged;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Enter += Control_Enter;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.Leave += Control_Leave;
 		numericUpDownMaximumLongitudeOfTheAscendingNode.MouseEnter += Control_Enter;
@@ -776,7 +780,7 @@ partial class FilterForm
 		numericUpDownMaximumArgumentOfThePerihelion.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumArgumentOfThePerihelion.ToolTipValues.Heading = "Maximum of argument of the perihelion";
 		numericUpDownMaximumArgumentOfThePerihelion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumArgumentOfThePerihelion.ValueChanged += NumericUpDownMaximumArgumentOfThePerihelion_ValueChanged;
+		numericUpDownMaximumArgumentOfThePerihelion.ValueChanged += MaximumArgumentOfThePerihelion_ValueChanged;
 		numericUpDownMaximumArgumentOfThePerihelion.Enter += Control_Enter;
 		numericUpDownMaximumArgumentOfThePerihelion.Leave += Control_Leave;
 		numericUpDownMaximumArgumentOfThePerihelion.MouseEnter += Control_Enter;
@@ -799,7 +803,7 @@ partial class FilterForm
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.ToolTipValues.EnableToolTips = true;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.ToolTipValues.Heading = "Maximum of mean anomaly at the epoch";
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMaximumMeanAnomalyAtTheEpoch.ValueChanged += NumericUpDownMaximumMeanAnomalyAtTheEpoch_ValueChanged;
+		numericUpDownMaximumMeanAnomalyAtTheEpoch.ValueChanged += MaximumMeanAnomalyAtTheEpoch_ValueChanged;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Enter += Control_Enter;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.Leave += Control_Leave;
 		numericUpDownMaximumMeanAnomalyAtTheEpoch.MouseEnter += Control_Enter;
@@ -823,7 +827,7 @@ partial class FilterForm
 		numericUpDownMinimumRmsResidual.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumRmsResidual.ToolTipValues.Heading = "Minimum of r.m.s. residual";
 		numericUpDownMinimumRmsResidual.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumRmsResidual.ValueChanged += NumericUpDownMinimumRmsResidual_ValueChanged;
+		numericUpDownMinimumRmsResidual.ValueChanged += MinimumRmsResidual_ValueChanged;
 		numericUpDownMinimumRmsResidual.Enter += Control_Enter;
 		numericUpDownMinimumRmsResidual.Leave += Control_Leave;
 		numericUpDownMinimumRmsResidual.MouseEnter += Control_Enter;
@@ -845,7 +849,7 @@ partial class FilterForm
 		numericUpDownMinimumNumberOfObservations.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumNumberOfObservations.ToolTipValues.Heading = "Minimum of number of observations";
 		numericUpDownMinimumNumberOfObservations.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumNumberOfObservations.ValueChanged += NumericUpDownMinimumNumberOfObservations_ValueChanged;
+		numericUpDownMinimumNumberOfObservations.ValueChanged += MinimumNumberOfObservations_ValueChanged;
 		numericUpDownMinimumNumberOfObservations.Enter += Control_Enter;
 		numericUpDownMinimumNumberOfObservations.Leave += Control_Leave;
 		numericUpDownMinimumNumberOfObservations.MouseEnter += Control_Enter;
@@ -867,7 +871,7 @@ partial class FilterForm
 		numericUpDownMinimumNumberOfOppositions.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumNumberOfOppositions.ToolTipValues.Heading = "Minimum of number of oppositions";
 		numericUpDownMinimumNumberOfOppositions.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumNumberOfOppositions.ValueChanged += NumericUpDownMinimumNumberOfOppositions_ValueChanged;
+		numericUpDownMinimumNumberOfOppositions.ValueChanged += MinimumNumberOfOppositions_ValueChanged;
 		numericUpDownMinimumNumberOfOppositions.Enter += Control_Enter;
 		numericUpDownMinimumNumberOfOppositions.Leave += Control_Leave;
 		numericUpDownMinimumNumberOfOppositions.MouseEnter += Control_Enter;
@@ -891,7 +895,7 @@ partial class FilterForm
 		numericUpDownMinimumSlopeParameter.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumSlopeParameter.ToolTipValues.Heading = "Minimum of slope parameter";
 		numericUpDownMinimumSlopeParameter.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumSlopeParameter.ValueChanged += NumericUpDownMinimumSlopeParameter_ValueChanged;
+		numericUpDownMinimumSlopeParameter.ValueChanged += MinimumSlopeParameter_ValueChanged;
 		numericUpDownMinimumSlopeParameter.Enter += Control_Enter;
 		numericUpDownMinimumSlopeParameter.Leave += Control_Leave;
 		numericUpDownMinimumSlopeParameter.MouseEnter += Control_Enter;
@@ -915,7 +919,7 @@ partial class FilterForm
 		numericUpDownMinimumAbsoluteMagnitude.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumAbsoluteMagnitude.ToolTipValues.Heading = "Minimum of absolute magnitude";
 		numericUpDownMinimumAbsoluteMagnitude.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumAbsoluteMagnitude.ValueChanged += NumericUpDownMinimumAbsoluteMagnitude_ValueChanged;
+		numericUpDownMinimumAbsoluteMagnitude.ValueChanged += MinimumAbsoluteMagnitude_ValueChanged;
 		numericUpDownMinimumAbsoluteMagnitude.Enter += Control_Enter;
 		numericUpDownMinimumAbsoluteMagnitude.Leave += Control_Leave;
 		numericUpDownMinimumAbsoluteMagnitude.MouseEnter += Control_Enter;
@@ -939,7 +943,7 @@ partial class FilterForm
 		numericUpDownMinimumSemiMajorAxis.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumSemiMajorAxis.ToolTipValues.Heading = "Minimum of semi-major axis";
 		numericUpDownMinimumSemiMajorAxis.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumSemiMajorAxis.ValueChanged += NumericUpDownMinimumSemiMajorAxis_ValueChanged;
+		numericUpDownMinimumSemiMajorAxis.ValueChanged += MinimumSemiMajorAxis_ValueChanged;
 		numericUpDownMinimumSemiMajorAxis.Enter += Control_Enter;
 		numericUpDownMinimumSemiMajorAxis.Leave += Control_Leave;
 		numericUpDownMinimumSemiMajorAxis.MouseEnter += Control_Enter;
@@ -963,7 +967,7 @@ partial class FilterForm
 		numericUpDownMinimumMeanDailyMotion.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumMeanDailyMotion.ToolTipValues.Heading = "Minimum of mean daily motion";
 		numericUpDownMinimumMeanDailyMotion.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumMeanDailyMotion.ValueChanged += NumericUpDownMinimumMeanDailyMotion_ValueChanged;
+		numericUpDownMinimumMeanDailyMotion.ValueChanged += MinimumMeanDailyMotion_ValueChanged;
 		numericUpDownMinimumMeanDailyMotion.Enter += Control_Enter;
 		numericUpDownMinimumMeanDailyMotion.Leave += Control_Leave;
 		numericUpDownMinimumMeanDailyMotion.MouseEnter += Control_Enter;
@@ -987,7 +991,7 @@ partial class FilterForm
 		numericUpDownMinimumOrbitalEccentricity.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumOrbitalEccentricity.ToolTipValues.Heading = "Minimum of orbital eccentricity";
 		numericUpDownMinimumOrbitalEccentricity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumOrbitalEccentricity.ValueChanged += NumericUpDownMinimumOrbitalEccentricity_ValueChanged;
+		numericUpDownMinimumOrbitalEccentricity.ValueChanged += MinimumOrbitalEccentricity_ValueChanged;
 		numericUpDownMinimumOrbitalEccentricity.Enter += Control_Enter;
 		numericUpDownMinimumOrbitalEccentricity.Leave += Control_Leave;
 		numericUpDownMinimumOrbitalEccentricity.MouseEnter += Control_Enter;
@@ -1011,7 +1015,7 @@ partial class FilterForm
 		numericUpDownMinimumInclination.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumInclination.ToolTipValues.Heading = "Minimum of inclination to the ecliptic";
 		numericUpDownMinimumInclination.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumInclination.ValueChanged += NumericUpDownMinimumInclination_ValueChanged;
+		numericUpDownMinimumInclination.ValueChanged += MinimumInclination_ValueChanged;
 		numericUpDownMinimumInclination.Enter += Control_Enter;
 		numericUpDownMinimumInclination.Leave += Control_Leave;
 		numericUpDownMinimumInclination.MouseEnter += Control_Enter;
@@ -1035,7 +1039,7 @@ partial class FilterForm
 		numericUpDownMinimumLongitudeOfTheAscendingNode.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.ToolTipValues.Heading = "Minimum of longitude of the ascending node";
 		numericUpDownMinimumLongitudeOfTheAscendingNode.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumLongitudeOfTheAscendingNode.ValueChanged += NumericUpDownMinimumLongitudeOfTheAscendingNode_ValueChanged;
+		numericUpDownMinimumLongitudeOfTheAscendingNode.ValueChanged += MinimumLongitudeOfTheAscendingNode_ValueChanged;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Enter += Control_Enter;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.Leave += Control_Leave;
 		numericUpDownMinimumLongitudeOfTheAscendingNode.MouseEnter += Control_Enter;
@@ -1057,7 +1061,7 @@ partial class FilterForm
 		numericUpDownMinimumArgumentOfThePerihelion.ThousandsSeparator = true;
 		numericUpDownMinimumArgumentOfThePerihelion.ToolTipValues.Description = "Shows the minimum of argument of the perihelion.";
 		numericUpDownMinimumArgumentOfThePerihelion.ToolTipValues.Heading = "Minimum of argument of the perihelion";
-		numericUpDownMinimumArgumentOfThePerihelion.ValueChanged += NumericUpDownMinimumArgumentOfThePerihelion_ValueChanged;
+		numericUpDownMinimumArgumentOfThePerihelion.ValueChanged += MinimumArgumentOfThePerihelion_ValueChanged;
 		numericUpDownMinimumArgumentOfThePerihelion.Enter += Control_Enter;
 		numericUpDownMinimumArgumentOfThePerihelion.Leave += Control_Leave;
 		numericUpDownMinimumArgumentOfThePerihelion.MouseEnter += Control_Enter;
@@ -1102,7 +1106,7 @@ partial class FilterForm
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.ToolTipValues.EnableToolTips = true;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.ToolTipValues.Heading = "Minimum of mean anomaly at the epoch";
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		numericUpDownMinimumMeanAnomalyAtTheEpoch.ValueChanged += NumericUpDownMinimumMeanAnomalyAtTheEpoch_ValueChanged;
+		numericUpDownMinimumMeanAnomalyAtTheEpoch.ValueChanged += MinimumMeanAnomalyAtTheEpoch_ValueChanged;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Enter += Control_Enter;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.Leave += Control_Leave;
 		numericUpDownMinimumMeanAnomalyAtTheEpoch.MouseEnter += Control_Enter;
@@ -1356,7 +1360,7 @@ partial class FilterForm
 		buttonResetInclination.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetInclination.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetInclination.Values.Text = "";
-		buttonResetInclination.Click += ButtonResetInclination_Click;
+		buttonResetInclination.Click += ResetInclination_Click;
 		buttonResetInclination.Enter += Control_Enter;
 		buttonResetInclination.Leave += Control_Leave;
 		buttonResetInclination.MouseEnter += Control_Enter;
@@ -1379,7 +1383,7 @@ partial class FilterForm
 		buttonResetOrbitalEccentricity.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonResetOrbitalEccentricity.Values.Image = FatcowIcons16px.fatcow_update_16px;
 		buttonResetOrbitalEccentricity.Values.Text = "";
-		buttonResetOrbitalEccentricity.Click += ButtonResetOrbitalEccentricity_Click;
+		buttonResetOrbitalEccentricity.Click += ResetOrbitalEccentricity_Click;
 		buttonResetOrbitalEccentricity.Enter += Control_Enter;
 		buttonResetOrbitalEccentricity.Leave += Control_Leave;
 		buttonResetOrbitalEccentricity.MouseEnter += Control_Enter;
@@ -1409,24 +1413,28 @@ partial class FilterForm
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(514, 22);
-		kryptonStatusStrip.TabIndex = 4;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.Padding = new Padding(1, 0, 16, 0);
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(484, 22);
+		statusStrip.TabIndex = 4;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -1435,30 +1443,32 @@ partial class FilterForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.Enter += Control_Enter;
+		contextMenuShowControlsInStatusBar.Leave += Control_Leave;
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -1470,6 +1480,8 @@ partial class FilterForm
 		labelInformation.Name = "labelInformation";
 		labelInformation.Size = new Size(144, 17);
 		labelInformation.Text = "some information here";
+		labelInformation.MouseEnter += Control_Enter;
+		labelInformation.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -1486,15 +1498,15 @@ partial class FilterForm
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
 		toolStripContainer.ContentPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
-		toolStripContainer.ContentPanel.Size = new Size(514, 290);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
+		toolStripContainer.ContentPanel.Size = new Size(484, 290);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
 		// toolStripContainer.LeftToolStripPanel
@@ -1510,7 +1522,7 @@ partial class FilterForm
 		toolStripContainer.RightToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.RightToolStripPanel.AccessibleName = "Right panel";
 		toolStripContainer.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.Size = new Size(514, 337);
+		toolStripContainer.Size = new Size(484, 337);
 		toolStripContainer.TabIndex = 2;
 		toolStripContainer.Text = "toolStripContainer";
 		// 
@@ -1519,67 +1531,75 @@ partial class FilterForm
 		toolStripContainer.TopToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.TopToolStripPanel.AccessibleName = "Top panel";
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStrip);
+		toolStripContainer.TopToolStripPanel.Controls.Add(toolStrip);
+		toolStripContainer.Enter += Control_Enter;
+		toolStripContainer.Leave += Control_Leave;
+		toolStripContainer.MouseEnter += Control_Enter;
+		toolStripContainer.MouseLeave += Control_Leave;
 		// 
 		// toolStrip
 		// 
-		kryptonToolStrip.AccessibleDescription = "Toolbar of main functions";
-		kryptonToolStrip.AccessibleName = "Toolbar of main functions";
-		kryptonToolStrip.AccessibleRole = AccessibleRole.ToolBar;
-		kryptonToolStrip.AllowClickThrough = true;
-		kryptonToolStrip.AllowItemReorder = true;
-		kryptonToolStrip.Dock = DockStyle.None;
-		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
-		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripButtonApply, toolStripButtonCancel, toolStripButtonReset });
-		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "toolStrip";
-		kryptonToolStrip.Size = new Size(514, 25);
-		kryptonToolStrip.Stretch = true;
-		kryptonToolStrip.TabIndex = 0;
-		kryptonToolStrip.TabStop = true;
-		kryptonToolStrip.Text = "Toolbar of main functions";
+		toolStrip.AccessibleDescription = "Toolbar of main functions";
+		toolStrip.AccessibleName = "Toolbar of main functions";
+		toolStrip.AccessibleRole = AccessibleRole.ToolBar;
+		toolStrip.AllowClickThrough = true;
+		toolStrip.AllowItemReorder = true;
+		toolStrip.Dock = DockStyle.None;
+		toolStrip.Font = new Font("Segoe UI", 9F);
+		toolStrip.Items.AddRange(new ToolStripItem[] { buttonApply, buttonCancel, buttonReset });
+		toolStrip.Location = new Point(0, 0);
+		toolStrip.Name = "toolStrip";
+		toolStrip.Size = new Size(484, 25);
+		toolStrip.Stretch = true;
+		toolStrip.TabIndex = 0;
+		toolStrip.TabStop = true;
+		toolStrip.Text = "Toolbar of main functions";
+		toolStrip.Enter += Control_Enter;
+		toolStrip.Leave += Control_Leave;
+		toolStrip.MouseEnter += Control_Enter;
+		toolStrip.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonApply
+		// buttonApply
 		// 
-		toolStripButtonApply.AccessibleDescription = "Applies the filter settings";
-		toolStripButtonApply.AccessibleName = "Apply the filter settings";
-		toolStripButtonApply.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonApply.Image = FatcowIcons16px.fatcow_tick_circle_frame_16px;
-		toolStripButtonApply.ImageTransparentColor = Color.Magenta;
-		toolStripButtonApply.Name = "toolStripButtonApply";
-		toolStripButtonApply.Size = new Size(58, 22);
-		toolStripButtonApply.Text = "&Apply";
-		toolStripButtonApply.Click += ButtonApply_Click;
-		toolStripButtonApply.MouseEnter += Control_Enter;
-		toolStripButtonApply.MouseLeave += Control_Leave;
+		buttonApply.AccessibleDescription = "Applies the filter settings";
+		buttonApply.AccessibleName = "Apply the filter settings";
+		buttonApply.AccessibleRole = AccessibleRole.PushButton;
+		buttonApply.Image = FatcowIcons16px.fatcow_tick_circle_frame_16px;
+		buttonApply.ImageTransparentColor = Color.Magenta;
+		buttonApply.Name = "buttonApply";
+		buttonApply.Size = new Size(58, 22);
+		buttonApply.Text = "&Apply";
+		buttonApply.Click += Apply_Click;
+		buttonApply.MouseEnter += Control_Enter;
+		buttonApply.MouseLeave += Control_Leave;
 		// 
 		// buttonCancel
 		// 
-		toolStripButtonCancel.AccessibleDescription = "Cancels the filter settings";
-		toolStripButtonCancel.AccessibleName = "Cancel the filter settings";
-		toolStripButtonCancel.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonCancel.Image = FatcowIcons16px.fatcow_cancel_16px;
-		toolStripButtonCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancel.Name = "buttonCancel";
-		toolStripButtonCancel.Size = new Size(63, 22);
-		toolStripButtonCancel.Text = "&Cancel";
-		toolStripButtonCancel.Click += ButtonCancel_Click;
-		toolStripButtonCancel.MouseEnter += Control_Enter;
-		toolStripButtonCancel.MouseLeave += Control_Leave;
+		buttonCancel.AccessibleDescription = "Cancels the filter settings";
+		buttonCancel.AccessibleName = "Cancel the filter settings";
+		buttonCancel.AccessibleRole = AccessibleRole.PushButton;
+		buttonCancel.Image = FatcowIcons16px.fatcow_cancel_16px;
+		buttonCancel.ImageTransparentColor = Color.Magenta;
+		buttonCancel.Name = "buttonCancel";
+		buttonCancel.Size = new Size(63, 22);
+		buttonCancel.Text = "&Cancel";
+		buttonCancel.Click += Cancel_Click;
+		buttonCancel.MouseEnter += Control_Enter;
+		buttonCancel.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonReset
+		// buttonReset
 		// 
-		toolStripButtonReset.AccessibleDescription = "Resets the filter settings";
-		toolStripButtonReset.AccessibleName = "Reset the filter settings";
-		toolStripButtonReset.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonReset.Image = FatcowIcons16px.fatcow_update_16px;
-		toolStripButtonReset.ImageTransparentColor = Color.Magenta;
-		toolStripButtonReset.Name = "toolStripButtonReset";
-		toolStripButtonReset.Size = new Size(70, 22);
-		toolStripButtonReset.Text = "&Reset all";
-		toolStripButtonReset.Click += ButtonReset_Click;
-		toolStripButtonReset.MouseEnter += Control_Enter;
-		toolStripButtonReset.MouseLeave += Control_Leave;
+		buttonReset.AccessibleDescription = "Resets the filter settings";
+		buttonReset.AccessibleName = "Reset the filter settings";
+		buttonReset.AccessibleRole = AccessibleRole.PushButton;
+		buttonReset.Image = FatcowIcons16px.fatcow_update_16px;
+		buttonReset.ImageTransparentColor = Color.Magenta;
+		buttonReset.Name = "buttonReset";
+		buttonReset.Size = new Size(70, 22);
+		buttonReset.Text = "&Reset all";
+		buttonReset.Click += Reset_Click;
+		buttonReset.MouseEnter += Control_Enter;
+		buttonReset.MouseLeave += Control_Leave;
 		// 
 		// FilterForm
 		// 
@@ -1588,7 +1608,8 @@ partial class FilterForm
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
-		ClientSize = new Size(514, 337);
+		AutoScroll = true;
+		ClientSize = new Size(484, 337);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
 		Margin = new Padding(4, 3, 4, 3);
@@ -1598,12 +1619,16 @@ partial class FilterForm
 		Text = "Filter";
 		FormClosing += FilterForm_FormClosing;
 		Load += FilterForm_Load;
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
 		tableLayoutPanel.ResumeLayout(false);
 		tableLayoutPanel.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
@@ -1612,75 +1637,209 @@ partial class FilterForm
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonToolStrip.ResumeLayout(false);
-		kryptonToolStrip.PerformLayout();
+		toolStrip.ResumeLayout(false);
+		toolStrip.PerformLayout();
 		ResumeLayout(false);
 
 	}
 
 	#endregion
-	private KryptonPanel kryptonPanelMain;
-	private KryptonLabel labelMeanAnomalyAtTheEpoch;
-	private KryptonLabel labelArgumentOfThePerihelion;
-	private KryptonLabel labelNumberOfOppositions;
-	private KryptonLabel labelSlopeParameter;
-	private KryptonLabel labelAbsoluteMagnitude;
-	private KryptonLabel labelSemiMajorAxis;
-	private KryptonLabel labelMeanDailyMotion;
-	private KryptonLabel labelOrbitalEccentricity;
-	private KryptonLabel labelInclination;
-	private KryptonLabel labelLongitudeOfTheAscendingNode;
-	private KryptonLabel labelRmsResidual;
-	private KryptonLabel labelNumberOfObservations;
-	private KryptonTableLayoutPanel tableLayoutPanel;
-	private KryptonNumericUpDown numericUpDownMinimumMeanAnomalyAtTheEpoch;
-	private KryptonNumericUpDown numericUpDownMinimumArgumentOfThePerihelion;
-	private KryptonNumericUpDown numericUpDownMinimumInclination;
-	private KryptonNumericUpDown numericUpDownMinimumLongitudeOfTheAscendingNode;
-	private KryptonNumericUpDown numericUpDownMaximumAbsoluteMagnitude;
-	private KryptonNumericUpDown numericUpDownMaximumSemiMajorAxis;
-	private KryptonNumericUpDown numericUpDownMaximumMeanDailyMotion;
-	private KryptonNumericUpDown numericUpDownMaximumOrbitalEccentricity;
-	private KryptonNumericUpDown numericUpDownMaximumInclination;
-	private KryptonNumericUpDown numericUpDownMaximumLongitudeOfTheAscendingNode;
-	private KryptonNumericUpDown numericUpDownMaximumArgumentOfThePerihelion;
-	private KryptonNumericUpDown numericUpDownMaximumMeanAnomalyAtTheEpoch;
-	private KryptonNumericUpDown numericUpDownMinimumRmsResidual;
-	private KryptonNumericUpDown numericUpDownMinimumNumberOfObservations;
-	private KryptonNumericUpDown numericUpDownMinimumNumberOfOppositions;
-	private KryptonNumericUpDown numericUpDownMinimumSlopeParameter;
-	private KryptonNumericUpDown numericUpDownMinimumAbsoluteMagnitude;
-	private KryptonNumericUpDown numericUpDownMinimumSemiMajorAxis;
-	private KryptonNumericUpDown numericUpDownMinimumMeanDailyMotion;
-	private KryptonNumericUpDown numericUpDownMinimumOrbitalEccentricity;
-	private KryptonNumericUpDown numericUpDownMaximumRmsResidual;
-	private KryptonNumericUpDown numericUpDownMaximumNumberOfObservations;
-	private KryptonNumericUpDown numericUpDownMaximumNumberOfOppositions;
-	private KryptonNumericUpDown numericUpDownMaximumSlopeParameter;
-	private KryptonButton buttonResetMeanAnomalyAtTheEpoch;
-	private KryptonButton buttonResetRmsResidual;
-	private KryptonButton buttonResetNumberOfObservations;
-	private KryptonButton buttonNumberOfOppositions;
-	private KryptonButton buttonResetSlopeParameter;
-	private KryptonButton buttonResetAbsoluteMagnitude;
-	private KryptonButton buttonResetSemiMajorAxis;
-	private KryptonButton buttonResetMeanDailyMotion;
-	private KryptonButton buttonResetLongitudeOfTheAscendingNode;
-	private KryptonButton buttonResetArgumentOfThePerihelion;
-	private KryptonButton buttonResetInclination;
-	private KryptonButton buttonResetOrbitalEccentricity;
-	private KryptonLabel labelHeaderReset;
-	private KryptonLabel labelHeaderMaximum;
-	private KryptonLabel labelHeaderMinimum;
-	private KryptonLabel labelHeaderElement;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonManager kryptonManager;
-	private ToolStripContainer toolStripContainer;
-	private KryptonToolStrip kryptonToolStrip;
-	private ToolStripButton toolStripButtonApply;
-	private ToolStripButton toolStripButtonCancel;
-	private ToolStripButton toolStripButtonReset;
+
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	
+	/// <summary>Gets or sets the button that resets the mean anomaly at the epoch.</summary>
+	private KryptonButton buttonResetMeanAnomalyAtTheEpoch;
+
+	/// <summary>Gets or sets the button that resets the rms residual.</summary>
+	private KryptonButton buttonResetRmsResidual;
+
+	/// <summary>Gets or sets the button that resets the number of observations.</summary>
+	private KryptonButton buttonResetNumberOfObservations;
+
+	/// <summary>Gets or sets the button that resets the number of oppositions.</summary>
+	private KryptonButton buttonNumberOfOppositions;
+
+	/// <summary>Gets or sets the button that resets the slope parameter.</summary>
+	private KryptonButton buttonResetSlopeParameter;
+
+	/// <summary>Gets or sets the button that resets the absolute magnitude.</summary>
+	private KryptonButton buttonResetAbsoluteMagnitude;
+
+	/// <summary>Gets or sets the button that resets the semi-major axis.</summary>
+	private KryptonButton buttonResetSemiMajorAxis;
+
+	/// <summary>Gets or sets the button that resets the mean daily motion.</summary>
+	private KryptonButton buttonResetMeanDailyMotion;
+
+	/// <summary>Gets or sets the button that resets the longitude of the ascending node.</summary>
+	private KryptonButton buttonResetLongitudeOfTheAscendingNode;
+
+	/// <summary>Gets or sets the button that resets the argument of the perihelion.</summary>
+	private KryptonButton buttonResetArgumentOfThePerihelion;
+
+	/// <summary>Gets or sets the button that resets the inclination.</summary>
+	private KryptonButton buttonResetInclination;
+
+	/// <summary>Gets or sets the button that resets the orbital eccentricity.</summary>
+	private KryptonButton buttonResetOrbitalEccentricity;
+	
+	/// <summary>Gets or sets the main Krypton panel.</summary>
+	private KryptonPanel panelMain;
+	
+	/// <summary>Gets or sets the label that identifies the mean anomaly at the epoch.</summary>
+	private KryptonLabel labelMeanAnomalyAtTheEpoch;
+
+	/// <summary>Gets or sets the label that identifies the argument of the perihelion.</summary>
+	private KryptonLabel labelArgumentOfThePerihelion;
+
+	/// <summary>Gets or sets the label that identifies the number of oppositions.</summary>
+	private KryptonLabel labelNumberOfOppositions;
+
+	/// <summary>Gets or sets the label that identifies the slope parameter.</summary>
+	private KryptonLabel labelSlopeParameter;
+
+	/// <summary>Gets or sets the label that identifies the absolute magnitude.</summary>
+	private KryptonLabel labelAbsoluteMagnitude;
+
+	/// <summary>Gets or sets the label that identifies the semi-major axis.</summary>
+	private KryptonLabel labelSemiMajorAxis;
+
+	/// <summary>Gets or sets the label that identifies the mean daily motion.</summary>
+	private KryptonLabel labelMeanDailyMotion;
+
+	/// <summary>Gets or sets the label that identifies the orbital eccentricity.</summary>
+	private KryptonLabel labelOrbitalEccentricity;
+
+	/// <summary>Gets or sets the label that identifies the inclination.</summary>
+	private KryptonLabel labelInclination;
+
+	/// <summary>Gets or sets the label that identifies the longitude of the ascending node.</summary>
+	private KryptonLabel labelLongitudeOfTheAscendingNode;
+
+	/// <summary>Gets or sets the label that identifies the rms residual.</summary>
+	private KryptonLabel labelRmsResidual;
+
+	/// <summary>Gets or sets the label that identifies the number of observations.</summary>
+	private KryptonLabel labelNumberOfObservations;
+
+	/// <summary>Header label for the reset controls.</summary>
+	private KryptonLabel labelHeaderReset;
+	
+	/// <summary>Represents the header label for the maximum value.</summary>
+	private KryptonLabel labelHeaderMaximum;
+	
+	/// <summary>Gets or sets the label that displays the minimum value header.</summary>
+	private KryptonLabel labelHeaderMinimum;
+	
+	/// <summary>Gets or sets the Krypton label used for the header element.</summary>
+	private KryptonLabel labelHeaderElement;
+
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
+	private KryptonManager kryptonManager;
+	
+	/// <summary>Gets or sets the numeric control used to specify the minimum mean anomaly at the epoch.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumMeanAnomalyAtTheEpoch;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum argument of the perihelion.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumArgumentOfThePerihelion;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum inclination.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumInclination;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum longitude of the ascending node.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumLongitudeOfTheAscendingNode;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum absolute magnitude.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumAbsoluteMagnitude;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum semi-major axis.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumSemiMajorAxis;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum mean daily motion.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumMeanDailyMotion;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum orbital eccentricity.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumOrbitalEccentricity;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum inclination.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumInclination;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum longitude of the ascending node.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumLongitudeOfTheAscendingNode;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum argument of the perihelion.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumArgumentOfThePerihelion;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum anomaly at the epoch.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumMeanAnomalyAtTheEpoch;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum rms residual.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumRmsResidual;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum number of observations.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumNumberOfObservations;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum number of oppositions.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumNumberOfOppositions;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum slope parameter.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumSlopeParameter;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum absolute magnitude.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumAbsoluteMagnitude;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum semi-major axis.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumSemiMajorAxis;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum mean daily motion.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumMeanDailyMotion;
+
+	/// <summary>Gets or sets the numeric control used to specify the minimum orbital eccentricity.</summary>
+	private KryptonNumericUpDown numericUpDownMinimumOrbitalEccentricity;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum rms residual.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumRmsResidual;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum number of observations.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumNumberOfObservations;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum number of oppositions.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumNumberOfOppositions;
+
+	/// <summary>Gets or sets the numeric control used to specify the maximum slope parameter.</summary>
+	private KryptonNumericUpDown numericUpDownMaximumSlopeParameter;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>The table layout panel that arranges controls in the form.</summary>
+	private KryptonTableLayoutPanel tableLayoutPanel;
+
+	/// <summary>Gets or sets the tool strip that contains the application icons.</summary>
+	private KryptonToolStrip toolStrip;
+	
+	/// <summary>The ToolStrip button that applies the selected changes.</summary>
+	private ToolStripButton buttonApply;
+	
+	/// <summary>Gets or sets the cancel action button.</summary>
+	private ToolStripButton buttonCancel;
+	
+	/// <summary>Represents the button that resets filter settings.</summary>
+	private ToolStripButton buttonReset;
+
+	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
+	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
 }

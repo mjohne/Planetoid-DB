@@ -30,13 +30,11 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class FilterForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>The internal copy of the planetoids database used for filtering.</summary>
 	/// <remarks>This list is filled via <see cref="FillArray"/> before the form is shown.</remarks>
@@ -52,10 +50,20 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <summary>Stores the initial (data-derived) maximum values for each orbital element, indexed by element name.</summary>
 	private readonly Dictionary<string, decimal> defaultMaxima = [];
 
-	/// <summary>Flag used to suppress re-entrant ValueChanged events while programmatically setting spinbutton values.</summary>
+	/// <summary>Flag used to suppress re-entrant ValueChanged events while programmatically setting spin button values.</summary>
 	private bool suppressValueChangedEvents;
 
-	#region constructor
+	#region Protected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="FilterForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -78,7 +86,7 @@ internal partial class FilterForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -116,7 +124,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <returns>An array of orbital-element filter definitions.</returns>
 	private OrbitalElementFilter[] GetOrbitalElementFilters()
 	{
-		// Define the orbital elements with their corresponding start indices, lengths, and associated spinbutton controls
+		// Define the orbital elements with their corresponding start indices, lengths, and associated spin button controls
 		return [
 		new(Name: "MeanAnomaly",          Start: 26,  Length: 9,  MinimumControl: numericUpDownMinimumMeanAnomalyAtTheEpoch,       MaximumControl: numericUpDownMaximumMeanAnomalyAtTheEpoch),
 		new(Name: "ArgPeri",              Start: 37,  Length: 9,  MinimumControl: numericUpDownMinimumArgumentOfThePerihelion,     MaximumControl: numericUpDownMaximumArgumentOfThePerihelion),
@@ -175,10 +183,10 @@ internal partial class FilterForm : BaseKryptonForm
 	}
 
 	/// <summary>Clamps and assigns a value to a <see cref="KryptonNumericUpDown"/> within the provided range.</summary>
-	/// <param name="control">The spinbutton control to update.</param>
+	/// <param name="control">The spin button control to update.</param>
 	/// <param name="value">The value to set.</param>
-	/// <param name="lower">One bound for the spinbutton range.</param>
-	/// <param name="upper">The other bound for the spinbutton range.</param>
+	/// <param name="lower">One bound for the spin button range.</param>
+	/// <param name="upper">The other bound for the spin button range.</param>
 	/// <remarks>If <paramref name="lower"/> is greater than <paramref name="upper"/>, the bounds are reordered automatically.</remarks>
 	private static void SetNumericValue(KryptonNumericUpDown control, decimal value, decimal lower, decimal upper)
 	{
@@ -191,10 +199,10 @@ internal partial class FilterForm : BaseKryptonForm
 		control.Value = Math.Max(val1: minimum, val2: Math.Min(val2: maximum, val1: value));
 	}
 
-	/// <summary>Applies the stored default min/max for one orbital element to its pair of spinbuttons.</summary>
+	/// <summary>Applies the stored default min/max for one orbital element to its pair of spin buttons.</summary>
 	/// <param name="key">The dictionary key identifying the orbital element.</param>
-	/// <param name="minimumControl">The minimum spinbutton.</param>
-	/// <param name="maximumControl">The maximum spinbutton.</param>
+	/// <param name="minimumControl">The minimum spin button.</param>
+	/// <param name="maximumControl">The maximum spin button.</param>
 	private void ResetElement(string key, KryptonNumericUpDown minimumControl, KryptonNumericUpDown maximumControl)
 	{
 		ArgumentException.ThrowIfNullOrEmpty(argument: key);
@@ -202,7 +210,7 @@ internal partial class FilterForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: maximumControl);
 		// Log the reset action for the specified orbital element
 		logger.Info(message: $"Resetting orbital element '{key}' to default min/max values.");
-		// Suppress ValueChanged events while updating the spinbuttons to avoid triggering unnecessary event handlers
+		// Suppress ValueChanged events while updating the spin buttons to avoid triggering unnecessary event handlers
 		suppressValueChangedEvents = true;
 		// Use a try-finally block to ensure that ValueChanged events are re-enabled even if an exception occurs during the reset process
 		try
@@ -225,11 +233,11 @@ internal partial class FilterForm : BaseKryptonForm
 		}
 	}
 
-	/// <summary>Resets all spinbuttons to their data-derived default min/max values.</summary>
-	/// <remarks>This method iterates through all orbital elements and resets their corresponding spinbuttons.</remarks>
+	/// <summary>Resets all spin buttons to their data-derived default min/max values.</summary>
+	/// <remarks>This method iterates through all orbital elements and resets their corresponding spin buttons.</remarks>
 	private void ResetAllElements()
 	{
-		// Reset all orbital element spinbuttons to their default min/max values
+		// Reset all orbital element spin buttons to their default min/max values
 		foreach (OrbitalElementFilter filter in GetOrbitalElementFilters())
 		{
 			// Reset each orbital element to its default min/max values
@@ -242,13 +250,13 @@ internal partial class FilterForm : BaseKryptonForm
 	private void SetToolbarActionsEnabled(bool isEnabled)
 	{
 		// Enable or disable the toolbar buttons based on the provided flag
-		toolStripButtonApply.Enabled = isEnabled;
-		toolStripButtonReset.Enabled = isEnabled;
+		buttonApply.Enabled = isEnabled;
+		buttonReset.Enabled = isEnabled;
 	}
 
-	/// <summary>Enforces that the minimum spinbutton value does not exceed the maximum spinbutton value.</summary>
-	/// <param name="minimumControl">The minimum spinbutton.</param>
-	/// <param name="maximumControl">The maximum spinbutton.</param>
+	/// <summary>Enforces that the minimum spin button value does not exceed the maximum spin button value.</summary>
+	/// <param name="minimumControl">The minimum spin button.</param>
+	/// <param name="maximumControl">The maximum spin button.</param>
 	private void EnforceMinNotExceedsMax(KryptonNumericUpDown minimumControl, KryptonNumericUpDown maximumControl)
 	{
 		ArgumentNullException.ThrowIfNull(argument: minimumControl);
@@ -281,9 +289,9 @@ internal partial class FilterForm : BaseKryptonForm
 		}
 	}
 
-	/// <summary>Enforces that the maximum spinbutton value is not less than the minimum spinbutton value.</summary>
-	/// <param name="minimumControl">The minimum spinbutton.</param>
-	/// <param name="maximumControl">The maximum spinbutton.</param>
+	/// <summary>Enforces that the maximum spin button value is not less than the minimum spin button value.</summary>
+	/// <param name="minimumControl">The minimum spin button.</param>
+	/// <param name="maximumControl">The maximum spin button.</param>
 	private void EnforceMaxNotBelowMin(KryptonNumericUpDown minimumControl, KryptonNumericUpDown maximumControl)
 	{
 		ArgumentNullException.ThrowIfNull(argument: minimumControl);
@@ -318,9 +326,9 @@ internal partial class FilterForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
-	/// <summary>Fired when the filter form has finished loading. Computes min/max values from the database and initialises the spinbuttons.</summary>
+	/// <summary>Fired when the filter form has finished loading. Computes min/max values from the database and initializes the spin buttons.</summary>
 	/// <param name="sender">Event source (the form).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to initialize the form and set up any necessary data.</remarks>
@@ -335,7 +343,7 @@ internal partial class FilterForm : BaseKryptonForm
 		logger.Info(message: "FilterForm loaded");
 		// Play the open sound in the background to indicate that the form has been opened
 		AudioPlayback.PlayOpenSound();
-		// If the database is empty, skip computing min/max and just leave all spinbuttons at their default 0..100 range
+		// If the database is empty, skip computing min/max and just leave all spin buttons at their default 0..100 range
 		if (planetoidsDatabase.Count <= 0)
 		{
 			return;
@@ -343,7 +351,7 @@ internal partial class FilterForm : BaseKryptonForm
 		// Compute min/max values for all orbital elements in a background task to avoid freezing the UI, and disable toolbar actions while this is in progress
 		SetToolbarActionsEnabled(isEnabled: false);
 		UseWaitCursor = true;
-		// When the task completes, update the spinbuttons with the computed ranges. If an error occurs, log it and show an error message to the user.
+		// When the task completes, update the spin buttons with the computed ranges. If an error occurs, log it and show an error message to the user.
 		try
 		{
 			// Compute min/max values from the database in a background task
@@ -400,7 +408,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the mean anomaly at the epoch filter.</remarks>
-	private void ButtonResetMeanAnomalyAtTheEpoch_Click(object sender, EventArgs e)
+	private void ResetMeanAnomalyAtTheEpoch_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting mean anomaly at the epoch filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -414,7 +422,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the argument of the perihelion filter.</remarks>
-	private void ButtonResetArgumentOfThePerihelion_Click(object sender, EventArgs e)
+	private void ResetArgumentOfThePerihelion_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting argument of the perihelion filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -428,7 +436,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the longitude of the ascending node filter.</remarks>
-	private void ButtonResetLongitudeOfTheAscendingNode_Click(object sender, EventArgs e)
+	private void ResetLongitudeOfTheAscendingNode_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting longitude of the ascending node filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -442,7 +450,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the inclination filter.</remarks>
-	private void ButtonResetInclination_Click(object sender, EventArgs e)
+	private void ResetInclination_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting inclination filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -456,7 +464,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the orbital eccentricity filter.</remarks>
-	private void ButtonResetOrbitalEccentricity_Click(object sender, EventArgs e)
+	private void ResetOrbitalEccentricity_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting orbital eccentricity filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -484,7 +492,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the semi-major axis filter.</remarks>
-	private void ButtonResetSemiMajorAxis_Click(object sender, EventArgs e)
+	private void ResetSemiMajorAxis_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting semi-major axis filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -498,7 +506,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the absolute magnitude filter.</remarks>
-	private void ButtonResetAbsoluteMagnitude_Click(object sender, EventArgs e)
+	private void ResetAbsoluteMagnitude_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting absolute magnitude filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -512,7 +520,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the slope parameter filter.</remarks>
-	private void ButtonResetSlopeParameter_Click(object sender, EventArgs e)
+	private void ResetSlopeParameter_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting slope parameter filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -526,7 +534,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the number of oppositions filter.</remarks>
-	private void ButtonNumberOfOppositions_Click(object sender, EventArgs e)
+	private void ResetNumberOfOppositions_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting number of oppositions filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -540,7 +548,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the number of observations filter.</remarks>
-	private void ButtonResetNumberOfObservations_Click(object sender, EventArgs e)
+	private void ResetNumberOfObservations_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting number of observations filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -554,7 +562,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset the RMS residual filter.</remarks>
-	private void ButtonResetRmsResidual_Click(object sender, EventArgs e)
+	private void ResetRmsResidual_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting RMS residual filter to default min/max values.");
 		// Ensure that an event source was supplied
@@ -568,7 +576,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>Rows that do not fall within the min/max range of every orbital element used in this form are removed. The filtered result is stored in <see cref="FilteredDatabase"/>.</remarks>
-	private void ButtonApply_Click(object sender, EventArgs e)
+	private void Apply_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Applying filter settings to the planetoids database.");
 		// Ensure that an event source was supplied
@@ -602,7 +610,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to cancel the filter settings and close the form.</remarks>
-	private void ButtonCancel_Click(object sender, EventArgs e)
+	private void Cancel_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Cancelling filter settings and closing the form.");
 		// Ensure that an event source was supplied
@@ -619,7 +627,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to reset all filter settings to their default values.</remarks>
-	private void ButtonReset_Click(object sender, EventArgs e)
+	private void Reset_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Resetting all filter settings to their default values.");
 		// Ensure that an event source was supplied
@@ -632,7 +640,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -640,7 +648,7 @@ internal partial class FilterForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
@@ -653,7 +661,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum mean anomaly at the epoch filter.</remarks>
-	private void NumericUpDownMinimumMeanAnomalyAtTheEpoch_ValueChanged(object sender, EventArgs e)
+	private void MinimumMeanAnomalyAtTheEpoch_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -667,7 +675,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum mean anomaly at the epoch filter.</remarks>
-	private void NumericUpDownMaximumMeanAnomalyAtTheEpoch_ValueChanged(object sender, EventArgs e)
+	private void MaximumMeanAnomalyAtTheEpoch_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -681,7 +689,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum argument of the perihelion filter.</remarks>
-	private void NumericUpDownMinimumArgumentOfThePerihelion_ValueChanged(object sender, EventArgs e)
+	private void MinimumArgumentOfThePerihelion_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -695,7 +703,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum argument of the perihelion filter.</remarks>
-	private void NumericUpDownMaximumArgumentOfThePerihelion_ValueChanged(object sender, EventArgs e)
+	private void MaximumArgumentOfThePerihelion_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -709,7 +717,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum longitude of the ascending node filter.</remarks>
-	private void NumericUpDownMinimumLongitudeOfTheAscendingNode_ValueChanged(object sender, EventArgs e)
+	private void MinimumLongitudeOfTheAscendingNode_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -723,7 +731,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum longitude of the ascending node filter.</remarks>
-	private void NumericUpDownMaximumLongitudeOfTheAscendingNode_ValueChanged(object sender, EventArgs e)
+	private void MaximumLongitudeOfTheAscendingNode_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -737,7 +745,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum inclination filter.</remarks>
-	private void NumericUpDownMinimumInclination_ValueChanged(object sender, EventArgs e)
+	private void MinimumInclination_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -751,7 +759,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum inclination filter.</remarks>
-	private void NumericUpDownMaximumInclination_ValueChanged(object sender, EventArgs e)
+	private void MaximumInclination_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -765,7 +773,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum orbital eccentricity filter.</remarks>
-	private void NumericUpDownMinimumOrbitalEccentricity_ValueChanged(object sender, EventArgs e)
+	private void MinimumOrbitalEccentricity_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -779,7 +787,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum orbital eccentricity filter.</remarks>
-	private void NumericUpDownMaximumOrbitalEccentricity_ValueChanged(object sender, EventArgs e)
+	private void MaximumOrbitalEccentricity_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -793,7 +801,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum mean daily motion filter.</remarks>
-	private void NumericUpDownMinimumMeanDailyMotion_ValueChanged(object sender, EventArgs e)
+	private void MinimumMeanDailyMotion_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -807,7 +815,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum mean daily motion filter.</remarks>
-	private void NumericUpDownMaximumMeanDailyMotion_ValueChanged(object sender, EventArgs e)
+	private void MaximumMeanDailyMotion_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -821,7 +829,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum semi-major axis filter.</remarks>
-	private void NumericUpDownMinimumSemiMajorAxis_ValueChanged(object sender, EventArgs e)
+	private void MinimumSemiMajorAxis_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -835,7 +843,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum semi-major axis filter.</remarks>
-	private void NumericUpDownMaximumSemiMajorAxis_ValueChanged(object sender, EventArgs e)
+	private void MaximumSemiMajorAxis_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -849,7 +857,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum absolute magnitude filter.</remarks>
-	private void NumericUpDownMinimumAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
+	private void MinimumAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -863,7 +871,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum absolute magnitude filter.</remarks>
-	private void NumericUpDownMaximumAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
+	private void MaximumAbsoluteMagnitude_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -877,7 +885,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum slope parameter filter.</remarks>
-	private void NumericUpDownMinimumSlopeParameter_ValueChanged(object sender, EventArgs e)
+	private void MinimumSlopeParameter_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -891,7 +899,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum slope parameter filter.</remarks>
-	private void NumericUpDownMaximumSlopeParameter_ValueChanged(object sender, EventArgs e)
+	private void MaximumSlopeParameter_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -905,7 +913,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum number of oppositions filter.</remarks>
-	private void NumericUpDownMinimumNumberOfOppositions_ValueChanged(object sender, EventArgs e)
+	private void MinimumNumberOfOppositions_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -919,7 +927,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum number of oppositions filter.</remarks>
-	private void NumericUpDownMaximumNumberOfOppositions_ValueChanged(object sender, EventArgs e)
+	private void MaximumNumberOfOppositions_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -933,7 +941,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum number of observations filter.</remarks>
-	private void NumericUpDownMinimumNumberOfObservations_ValueChanged(object sender, EventArgs e)
+	private void MinimumNumberOfObservations_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -947,7 +955,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum number of observations filter.</remarks>
-	private void NumericUpDownMaximumNumberOfObservations_ValueChanged(object sender, EventArgs e)
+	private void MaximumNumberOfObservations_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -961,7 +969,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the minimum RMS residual filter.</remarks>
-	private void NumericUpDownMinimumRmsResidual_ValueChanged(object sender, EventArgs e)
+	private void MinimumRmsResidual_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -975,7 +983,7 @@ internal partial class FilterForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to update the maximum RMS residual filter.</remarks>
-	private void NumericUpDownMaximumRmsResidual_ValueChanged(object sender, EventArgs e)
+	private void MaximumRmsResidual_ValueChanged(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
