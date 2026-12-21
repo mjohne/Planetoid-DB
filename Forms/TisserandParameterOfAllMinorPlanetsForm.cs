@@ -30,29 +30,7 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the ListView control used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "Tisserand parameters of all minor planets";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "TisserandParametersOfAllMinorPlanets";
-
-	#endregion
-
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
-	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+	#region Constants
 
 	/// <summary>Number of planets whose Tisserand parameters are computed (Mercury through Neptune).</summary>
 	/// <remarks>This constant matches the number of planets in <see cref="TisserandParameterCalculator"/>.</remarks>
@@ -65,6 +43,14 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <summary>Prefix length added to column headers to display sort indicators (e.g., "▲ " or "▼ ").</summary>
 	/// <remarks>This is used to trim the sort indicator prefix when updating column headers.</remarks>
 	private const int SortIndicatorPrefixLength = 2;
+
+	#endregion
+
+	#region Fields
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
 	/// <summary>The read-only list of raw MPCORB database records to process.</summary>
 	/// <remarks>Each element is one line from the MPCORB file. Passed in by the caller via the constructor.</remarks>
@@ -86,7 +72,33 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>Defaults to <see cref="SortOrder.None"/>; toggles between Ascending and Descending on column clicks.</remarks>
 	private SortOrder sortOrder = SortOrder.None;
 
-	#region constructor
+	#region Export override properties
+
+	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
+	protected override KryptonListView? ExportKryptonListView => listView;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "Tisserand parameters of all minor planets";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "TisserandParametersOfAllMinorPlanets";
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
+	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="TisserandParameterOfAllMinorPlanetsForm"/> class.</summary>
 	/// <param name="planetoids">The list of all planetoid database records to process.</param>
@@ -104,7 +116,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -118,8 +130,8 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 	{
 		// Clamp the percentage value to ensure it stays within the valid range of 0 to 100
 		int clampedPercent = Math.Clamp(value: percent, min: 0, max: 100);
-		kryptonProgressBar.Value = clampedPercent;
-		kryptonProgressBar.Text = $"{clampedPercent}%";
+		progressBar.Value = clampedPercent;
+		progressBar.Text = $"{clampedPercent}%";
 		TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)clampedPercent, progressMax: 100);
 	}
 
@@ -245,7 +257,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the form Load event. Clears the status bar on startup.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -339,7 +351,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The calculation runs on a background thread. Progress is reported via the progress bar. The user can cancel at any time using the Cancel button.</remarks>
-	private async void ButtonStart_Click(object sender, EventArgs e)
+	private async void Start_Click(object sender, EventArgs e)
 	{
 		logger.Info(message: "Start button clicked. Beginning Tisserand parameter calculation.");
 		// Ensure that an event source was supplied
@@ -352,9 +364,9 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 			return;
 		}
 		// Disable the Start button and save menu during the calculation
-		toolStripDropDownButtonSaveToFile.Enabled = false;
-		toolStripButtonStart.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
+		dropDownButtonSaveToFile.Enabled = false;
+		buttonStart.Enabled = false;
+		buttonCancel.Enabled = true;
 		toolStripButtonGoToObject.Enabled = false;
 		_results = [];
 		listView.VirtualListSize = 0;
@@ -416,10 +428,10 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 					_results = localResults;
 					listView.VirtualListSize = _results.Count;
 					listView.Refresh();
-					toolStripButtonStart.Enabled = true;
-					toolStripButtonCancel.Enabled = false;
+					buttonStart.Enabled = true;
+					buttonCancel.Enabled = false;
 					toolStripButtonGoToObject.Enabled = _results.Count > 0;
-					toolStripDropDownButtonSaveToFile.Enabled = _results.Count > 0;
+					dropDownButtonSaveToFile.Enabled = _results.Count > 0;
 				}
 			}
 			// Catch ObjectDisposedException and InvalidOperationException that may occur if the form is closing
@@ -446,7 +458,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The calculation can be cancelled by the user at any time using the Cancel button.</remarks>
-	private void ButtonCancel_Click(object sender, EventArgs e)
+	private void Cancel_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -457,7 +469,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 		{
 			logger.Info(message: "Cancel button clicked. Requesting cancellation of Tisserand parameter calculation.");
 			_cancellationTokenSource.Cancel();
-			toolStripButtonCancel.Enabled = false;
+			buttonCancel.Enabled = false;
 		}
 	}
 
@@ -465,7 +477,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>When the "Go to Object" button is clicked, the corresponding planetoid is displayed in the <see cref="PlanetoidDbForm"/> without closing this form.</remarks>
-	private void ToolStripButtonGoToObject_Click(object sender, EventArgs e)
+	private void GoToObject_Click(object sender, EventArgs e)
 	{
 		// Check if an item is actually selected before executing actions
 		if (listView.SelectedIndices.Count > 0)
@@ -486,7 +498,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -494,7 +506,7 @@ internal partial class TisserandParameterOfAllMinorPlanetsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
