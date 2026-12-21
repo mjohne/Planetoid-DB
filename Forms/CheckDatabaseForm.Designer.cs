@@ -1259,7 +1259,7 @@ partial class CheckDatabaseForm
 		menuItemCopyDatabaseUrlToClipboard.Name = "menuItemCopyDatabaseUrlToClipboard";
 		menuItemCopyDatabaseUrlToClipboard.Size = new Size(249, 22);
 		menuItemCopyDatabaseUrlToClipboard.Text = "&Copy database url to clipboard";
-		menuItemCopyDatabaseUrlToClipboard.Click += MenuItemCopyToClipboardDatabaseUrl_Click;
+		menuItemCopyDatabaseUrlToClipboard.Click += CopyToClipboardDatabaseUrl_Click;
 		menuItemCopyDatabaseUrlToClipboard.MouseEnter += Control_Enter;
 		menuItemCopyDatabaseUrlToClipboard.MouseLeave += Control_Leave;
 		// 

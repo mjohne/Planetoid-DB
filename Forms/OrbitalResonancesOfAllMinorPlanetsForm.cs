@@ -31,39 +31,7 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the ListView control used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
-	protected override ListView? ExportListView => listView;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "Orbital resonances";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "OrbitalResonancesOfAllMinorPlanets";
-
-	#endregion
-
-	/// <summary>NLog logger instance.</summary>
-	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
-	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Stores the index of the currently sorted column.</summary>
-	/// <remarks>This field stores the index of the currently sorted column.</remarks>
-	private int sortColumn = -1;
-
-	/// <summary>The value indicates how items in the currently sorted column are ordered:
-	/// <list type="bullet">
-	/// <item><description><see cref="SortOrder.None"/>: No sorting is applied.</description></item>
-	/// <item><description><see cref="SortOrder.Ascending"/>: Items are sorted in ascending order.</description></item>
-	/// <item><description><see cref="SortOrder.Descending"/>: Items are sorted in descending order.</description></item>
-	/// </list>
-	/// This field is typically updated when the user clicks a column header in the list view to toggle the sort order.</summary>
-	/// <remarks>This field stores the current sort order of the list view.</remarks>
-	private SortOrder sortOrder = SortOrder.None;
+	#region Constants
 
 	/// <summary>The deviation threshold in percent below which an orbital ratio is considered a near-resonance.</summary>
 	/// <remarks>This value is used to determine if a computed orbital resonance is significant.</remarks>
@@ -105,27 +73,71 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <remarks>This column displays "Yes" if the deviation percent is below the defined threshold, indicating a near-resonance, and "No" otherwise.</remarks>
 	private const int ColumnIndexIsResonance = 7;
 
+	#endregion
+
+	#region Fields
+
+	/// <summary>NLog logger instance.</summary>
+	/// <remarks>This logger is used throughout the form to log important events and errors.</remarks>
+	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	/// <summary>Stores the index of the currently sorted column.</summary>
+	/// <remarks>This field stores the index of the currently sorted column.</remarks>
+	private int sortColumn = -1;
+
+	/// <summary>The value indicates how items in the currently sorted column are ordered:
+	/// <list type="bullet">
+	/// <item><description><see cref="SortOrder.None"/>: No sorting is applied.</description></item>
+	/// <item><description><see cref="SortOrder.Ascending"/>: Items are sorted in ascending order.</description></item>
+	/// <item><description><see cref="SortOrder.Descending"/>: Items are sorted in descending order.</description></item>
+	/// </list>
+	/// This field is typically updated when the user clicks a column header in the list view to toggle the sort order.</summary>
+	/// <remarks>This field stores the current sort order of the list view.</remarks>
+	private SortOrder sortOrder = SortOrder.None;
+
 	/// <summary>Holds the list of all planetoid database strings passed to this form.</summary>
 	/// <remarks>Each string is one raw MPCORB record from the database.</remarks>
-	private readonly IReadOnlyList<string> _planetoids;
+	private readonly IReadOnlyList<string> planetoids;
 
 	/// <summary>Stores the computed resonance results to back the VirtualMode ListView.</summary>
 	/// <remarks>Replaced atomically on the UI thread after each search completes.</remarks>
-	private List<ResonanceResult> _results = [];
+	private List<ResonanceResult> results = [];
 
 	/// <summary>Holds the full unfiltered set of resonance results computed by the most recent search.</summary>
-	/// <remarks>Filtering and sorting derive <see cref="_results"/> from this collection without modifying it, so re-filtering (e.g. when the user changes the planet selection or the filter toggle) does not require re-running the search.</remarks>
-	private List<ResonanceResult> _allResults = [];
+	/// <remarks>Filtering and sorting derive <see cref="results"/> from this collection without modifying it, so re-filtering (e.g. when the user changes the planet selection or the filter toggle) does not require re-running the search.</remarks>
+	private List<ResonanceResult> allResults = [];
 
 	/// <summary>Cancellation token source for the currently running search task.</summary>
 	/// <remarks>This field is used to signal cancellation to the background search task when the user clicks the Cancel button or when the form is closing. It is created when a search starts and disposed when the search completes or is cancelled.</remarks>
-	private CancellationTokenSource? _cancellationTokenSource;
+	private CancellationTokenSource? cancellationTokenSource;
+
+	#region Protected override properties
 
 	/// <summary>Gets the status label used for displaying information in the status bar.</summary>
 	/// <remarks>Overrides the base class property to return the form-specific status label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	#region constructor
+	#endregion
+
+	#region Export override properties
+
+	/// <summary>Gets the ListView control used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's results list.</remarks>
+	protected override KryptonListView? ExportKryptonListView => listView;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "Orbital resonances";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "OrbitalResonancesOfAllMinorPlanets";
+
+	#endregion
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="OrbitalResonancesOfAllMinorPlanetsForm"/> class.</summary>
 	/// <param name="planetoids">The list of all planetoid database records to process.</param>
@@ -137,14 +149,14 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Call the method to initialize the form's components, which sets up the UI elements and event handlers; this is typically generated by the designer and should be called before any other initialization logic
 		InitializeComponent();
 		// Cache the planetoid records for use during the search; this allows the search method to access the raw data without needing to pass it around or access it from a shared resource, which can help improve performance and reduce complexity during the resonance calculations
-		_planetoids = planetoids;
+		this.planetoids = planetoids;
 		// Log the number of planetoid records that have been initialized for processing; this provides feedback in the logs about the size of the dataset being processed and can help with performance monitoring and debugging
-		logger.Info(message: $"OrbitalResonancesOfAllMinorPlanetsForm initialized with {_planetoids.Count} planetoid records.");
+		logger.Info(message: $"OrbitalResonancesOfAllMinorPlanetsForm initialized with {this.planetoids.Count} planetoid records.");
 	}
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -158,9 +170,9 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Get the list of selected planets from the UI; this list is used to filter the resonance results to include only those that match the user's selection of planets
 		List<string> selectedPlanets = GetSelectedPlanets();
 		// Check if the filter for resonances is enabled by checking the state of the corresponding tool strip button; if the filter is enabled, we will further restrict the results to include only those that have a deviation percent below the defined threshold, which indicates that they are near-resonances
-		bool filterResonances = toolStripButtonFilterResonances.Checked;
+		bool filterResonances = buttonFilterResonances.Checked;
 		// Filter the complete results list to include only those results that match the selected planets and, if the filter is enabled, have a deviation percent below the defined threshold; this creates a new list of results that will be displayed in the ListView, while the original allResults list remains unchanged to allow for re-filtering when the user changes their selection
-		_results = [.. _allResults.Where(predicate: r =>
+		results = [.. allResults.Where(predicate: r =>
 			selectedPlanets.Contains(item: r.Resonance.PlanetName) &&
 			(!filterResonances || r.Resonance.DeviationPercent < ResonanceThresholdPercent))];
 		// Sort the filtered results only when an actual sort column and direction have been selected
@@ -169,46 +181,46 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 			SortResults();
 		}
 		// Update the VirtualListSize of the ListView to match the count of the filtered results; this tells the ListView how many items it should expect to retrieve in virtual mode, and it will call the RetrieveVirtualItem event handler for each visible item index up to this count; after updating the list size, we call Refresh to force the ListView to redraw itself with the new data
-		listView.VirtualListSize = _results.Count;
+		listView.VirtualListSize = results.Count;
 		listView.Refresh();
 	}
 
-	/// <summary>Returns the list of planet names currently selected via the planet checkbuttons.</summary>
+	/// <summary>Returns the list of planet names currently selected via the planet check buttons.</summary>
 	/// <returns>A list of planet name strings that are checked.</returns>
 	/// <remarks>Planet names match those used in <see cref="DerivedElements.CalculateOrbitalResonances"/>.</remarks>
 	private List<string> GetSelectedPlanets()
 	{
-		// Check the state of each planet's checkbutton and build a list of selected planet names; this list is used to filter the resonance results based on the user's selection
+		// Check the state of each planet's check buttons and build a list of selected planet names; this list is used to filter the resonance results based on the user's selection
 		List<string> selected = [];
-		if (toolStripButtonMercury.Checked)
+		if (buttonMercury.Checked)
 		{
 			selected.Add(item: "Mercury");
 		}
-		if (toolStripButtonVenus.Checked)
+		if (buttonVenus.Checked)
 		{
 			selected.Add(item: "Venus");
 		}
-		if (toolStripButtonEarth.Checked)
+		if (buttonEarth.Checked)
 		{
 			selected.Add(item: "Earth");
 		}
-		if (toolStripButtonMars.Checked)
+		if (buttonMars.Checked)
 		{
 			selected.Add(item: "Mars");
 		}
-		if (toolStripButtonJupiter.Checked)
+		if (buttonJupiter.Checked)
 		{
 			selected.Add(item: "Jupiter");
 		}
-		if (toolStripButtonSaturn.Checked)
+		if (buttonSaturn.Checked)
 		{
 			selected.Add(item: "Saturn");
 		}
-		if (toolStripButtonUranus.Checked)
+		if (buttonUranus.Checked)
 		{
 			selected.Add(item: "Uranus");
 		}
-		if (toolStripButtonNeptune.Checked)
+		if (buttonNeptune.Checked)
 		{
 			selected.Add(item: "Neptune");
 		}
@@ -228,8 +240,8 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		}
 		// Clamp the percentage value to ensure it stays within the valid range of 0 to 100; this prevents invalid values from being set on the progress bar and ensures that the displayed percentage is always meaningful
 		int clampedPercent = Math.Clamp(value: percent, min: 0, max: 100);
-		kryptonProgressBar.Value = clampedPercent;
-		kryptonProgressBar.Text = $"{clampedPercent}%";
+		progressBar.Value = clampedPercent;
+		progressBar.Text = $"{clampedPercent}%";
 		TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)clampedPercent, progressMax: 100);
 	}
 
@@ -269,26 +281,26 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		}
 	}
 
-	/// <summary>Sorts the <see cref="_results"/> list by the currently selected column and sort order.</summary>
+	/// <summary>Sorts the <see cref="results"/> list by the currently selected column and sort order.</summary>
 	/// <remarks>Numeric columns (Planet Period, Planetoid Period, Ratio, Deviation) are sorted numerically; all other columns are sorted as strings (case-insensitive, ordinal).</remarks>
 	private void SortResults()
 	{
 		// Determine the column to sort by and the sort direction, then apply the appropriate sorting logic based on the column type (numeric or string) and update the results list accordingly
 		int col = sortColumn;
 		bool ascending = sortOrder == SortOrder.Ascending;
-		_results = col switch
+		results = col switch
 		{
 			// For the Planet Period column, sort the results by the PlanetPeriod property of the Resonance object in ascending or descending order based on the current sort order
-			ColumnIndexPlanetPeriod when ascending => [.. _results.OrderBy(keySelector: static r => r.Resonance.PlanetPeriod)],
-			ColumnIndexPlanetPeriod => [.. _results.OrderByDescending(keySelector: static r => r.Resonance.PlanetPeriod)],
-			ColumnIndexPlanetoidPeriod when ascending => [.. _results.OrderBy(keySelector: static r => r.Resonance.PlanetoidPeriod)],
-			ColumnIndexPlanetoidPeriod => [.. _results.OrderByDescending(keySelector: static r => r.Resonance.PlanetoidPeriod)],
-			ColumnIndexRatio when ascending => [.. _results.OrderBy(keySelector: static r => r.Resonance.Ratio)],
-			ColumnIndexRatio => [.. _results.OrderByDescending(keySelector: static r => r.Resonance.Ratio)],
-			ColumnIndexDeviation when ascending => [.. _results.OrderBy(keySelector: static r => r.Resonance.DeviationPercent)],
-			ColumnIndexDeviation => [.. _results.OrderByDescending(keySelector: static r => r.Resonance.DeviationPercent)],
-			_ when ascending => [.. _results.OrderBy(keySelector: r => GetColumnText(result: r, column: col), comparer: StringComparer.OrdinalIgnoreCase)],
-			_ => [.. _results.OrderByDescending(keySelector: r => GetColumnText(result: r, column: col), comparer: StringComparer.OrdinalIgnoreCase)]
+			ColumnIndexPlanetPeriod when ascending => [.. results.OrderBy(keySelector: static r => r.Resonance.PlanetPeriod)],
+			ColumnIndexPlanetPeriod => [.. results.OrderByDescending(keySelector: static r => r.Resonance.PlanetPeriod)],
+			ColumnIndexPlanetoidPeriod when ascending => [.. results.OrderBy(keySelector: static r => r.Resonance.PlanetoidPeriod)],
+			ColumnIndexPlanetoidPeriod => [.. results.OrderByDescending(keySelector: static r => r.Resonance.PlanetoidPeriod)],
+			ColumnIndexRatio when ascending => [.. results.OrderBy(keySelector: static r => r.Resonance.Ratio)],
+			ColumnIndexRatio => [.. results.OrderByDescending(keySelector: static r => r.Resonance.Ratio)],
+			ColumnIndexDeviation when ascending => [.. results.OrderBy(keySelector: static r => r.Resonance.DeviationPercent)],
+			ColumnIndexDeviation => [.. results.OrderByDescending(keySelector: static r => r.Resonance.DeviationPercent)],
+			_ when ascending => [.. results.OrderBy(keySelector: r => GetColumnText(result: r, column: col), comparer: StringComparer.OrdinalIgnoreCase)],
+			_ => [.. results.OrderByDescending(keySelector: r => GetColumnText(result: r, column: col), comparer: StringComparer.OrdinalIgnoreCase)]
 		};
 	}
 
@@ -317,7 +329,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the form Load event. Clears the status bar on startup.</summary>
 	/// <param name="sender">Event source (the form).</param>
@@ -352,12 +364,12 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Play the close sound in the background to indicate that the form is closing
 		AudioPlayback.PlayCloseSound();
 		// If a search is currently running (indicated by a non-null cancellation token source), signal cancellation and dispose of the token source to free resources; this ensures that any background tasks are properly cancelled when the form is closed, preventing potential issues with lingering tasks or resource leaks
-		if (_cancellationTokenSource != null)
+		if (cancellationTokenSource != null)
 		{
 			logger.Warn(message: "Form is closing. Cancelling the currently running search.");
-			_cancellationTokenSource.Cancel();
-			_cancellationTokenSource.Dispose();
-			_cancellationTokenSource = null;
+			cancellationTokenSource.Cancel();
+			cancellationTokenSource.Dispose();
+			cancellationTokenSource = null;
 		}
 	}
 
@@ -365,10 +377,10 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 
 	#region RetrieveVirtualItem event handler
 
-	/// <summary>Handles the RetrieveVirtualItem event for the VirtualMode ListView. Provides the <see cref="ListViewItem"/> for the requested index from <see cref="_results"/>.</summary>
+	/// <summary>Handles the RetrieveVirtualItem event for the VirtualMode ListView. Provides the <see cref="ListViewItem"/> for the requested index from <see cref="results"/>.</summary>
 	/// <param name="sender">Event source (the list view).</param>
 	/// <param name="e">The <see cref="RetrieveVirtualItemEventArgs"/> containing the requested item index.</param>
-	/// <remarks>Called by the ListView for each visible row. Must be fast and must not modify <see cref="_results"/>.</remarks>
+	/// <remarks>Called by the ListView for each visible row. Must be fast and must not modify <see cref="results"/>.</remarks>
 	private void ListView_RetrieveVirtualItem(object sender, RetrieveVirtualItemEventArgs e)
 	{
 		// Ensure that an event source was supplied
@@ -376,16 +388,16 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Validate the requested index to ensure it is within the bounds of the results list; if the index is invalid, log a warning and provide a default empty ListViewItem to avoid exceptions in the ListView, allowing it to continue functioning even if an invalid index is requested
-		if (e.ItemIndex < 0 || e.ItemIndex >= _results.Count)
+		if (e.ItemIndex < 0 || e.ItemIndex >= results.Count)
 		{
 			// Log a warning if the requested index is out of bounds; this should not normally happen, but it can occur if the ListView requests an item index that is not valid due to a mismatch between the VirtualListSize and the actual results count
-			logger.Warn(message: $"ListView_RetrieveVirtualItem: Invalid index {e.ItemIndex}. Valid range is 0 to {_results.Count - 1}.");
+			logger.Warn(message: $"ListView_RetrieveVirtualItem: Invalid index {e.ItemIndex}. Valid range is 0 to {results.Count - 1}.");
 			e.Item = new ListViewItem();
 			// Set the item to a default empty ListViewItem to avoid exceptions in the ListView; this ensures that the ListView can continue to function even if an invalid index is requested
 			return;
 		}
 		// Retrieve the resonance result for the requested index and determine if it is a near-resonance based on the deviation percent; this information is used to populate the ListViewItem and to set its text color accordingly
-		ResonanceResult result = _results[index: e.ItemIndex];
+		ResonanceResult result = results[index: e.ItemIndex];
 		bool isResonanceValue = result.Resonance.DeviationPercent < ResonanceThresholdPercent;
 		string isResonance = isResonanceValue ? "Yes" : "No";
 		ListViewItem item = new(text: result.PlanetoidName);
@@ -420,7 +432,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If there are no results yet, there is nothing to filter, so we can skip the filtering step; this check prevents unnecessary processing when the user changes the planet selection before running the search for the first time
-		if (_allResults.Count > 0)
+		if (allResults.Count > 0)
 		{
 			FilterResults();
 		}
@@ -434,7 +446,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The search runs on a background thread. Progress is reported via the progress bar. The user can cancel at any time using the Cancel button.</remarks>
-	private async void ButtonStart_Click(object sender, EventArgs e)
+	private async void Start_Click(object sender, EventArgs e)
 	{
 		// Validate that at least one planet is selected before starting the search
 		List<string> selectedPlanets = GetSelectedPlanets();
@@ -448,35 +460,35 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 			_ = KryptonMessageBox.Show(owner: this, text: "Please select at least one planet.", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
 			return;
 		}
-		if (_planetoids.Count == 0)
+		if (planetoids.Count == 0)
 		{
 			logger.Warn(message: "No planetoid data available.");
 			_ = KryptonMessageBox.Show(owner: this, text: "No planetoid data available.", caption: I18nStrings.InformationCaption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
 			return;
 		}
 		// Disable the Start button and planet selection buttons to prevent changes during the search; also disable the save menu since there are no results yet; these controls will be re-enabled when the search completes or is cancelled
-		toolStripDropDownButtonSaveToFile.Enabled = false;
-		toolStripLabelPlanets.Enabled = false;
-		toolStripButtonMercury.Enabled = false;
-		toolStripButtonVenus.Enabled = false;
-		toolStripButtonEarth.Enabled = false;
-		toolStripButtonMars.Enabled = false;
-		toolStripButtonJupiter.Enabled = false;
-		toolStripButtonSaturn.Enabled = false;
-		toolStripButtonUranus.Enabled = false;
-		toolStripButtonNeptune.Enabled = false;
-		toolStripButtonFilterResonances.Enabled = false;
+		dropDownButtonSaveToFile.Enabled = false;
+		labelPlanets.Enabled = false;
+		buttonMercury.Enabled = false;
+		buttonVenus.Enabled = false;
+		buttonEarth.Enabled = false;
+		buttonMars.Enabled = false;
+		buttonJupiter.Enabled = false;
+		buttonSaturn.Enabled = false;
+		buttonUranus.Enabled = false;
+		buttonNeptune.Enabled = false;
+		buttonFilterResonances.Enabled = false;
 		// Disable the Start button and enable the Cancel button to reflect the search state; clear previous results and reset the progress bar and status label before starting the new search
-		toolStripButtonStart.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		_allResults.Clear();
-		_results = [];
+		buttonStart.Enabled = false;
+		buttonCancel.Enabled = true;
+		allResults.Clear();
+		results = [];
 		listView.VirtualListSize = 0;
 		UpdateProgress(percent: 0);
 		ClearStatusBar(label: labelInformation);
 		// Create a new cancellation token source for the search task; the token is passed to the background task to allow cooperative cancellation; if the user clicks the Cancel button, the token will be signaled, and the background task can respond by throwing an OperationCanceledException
-		_cancellationTokenSource = new CancellationTokenSource();
-		CancellationToken token = _cancellationTokenSource.Token;
+		cancellationTokenSource = new CancellationTokenSource();
+		CancellationToken token = cancellationTokenSource.Token;
 		// Create a local list to store results from the background search; this avoids cross-thread access issues with the form's results field, which is only updated once when the search completes on the UI thread
 		List<ResonanceResult> localResults = [];
 		// Create a progress reporter that updates the progress bar and status label on the UI thread; the UpdateProgress method is called with the current percentage of completion, which is calculated based on the number of planetoids processed relative to the total count
@@ -485,7 +497,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		try
 		{
 			// Calculate the total number of planetoids and determine the interval at which to report progress; the report interval is set to either 1 or 1% of the total count, whichever is greater, to ensure that progress updates are not too frequent for small datasets but still provide regular feedback for larger datasets
-			int total = _planetoids.Count;
+			int total = planetoids.Count;
 			int reportInterval = Math.Max(val1: 1, val2: total / 100);
 			// The action passed to Task.Run iterates over all planetoids, processes each one, and reports progress at regular intervals; the token is checked for cancellation on each iteration, allowing the search to be cancelled cooperatively; if cancellation is requested, a OperationCanceledException is thrown, which is caught in the outer try-catch block
 			await Task.Run(action: () =>
@@ -494,7 +506,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 				for (int i = 0; i < total; i++)
 				{
 					token.ThrowIfCancellationRequested();
-					ProcessPlanetoidLine(line: _planetoids[index: i], results: localResults);
+					ProcessPlanetoidLine(line: planetoids[index: i], results: localResults);
 					if (i % reportInterval == 0 || i == total - 1)
 					{
 						progress.Report(value: (i + 1) * 100 / total);
@@ -523,22 +535,22 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 				// Update the form's results field with the local results from the search and refresh the ListView to display the new results; this is done on the UI thread, and we check if the form is still valid (not disposed) before updating the UI; if the form is closing while the search is still running, it may have been disposed, in which case we skip updating the UI to avoid exceptions
 				if (IsHandleCreated && !IsDisposed && !Disposing)
 				{
-					_allResults = localResults;
+					allResults = localResults;
 					FilterResults();
-					toolStripButtonStart.Enabled = true;
-					toolStripButtonCancel.Enabled = false;
+					buttonStart.Enabled = true;
+					buttonCancel.Enabled = false;
 					// Re-enable the planet selection buttons, filter toggle, and save menu on the UI thread after the background work has fully completed
-					toolStripDropDownButtonSaveToFile.Enabled = true;
-					toolStripLabelPlanets.Enabled = true;
-					toolStripButtonMercury.Enabled = true;
-					toolStripButtonVenus.Enabled = true;
-					toolStripButtonEarth.Enabled = true;
-					toolStripButtonMars.Enabled = true;
-					toolStripButtonJupiter.Enabled = true;
-					toolStripButtonSaturn.Enabled = true;
-					toolStripButtonUranus.Enabled = true;
-					toolStripButtonNeptune.Enabled = true;
-					toolStripButtonFilterResonances.Enabled = true;
+					dropDownButtonSaveToFile.Enabled = true;
+					labelPlanets.Enabled = true;
+					buttonMercury.Enabled = true;
+					buttonVenus.Enabled = true;
+					buttonEarth.Enabled = true;
+					buttonMars.Enabled = true;
+					buttonJupiter.Enabled = true;
+					buttonSaturn.Enabled = true;
+					buttonUranus.Enabled = true;
+					buttonNeptune.Enabled = true;
+					buttonFilterResonances.Enabled = true;
 				}
 			}
 			// Catch ObjectDisposedException and InvalidOperationException that may occur if the form is closing while the search is still running; these exceptions can be safely ignored as they indicate that the form is being disposed and the search is being cancelled
@@ -555,8 +567,8 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 			// Dispose of the cancellation token source to free resources; set it to null to indicate that there is no active search
 			finally
 			{
-				_cancellationTokenSource?.Dispose();
-				_cancellationTokenSource = null;
+				cancellationTokenSource?.Dispose();
+				cancellationTokenSource = null;
 			}
 		}
 	}
@@ -565,7 +577,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the button).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>The search can be cancelled by the user at any time using the Cancel button.</remarks>
-	private void ButtonCancel_Click(object sender, EventArgs e)
+	private void Cancel_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -575,11 +587,11 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Keep the save, planet-selection, and filter controls disabled here so they are only
 		// re-enabled after the background search has fully completed and final results have been
 		// applied on the UI thread by the normal completion logic.
-		if (_cancellationTokenSource != null)
+		if (cancellationTokenSource != null)
 		{
 			logger.Warn(message: "Cancelling the currently running search.");
-			_cancellationTokenSource.Cancel();
-			toolStripButtonCancel.Enabled = false;
+			cancellationTokenSource.Cancel();
+			buttonCancel.Enabled = false;
 		}
 	}
 
@@ -587,7 +599,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 	/// <param name="sender">Event source (the menu item).</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
 	/// <remarks>All sub-items of the selected row are joined with a tab character before being placed on the clipboard. If no row is selected the method returns without action.</remarks>
-	private void ToolStripMenuItemCopyToClipboard_Click(object sender, EventArgs e)
+	private void CopyToClipboard_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -600,13 +612,13 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 			return;
 		}
 		int index = listView.SelectedIndices[index: 0];
-		if (index < 0 || index >= _results.Count)
+		if (index < 0 || index >= results.Count)
 		{
-			logger.Warn(message: $"Selected index {index} is out of bounds. Valid range is 0 to {_results.Count - 1}. Copy to clipboard action aborted.");
+			logger.Warn(message: $"Selected index {index} is out of bounds. Valid range is 0 to {results.Count - 1}. Copy to clipboard action aborted.");
 			return;
 		}
 		// Retrieve the resonance result for the selected index and determine if it is a near-resonance based on the deviation percent; this information is used to format the text that will be copied to the clipboard
-		ResonanceResult result = _results[index];
+		ResonanceResult result = results[index];
 		string isResonance = result.Resonance.DeviationPercent < ResonanceThresholdPercent ? "Yes" : "No";
 		// Join the resonance result fields into a tab-separated string for easy pasting into spreadsheets or text editors; the fields include the planetoid name, planet name, periods, ratio, resonance ratio, deviation percent, and whether it is a near-resonance
 		string text = string.Join(separator: "\t", values: new[]
@@ -624,6 +636,22 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		CopyToClipboard(text: text);
 	}
 
+	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
+	{
+		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
+		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
+		// Log the new state of the visibility of the information label
+		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
+	}
+
 	#endregion
 
 	#region ColumnClick event handler
@@ -639,7 +667,7 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If there are no results to sort, exit the method early to avoid unnecessary processing and potential errors when trying to access column headers or sort the empty list
-		if (_results.Count == 0)
+		if (results.Count == 0)
 		{
 			logger.Warn(message: "No results available to sort. Column click action aborted.");
 			return;
@@ -695,13 +723,13 @@ internal partial class OrbitalResonancesOfAllMinorPlanetsForm : BaseKryptonForm
 		// Get the index of the first selected item in the ListView; since multi-select is disabled, there will only be one selected item, so we can safely use index 0 to retrieve it
 		int index = listView.SelectedIndices[index: 0];
 		// Check if the index is valid (non-negative and within the bounds of the results list); if not, return without taking any action
-		if (index < 0 || index >= _results.Count)
+		if (index < 0 || index >= results.Count)
 		{
-			logger.Warn(message: $"Selected index {index} is out of bounds. Valid range is 0 to {_results.Count - 1}. Double-click action aborted.");
+			logger.Warn(message: $"Selected index {index} is out of bounds. Valid range is 0 to {results.Count - 1}. Double-click action aborted.");
 			return;
 		}
 		// Retrieve the ResonanceResult corresponding to the selected item in the ListView
-		ResonanceResult result = _results[index];
+		ResonanceResult result = results[index];
 		// If the Owner of this form is a PlanetoidDbForm, call its JumpToRecord method with the PlanetoidName from the selected ResonanceResult to display the corresponding record
 		if (Owner is PlanetoidDbForm planetoidDbForm)
 		{

@@ -531,12 +531,12 @@ partial class ScatterplotsForm
 		comboBoxYAxis.MouseEnter += Control_Enter;
 		comboBoxYAxis.MouseLeave += Control_Leave;
 		// 
-		// separator4
+		// separator2
 		// 
 		separator4.AccessibleDescription = "Just a separator";
 		separator4.AccessibleName = "Just a separator";
 		separator4.AccessibleRole = AccessibleRole.Separator;
-		separator4.Name = "separator4";
+		separator4.Name = "separator2";
 		separator4.Size = new Size(6, 25);
 		separator4.MouseEnter += Control_Enter;
 		separator4.MouseLeave += Control_Leave;
@@ -556,12 +556,12 @@ partial class ScatterplotsForm
 		buttonLogScaleX.MouseEnter += Control_Enter;
 		buttonLogScaleX.MouseLeave += Control_Leave;
 		// 
-		// separator5
+		// separator3
 		// 
 		separator5.AccessibleDescription = "Just a separator";
 		separator5.AccessibleName = "Just a separator";
 		separator5.AccessibleRole = AccessibleRole.Separator;
-		separator5.Name = "separator5";
+		separator5.Name = "separator3";
 		separator5.Size = new Size(6, 25);
 		separator5.MouseEnter += Control_Enter;
 		separator5.MouseLeave += Control_Leave;
