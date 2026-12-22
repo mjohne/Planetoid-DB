@@ -1966,7 +1966,7 @@ partial class RecordsForm
 		toolStripSeparator2.MouseEnter += Control_Enter;
 		toolStripSeparator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonSortOrderAscending
+		// buttonSortOrderAscending
 		// 
 		toolStripButtonSortOrderAscending.AccessibleDescription = "Selects the ascending sort order";
 		toolStripButtonSortOrderAscending.AccessibleName = "Ascending sort order";
@@ -1976,14 +1976,14 @@ partial class RecordsForm
 		toolStripButtonSortOrderAscending.CheckState = CheckState.Checked;
 		toolStripButtonSortOrderAscending.Image = FatcowIcons16px.fatcow_sort_ascending_16px;
 		toolStripButtonSortOrderAscending.ImageTransparentColor = Color.Magenta;
-		toolStripButtonSortOrderAscending.Name = "toolStripButtonSortOrderAscending";
+		toolStripButtonSortOrderAscending.Name = "buttonSortOrderAscending";
 		toolStripButtonSortOrderAscending.Size = new Size(83, 22);
 		toolStripButtonSortOrderAscending.Text = "&Ascending";
 		toolStripButtonSortOrderAscending.Click += SetAscendingSortOrder_Click;
 		toolStripButtonSortOrderAscending.MouseEnter += Control_Enter;
 		toolStripButtonSortOrderAscending.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonSortOrderDescending
+		// buttonSortOrderDescending
 		// 
 		toolStripButtonSortOrderDescending.AccessibleDescription = "Selects the descending sort order";
 		toolStripButtonSortOrderDescending.AccessibleName = "Descending sort order";
@@ -1991,7 +1991,7 @@ partial class RecordsForm
 		toolStripButtonSortOrderDescending.CheckOnClick = true;
 		toolStripButtonSortOrderDescending.Image = FatcowIcons16px.fatcow_sort_descending_16px;
 		toolStripButtonSortOrderDescending.ImageTransparentColor = Color.Magenta;
-		toolStripButtonSortOrderDescending.Name = "toolStripButtonSortOrderDescending";
+		toolStripButtonSortOrderDescending.Name = "buttonSortOrderDescending";
 		toolStripButtonSortOrderDescending.Size = new Size(89, 22);
 		toolStripButtonSortOrderDescending.Text = "&Descending";
 		toolStripButtonSortOrderDescending.Click += SetDescendingSortOrder_Click;

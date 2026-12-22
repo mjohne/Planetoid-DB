@@ -53,57 +53,57 @@ partial class RecordsTop10Form
 	{
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(RecordsTop10Form));
-		kryptonPanelMain = new KryptonPanel();
+		panelMain = new KryptonPanel();
 		splitContainerMain = new SplitContainer();
-		kryptonPanelSplitterContainerLeft = new KryptonPanel();
+		panelSplitterContainerLeft = new KryptonPanel();
 		listBox = new KryptonListBox();
-		kryptonPanelSplitterContainerRight = new KryptonPanel();
+		panelSplitterContainerRight = new KryptonPanel();
 		tableLayoutPanel = new KryptonTableLayoutPanel();
 		contextMenuSaveToFile = new ContextMenuStrip(components);
-		toolStripMenuItemTextFiles = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsText = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsLatex = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsMarkdown = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsAsciiDoc = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsReStructuredText = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsTextile = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsTypst = new ToolStripMenuItem();
-		toolStripMenuItemWriterDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsWord = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsOdt = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsRtf = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsAbiword = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsWps = new ToolStripMenuItem();
-		toolStripMenuItemSpreadsheetDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsExcel = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsOds = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsCsv = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsTsv = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsPsv = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsEt = new ToolStripMenuItem();
-		toolStripMenuItemXmlDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsHtml = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsXml = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsDocBook = new ToolStripMenuItem();
-		toolStripMenuItemConfigurationFiles = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsJson = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsToml = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsYaml = new ToolStripMenuItem();
-		toolStripMenuItemDatabaseScripts = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsSql = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsSqlite = new ToolStripMenuItem();
-		toolStripMenuItemPortableDocuments = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsPdf = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsPostScript = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsEpub = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsMobi = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsXps = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsFictionBook2 = new ToolStripMenuItem();
-		toolStripMenuItemSaveAsChm = new ToolStripMenuItem();
-		toolStripDropDownButtonSaveList = new ToolStripDropDownButton();
+		menuItemTextFiles = new ToolStripMenuItem();
+		menuItemSaveAsText = new ToolStripMenuItem();
+		menuItemSaveAsLatex = new ToolStripMenuItem();
+		menuItemSaveAsMarkdown = new ToolStripMenuItem();
+		menuItemSaveAsAsciiDoc = new ToolStripMenuItem();
+		menuItemSaveAsReStructuredText = new ToolStripMenuItem();
+		menuItemSaveAsTextile = new ToolStripMenuItem();
+		menuItemSaveAsTypst = new ToolStripMenuItem();
+		menuItemWriterDocuments = new ToolStripMenuItem();
+		menuItemSaveAsWord = new ToolStripMenuItem();
+		menuItemSaveAsOdt = new ToolStripMenuItem();
+		menuItemSaveAsRtf = new ToolStripMenuItem();
+		menuItemSaveAsAbiword = new ToolStripMenuItem();
+		menuItemSaveAsWps = new ToolStripMenuItem();
+		menuItemSpreadsheetDocuments = new ToolStripMenuItem();
+		menuItemSaveAsExcel = new ToolStripMenuItem();
+		menuItemSaveAsOds = new ToolStripMenuItem();
+		menuItemSaveAsCsv = new ToolStripMenuItem();
+		menuItemSaveAsTsv = new ToolStripMenuItem();
+		menuItemSaveAsPsv = new ToolStripMenuItem();
+		menuItemSaveAsEt = new ToolStripMenuItem();
+		menuItemXmlDocuments = new ToolStripMenuItem();
+		menuItemSaveAsHtml = new ToolStripMenuItem();
+		menuItemSaveAsXml = new ToolStripMenuItem();
+		menuItemSaveAsDocBook = new ToolStripMenuItem();
+		menuItemConfigurationFiles = new ToolStripMenuItem();
+		menuItemSaveAsJson = new ToolStripMenuItem();
+		menuItemSaveAsToml = new ToolStripMenuItem();
+		menuItemSaveAsYaml = new ToolStripMenuItem();
+		menuItemDatabaseScripts = new ToolStripMenuItem();
+		menuItemSaveAsSql = new ToolStripMenuItem();
+		menuItemSaveAsSqlite = new ToolStripMenuItem();
+		menuItemPortableDocuments = new ToolStripMenuItem();
+		menuItemSaveAsPdf = new ToolStripMenuItem();
+		menuItemSaveAsPostScript = new ToolStripMenuItem();
+		menuItemSaveAsEpub = new ToolStripMenuItem();
+		menuItemSaveAsMobi = new ToolStripMenuItem();
+		menuItemSaveAsXps = new ToolStripMenuItem();
+		menuItemSaveAsFictionBook2 = new ToolStripMenuItem();
+		menuItemSaveAsChm = new ToolStripMenuItem();
+		dropDownButtonSaveList = new ToolStripDropDownButton();
 		labelGoToObjectHeader = new KryptonLabel();
 		contextMenuCopyToClipboard = new ContextMenuStrip(components);
-		toolStripMenuItemCopyToClipboardInContextMenu = new ToolStripMenuItem();
+		menuItemCopyToClipboardInContextMenu = new ToolStripMenuItem();
 		labelPlaceHeader = new KryptonLabel();
 		buttonGoto09 = new KryptonButton();
 		buttonGoto08 = new KryptonButton();
@@ -147,65 +147,65 @@ partial class RecordsTop10Form
 		labelValue10 = new KryptonLabel();
 		buttonGoto10 = new KryptonButton();
 		buttonGoto01 = new KryptonButton();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		statusStrip = new KryptonStatusStrip();
 		labelInformation = new ToolStripStatusLabel();
 		kryptonManager = new KryptonManager(components);
 		toolStripContainer = new ToolStripContainer();
-		kryptonToolStripGenerateList = new KryptonToolStrip();
-		toolStripButtonStart = new ToolStripButton();
-		toolStripButtonCancel = new ToolStripButton();
-		toolStripSeparator2 = new ToolStripSeparator();
-		toolStripButtonSortOrderAscending = new ToolStripButton();
-		toolStripButtonSortOrderDescending = new ToolStripButton();
-		toolStripSeparator1 = new ToolStripSeparator();
-		toolStripSeparator3 = new ToolStripSeparator();
-		kryptonToolStripProgress = new KryptonToolStrip();
-		toolStripLabelProgress = new ToolStripLabel();
-		kryptonProgressBar = new KryptonProgressBarToolStripItem();
+		toolStripGenerateList = new KryptonToolStrip();
+		buttonStart = new ToolStripButton();
+		buttonCancel = new ToolStripButton();
+		separator2 = new ToolStripSeparator();
+		buttonSortOrderAscending = new ToolStripButton();
+		buttonSortOrderDescending = new ToolStripButton();
+		separator1 = new ToolStripSeparator();
+		separator3 = new ToolStripSeparator();
+		toolStripProgress = new KryptonToolStrip();
+		labelProgress = new ToolStripLabel();
+		progressBar = new KryptonProgressBarToolStripItem();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
 		((ISupportInitialize)splitContainerMain).BeginInit();
 		splitContainerMain.Panel1.SuspendLayout();
 		splitContainerMain.Panel2.SuspendLayout();
 		splitContainerMain.SuspendLayout();
-		((ISupportInitialize)kryptonPanelSplitterContainerLeft).BeginInit();
-		kryptonPanelSplitterContainerLeft.SuspendLayout();
-		((ISupportInitialize)kryptonPanelSplitterContainerRight).BeginInit();
-		kryptonPanelSplitterContainerRight.SuspendLayout();
+		((ISupportInitialize)panelSplitterContainerLeft).BeginInit();
+		panelSplitterContainerLeft.SuspendLayout();
+		((ISupportInitialize)panelSplitterContainerRight).BeginInit();
+		panelSplitterContainerRight.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
 		contextMenuSaveToFile.SuspendLayout();
 		contextMenuCopyToClipboard.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonToolStripGenerateList.SuspendLayout();
-		kryptonToolStripProgress.SuspendLayout();
+		toolStripGenerateList.SuspendLayout();
+		toolStripProgress.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		SuspendLayout();
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(splitContainerMain);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(706, 253);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
-		kryptonPanelMain.Text = "panelMain";
-		kryptonPanelMain.Enter += Control_Enter;
-		kryptonPanelMain.Leave += Control_Leave;
-		kryptonPanelMain.MouseEnter += Control_Enter;
-		kryptonPanelMain.MouseLeave += Control_Leave;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(splitContainerMain);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(706, 253);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Text = "panelMain";
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
 		// splitContainerMain
 		// 
@@ -222,14 +222,14 @@ partial class RecordsTop10Form
 		splitContainerMain.Panel1.AccessibleDescription = "Split toolStripContainer panel 1";
 		splitContainerMain.Panel1.AccessibleName = "Split toolStripContainer panel 1";
 		splitContainerMain.Panel1.AccessibleRole = AccessibleRole.Grouping;
-		splitContainerMain.Panel1.Controls.Add(kryptonPanelSplitterContainerLeft);
+		splitContainerMain.Panel1.Controls.Add(panelSplitterContainerLeft);
 		// 
 		// splitContainerMain.Panel2
 		// 
 		splitContainerMain.Panel2.AccessibleDescription = "Split toolStripContainer panel 2";
 		splitContainerMain.Panel2.AccessibleName = "Split toolStripContainer panel 2";
 		splitContainerMain.Panel2.AccessibleRole = AccessibleRole.Grouping;
-		splitContainerMain.Panel2.Controls.Add(kryptonPanelSplitterContainerRight);
+		splitContainerMain.Panel2.Controls.Add(panelSplitterContainerRight);
 		splitContainerMain.Size = new Size(706, 253);
 		splitContainerMain.SplitterDistance = 238;
 		splitContainerMain.TabIndex = 0;
@@ -238,24 +238,24 @@ partial class RecordsTop10Form
 		splitContainerMain.MouseEnter += Control_Enter;
 		splitContainerMain.MouseLeave += Control_Leave;
 		// 
-		// kryptonPanelSplitterContainerLeft
+		// panelSplitterContainerLeft
 		// 
-		kryptonPanelSplitterContainerLeft.AccessibleDescription = "Groups the data";
-		kryptonPanelSplitterContainerLeft.AccessibleName = "Panel";
-		kryptonPanelSplitterContainerLeft.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelSplitterContainerLeft.Controls.Add(listBox);
-		kryptonPanelSplitterContainerLeft.Dock = DockStyle.Fill;
-		kryptonPanelSplitterContainerLeft.Location = new Point(0, 0);
-		kryptonPanelSplitterContainerLeft.Name = "kryptonPanelSplitterContainerLeft";
-		kryptonPanelSplitterContainerLeft.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelSplitterContainerLeft.Size = new Size(238, 253);
-		kryptonPanelSplitterContainerLeft.TabIndex = 2;
-		kryptonPanelSplitterContainerLeft.TabStop = true;
-		kryptonPanelSplitterContainerLeft.Text = "kryptonPanelSplitterContainerLeft";
-		kryptonPanelSplitterContainerLeft.Enter += Control_Enter;
-		kryptonPanelSplitterContainerLeft.Leave += Control_Leave;
-		kryptonPanelSplitterContainerLeft.MouseEnter += Control_Enter;
-		kryptonPanelSplitterContainerLeft.MouseLeave += Control_Leave;
+		panelSplitterContainerLeft.AccessibleDescription = "Groups the data";
+		panelSplitterContainerLeft.AccessibleName = "Panel";
+		panelSplitterContainerLeft.AccessibleRole = AccessibleRole.Pane;
+		panelSplitterContainerLeft.Controls.Add(listBox);
+		panelSplitterContainerLeft.Dock = DockStyle.Fill;
+		panelSplitterContainerLeft.Location = new Point(0, 0);
+		panelSplitterContainerLeft.Name = "panelSplitterContainerLeft";
+		panelSplitterContainerLeft.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelSplitterContainerLeft.Size = new Size(238, 253);
+		panelSplitterContainerLeft.TabIndex = 2;
+		panelSplitterContainerLeft.TabStop = true;
+		panelSplitterContainerLeft.Text = "panelSplitterContainerLeft";
+		panelSplitterContainerLeft.Enter += Control_Enter;
+		panelSplitterContainerLeft.Leave += Control_Leave;
+		panelSplitterContainerLeft.MouseEnter += Control_Enter;
+		panelSplitterContainerLeft.MouseLeave += Control_Leave;
 		// 
 		// listBox
 		// 
@@ -278,24 +278,24 @@ partial class RecordsTop10Form
 		listBox.MouseEnter += Control_Enter;
 		listBox.MouseLeave += Control_Leave;
 		// 
-		// kryptonPanelSplitterContainerRight
+		// panelSplitterContainerRight
 		// 
-		kryptonPanelSplitterContainerRight.AccessibleDescription = "Groups the data";
-		kryptonPanelSplitterContainerRight.AccessibleName = "Panel";
-		kryptonPanelSplitterContainerRight.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelSplitterContainerRight.Controls.Add(tableLayoutPanel);
-		kryptonPanelSplitterContainerRight.Dock = DockStyle.Fill;
-		kryptonPanelSplitterContainerRight.Location = new Point(0, 0);
-		kryptonPanelSplitterContainerRight.Name = "kryptonPanelSplitterContainerRight";
-		kryptonPanelSplitterContainerRight.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelSplitterContainerRight.Size = new Size(464, 253);
-		kryptonPanelSplitterContainerRight.TabIndex = 1;
-		kryptonPanelSplitterContainerRight.TabStop = true;
-		kryptonPanelSplitterContainerRight.Text = "kryptonPanelSplitterContainerRight";
-		kryptonPanelSplitterContainerRight.Enter += Control_Enter;
-		kryptonPanelSplitterContainerRight.Leave += Control_Leave;
-		kryptonPanelSplitterContainerRight.MouseEnter += Control_Enter;
-		kryptonPanelSplitterContainerRight.MouseLeave += Control_Leave;
+		panelSplitterContainerRight.AccessibleDescription = "Groups the data";
+		panelSplitterContainerRight.AccessibleName = "Panel";
+		panelSplitterContainerRight.AccessibleRole = AccessibleRole.Pane;
+		panelSplitterContainerRight.Controls.Add(tableLayoutPanel);
+		panelSplitterContainerRight.Dock = DockStyle.Fill;
+		panelSplitterContainerRight.Location = new Point(0, 0);
+		panelSplitterContainerRight.Name = "panelSplitterContainerRight";
+		panelSplitterContainerRight.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelSplitterContainerRight.Size = new Size(464, 253);
+		panelSplitterContainerRight.TabIndex = 1;
+		panelSplitterContainerRight.TabStop = true;
+		panelSplitterContainerRight.Text = "panelSplitterContainerRight";
+		panelSplitterContainerRight.Enter += Control_Enter;
+		panelSplitterContainerRight.Leave += Control_Leave;
+		panelSplitterContainerRight.MouseEnter += Control_Enter;
+		panelSplitterContainerRight.MouseLeave += Control_Leave;
 		// 
 		// tableLayoutPanelEncounterVelocity
 		// 
@@ -382,9 +382,9 @@ partial class RecordsTop10Form
 		contextMenuSaveToFile.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuSaveToFile.AllowClickThrough = true;
 		contextMenuSaveToFile.Font = new Font("Segoe UI", 9F);
-		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { toolStripMenuItemTextFiles, toolStripMenuItemWriterDocuments, toolStripMenuItemSpreadsheetDocuments, toolStripMenuItemXmlDocuments, toolStripMenuItemConfigurationFiles, toolStripMenuItemDatabaseScripts, toolStripMenuItemPortableDocuments });
+		contextMenuSaveToFile.Items.AddRange(new ToolStripItem[] { menuItemTextFiles, menuItemWriterDocuments, menuItemSpreadsheetDocuments, menuItemXmlDocuments, menuItemConfigurationFiles, menuItemDatabaseScripts, menuItemPortableDocuments });
 		contextMenuSaveToFile.Name = "contextMenuSaveList";
-		contextMenuSaveToFile.OwnerItem = toolStripDropDownButtonSaveList;
+		contextMenuSaveToFile.OwnerItem = dropDownButtonSaveList;
 		contextMenuSaveToFile.Size = new Size(202, 158);
 		contextMenuSaveToFile.TabStop = true;
 		contextMenuSaveToFile.Text = "&Save list";
@@ -395,577 +395,577 @@ partial class RecordsTop10Form
 		// 
 		// menuItemTextFiles
 		// 
-		toolStripMenuItemTextFiles.AccessibleDescription = "Saves the list as text file";
-		toolStripMenuItemTextFiles.AccessibleName = "Save as text file";
-		toolStripMenuItemTextFiles.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemTextFiles.AutoToolTip = true;
-		toolStripMenuItemTextFiles.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsText, toolStripMenuItemSaveAsLatex, toolStripMenuItemSaveAsMarkdown, toolStripMenuItemSaveAsAsciiDoc, toolStripMenuItemSaveAsReStructuredText, toolStripMenuItemSaveAsTextile, toolStripMenuItemSaveAsTypst });
-		toolStripMenuItemTextFiles.Image = FatcowIcons16px.fatcow_file_extension_txt_16px;
-		toolStripMenuItemTextFiles.Name = "menuItemTextFiles";
-		toolStripMenuItemTextFiles.Size = new Size(201, 22);
-		toolStripMenuItemTextFiles.Text = "&Text files";
-		toolStripMenuItemTextFiles.MouseEnter += Control_Enter;
-		toolStripMenuItemTextFiles.MouseLeave += Control_Leave;
+		menuItemTextFiles.AccessibleDescription = "Saves the list as text file";
+		menuItemTextFiles.AccessibleName = "Save as text file";
+		menuItemTextFiles.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemTextFiles.AutoToolTip = true;
+		menuItemTextFiles.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsText, menuItemSaveAsLatex, menuItemSaveAsMarkdown, menuItemSaveAsAsciiDoc, menuItemSaveAsReStructuredText, menuItemSaveAsTextile, menuItemSaveAsTypst });
+		menuItemTextFiles.Image = FatcowIcons16px.fatcow_file_extension_txt_16px;
+		menuItemTextFiles.Name = "menuItemTextFiles";
+		menuItemTextFiles.Size = new Size(201, 22);
+		menuItemTextFiles.Text = "&Text files";
+		menuItemTextFiles.MouseEnter += Control_Enter;
+		menuItemTextFiles.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsText
 		// 
-		toolStripMenuItemSaveAsText.AccessibleDescription = "Saves the list as text file";
-		toolStripMenuItemSaveAsText.AccessibleName = "Save as text";
-		toolStripMenuItemSaveAsText.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsText.AutoToolTip = true;
-		toolStripMenuItemSaveAsText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsText.Name = "menuItemSaveAsText";
-		toolStripMenuItemSaveAsText.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsText.Text = "Save as &text";
-		toolStripMenuItemSaveAsText.Click += SaveAsText_Click;
-		toolStripMenuItemSaveAsText.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsText.MouseLeave += Control_Leave;
+		menuItemSaveAsText.AccessibleDescription = "Saves the list as text file";
+		menuItemSaveAsText.AccessibleName = "Save as text";
+		menuItemSaveAsText.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsText.AutoToolTip = true;
+		menuItemSaveAsText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsText.Name = "menuItemSaveAsText";
+		menuItemSaveAsText.Size = new Size(201, 22);
+		menuItemSaveAsText.Text = "Save as &text";
+		menuItemSaveAsText.Click += SaveAsText_Click;
+		menuItemSaveAsText.MouseEnter += Control_Enter;
+		menuItemSaveAsText.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsLatex
 		// 
-		toolStripMenuItemSaveAsLatex.AccessibleDescription = "Saves the list as Latex file";
-		toolStripMenuItemSaveAsLatex.AccessibleName = "Save as Latex";
-		toolStripMenuItemSaveAsLatex.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsLatex.AutoToolTip = true;
-		toolStripMenuItemSaveAsLatex.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsLatex.Name = "menuItemSaveAsLatex";
-		toolStripMenuItemSaveAsLatex.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsLatex.Text = "Save as &Latex";
-		toolStripMenuItemSaveAsLatex.Click += SaveAsLatex_Click;
-		toolStripMenuItemSaveAsLatex.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsLatex.MouseLeave += Control_Leave;
+		menuItemSaveAsLatex.AccessibleDescription = "Saves the list as Latex file";
+		menuItemSaveAsLatex.AccessibleName = "Save as Latex";
+		menuItemSaveAsLatex.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsLatex.AutoToolTip = true;
+		menuItemSaveAsLatex.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsLatex.Name = "menuItemSaveAsLatex";
+		menuItemSaveAsLatex.Size = new Size(201, 22);
+		menuItemSaveAsLatex.Text = "Save as &Latex";
+		menuItemSaveAsLatex.Click += SaveAsLatex_Click;
+		menuItemSaveAsLatex.MouseEnter += Control_Enter;
+		menuItemSaveAsLatex.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsMarkdown
 		// 
-		toolStripMenuItemSaveAsMarkdown.AccessibleDescription = "Saves the list as Markdown file";
-		toolStripMenuItemSaveAsMarkdown.AccessibleName = "Save as Markdown";
-		toolStripMenuItemSaveAsMarkdown.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsMarkdown.AutoToolTip = true;
-		toolStripMenuItemSaveAsMarkdown.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsMarkdown.Name = "menuItemSaveAsMarkdown";
-		toolStripMenuItemSaveAsMarkdown.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsMarkdown.Text = "Save as &Markdown";
-		toolStripMenuItemSaveAsMarkdown.Click += SaveAsMarkdown_Click;
-		toolStripMenuItemSaveAsMarkdown.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsMarkdown.MouseLeave += Control_Leave;
+		menuItemSaveAsMarkdown.AccessibleDescription = "Saves the list as Markdown file";
+		menuItemSaveAsMarkdown.AccessibleName = "Save as Markdown";
+		menuItemSaveAsMarkdown.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsMarkdown.AutoToolTip = true;
+		menuItemSaveAsMarkdown.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsMarkdown.Name = "menuItemSaveAsMarkdown";
+		menuItemSaveAsMarkdown.Size = new Size(201, 22);
+		menuItemSaveAsMarkdown.Text = "Save as &Markdown";
+		menuItemSaveAsMarkdown.Click += SaveAsMarkdown_Click;
+		menuItemSaveAsMarkdown.MouseEnter += Control_Enter;
+		menuItemSaveAsMarkdown.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsAsciiDoc
 		// 
-		toolStripMenuItemSaveAsAsciiDoc.AccessibleDescription = "Saves the list as AsciiDoc file";
-		toolStripMenuItemSaveAsAsciiDoc.AccessibleName = "Save as AsciiDoc";
-		toolStripMenuItemSaveAsAsciiDoc.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsAsciiDoc.AutoToolTip = true;
-		toolStripMenuItemSaveAsAsciiDoc.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsAsciiDoc.Name = "menuItemSaveAsAsciiDoc";
-		toolStripMenuItemSaveAsAsciiDoc.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsAsciiDoc.Text = "Save as &AsciiDoc";
-		toolStripMenuItemSaveAsAsciiDoc.Click += SaveAsAsciiDoc_Click;
-		toolStripMenuItemSaveAsAsciiDoc.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsAsciiDoc.MouseLeave += Control_Leave;
+		menuItemSaveAsAsciiDoc.AccessibleDescription = "Saves the list as AsciiDoc file";
+		menuItemSaveAsAsciiDoc.AccessibleName = "Save as AsciiDoc";
+		menuItemSaveAsAsciiDoc.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsAsciiDoc.AutoToolTip = true;
+		menuItemSaveAsAsciiDoc.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsAsciiDoc.Name = "menuItemSaveAsAsciiDoc";
+		menuItemSaveAsAsciiDoc.Size = new Size(201, 22);
+		menuItemSaveAsAsciiDoc.Text = "Save as &AsciiDoc";
+		menuItemSaveAsAsciiDoc.Click += SaveAsAsciiDoc_Click;
+		menuItemSaveAsAsciiDoc.MouseEnter += Control_Enter;
+		menuItemSaveAsAsciiDoc.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsReStructuredText
 		// 
-		toolStripMenuItemSaveAsReStructuredText.AccessibleDescription = "Saves the list as reStructuredText file";
-		toolStripMenuItemSaveAsReStructuredText.AccessibleName = "Save as reStructuredText";
-		toolStripMenuItemSaveAsReStructuredText.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsReStructuredText.AutoToolTip = true;
-		toolStripMenuItemSaveAsReStructuredText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsReStructuredText.Name = "menuItemSaveAsReStructuredText";
-		toolStripMenuItemSaveAsReStructuredText.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsReStructuredText.Text = "Save as &reStructuredText";
-		toolStripMenuItemSaveAsReStructuredText.Click += SaveAsReStructuredText_Click;
-		toolStripMenuItemSaveAsReStructuredText.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsReStructuredText.MouseLeave += Control_Leave;
+		menuItemSaveAsReStructuredText.AccessibleDescription = "Saves the list as reStructuredText file";
+		menuItemSaveAsReStructuredText.AccessibleName = "Save as reStructuredText";
+		menuItemSaveAsReStructuredText.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsReStructuredText.AutoToolTip = true;
+		menuItemSaveAsReStructuredText.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsReStructuredText.Name = "menuItemSaveAsReStructuredText";
+		menuItemSaveAsReStructuredText.Size = new Size(201, 22);
+		menuItemSaveAsReStructuredText.Text = "Save as &reStructuredText";
+		menuItemSaveAsReStructuredText.Click += SaveAsReStructuredText_Click;
+		menuItemSaveAsReStructuredText.MouseEnter += Control_Enter;
+		menuItemSaveAsReStructuredText.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsTextile
 		// 
-		toolStripMenuItemSaveAsTextile.AccessibleDescription = "Saves the list as Textile file";
-		toolStripMenuItemSaveAsTextile.AccessibleName = "Save as Textile";
-		toolStripMenuItemSaveAsTextile.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsTextile.AutoToolTip = true;
-		toolStripMenuItemSaveAsTextile.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsTextile.Name = "menuItemSaveAsTextile";
-		toolStripMenuItemSaveAsTextile.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsTextile.Text = "Save as Te&xtile";
-		toolStripMenuItemSaveAsTextile.Click += SaveAsTextile_Click;
-		toolStripMenuItemSaveAsTextile.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsTextile.MouseLeave += Control_Leave;
+		menuItemSaveAsTextile.AccessibleDescription = "Saves the list as Textile file";
+		menuItemSaveAsTextile.AccessibleName = "Save as Textile";
+		menuItemSaveAsTextile.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsTextile.AutoToolTip = true;
+		menuItemSaveAsTextile.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsTextile.Name = "menuItemSaveAsTextile";
+		menuItemSaveAsTextile.Size = new Size(201, 22);
+		menuItemSaveAsTextile.Text = "Save as Te&xtile";
+		menuItemSaveAsTextile.Click += SaveAsTextile_Click;
+		menuItemSaveAsTextile.MouseEnter += Control_Enter;
+		menuItemSaveAsTextile.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsTypst
 		// 
-		toolStripMenuItemSaveAsTypst.AccessibleDescription = "Saves the list as Typst file";
-		toolStripMenuItemSaveAsTypst.AccessibleName = "Save as Typst";
-		toolStripMenuItemSaveAsTypst.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsTypst.AutoToolTip = true;
-		toolStripMenuItemSaveAsTypst.Image = FatcowIcons16px.fatcow_page_white_text_16px;
-		toolStripMenuItemSaveAsTypst.Name = "menuItemSaveAsTypst";
-		toolStripMenuItemSaveAsTypst.Size = new Size(201, 22);
-		toolStripMenuItemSaveAsTypst.Text = "Save as T&ypst";
-		toolStripMenuItemSaveAsTypst.Click += SaveAsTypst_Click;
-		toolStripMenuItemSaveAsTypst.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsTypst.MouseLeave += Control_Leave;
+		menuItemSaveAsTypst.AccessibleDescription = "Saves the list as Typst file";
+		menuItemSaveAsTypst.AccessibleName = "Save as Typst";
+		menuItemSaveAsTypst.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsTypst.AutoToolTip = true;
+		menuItemSaveAsTypst.Image = FatcowIcons16px.fatcow_page_white_text_16px;
+		menuItemSaveAsTypst.Name = "menuItemSaveAsTypst";
+		menuItemSaveAsTypst.Size = new Size(201, 22);
+		menuItemSaveAsTypst.Text = "Save as T&ypst";
+		menuItemSaveAsTypst.Click += SaveAsTypst_Click;
+		menuItemSaveAsTypst.MouseEnter += Control_Enter;
+		menuItemSaveAsTypst.MouseLeave += Control_Leave;
 		// 
 		// menuItemWriterDocuments
 		// 
-		toolStripMenuItemWriterDocuments.AccessibleDescription = "Saves the list as writer document";
-		toolStripMenuItemWriterDocuments.AccessibleName = "Save as writer document";
-		toolStripMenuItemWriterDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemWriterDocuments.AutoToolTip = true;
-		toolStripMenuItemWriterDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsWord, toolStripMenuItemSaveAsOdt, toolStripMenuItemSaveAsRtf, toolStripMenuItemSaveAsAbiword, toolStripMenuItemSaveAsWps });
-		toolStripMenuItemWriterDocuments.Image = FatcowIcons16px.fatcow_file_extension_doc_16px;
-		toolStripMenuItemWriterDocuments.Name = "menuItemWriterDocuments";
-		toolStripMenuItemWriterDocuments.Size = new Size(201, 22);
-		toolStripMenuItemWriterDocuments.Text = "&Writer documents";
-		toolStripMenuItemWriterDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemWriterDocuments.MouseLeave += Control_Leave;
+		menuItemWriterDocuments.AccessibleDescription = "Saves the list as writer document";
+		menuItemWriterDocuments.AccessibleName = "Save as writer document";
+		menuItemWriterDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemWriterDocuments.AutoToolTip = true;
+		menuItemWriterDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsWord, menuItemSaveAsOdt, menuItemSaveAsRtf, menuItemSaveAsAbiword, menuItemSaveAsWps });
+		menuItemWriterDocuments.Image = FatcowIcons16px.fatcow_file_extension_doc_16px;
+		menuItemWriterDocuments.Name = "menuItemWriterDocuments";
+		menuItemWriterDocuments.Size = new Size(201, 22);
+		menuItemWriterDocuments.Text = "&Writer documents";
+		menuItemWriterDocuments.MouseEnter += Control_Enter;
+		menuItemWriterDocuments.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsWord
 		// 
-		toolStripMenuItemSaveAsWord.AccessibleDescription = "Saves the list as Word file";
-		toolStripMenuItemSaveAsWord.AccessibleName = "Save as Word";
-		toolStripMenuItemSaveAsWord.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsWord.AutoToolTip = true;
-		toolStripMenuItemSaveAsWord.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsWord.Name = "menuItemSaveAsWord";
-		toolStripMenuItemSaveAsWord.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsWord.Text = "Save as &Word Text (DOCX)";
-		toolStripMenuItemSaveAsWord.Click += SaveAsWord_Click;
-		toolStripMenuItemSaveAsWord.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsWord.MouseLeave += Control_Leave;
+		menuItemSaveAsWord.AccessibleDescription = "Saves the list as Word file";
+		menuItemSaveAsWord.AccessibleName = "Save as Word";
+		menuItemSaveAsWord.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsWord.AutoToolTip = true;
+		menuItemSaveAsWord.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsWord.Name = "menuItemSaveAsWord";
+		menuItemSaveAsWord.Size = new Size(257, 22);
+		menuItemSaveAsWord.Text = "Save as &Word Text (DOCX)";
+		menuItemSaveAsWord.Click += SaveAsWord_Click;
+		menuItemSaveAsWord.MouseEnter += Control_Enter;
+		menuItemSaveAsWord.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsOdt
 		// 
-		toolStripMenuItemSaveAsOdt.AccessibleDescription = "Saves the list as ODT file";
-		toolStripMenuItemSaveAsOdt.AccessibleName = "Save as ODT";
-		toolStripMenuItemSaveAsOdt.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsOdt.AutoToolTip = true;
-		toolStripMenuItemSaveAsOdt.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsOdt.Name = "menuItemSaveAsOdt";
-		toolStripMenuItemSaveAsOdt.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsOdt.Text = "Save as &OpenDocument Text (ODT)";
-		toolStripMenuItemSaveAsOdt.Click += SaveAsOdt_Click;
-		toolStripMenuItemSaveAsOdt.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsOdt.MouseLeave += Control_Leave;
+		menuItemSaveAsOdt.AccessibleDescription = "Saves the list as ODT file";
+		menuItemSaveAsOdt.AccessibleName = "Save as ODT";
+		menuItemSaveAsOdt.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsOdt.AutoToolTip = true;
+		menuItemSaveAsOdt.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsOdt.Name = "menuItemSaveAsOdt";
+		menuItemSaveAsOdt.Size = new Size(257, 22);
+		menuItemSaveAsOdt.Text = "Save as &OpenDocument Text (ODT)";
+		menuItemSaveAsOdt.Click += SaveAsOdt_Click;
+		menuItemSaveAsOdt.MouseEnter += Control_Enter;
+		menuItemSaveAsOdt.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsRtf
 		// 
-		toolStripMenuItemSaveAsRtf.AccessibleDescription = "Saves the list as RTF file";
-		toolStripMenuItemSaveAsRtf.AccessibleName = "Save as RTF";
-		toolStripMenuItemSaveAsRtf.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsRtf.AutoToolTip = true;
-		toolStripMenuItemSaveAsRtf.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsRtf.Name = "menuItemSaveAsRtf";
-		toolStripMenuItemSaveAsRtf.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsRtf.Text = "Save as &Rich Text Format (RTF)";
-		toolStripMenuItemSaveAsRtf.Click += SaveAsRtf_Click;
-		toolStripMenuItemSaveAsRtf.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsRtf.MouseLeave += Control_Leave;
+		menuItemSaveAsRtf.AccessibleDescription = "Saves the list as RTF file";
+		menuItemSaveAsRtf.AccessibleName = "Save as RTF";
+		menuItemSaveAsRtf.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsRtf.AutoToolTip = true;
+		menuItemSaveAsRtf.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsRtf.Name = "menuItemSaveAsRtf";
+		menuItemSaveAsRtf.Size = new Size(257, 22);
+		menuItemSaveAsRtf.Text = "Save as &Rich Text Format (RTF)";
+		menuItemSaveAsRtf.Click += SaveAsRtf_Click;
+		menuItemSaveAsRtf.MouseEnter += Control_Enter;
+		menuItemSaveAsRtf.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsAbiword
 		// 
-		toolStripMenuItemSaveAsAbiword.AccessibleDescription = "Saves the list as Abiword file";
-		toolStripMenuItemSaveAsAbiword.AccessibleName = "Save as Abiword";
-		toolStripMenuItemSaveAsAbiword.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsAbiword.AutoToolTip = true;
-		toolStripMenuItemSaveAsAbiword.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsAbiword.Name = "menuItemSaveAsAbiword";
-		toolStripMenuItemSaveAsAbiword.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsAbiword.Text = "Save as &Abiword file (ABW)";
-		toolStripMenuItemSaveAsAbiword.Click += SaveAsAbiword_Click;
-		toolStripMenuItemSaveAsAbiword.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsAbiword.MouseLeave += Control_Leave;
+		menuItemSaveAsAbiword.AccessibleDescription = "Saves the list as Abiword file";
+		menuItemSaveAsAbiword.AccessibleName = "Save as Abiword";
+		menuItemSaveAsAbiword.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsAbiword.AutoToolTip = true;
+		menuItemSaveAsAbiword.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsAbiword.Name = "menuItemSaveAsAbiword";
+		menuItemSaveAsAbiword.Size = new Size(257, 22);
+		menuItemSaveAsAbiword.Text = "Save as &Abiword file (ABW)";
+		menuItemSaveAsAbiword.Click += SaveAsAbiword_Click;
+		menuItemSaveAsAbiword.MouseEnter += Control_Enter;
+		menuItemSaveAsAbiword.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsWps
 		// 
-		toolStripMenuItemSaveAsWps.AccessibleDescription = "Saves the list as WPS file";
-		toolStripMenuItemSaveAsWps.AccessibleName = "Save as WPS";
-		toolStripMenuItemSaveAsWps.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsWps.AutoToolTip = true;
-		toolStripMenuItemSaveAsWps.Image = FatcowIcons16px.fatcow_page_white_word_16px;
-		toolStripMenuItemSaveAsWps.Name = "menuItemSaveAsWps";
-		toolStripMenuItemSaveAsWps.Size = new Size(257, 22);
-		toolStripMenuItemSaveAsWps.Text = "Save as W&PS Office Writer (WPS)";
-		toolStripMenuItemSaveAsWps.Click += SaveAsWps_Click;
-		toolStripMenuItemSaveAsWps.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsWps.MouseLeave += Control_Leave;
+		menuItemSaveAsWps.AccessibleDescription = "Saves the list as WPS file";
+		menuItemSaveAsWps.AccessibleName = "Save as WPS";
+		menuItemSaveAsWps.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsWps.AutoToolTip = true;
+		menuItemSaveAsWps.Image = FatcowIcons16px.fatcow_page_white_word_16px;
+		menuItemSaveAsWps.Name = "menuItemSaveAsWps";
+		menuItemSaveAsWps.Size = new Size(257, 22);
+		menuItemSaveAsWps.Text = "Save as W&PS Office Writer (WPS)";
+		menuItemSaveAsWps.Click += SaveAsWps_Click;
+		menuItemSaveAsWps.MouseEnter += Control_Enter;
+		menuItemSaveAsWps.MouseLeave += Control_Leave;
 		// 
 		// menuItemSpreadsheetDocuments
 		// 
-		toolStripMenuItemSpreadsheetDocuments.AccessibleDescription = "Saves the list as spreadsheet document";
-		toolStripMenuItemSpreadsheetDocuments.AccessibleName = "Save as spreadsheet document";
-		toolStripMenuItemSpreadsheetDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSpreadsheetDocuments.AutoToolTip = true;
-		toolStripMenuItemSpreadsheetDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsExcel, toolStripMenuItemSaveAsOds, toolStripMenuItemSaveAsCsv, toolStripMenuItemSaveAsTsv, toolStripMenuItemSaveAsPsv, toolStripMenuItemSaveAsEt });
-		toolStripMenuItemSpreadsheetDocuments.Image = FatcowIcons16px.fatcow_file_extension_xls_16px;
-		toolStripMenuItemSpreadsheetDocuments.Name = "menuItemSpreadsheetDocuments";
-		toolStripMenuItemSpreadsheetDocuments.Size = new Size(201, 22);
-		toolStripMenuItemSpreadsheetDocuments.Text = "&Spreadsheet documents";
-		toolStripMenuItemSpreadsheetDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemSpreadsheetDocuments.MouseLeave += Control_Leave;
+		menuItemSpreadsheetDocuments.AccessibleDescription = "Saves the list as spreadsheet document";
+		menuItemSpreadsheetDocuments.AccessibleName = "Save as spreadsheet document";
+		menuItemSpreadsheetDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSpreadsheetDocuments.AutoToolTip = true;
+		menuItemSpreadsheetDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsExcel, menuItemSaveAsOds, menuItemSaveAsCsv, menuItemSaveAsTsv, menuItemSaveAsPsv, menuItemSaveAsEt });
+		menuItemSpreadsheetDocuments.Image = FatcowIcons16px.fatcow_file_extension_xls_16px;
+		menuItemSpreadsheetDocuments.Name = "menuItemSpreadsheetDocuments";
+		menuItemSpreadsheetDocuments.Size = new Size(201, 22);
+		menuItemSpreadsheetDocuments.Text = "&Spreadsheet documents";
+		menuItemSpreadsheetDocuments.MouseEnter += Control_Enter;
+		menuItemSpreadsheetDocuments.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsExcel
 		// 
-		toolStripMenuItemSaveAsExcel.AccessibleDescription = "Saves the list as Excel file";
-		toolStripMenuItemSaveAsExcel.AccessibleName = "Save as Excel";
-		toolStripMenuItemSaveAsExcel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsExcel.AutoToolTip = true;
-		toolStripMenuItemSaveAsExcel.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsExcel.Name = "menuItemSaveAsExcel";
-		toolStripMenuItemSaveAsExcel.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsExcel.Text = "Save as &Excel Spreadsheet (XLSX)";
-		toolStripMenuItemSaveAsExcel.Click += SaveAsExcel_Click;
-		toolStripMenuItemSaveAsExcel.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsExcel.MouseLeave += Control_Leave;
+		menuItemSaveAsExcel.AccessibleDescription = "Saves the list as Excel file";
+		menuItemSaveAsExcel.AccessibleName = "Save as Excel";
+		menuItemSaveAsExcel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsExcel.AutoToolTip = true;
+		menuItemSaveAsExcel.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsExcel.Name = "menuItemSaveAsExcel";
+		menuItemSaveAsExcel.Size = new Size(301, 22);
+		menuItemSaveAsExcel.Text = "Save as &Excel Spreadsheet (XLSX)";
+		menuItemSaveAsExcel.Click += SaveAsExcel_Click;
+		menuItemSaveAsExcel.MouseEnter += Control_Enter;
+		menuItemSaveAsExcel.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsOds
 		// 
-		toolStripMenuItemSaveAsOds.AccessibleDescription = "Saves the list as ODS file";
-		toolStripMenuItemSaveAsOds.AccessibleName = "Save as ODS";
-		toolStripMenuItemSaveAsOds.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsOds.AutoToolTip = true;
-		toolStripMenuItemSaveAsOds.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsOds.Name = "menuItemSaveAsOds";
-		toolStripMenuItemSaveAsOds.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsOds.Text = "Save as &OpenDocument Spreadsheet (ODS)";
-		toolStripMenuItemSaveAsOds.Click += SaveAsOds_Click;
-		toolStripMenuItemSaveAsOds.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsOds.MouseLeave += Control_Leave;
+		menuItemSaveAsOds.AccessibleDescription = "Saves the list as ODS file";
+		menuItemSaveAsOds.AccessibleName = "Save as ODS";
+		menuItemSaveAsOds.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsOds.AutoToolTip = true;
+		menuItemSaveAsOds.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsOds.Name = "menuItemSaveAsOds";
+		menuItemSaveAsOds.Size = new Size(301, 22);
+		menuItemSaveAsOds.Text = "Save as &OpenDocument Spreadsheet (ODS)";
+		menuItemSaveAsOds.Click += SaveAsOds_Click;
+		menuItemSaveAsOds.MouseEnter += Control_Enter;
+		menuItemSaveAsOds.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsCsv
 		// 
-		toolStripMenuItemSaveAsCsv.AccessibleDescription = "Saves the list as CSV file";
-		toolStripMenuItemSaveAsCsv.AccessibleName = "Save as CSV";
-		toolStripMenuItemSaveAsCsv.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsCsv.AutoToolTip = true;
-		toolStripMenuItemSaveAsCsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsCsv.Name = "menuItemSaveAsCsv";
-		toolStripMenuItemSaveAsCsv.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsCsv.Text = "Save as &Comma separated value (CSV)";
-		toolStripMenuItemSaveAsCsv.Click += SaveAsCsv_Click;
-		toolStripMenuItemSaveAsCsv.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsCsv.MouseLeave += Control_Leave;
+		menuItemSaveAsCsv.AccessibleDescription = "Saves the list as CSV file";
+		menuItemSaveAsCsv.AccessibleName = "Save as CSV";
+		menuItemSaveAsCsv.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsCsv.AutoToolTip = true;
+		menuItemSaveAsCsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsCsv.Name = "menuItemSaveAsCsv";
+		menuItemSaveAsCsv.Size = new Size(301, 22);
+		menuItemSaveAsCsv.Text = "Save as &Comma separated value (CSV)";
+		menuItemSaveAsCsv.Click += SaveAsCsv_Click;
+		menuItemSaveAsCsv.MouseEnter += Control_Enter;
+		menuItemSaveAsCsv.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsTsv
 		// 
-		toolStripMenuItemSaveAsTsv.AccessibleDescription = "Saves the list as TSV file";
-		toolStripMenuItemSaveAsTsv.AccessibleName = "Save as TSV";
-		toolStripMenuItemSaveAsTsv.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsTsv.AutoToolTip = true;
-		toolStripMenuItemSaveAsTsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsTsv.Name = "menuItemSaveAsTsv";
-		toolStripMenuItemSaveAsTsv.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsTsv.Text = "Save as &Tabulator separated value (TSV)";
-		toolStripMenuItemSaveAsTsv.Click += SaveAsTsv_Click;
-		toolStripMenuItemSaveAsTsv.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsTsv.MouseLeave += Control_Leave;
+		menuItemSaveAsTsv.AccessibleDescription = "Saves the list as TSV file";
+		menuItemSaveAsTsv.AccessibleName = "Save as TSV";
+		menuItemSaveAsTsv.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsTsv.AutoToolTip = true;
+		menuItemSaveAsTsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsTsv.Name = "menuItemSaveAsTsv";
+		menuItemSaveAsTsv.Size = new Size(301, 22);
+		menuItemSaveAsTsv.Text = "Save as &Tabulator separated value (TSV)";
+		menuItemSaveAsTsv.Click += SaveAsTsv_Click;
+		menuItemSaveAsTsv.MouseEnter += Control_Enter;
+		menuItemSaveAsTsv.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsPsv
 		// 
-		toolStripMenuItemSaveAsPsv.AccessibleDescription = "Saves the list as PSV file";
-		toolStripMenuItemSaveAsPsv.AccessibleName = "Save as PSV";
-		toolStripMenuItemSaveAsPsv.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsPsv.AutoToolTip = true;
-		toolStripMenuItemSaveAsPsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsPsv.Name = "menuItemSaveAsPsv";
-		toolStripMenuItemSaveAsPsv.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsPsv.Text = "Save as &Pipe separated value (PSV)";
-		toolStripMenuItemSaveAsPsv.Click += SaveAsPsv_Click;
-		toolStripMenuItemSaveAsPsv.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsPsv.MouseLeave += Control_Leave;
+		menuItemSaveAsPsv.AccessibleDescription = "Saves the list as PSV file";
+		menuItemSaveAsPsv.AccessibleName = "Save as PSV";
+		menuItemSaveAsPsv.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsPsv.AutoToolTip = true;
+		menuItemSaveAsPsv.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsPsv.Name = "menuItemSaveAsPsv";
+		menuItemSaveAsPsv.Size = new Size(301, 22);
+		menuItemSaveAsPsv.Text = "Save as &Pipe separated value (PSV)";
+		menuItemSaveAsPsv.Click += SaveAsPsv_Click;
+		menuItemSaveAsPsv.MouseEnter += Control_Enter;
+		menuItemSaveAsPsv.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsEt
 		// 
-		toolStripMenuItemSaveAsEt.AccessibleDescription = "Saves the list as ET";
-		toolStripMenuItemSaveAsEt.AccessibleName = "Save as ET";
-		toolStripMenuItemSaveAsEt.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsEt.AutoToolTip = true;
-		toolStripMenuItemSaveAsEt.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
-		toolStripMenuItemSaveAsEt.Name = "menuItemSaveAsEt";
-		toolStripMenuItemSaveAsEt.Size = new Size(301, 22);
-		toolStripMenuItemSaveAsEt.Text = "Save as &WPS Office Spreadsheet (ET)";
-		toolStripMenuItemSaveAsEt.Click += SaveAsEt_Click;
-		toolStripMenuItemSaveAsEt.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsEt.MouseLeave += Control_Leave;
+		menuItemSaveAsEt.AccessibleDescription = "Saves the list as ET";
+		menuItemSaveAsEt.AccessibleName = "Save as ET";
+		menuItemSaveAsEt.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsEt.AutoToolTip = true;
+		menuItemSaveAsEt.Image = FatcowIcons16px.fatcow_page_white_excel_16px;
+		menuItemSaveAsEt.Name = "menuItemSaveAsEt";
+		menuItemSaveAsEt.Size = new Size(301, 22);
+		menuItemSaveAsEt.Text = "Save as &WPS Office Spreadsheet (ET)";
+		menuItemSaveAsEt.Click += SaveAsEt_Click;
+		menuItemSaveAsEt.MouseEnter += Control_Enter;
+		menuItemSaveAsEt.MouseLeave += Control_Leave;
 		// 
 		// menuItemXmlDocuments
 		// 
-		toolStripMenuItemXmlDocuments.AccessibleDescription = "Saves the list as XML documents";
-		toolStripMenuItemXmlDocuments.AccessibleName = "Save as XML documents";
-		toolStripMenuItemXmlDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemXmlDocuments.AutoToolTip = true;
-		toolStripMenuItemXmlDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsHtml, toolStripMenuItemSaveAsXml, toolStripMenuItemSaveAsDocBook });
-		toolStripMenuItemXmlDocuments.Image = FatcowIcons16px.fatcow_file_extension_bin_16px;
-		toolStripMenuItemXmlDocuments.Name = "menuItemXmlDocuments";
-		toolStripMenuItemXmlDocuments.Size = new Size(201, 22);
-		toolStripMenuItemXmlDocuments.Text = "&XML documents";
-		toolStripMenuItemXmlDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemXmlDocuments.MouseLeave += Control_Leave;
+		menuItemXmlDocuments.AccessibleDescription = "Saves the list as XML documents";
+		menuItemXmlDocuments.AccessibleName = "Save as XML documents";
+		menuItemXmlDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemXmlDocuments.AutoToolTip = true;
+		menuItemXmlDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsHtml, menuItemSaveAsXml, menuItemSaveAsDocBook });
+		menuItemXmlDocuments.Image = FatcowIcons16px.fatcow_file_extension_bin_16px;
+		menuItemXmlDocuments.Name = "menuItemXmlDocuments";
+		menuItemXmlDocuments.Size = new Size(201, 22);
+		menuItemXmlDocuments.Text = "&XML documents";
+		menuItemXmlDocuments.MouseEnter += Control_Enter;
+		menuItemXmlDocuments.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsHtml
 		// 
-		toolStripMenuItemSaveAsHtml.AccessibleDescription = "Saves the list as HTML file";
-		toolStripMenuItemSaveAsHtml.AccessibleName = "Save as HTML";
-		toolStripMenuItemSaveAsHtml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsHtml.AutoToolTip = true;
-		toolStripMenuItemSaveAsHtml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsHtml.Name = "menuItemSaveAsHtml";
-		toolStripMenuItemSaveAsHtml.Size = new Size(163, 22);
-		toolStripMenuItemSaveAsHtml.Text = "Save as &HTML";
-		toolStripMenuItemSaveAsHtml.Click += SaveAsHtml_Click;
-		toolStripMenuItemSaveAsHtml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsHtml.MouseLeave += Control_Leave;
+		menuItemSaveAsHtml.AccessibleDescription = "Saves the list as HTML file";
+		menuItemSaveAsHtml.AccessibleName = "Save as HTML";
+		menuItemSaveAsHtml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsHtml.AutoToolTip = true;
+		menuItemSaveAsHtml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
+		menuItemSaveAsHtml.Name = "menuItemSaveAsHtml";
+		menuItemSaveAsHtml.Size = new Size(163, 22);
+		menuItemSaveAsHtml.Text = "Save as &HTML";
+		menuItemSaveAsHtml.Click += SaveAsHtml_Click;
+		menuItemSaveAsHtml.MouseEnter += Control_Enter;
+		menuItemSaveAsHtml.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsXml
 		// 
-		toolStripMenuItemSaveAsXml.AccessibleDescription = "Saves the list as XML file";
-		toolStripMenuItemSaveAsXml.AccessibleName = "Save as XML";
-		toolStripMenuItemSaveAsXml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsXml.AutoToolTip = true;
-		toolStripMenuItemSaveAsXml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsXml.Name = "menuItemSaveAsXml";
-		toolStripMenuItemSaveAsXml.Size = new Size(163, 22);
-		toolStripMenuItemSaveAsXml.Text = "Save as &XML";
-		toolStripMenuItemSaveAsXml.Click += SaveAsXml_Click;
-		toolStripMenuItemSaveAsXml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsXml.MouseLeave += Control_Leave;
+		menuItemSaveAsXml.AccessibleDescription = "Saves the list as XML file";
+		menuItemSaveAsXml.AccessibleName = "Save as XML";
+		menuItemSaveAsXml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsXml.AutoToolTip = true;
+		menuItemSaveAsXml.Image = FatcowIcons16px.fatcow_page_white_code_16px;
+		menuItemSaveAsXml.Name = "menuItemSaveAsXml";
+		menuItemSaveAsXml.Size = new Size(163, 22);
+		menuItemSaveAsXml.Text = "Save as &XML";
+		menuItemSaveAsXml.Click += SaveAsXml_Click;
+		menuItemSaveAsXml.MouseEnter += Control_Enter;
+		menuItemSaveAsXml.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsDocBook
 		// 
-		toolStripMenuItemSaveAsDocBook.AccessibleDescription = "Saves the list as DocBook file";
-		toolStripMenuItemSaveAsDocBook.AccessibleName = "Save as DocBook";
-		toolStripMenuItemSaveAsDocBook.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsDocBook.AutoToolTip = true;
-		toolStripMenuItemSaveAsDocBook.Image = FatcowIcons16px.fatcow_page_white_code_16px;
-		toolStripMenuItemSaveAsDocBook.Name = "menuItemSaveAsDocBook";
-		toolStripMenuItemSaveAsDocBook.Size = new Size(163, 22);
-		toolStripMenuItemSaveAsDocBook.Text = "Save as &DocBook";
-		toolStripMenuItemSaveAsDocBook.Click += SaveAsDocBook_Click;
-		toolStripMenuItemSaveAsDocBook.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsDocBook.MouseLeave += Control_Leave;
+		menuItemSaveAsDocBook.AccessibleDescription = "Saves the list as DocBook file";
+		menuItemSaveAsDocBook.AccessibleName = "Save as DocBook";
+		menuItemSaveAsDocBook.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsDocBook.AutoToolTip = true;
+		menuItemSaveAsDocBook.Image = FatcowIcons16px.fatcow_page_white_code_16px;
+		menuItemSaveAsDocBook.Name = "menuItemSaveAsDocBook";
+		menuItemSaveAsDocBook.Size = new Size(163, 22);
+		menuItemSaveAsDocBook.Text = "Save as &DocBook";
+		menuItemSaveAsDocBook.Click += SaveAsDocBook_Click;
+		menuItemSaveAsDocBook.MouseEnter += Control_Enter;
+		menuItemSaveAsDocBook.MouseLeave += Control_Leave;
 		// 
 		// menuItemConfigurationFiles
 		// 
-		toolStripMenuItemConfigurationFiles.AccessibleDescription = "Saves the list as configuration file";
-		toolStripMenuItemConfigurationFiles.AccessibleName = "Save as configuration file";
-		toolStripMenuItemConfigurationFiles.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemConfigurationFiles.AutoToolTip = true;
-		toolStripMenuItemConfigurationFiles.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsJson, toolStripMenuItemSaveAsToml, toolStripMenuItemSaveAsYaml });
-		toolStripMenuItemConfigurationFiles.Image = FatcowIcons16px.fatcow_file_extension_bat_16px;
-		toolStripMenuItemConfigurationFiles.Name = "menuItemConfigurationFiles";
-		toolStripMenuItemConfigurationFiles.Size = new Size(201, 22);
-		toolStripMenuItemConfigurationFiles.Text = "&Configuration files";
-		toolStripMenuItemConfigurationFiles.MouseEnter += Control_Enter;
-		toolStripMenuItemConfigurationFiles.MouseLeave += Control_Leave;
+		menuItemConfigurationFiles.AccessibleDescription = "Saves the list as configuration file";
+		menuItemConfigurationFiles.AccessibleName = "Save as configuration file";
+		menuItemConfigurationFiles.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemConfigurationFiles.AutoToolTip = true;
+		menuItemConfigurationFiles.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsJson, menuItemSaveAsToml, menuItemSaveAsYaml });
+		menuItemConfigurationFiles.Image = FatcowIcons16px.fatcow_file_extension_bat_16px;
+		menuItemConfigurationFiles.Name = "menuItemConfigurationFiles";
+		menuItemConfigurationFiles.Size = new Size(201, 22);
+		menuItemConfigurationFiles.Text = "&Configuration files";
+		menuItemConfigurationFiles.MouseEnter += Control_Enter;
+		menuItemConfigurationFiles.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsJson
 		// 
-		toolStripMenuItemSaveAsJson.AccessibleDescription = "Saves the list as JSON file";
-		toolStripMenuItemSaveAsJson.AccessibleName = "Save as JSON";
-		toolStripMenuItemSaveAsJson.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsJson.AutoToolTip = true;
-		toolStripMenuItemSaveAsJson.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsJson.Name = "menuItemSaveAsJson";
-		toolStripMenuItemSaveAsJson.Size = new Size(146, 22);
-		toolStripMenuItemSaveAsJson.Text = "Save as &JSON";
-		toolStripMenuItemSaveAsJson.Click += SaveAsJson_Click;
-		toolStripMenuItemSaveAsJson.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsJson.MouseLeave += Control_Leave;
+		menuItemSaveAsJson.AccessibleDescription = "Saves the list as JSON file";
+		menuItemSaveAsJson.AccessibleName = "Save as JSON";
+		menuItemSaveAsJson.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsJson.AutoToolTip = true;
+		menuItemSaveAsJson.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
+		menuItemSaveAsJson.Name = "menuItemSaveAsJson";
+		menuItemSaveAsJson.Size = new Size(146, 22);
+		menuItemSaveAsJson.Text = "Save as &JSON";
+		menuItemSaveAsJson.Click += SaveAsJson_Click;
+		menuItemSaveAsJson.MouseEnter += Control_Enter;
+		menuItemSaveAsJson.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsToml
 		// 
-		toolStripMenuItemSaveAsToml.AccessibleDescription = "Saves the list as TOML file";
-		toolStripMenuItemSaveAsToml.AccessibleName = "Save as TOML";
-		toolStripMenuItemSaveAsToml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsToml.AutoToolTip = true;
-		toolStripMenuItemSaveAsToml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsToml.Name = "menuItemSaveAsToml";
-		toolStripMenuItemSaveAsToml.Size = new Size(146, 22);
-		toolStripMenuItemSaveAsToml.Text = "Save as &TOML";
-		toolStripMenuItemSaveAsToml.Click += SaveAsToml_Click;
-		toolStripMenuItemSaveAsToml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsToml.MouseLeave += Control_Leave;
+		menuItemSaveAsToml.AccessibleDescription = "Saves the list as TOML file";
+		menuItemSaveAsToml.AccessibleName = "Save as TOML";
+		menuItemSaveAsToml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsToml.AutoToolTip = true;
+		menuItemSaveAsToml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
+		menuItemSaveAsToml.Name = "menuItemSaveAsToml";
+		menuItemSaveAsToml.Size = new Size(146, 22);
+		menuItemSaveAsToml.Text = "Save as &TOML";
+		menuItemSaveAsToml.Click += SaveAsToml_Click;
+		menuItemSaveAsToml.MouseEnter += Control_Enter;
+		menuItemSaveAsToml.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsYaml
 		// 
-		toolStripMenuItemSaveAsYaml.AccessibleDescription = "Saves the list as YAML file";
-		toolStripMenuItemSaveAsYaml.AccessibleName = "Save as YAML";
-		toolStripMenuItemSaveAsYaml.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsYaml.AutoToolTip = true;
-		toolStripMenuItemSaveAsYaml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
-		toolStripMenuItemSaveAsYaml.Name = "menuItemSaveAsYaml";
-		toolStripMenuItemSaveAsYaml.Size = new Size(146, 22);
-		toolStripMenuItemSaveAsYaml.Text = "Save as &YAML";
-		toolStripMenuItemSaveAsYaml.Click += SaveAsYaml_Click;
-		toolStripMenuItemSaveAsYaml.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsYaml.MouseLeave += Control_Leave;
+		menuItemSaveAsYaml.AccessibleDescription = "Saves the list as YAML file";
+		menuItemSaveAsYaml.AccessibleName = "Save as YAML";
+		menuItemSaveAsYaml.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsYaml.AutoToolTip = true;
+		menuItemSaveAsYaml.Image = FatcowIcons16px.fatcow_page_white_code_red_16px;
+		menuItemSaveAsYaml.Name = "menuItemSaveAsYaml";
+		menuItemSaveAsYaml.Size = new Size(146, 22);
+		menuItemSaveAsYaml.Text = "Save as &YAML";
+		menuItemSaveAsYaml.Click += SaveAsYaml_Click;
+		menuItemSaveAsYaml.MouseEnter += Control_Enter;
+		menuItemSaveAsYaml.MouseLeave += Control_Leave;
 		// 
 		// menuItemDatabaseScripts
 		// 
-		toolStripMenuItemDatabaseScripts.AccessibleDescription = "Saves the list as database script";
-		toolStripMenuItemDatabaseScripts.AccessibleName = "Save as database script";
-		toolStripMenuItemDatabaseScripts.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemDatabaseScripts.AutoToolTip = true;
-		toolStripMenuItemDatabaseScripts.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsSql, toolStripMenuItemSaveAsSqlite });
-		toolStripMenuItemDatabaseScripts.Image = FatcowIcons16px.fatcow_file_extension_ptb_16px;
-		toolStripMenuItemDatabaseScripts.Name = "menuItemDatabaseScripts";
-		toolStripMenuItemDatabaseScripts.Size = new Size(201, 22);
-		toolStripMenuItemDatabaseScripts.Text = "&Database scripts";
-		toolStripMenuItemDatabaseScripts.MouseEnter += Control_Enter;
-		toolStripMenuItemDatabaseScripts.MouseLeave += Control_Leave;
+		menuItemDatabaseScripts.AccessibleDescription = "Saves the list as database script";
+		menuItemDatabaseScripts.AccessibleName = "Save as database script";
+		menuItemDatabaseScripts.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemDatabaseScripts.AutoToolTip = true;
+		menuItemDatabaseScripts.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsSql, menuItemSaveAsSqlite });
+		menuItemDatabaseScripts.Image = FatcowIcons16px.fatcow_file_extension_ptb_16px;
+		menuItemDatabaseScripts.Name = "menuItemDatabaseScripts";
+		menuItemDatabaseScripts.Size = new Size(201, 22);
+		menuItemDatabaseScripts.Text = "&Database scripts";
+		menuItemDatabaseScripts.MouseEnter += Control_Enter;
+		menuItemDatabaseScripts.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsSql
 		// 
-		toolStripMenuItemSaveAsSql.AccessibleDescription = "Saves the list as SQL script";
-		toolStripMenuItemSaveAsSql.AccessibleName = "Save as SQL";
-		toolStripMenuItemSaveAsSql.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsSql.AutoToolTip = true;
-		toolStripMenuItemSaveAsSql.Image = FatcowIcons16px.fatcow_page_white_database_16px;
-		toolStripMenuItemSaveAsSql.Name = "menuItemSaveAsSql";
-		toolStripMenuItemSaveAsSql.Size = new Size(168, 22);
-		toolStripMenuItemSaveAsSql.Text = "Save as &SQL script";
-		toolStripMenuItemSaveAsSql.Click += SaveAsSql_Click;
-		toolStripMenuItemSaveAsSql.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsSql.MouseLeave += Control_Leave;
+		menuItemSaveAsSql.AccessibleDescription = "Saves the list as SQL script";
+		menuItemSaveAsSql.AccessibleName = "Save as SQL";
+		menuItemSaveAsSql.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsSql.AutoToolTip = true;
+		menuItemSaveAsSql.Image = FatcowIcons16px.fatcow_page_white_database_16px;
+		menuItemSaveAsSql.Name = "menuItemSaveAsSql";
+		menuItemSaveAsSql.Size = new Size(168, 22);
+		menuItemSaveAsSql.Text = "Save as &SQL script";
+		menuItemSaveAsSql.Click += SaveAsSql_Click;
+		menuItemSaveAsSql.MouseEnter += Control_Enter;
+		menuItemSaveAsSql.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsSqlite
 		// 
-		toolStripMenuItemSaveAsSqlite.AccessibleDescription = "Saves the list as SQLite file";
-		toolStripMenuItemSaveAsSqlite.AccessibleName = "Save as SQLite";
-		toolStripMenuItemSaveAsSqlite.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsSqlite.AutoToolTip = true;
-		toolStripMenuItemSaveAsSqlite.Image = FatcowIcons16px.fatcow_page_white_database_16px;
-		toolStripMenuItemSaveAsSqlite.Name = "menuItemSaveAsSqlite";
-		toolStripMenuItemSaveAsSqlite.Size = new Size(168, 22);
-		toolStripMenuItemSaveAsSqlite.Text = "Save as SQ&Lite";
-		toolStripMenuItemSaveAsSqlite.Click += SaveAsSqlite_Click;
-		toolStripMenuItemSaveAsSqlite.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsSqlite.MouseLeave += Control_Leave;
+		menuItemSaveAsSqlite.AccessibleDescription = "Saves the list as SQLite file";
+		menuItemSaveAsSqlite.AccessibleName = "Save as SQLite";
+		menuItemSaveAsSqlite.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsSqlite.AutoToolTip = true;
+		menuItemSaveAsSqlite.Image = FatcowIcons16px.fatcow_page_white_database_16px;
+		menuItemSaveAsSqlite.Name = "menuItemSaveAsSqlite";
+		menuItemSaveAsSqlite.Size = new Size(168, 22);
+		menuItemSaveAsSqlite.Text = "Save as SQ&Lite";
+		menuItemSaveAsSqlite.Click += SaveAsSqlite_Click;
+		menuItemSaveAsSqlite.MouseEnter += Control_Enter;
+		menuItemSaveAsSqlite.MouseLeave += Control_Leave;
 		// 
 		// menuItemPortableDocuments
 		// 
-		toolStripMenuItemPortableDocuments.AccessibleDescription = "Saves the list as portable document";
-		toolStripMenuItemPortableDocuments.AccessibleName = "Save as portable document";
-		toolStripMenuItemPortableDocuments.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemPortableDocuments.AutoToolTip = true;
-		toolStripMenuItemPortableDocuments.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemSaveAsPdf, toolStripMenuItemSaveAsPostScript, toolStripMenuItemSaveAsEpub, toolStripMenuItemSaveAsMobi, toolStripMenuItemSaveAsXps, toolStripMenuItemSaveAsFictionBook2, toolStripMenuItemSaveAsChm });
-		toolStripMenuItemPortableDocuments.Image = FatcowIcons16px.fatcow_file_extension_pdf_16px;
-		toolStripMenuItemPortableDocuments.Name = "menuItemPortableDocuments";
-		toolStripMenuItemPortableDocuments.Size = new Size(201, 22);
-		toolStripMenuItemPortableDocuments.Text = "&Portable documents";
-		toolStripMenuItemPortableDocuments.MouseEnter += Control_Enter;
-		toolStripMenuItemPortableDocuments.MouseLeave += Control_Leave;
+		menuItemPortableDocuments.AccessibleDescription = "Saves the list as portable document";
+		menuItemPortableDocuments.AccessibleName = "Save as portable document";
+		menuItemPortableDocuments.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemPortableDocuments.AutoToolTip = true;
+		menuItemPortableDocuments.DropDownItems.AddRange(new ToolStripItem[] { menuItemSaveAsPdf, menuItemSaveAsPostScript, menuItemSaveAsEpub, menuItemSaveAsMobi, menuItemSaveAsXps, menuItemSaveAsFictionBook2, menuItemSaveAsChm });
+		menuItemPortableDocuments.Image = FatcowIcons16px.fatcow_file_extension_pdf_16px;
+		menuItemPortableDocuments.Name = "menuItemPortableDocuments";
+		menuItemPortableDocuments.Size = new Size(201, 22);
+		menuItemPortableDocuments.Text = "&Portable documents";
+		menuItemPortableDocuments.MouseEnter += Control_Enter;
+		menuItemPortableDocuments.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsPdf
 		// 
-		toolStripMenuItemSaveAsPdf.AccessibleDescription = "Saves the list as PDF file";
-		toolStripMenuItemSaveAsPdf.AccessibleName = "Save as PDF";
-		toolStripMenuItemSaveAsPdf.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsPdf.AutoToolTip = true;
-		toolStripMenuItemSaveAsPdf.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsPdf.Name = "menuItemSaveAsPdf";
-		toolStripMenuItemSaveAsPdf.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsPdf.Text = "Save as &PDF";
-		toolStripMenuItemSaveAsPdf.Click += SaveAsPdf_Click;
-		toolStripMenuItemSaveAsPdf.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsPdf.MouseLeave += Control_Leave;
+		menuItemSaveAsPdf.AccessibleDescription = "Saves the list as PDF file";
+		menuItemSaveAsPdf.AccessibleName = "Save as PDF";
+		menuItemSaveAsPdf.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsPdf.AutoToolTip = true;
+		menuItemSaveAsPdf.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsPdf.Name = "menuItemSaveAsPdf";
+		menuItemSaveAsPdf.Size = new Size(214, 22);
+		menuItemSaveAsPdf.Text = "Save as &PDF";
+		menuItemSaveAsPdf.Click += SaveAsPdf_Click;
+		menuItemSaveAsPdf.MouseEnter += Control_Enter;
+		menuItemSaveAsPdf.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsPostScript
 		// 
-		toolStripMenuItemSaveAsPostScript.AccessibleDescription = "Saves the list as PostScript file";
-		toolStripMenuItemSaveAsPostScript.AccessibleName = "Save as PostScript";
-		toolStripMenuItemSaveAsPostScript.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsPostScript.AutoToolTip = true;
-		toolStripMenuItemSaveAsPostScript.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsPostScript.Name = "menuItemSaveAsPostScript";
-		toolStripMenuItemSaveAsPostScript.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsPostScript.Text = "Save as Post&Script (PS)";
-		toolStripMenuItemSaveAsPostScript.Click += SaveAsPostScript_Click;
-		toolStripMenuItemSaveAsPostScript.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsPostScript.MouseLeave += Control_Leave;
+		menuItemSaveAsPostScript.AccessibleDescription = "Saves the list as PostScript file";
+		menuItemSaveAsPostScript.AccessibleName = "Save as PostScript";
+		menuItemSaveAsPostScript.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsPostScript.AutoToolTip = true;
+		menuItemSaveAsPostScript.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsPostScript.Name = "menuItemSaveAsPostScript";
+		menuItemSaveAsPostScript.Size = new Size(214, 22);
+		menuItemSaveAsPostScript.Text = "Save as Post&Script (PS)";
+		menuItemSaveAsPostScript.Click += SaveAsPostScript_Click;
+		menuItemSaveAsPostScript.MouseEnter += Control_Enter;
+		menuItemSaveAsPostScript.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsEpub
 		// 
-		toolStripMenuItemSaveAsEpub.AccessibleDescription = "Saves the list as EPUB file";
-		toolStripMenuItemSaveAsEpub.AccessibleName = "Save as EPUB";
-		toolStripMenuItemSaveAsEpub.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsEpub.AutoToolTip = true;
-		toolStripMenuItemSaveAsEpub.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsEpub.Name = "menuItemSaveAsEpub";
-		toolStripMenuItemSaveAsEpub.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsEpub.Text = "Save as &EPUB";
-		toolStripMenuItemSaveAsEpub.Click += SaveAsEpub_Click;
-		toolStripMenuItemSaveAsEpub.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsEpub.MouseLeave += Control_Leave;
+		menuItemSaveAsEpub.AccessibleDescription = "Saves the list as EPUB file";
+		menuItemSaveAsEpub.AccessibleName = "Save as EPUB";
+		menuItemSaveAsEpub.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsEpub.AutoToolTip = true;
+		menuItemSaveAsEpub.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsEpub.Name = "menuItemSaveAsEpub";
+		menuItemSaveAsEpub.Size = new Size(214, 22);
+		menuItemSaveAsEpub.Text = "Save as &EPUB";
+		menuItemSaveAsEpub.Click += SaveAsEpub_Click;
+		menuItemSaveAsEpub.MouseEnter += Control_Enter;
+		menuItemSaveAsEpub.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsMobi
 		// 
-		toolStripMenuItemSaveAsMobi.AccessibleDescription = "Saves the list as MOBI file";
-		toolStripMenuItemSaveAsMobi.AccessibleName = "Save as MOBI";
-		toolStripMenuItemSaveAsMobi.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsMobi.AutoToolTip = true;
-		toolStripMenuItemSaveAsMobi.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsMobi.Name = "menuItemSaveAsMobi";
-		toolStripMenuItemSaveAsMobi.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsMobi.Text = "Save as &MOBI";
-		toolStripMenuItemSaveAsMobi.Click += SaveAsMobi_Click;
-		toolStripMenuItemSaveAsMobi.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsMobi.MouseLeave += Control_Leave;
+		menuItemSaveAsMobi.AccessibleDescription = "Saves the list as MOBI file";
+		menuItemSaveAsMobi.AccessibleName = "Save as MOBI";
+		menuItemSaveAsMobi.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsMobi.AutoToolTip = true;
+		menuItemSaveAsMobi.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsMobi.Name = "menuItemSaveAsMobi";
+		menuItemSaveAsMobi.Size = new Size(214, 22);
+		menuItemSaveAsMobi.Text = "Save as &MOBI";
+		menuItemSaveAsMobi.Click += SaveAsMobi_Click;
+		menuItemSaveAsMobi.MouseEnter += Control_Enter;
+		menuItemSaveAsMobi.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsXps
 		// 
-		toolStripMenuItemSaveAsXps.AccessibleDescription = "Saves the list as XPS file";
-		toolStripMenuItemSaveAsXps.AccessibleName = "Save as XPS";
-		toolStripMenuItemSaveAsXps.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsXps.AutoToolTip = true;
-		toolStripMenuItemSaveAsXps.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsXps.Name = "menuItemSaveAsXps";
-		toolStripMenuItemSaveAsXps.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsXps.Text = "Save as &XPS";
-		toolStripMenuItemSaveAsXps.Click += SaveAsXps_Click;
-		toolStripMenuItemSaveAsXps.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsXps.MouseLeave += Control_Leave;
+		menuItemSaveAsXps.AccessibleDescription = "Saves the list as XPS file";
+		menuItemSaveAsXps.AccessibleName = "Save as XPS";
+		menuItemSaveAsXps.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsXps.AutoToolTip = true;
+		menuItemSaveAsXps.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsXps.Name = "menuItemSaveAsXps";
+		menuItemSaveAsXps.Size = new Size(214, 22);
+		menuItemSaveAsXps.Text = "Save as &XPS";
+		menuItemSaveAsXps.Click += SaveAsXps_Click;
+		menuItemSaveAsXps.MouseEnter += Control_Enter;
+		menuItemSaveAsXps.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsFictionBook2
 		// 
-		toolStripMenuItemSaveAsFictionBook2.AccessibleDescription = "Saves the list as FictionBook2 file";
-		toolStripMenuItemSaveAsFictionBook2.AccessibleName = "Save as FB2";
-		toolStripMenuItemSaveAsFictionBook2.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsFictionBook2.AutoToolTip = true;
-		toolStripMenuItemSaveAsFictionBook2.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsFictionBook2.Name = "menuItemSaveAsFictionBook2";
-		toolStripMenuItemSaveAsFictionBook2.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsFictionBook2.Text = "Save as &FictionBook2 (FB2)";
-		toolStripMenuItemSaveAsFictionBook2.Click += SaveAsFictionBook2_Click;
-		toolStripMenuItemSaveAsFictionBook2.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsFictionBook2.MouseLeave += Control_Leave;
+		menuItemSaveAsFictionBook2.AccessibleDescription = "Saves the list as FictionBook2 file";
+		menuItemSaveAsFictionBook2.AccessibleName = "Save as FB2";
+		menuItemSaveAsFictionBook2.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsFictionBook2.AutoToolTip = true;
+		menuItemSaveAsFictionBook2.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsFictionBook2.Name = "menuItemSaveAsFictionBook2";
+		menuItemSaveAsFictionBook2.Size = new Size(214, 22);
+		menuItemSaveAsFictionBook2.Text = "Save as &FictionBook2 (FB2)";
+		menuItemSaveAsFictionBook2.Click += SaveAsFictionBook2_Click;
+		menuItemSaveAsFictionBook2.MouseEnter += Control_Enter;
+		menuItemSaveAsFictionBook2.MouseLeave += Control_Leave;
 		// 
 		// menuItemSaveAsChm
 		// 
-		toolStripMenuItemSaveAsChm.AccessibleDescription = "Saves the list as CHM file";
-		toolStripMenuItemSaveAsChm.AccessibleName = "Save as CHM";
-		toolStripMenuItemSaveAsChm.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemSaveAsChm.AutoToolTip = true;
-		toolStripMenuItemSaveAsChm.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
-		toolStripMenuItemSaveAsChm.Name = "menuItemSaveAsChm";
-		toolStripMenuItemSaveAsChm.Size = new Size(214, 22);
-		toolStripMenuItemSaveAsChm.Text = "Save as &CHM";
-		toolStripMenuItemSaveAsChm.Click += SaveAsChm_Click;
-		toolStripMenuItemSaveAsChm.MouseEnter += Control_Enter;
-		toolStripMenuItemSaveAsChm.MouseLeave += Control_Leave;
+		menuItemSaveAsChm.AccessibleDescription = "Saves the list as CHM file";
+		menuItemSaveAsChm.AccessibleName = "Save as CHM";
+		menuItemSaveAsChm.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemSaveAsChm.AutoToolTip = true;
+		menuItemSaveAsChm.Image = FatcowIcons16px.fatcow_page_white_acrobat_16px;
+		menuItemSaveAsChm.Name = "menuItemSaveAsChm";
+		menuItemSaveAsChm.Size = new Size(214, 22);
+		menuItemSaveAsChm.Text = "Save as &CHM";
+		menuItemSaveAsChm.Click += SaveAsChm_Click;
+		menuItemSaveAsChm.MouseEnter += Control_Enter;
+		menuItemSaveAsChm.MouseLeave += Control_Leave;
 		// 
 		// dropDownButtonSaveList
 		// 
-		toolStripDropDownButtonSaveList.AccessibleDescription = "Saves the list as file";
-		toolStripDropDownButtonSaveList.AccessibleName = "Save list";
-		toolStripDropDownButtonSaveList.AccessibleRole = AccessibleRole.ButtonDropDown;
-		toolStripDropDownButtonSaveList.DropDown = contextMenuSaveToFile;
-		toolStripDropDownButtonSaveList.Image = FatcowIcons16px.fatcow_diskette_16px;
-		toolStripDropDownButtonSaveList.ImageTransparentColor = Color.Magenta;
-		toolStripDropDownButtonSaveList.Name = "dropDownButtonSaveList";
-		toolStripDropDownButtonSaveList.Size = new Size(78, 22);
-		toolStripDropDownButtonSaveList.Text = "&Save list";
-		toolStripDropDownButtonSaveList.MouseEnter += Control_Enter;
-		toolStripDropDownButtonSaveList.MouseLeave += Control_Leave;
+		dropDownButtonSaveList.AccessibleDescription = "Saves the list as file";
+		dropDownButtonSaveList.AccessibleName = "Save list";
+		dropDownButtonSaveList.AccessibleRole = AccessibleRole.ButtonDropDown;
+		dropDownButtonSaveList.DropDown = contextMenuSaveToFile;
+		dropDownButtonSaveList.Image = FatcowIcons16px.fatcow_diskette_16px;
+		dropDownButtonSaveList.ImageTransparentColor = Color.Magenta;
+		dropDownButtonSaveList.Name = "dropDownButtonSaveList";
+		dropDownButtonSaveList.Size = new Size(78, 22);
+		dropDownButtonSaveList.Text = "&Save list";
+		dropDownButtonSaveList.MouseEnter += Control_Enter;
+		dropDownButtonSaveList.MouseLeave += Control_Leave;
 		// 
 		// labelGoToObjectHeader
 		// 
@@ -998,7 +998,7 @@ partial class RecordsTop10Form
 		contextMenuCopyToClipboard.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuCopyToClipboard.AllowClickThrough = true;
 		contextMenuCopyToClipboard.Font = new Font("Segoe UI", 9F);
-		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { toolStripMenuItemCopyToClipboardInContextMenu });
+		contextMenuCopyToClipboard.Items.AddRange(new ToolStripItem[] { menuItemCopyToClipboardInContextMenu });
 		contextMenuCopyToClipboard.Name = "contextMenuStrip";
 		contextMenuCopyToClipboard.Size = new Size(212, 26);
 		contextMenuCopyToClipboard.TabStop = true;
@@ -1008,21 +1008,21 @@ partial class RecordsTop10Form
 		contextMenuCopyToClipboard.MouseEnter += Control_Enter;
 		contextMenuCopyToClipboard.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemCopyToClipboardInContextMenu
+		// menuItemCopyToClipboardInContextMenu
 		// 
-		toolStripMenuItemCopyToClipboardInContextMenu.AccessibleDescription = "Copies the text/value to the clipboard";
-		toolStripMenuItemCopyToClipboardInContextMenu.AccessibleName = "Copy to clipboard";
-		toolStripMenuItemCopyToClipboardInContextMenu.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemCopyToClipboardInContextMenu.AutoToolTip = true;
-		toolStripMenuItemCopyToClipboardInContextMenu.Image = FatcowIcons16px.fatcow_page_copy_16px;
-		toolStripMenuItemCopyToClipboardInContextMenu.Name = "toolStripMenuItemCopyToClipboardInContextMenu";
-		toolStripMenuItemCopyToClipboardInContextMenu.ShortcutKeyDisplayString = "Ctrl+C";
-		toolStripMenuItemCopyToClipboardInContextMenu.ShortcutKeys = Keys.Control | Keys.C;
-		toolStripMenuItemCopyToClipboardInContextMenu.Size = new Size(211, 22);
-		toolStripMenuItemCopyToClipboardInContextMenu.Text = "&Copy to clipboard";
-		toolStripMenuItemCopyToClipboardInContextMenu.Click += CopyToClipboard_DoubleClick;
-		toolStripMenuItemCopyToClipboardInContextMenu.MouseEnter += Control_Enter;
-		toolStripMenuItemCopyToClipboardInContextMenu.MouseLeave += Control_Leave;
+		menuItemCopyToClipboardInContextMenu.AccessibleDescription = "Copies the text/value to the clipboard";
+		menuItemCopyToClipboardInContextMenu.AccessibleName = "Copy to clipboard";
+		menuItemCopyToClipboardInContextMenu.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemCopyToClipboardInContextMenu.AutoToolTip = true;
+		menuItemCopyToClipboardInContextMenu.Image = FatcowIcons16px.fatcow_page_copy_16px;
+		menuItemCopyToClipboardInContextMenu.Name = "menuItemCopyToClipboardInContextMenu";
+		menuItemCopyToClipboardInContextMenu.ShortcutKeyDisplayString = "Ctrl+C";
+		menuItemCopyToClipboardInContextMenu.ShortcutKeys = Keys.Control | Keys.C;
+		menuItemCopyToClipboardInContextMenu.Size = new Size(211, 22);
+		menuItemCopyToClipboardInContextMenu.Text = "&Copy to clipboard";
+		menuItemCopyToClipboardInContextMenu.Click += CopyToClipboard_DoubleClick;
+		menuItemCopyToClipboardInContextMenu.MouseEnter += Control_Enter;
+		menuItemCopyToClipboardInContextMenu.MouseLeave += Control_Leave;
 		// 
 		// labelPlaceHeader
 		// 
@@ -2048,28 +2048,28 @@ partial class RecordsTop10Form
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuCopyToClipboard;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(706, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Leave;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuCopyToClipboard;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.Padding = new Padding(1, 0, 16, 0);
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(706, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -2093,11 +2093,11 @@ partial class RecordsTop10Form
 		// 
 		// toolStripContainer.BottomToolStripPanel
 		// 
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Size = new Size(706, 253);
 		toolStripContainer.Dock = DockStyle.Fill;
 		toolStripContainer.Location = new Point(0, 0);
@@ -2108,8 +2108,8 @@ partial class RecordsTop10Form
 		// 
 		// toolStripContainer.TopToolStripPanel
 		// 
-		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStripGenerateList);
-		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStripProgress);
+		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripGenerateList);
+		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripProgress);
 		toolStripContainer.Enter += Control_Enter;
 		toolStripContainer.Leave += Control_Leave;
 		toolStripContainer.MouseEnter += Control_Enter;
@@ -2117,163 +2117,163 @@ partial class RecordsTop10Form
 		// 
 		// toolStripGenerateList
 		// 
-		kryptonToolStripGenerateList.AccessibleDescription = "Toolbar of generating list";
-		kryptonToolStripGenerateList.AccessibleName = "Toolbar of generating list";
-		kryptonToolStripGenerateList.AccessibleRole = AccessibleRole.ToolBar;
-		kryptonToolStripGenerateList.AllowClickThrough = true;
-		kryptonToolStripGenerateList.AllowItemReorder = true;
-		kryptonToolStripGenerateList.Dock = DockStyle.None;
-		kryptonToolStripGenerateList.Font = new Font("Segoe UI", 9F);
-		kryptonToolStripGenerateList.Items.AddRange(new ToolStripItem[] { toolStripButtonStart, toolStripButtonCancel, toolStripSeparator2, toolStripButtonSortOrderAscending, toolStripButtonSortOrderDescending, toolStripSeparator1, toolStripSeparator3, toolStripDropDownButtonSaveList });
-		kryptonToolStripGenerateList.Location = new Point(0, 0);
-		kryptonToolStripGenerateList.Name = "toolStripGenerateList";
-		kryptonToolStripGenerateList.Size = new Size(706, 25);
-		kryptonToolStripGenerateList.Stretch = true;
-		kryptonToolStripGenerateList.TabIndex = 0;
-		kryptonToolStripGenerateList.TabStop = true;
-		kryptonToolStripGenerateList.Text = "Toolbar of generating list";
-		kryptonToolStripGenerateList.Enter += Control_Enter;
-		kryptonToolStripGenerateList.Leave += Control_Leave;
-		kryptonToolStripGenerateList.MouseEnter += Control_Enter;
-		kryptonToolStripGenerateList.MouseLeave += Control_Leave;
+		toolStripGenerateList.AccessibleDescription = "Toolbar of generating list";
+		toolStripGenerateList.AccessibleName = "Toolbar of generating list";
+		toolStripGenerateList.AccessibleRole = AccessibleRole.ToolBar;
+		toolStripGenerateList.AllowClickThrough = true;
+		toolStripGenerateList.AllowItemReorder = true;
+		toolStripGenerateList.Dock = DockStyle.None;
+		toolStripGenerateList.Font = new Font("Segoe UI", 9F);
+		toolStripGenerateList.Items.AddRange(new ToolStripItem[] { buttonStart, buttonCancel, separator2, buttonSortOrderAscending, buttonSortOrderDescending, separator1, separator3, dropDownButtonSaveList });
+		toolStripGenerateList.Location = new Point(0, 0);
+		toolStripGenerateList.Name = "toolStripGenerateList";
+		toolStripGenerateList.Size = new Size(706, 25);
+		toolStripGenerateList.Stretch = true;
+		toolStripGenerateList.TabIndex = 0;
+		toolStripGenerateList.TabStop = true;
+		toolStripGenerateList.Text = "Toolbar of generating list";
+		toolStripGenerateList.Enter += Control_Enter;
+		toolStripGenerateList.Leave += Control_Leave;
+		toolStripGenerateList.MouseEnter += Control_Enter;
+		toolStripGenerateList.MouseLeave += Control_Leave;
 		// 
 		// buttonStart
 		// 
-		toolStripButtonStart.AccessibleDescription = "Detects the records";
-		toolStripButtonStart.AccessibleName = "Detect the records";
-		toolStripButtonStart.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonStart.Image = FatcowIcons16px.fatcow_resultset_next_16px;
-		toolStripButtonStart.ImageTransparentColor = Color.Magenta;
-		toolStripButtonStart.Name = "buttonStart";
-		toolStripButtonStart.Size = new Size(51, 22);
-		toolStripButtonStart.Text = "&Start";
-		toolStripButtonStart.Click += Start_Click;
-		toolStripButtonStart.MouseEnter += Control_Enter;
-		toolStripButtonStart.MouseLeave += Control_Leave;
+		buttonStart.AccessibleDescription = "Detects the records";
+		buttonStart.AccessibleName = "Detect the records";
+		buttonStart.AccessibleRole = AccessibleRole.PushButton;
+		buttonStart.Image = FatcowIcons16px.fatcow_resultset_next_16px;
+		buttonStart.ImageTransparentColor = Color.Magenta;
+		buttonStart.Name = "buttonStart";
+		buttonStart.Size = new Size(51, 22);
+		buttonStart.Text = "&Start";
+		buttonStart.Click += Start_Click;
+		buttonStart.MouseEnter += Control_Enter;
+		buttonStart.MouseLeave += Control_Leave;
 		// 
 		// buttonCancel
 		// 
-		toolStripButtonCancel.AccessibleDescription = "Cancels the record detection scan";
-		toolStripButtonCancel.AccessibleName = "Cancel scan";
-		toolStripButtonCancel.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonCancel.Image = FatcowIcons16px.fatcow_cancel_16px;
-		toolStripButtonCancel.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancel.Name = "buttonCancel";
-		toolStripButtonCancel.Size = new Size(63, 22);
-		toolStripButtonCancel.Text = "&Cancel";
-		toolStripButtonCancel.Click += Cancel_Click;
-		toolStripButtonCancel.MouseEnter += Control_Enter;
-		toolStripButtonCancel.MouseLeave += Control_Leave;
+		buttonCancel.AccessibleDescription = "Cancels the record detection scan";
+		buttonCancel.AccessibleName = "Cancel scan";
+		buttonCancel.AccessibleRole = AccessibleRole.PushButton;
+		buttonCancel.Image = FatcowIcons16px.fatcow_cancel_16px;
+		buttonCancel.ImageTransparentColor = Color.Magenta;
+		buttonCancel.Name = "buttonCancel";
+		buttonCancel.Size = new Size(63, 22);
+		buttonCancel.Text = "&Cancel";
+		buttonCancel.Click += Cancel_Click;
+		buttonCancel.MouseEnter += Control_Enter;
+		buttonCancel.MouseLeave += Control_Leave;
 		// 
 		// separator2
 		// 
-		toolStripSeparator2.AccessibleDescription = "Just a separator";
-		toolStripSeparator2.AccessibleName = "Just a separator";
-		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "separator2";
-		toolStripSeparator2.Size = new Size(6, 25);
-		toolStripSeparator2.MouseEnter += Control_Enter;
-		toolStripSeparator2.MouseLeave += Control_Leave;
+		separator2.AccessibleDescription = "Just a separator";
+		separator2.AccessibleName = "Just a separator";
+		separator2.AccessibleRole = AccessibleRole.Separator;
+		separator2.Name = "separator2";
+		separator2.Size = new Size(6, 25);
+		separator2.MouseEnter += Control_Enter;
+		separator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonSortOrderAscending
+		// buttonSortOrderAscending
 		// 
-		toolStripButtonSortOrderAscending.AccessibleDescription = "Selects the ascending sort order";
-		toolStripButtonSortOrderAscending.AccessibleName = "Ascending sort order";
-		toolStripButtonSortOrderAscending.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonSortOrderAscending.Checked = true;
-		toolStripButtonSortOrderAscending.CheckOnClick = true;
-		toolStripButtonSortOrderAscending.CheckState = CheckState.Checked;
-		toolStripButtonSortOrderAscending.Image = FatcowIcons16px.fatcow_sort_ascending_16px;
-		toolStripButtonSortOrderAscending.ImageTransparentColor = Color.Magenta;
-		toolStripButtonSortOrderAscending.Name = "toolStripButtonSortOrderAscending";
-		toolStripButtonSortOrderAscending.Size = new Size(83, 22);
-		toolStripButtonSortOrderAscending.Text = "&Ascending";
-		toolStripButtonSortOrderAscending.Click += SetAscendingSortOrder_Click;
-		toolStripButtonSortOrderAscending.MouseEnter += Control_Enter;
-		toolStripButtonSortOrderAscending.MouseLeave += Control_Leave;
+		buttonSortOrderAscending.AccessibleDescription = "Selects the ascending sort order";
+		buttonSortOrderAscending.AccessibleName = "Ascending sort order";
+		buttonSortOrderAscending.AccessibleRole = AccessibleRole.PushButton;
+		buttonSortOrderAscending.Checked = true;
+		buttonSortOrderAscending.CheckOnClick = true;
+		buttonSortOrderAscending.CheckState = CheckState.Checked;
+		buttonSortOrderAscending.Image = FatcowIcons16px.fatcow_sort_ascending_16px;
+		buttonSortOrderAscending.ImageTransparentColor = Color.Magenta;
+		buttonSortOrderAscending.Name = "buttonSortOrderAscending";
+		buttonSortOrderAscending.Size = new Size(83, 22);
+		buttonSortOrderAscending.Text = "&Ascending";
+		buttonSortOrderAscending.Click += SetAscendingSortOrder_Click;
+		buttonSortOrderAscending.MouseEnter += Control_Enter;
+		buttonSortOrderAscending.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonSortOrderDescending
+		// buttonSortOrderDescending
 		// 
-		toolStripButtonSortOrderDescending.AccessibleDescription = "Selects the descending sort order";
-		toolStripButtonSortOrderDescending.AccessibleName = "Descending sort order";
-		toolStripButtonSortOrderDescending.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonSortOrderDescending.CheckOnClick = true;
-		toolStripButtonSortOrderDescending.Image = FatcowIcons16px.fatcow_sort_descending_16px;
-		toolStripButtonSortOrderDescending.ImageTransparentColor = Color.Magenta;
-		toolStripButtonSortOrderDescending.Name = "toolStripButtonSortOrderDescending";
-		toolStripButtonSortOrderDescending.Size = new Size(89, 22);
-		toolStripButtonSortOrderDescending.Text = "&Descending";
-		toolStripButtonSortOrderDescending.Click += SetDescendingSortOrder_Click;
-		toolStripButtonSortOrderDescending.MouseEnter += Control_Enter;
-		toolStripButtonSortOrderDescending.MouseLeave += Control_Leave;
+		buttonSortOrderDescending.AccessibleDescription = "Selects the descending sort order";
+		buttonSortOrderDescending.AccessibleName = "Descending sort order";
+		buttonSortOrderDescending.AccessibleRole = AccessibleRole.PushButton;
+		buttonSortOrderDescending.CheckOnClick = true;
+		buttonSortOrderDescending.Image = FatcowIcons16px.fatcow_sort_descending_16px;
+		buttonSortOrderDescending.ImageTransparentColor = Color.Magenta;
+		buttonSortOrderDescending.Name = "buttonSortOrderDescending";
+		buttonSortOrderDescending.Size = new Size(89, 22);
+		buttonSortOrderDescending.Text = "&Descending";
+		buttonSortOrderDescending.Click += SetDescendingSortOrder_Click;
+		buttonSortOrderDescending.MouseEnter += Control_Enter;
+		buttonSortOrderDescending.MouseLeave += Control_Leave;
 		// 
 		// separator1
 		// 
-		toolStripSeparator1.AccessibleDescription = "Just a separator";
-		toolStripSeparator1.AccessibleName = "Just a separator";
-		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "separator1";
-		toolStripSeparator1.Size = new Size(6, 25);
-		toolStripSeparator1.MouseEnter += Control_Enter;
-		toolStripSeparator1.MouseLeave += Control_Leave;
+		separator1.AccessibleDescription = "Just a separator";
+		separator1.AccessibleName = "Just a separator";
+		separator1.AccessibleRole = AccessibleRole.Separator;
+		separator1.Name = "separator1";
+		separator1.Size = new Size(6, 25);
+		separator1.MouseEnter += Control_Enter;
+		separator1.MouseLeave += Control_Leave;
 		// 
 		// separator3
 		// 
-		toolStripSeparator3.AccessibleDescription = "Just a separator";
-		toolStripSeparator3.AccessibleName = "Just a separator";
-		toolStripSeparator3.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator3.Name = "separator3";
-		toolStripSeparator3.Size = new Size(6, 25);
-		toolStripSeparator3.MouseEnter += Control_Enter;
-		toolStripSeparator3.MouseLeave += Control_Leave;
+		separator3.AccessibleDescription = "Just a separator";
+		separator3.AccessibleName = "Just a separator";
+		separator3.AccessibleRole = AccessibleRole.Separator;
+		separator3.Name = "separator3";
+		separator3.Size = new Size(6, 25);
+		separator3.MouseEnter += Control_Enter;
+		separator3.MouseLeave += Control_Leave;
 		// 
 		// toolStripProgress
 		// 
-		kryptonToolStripProgress.AccessibleDescription = "Toolbar of progress";
-		kryptonToolStripProgress.AccessibleName = "Toolbar of progress";
-		kryptonToolStripProgress.AccessibleRole = AccessibleRole.ToolBar;
-		kryptonToolStripProgress.AllowClickThrough = true;
-		kryptonToolStripProgress.AllowItemReorder = true;
-		kryptonToolStripProgress.Dock = DockStyle.None;
-		kryptonToolStripProgress.Font = new Font("Segoe UI", 9F);
-		kryptonToolStripProgress.Items.AddRange(new ToolStripItem[] { toolStripLabelProgress, kryptonProgressBar });
-		kryptonToolStripProgress.Location = new Point(0, 25);
-		kryptonToolStripProgress.Name = "toolStripProgress";
-		kryptonToolStripProgress.Size = new Size(706, 25);
-		kryptonToolStripProgress.Stretch = true;
-		kryptonToolStripProgress.TabIndex = 1;
-		kryptonToolStripProgress.TabStop = true;
-		kryptonToolStripProgress.Text = "Toolbar of progress";
-		kryptonToolStripProgress.Enter += Control_Enter;
-		kryptonToolStripProgress.Leave += Control_Leave;
-		kryptonToolStripProgress.MouseEnter += Control_Enter;
-		kryptonToolStripProgress.MouseLeave += Control_Leave;
+		toolStripProgress.AccessibleDescription = "Toolbar of progress";
+		toolStripProgress.AccessibleName = "Toolbar of progress";
+		toolStripProgress.AccessibleRole = AccessibleRole.ToolBar;
+		toolStripProgress.AllowClickThrough = true;
+		toolStripProgress.AllowItemReorder = true;
+		toolStripProgress.Dock = DockStyle.None;
+		toolStripProgress.Font = new Font("Segoe UI", 9F);
+		toolStripProgress.Items.AddRange(new ToolStripItem[] { labelProgress, progressBar });
+		toolStripProgress.Location = new Point(0, 25);
+		toolStripProgress.Name = "toolStripProgress";
+		toolStripProgress.Size = new Size(706, 25);
+		toolStripProgress.Stretch = true;
+		toolStripProgress.TabIndex = 1;
+		toolStripProgress.TabStop = true;
+		toolStripProgress.Text = "Toolbar of progress";
+		toolStripProgress.Enter += Control_Enter;
+		toolStripProgress.Leave += Control_Leave;
+		toolStripProgress.MouseEnter += Control_Enter;
+		toolStripProgress.MouseLeave += Control_Leave;
 		// 
 		// labelProgress
 		// 
-		toolStripLabelProgress.AccessibleDescription = "Shows the progress of of the record detection";
-		toolStripLabelProgress.AccessibleName = "Loading progress";
-		toolStripLabelProgress.AccessibleRole = AccessibleRole.StaticText;
-		toolStripLabelProgress.AutoToolTip = true;
-		toolStripLabelProgress.Name = "labelProgress";
-		toolStripLabelProgress.Size = new Size(52, 22);
-		toolStripLabelProgress.Text = "Pro&gress";
-		toolStripLabelProgress.MouseEnter += Control_Enter;
-		toolStripLabelProgress.MouseLeave += Control_Leave;
+		labelProgress.AccessibleDescription = "Shows the progress of of the record detection";
+		labelProgress.AccessibleName = "Loading progress";
+		labelProgress.AccessibleRole = AccessibleRole.StaticText;
+		labelProgress.AutoToolTip = true;
+		labelProgress.Name = "labelProgress";
+		labelProgress.Size = new Size(52, 22);
+		labelProgress.Text = "Pro&gress";
+		labelProgress.MouseEnter += Control_Enter;
+		labelProgress.MouseLeave += Control_Leave;
 		// 
 		// progressBar
 		// 
-		kryptonProgressBar.AccessibleDescription = "Shows the progress status of the record detection";
-		kryptonProgressBar.AccessibleName = "Loading progress";
-		kryptonProgressBar.AccessibleRole = AccessibleRole.ProgressBar;
-		kryptonProgressBar.AutoToolTip = true;
-		kryptonProgressBar.Name = "progressBar";
-		kryptonProgressBar.Size = new Size(400, 22);
-		kryptonProgressBar.Enter += Control_Enter;
-		kryptonProgressBar.Leave += Control_Leave;
-		kryptonProgressBar.MouseEnter += Control_Enter;
-		kryptonProgressBar.MouseLeave += Control_Leave;
-		kryptonProgressBar.UseValueAsText = true;
+		progressBar.AccessibleDescription = "Shows the progress status of the record detection";
+		progressBar.AccessibleName = "Loading progress";
+		progressBar.AccessibleRole = AccessibleRole.ProgressBar;
+		progressBar.AutoToolTip = true;
+		progressBar.Name = "progressBar";
+		progressBar.Size = new Size(400, 22);
+		progressBar.Enter += Control_Enter;
+		progressBar.Leave += Control_Leave;
+		progressBar.MouseEnter += Control_Enter;
+		progressBar.MouseLeave += Control_Leave;
+		progressBar.UseValueAsText = true;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -2282,30 +2282,32 @@ partial class RecordsTop10Form
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.Enter += Control_Enter;
+		contextMenuShowControlsInStatusBar.Leave += Control_Leave;
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// RecordsTop10Form
 		// 
@@ -2314,6 +2316,7 @@ partial class RecordsTop10Form
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(706, 325);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
@@ -2324,22 +2327,26 @@ partial class RecordsTop10Form
 		Text = "Top ten records";
 		FormClosing += RecordsTop10Form_FormClosing;
 		Load += RecordsTop10Form_Load;
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
 		splitContainerMain.Panel1.ResumeLayout(false);
 		splitContainerMain.Panel2.ResumeLayout(false);
 		((ISupportInitialize)splitContainerMain).EndInit();
 		splitContainerMain.ResumeLayout(false);
-		((ISupportInitialize)kryptonPanelSplitterContainerLeft).EndInit();
-		kryptonPanelSplitterContainerLeft.ResumeLayout(false);
-		((ISupportInitialize)kryptonPanelSplitterContainerRight).EndInit();
-		kryptonPanelSplitterContainerRight.ResumeLayout(false);
+		((ISupportInitialize)panelSplitterContainerLeft).EndInit();
+		panelSplitterContainerLeft.ResumeLayout(false);
+		((ISupportInitialize)panelSplitterContainerRight).EndInit();
+		panelSplitterContainerRight.ResumeLayout(false);
 		tableLayoutPanel.ResumeLayout(false);
 		tableLayoutPanel.PerformLayout();
 		contextMenuSaveToFile.ResumeLayout(false);
 		contextMenuCopyToClipboard.ResumeLayout(false);
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
@@ -2347,125 +2354,393 @@ partial class RecordsTop10Form
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonToolStripGenerateList.ResumeLayout(false);
-		kryptonToolStripGenerateList.PerformLayout();
-		kryptonToolStripProgress.ResumeLayout(false);
-		kryptonToolStripProgress.PerformLayout();
+		toolStripGenerateList.ResumeLayout(false);
+		toolStripGenerateList.PerformLayout();
+		toolStripProgress.ResumeLayout(false);
+		toolStripProgress.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		ResumeLayout(false);
-
 	}
 
 	#endregion
-	private KryptonPanel kryptonPanelMain;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonManager kryptonManager;
-	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Gets or sets the context menu for saving the file.</summary>
+	/// <remarks>This field is used to represent the context menu that provides options for saving the list in various formats.</remarks>
 	private ContextMenuStrip contextMenuSaveToFile;
-	private ToolStripMenuItem toolStripMenuItemTextFiles;
-	private ToolStripMenuItem toolStripMenuItemSaveAsText;
-	private ToolStripMenuItem toolStripMenuItemSaveAsLatex;
-	private ToolStripMenuItem toolStripMenuItemSaveAsMarkdown;
-	private ToolStripMenuItem toolStripMenuItemSaveAsAsciiDoc;
-	private ToolStripMenuItem toolStripMenuItemSaveAsReStructuredText;
-	private ToolStripMenuItem toolStripMenuItemSaveAsTextile;
-	private ToolStripMenuItem toolStripMenuItemWriterDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsWord;
-	private ToolStripMenuItem toolStripMenuItemSaveAsOdt;
-	private ToolStripMenuItem toolStripMenuItemSaveAsRtf;
-	private ToolStripMenuItem toolStripMenuItemSaveAsAbiword;
-	private ToolStripMenuItem toolStripMenuItemSaveAsWps;
-	private ToolStripMenuItem toolStripMenuItemSpreadsheetDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsExcel;
-	private ToolStripMenuItem toolStripMenuItemSaveAsOds;
-	private ToolStripMenuItem toolStripMenuItemSaveAsCsv;
-	private ToolStripMenuItem toolStripMenuItemSaveAsTsv;
-	private ToolStripMenuItem toolStripMenuItemSaveAsPsv;
-	private ToolStripMenuItem toolStripMenuItemSaveAsEt;
-	private ToolStripMenuItem toolStripMenuItemXmlDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsHtml;
-	private ToolStripMenuItem toolStripMenuItemSaveAsXml;
-	private ToolStripMenuItem toolStripMenuItemSaveAsDocBook;
-	private ToolStripMenuItem toolStripMenuItemConfigurationFiles;
-	private ToolStripMenuItem toolStripMenuItemSaveAsJson;
-	private ToolStripMenuItem toolStripMenuItemSaveAsToml;
-	private ToolStripMenuItem toolStripMenuItemSaveAsYaml;
-	private ToolStripMenuItem toolStripMenuItemDatabaseScripts;
-	private ToolStripMenuItem toolStripMenuItemSaveAsSql;
-	private ToolStripMenuItem toolStripMenuItemSaveAsSqlite;
-	private ToolStripMenuItem toolStripMenuItemPortableDocuments;
-	private ToolStripMenuItem toolStripMenuItemSaveAsPdf;
-	private ToolStripMenuItem toolStripMenuItemSaveAsPostScript;
-	private ToolStripMenuItem toolStripMenuItemSaveAsEpub;
-	private ToolStripMenuItem toolStripMenuItemSaveAsMobi;
-	private ToolStripMenuItem toolStripMenuItemSaveAsXps;
-	private ToolStripMenuItem toolStripMenuItemSaveAsFictionBook2;
-	private ToolStripMenuItem toolStripMenuItemSaveAsChm;
-	private ContextMenuStrip contextMenuCopyToClipboard;
-	private ToolStripMenuItem toolStripMenuItemCopyToClipboardInContextMenu;
-	private KryptonToolStrip kryptonToolStripGenerateList;
-	private ToolStripButton toolStripButtonStart;
-	private ToolStripButton toolStripButtonCancel;
-	private ToolStripSeparator toolStripSeparator2;
-	private ToolStripButton toolStripButtonSortOrderAscending;
-	private ToolStripButton toolStripButtonSortOrderDescending;
-	private ToolStripSeparator toolStripSeparator3;
-	private ToolStripDropDownButton toolStripDropDownButtonSaveList;
-	private KryptonToolStrip kryptonToolStripProgress;
-	private ToolStripLabel toolStripLabelProgress;
-	private KryptonProgressBarToolStripItem kryptonProgressBar;
-	private SplitContainer splitContainerMain;
-	private KryptonPanel kryptonPanelSplitterContainerLeft;
-	private KryptonPanel kryptonPanelSplitterContainerRight;
-	private KryptonListBox listBox;
-	private KryptonTableLayoutPanel tableLayoutPanel;
-	private KryptonLabel labelGoToObjectHeader;
-	private KryptonLabel labelPlaceHeader;
-	private KryptonButton buttonGoto09;
-	private KryptonButton buttonGoto08;
-	private KryptonButton buttonGoto07;
-	private KryptonButton buttonGoto06;
-	private KryptonButton buttonGoto05;
-	private KryptonButton buttonGoto04;
-	private KryptonButton buttonGoto03;
-	private KryptonButton buttonGoto02;
-	private KryptonLabel labelPlace10;
-	private KryptonLabel labelPlace05;
-	private KryptonLabel labelPlace04;
-	private KryptonLabel labelPlace03;
-	private KryptonLabel labelPlace01;
-	private KryptonLabel labelPlace02;
-	private KryptonLabel labelPlace06;
-	private KryptonLabel labelPlace07;
-	private KryptonLabel labelPlace08;
-	private KryptonLabel labelPlace09;
-	private KryptonButton buttonGoto01;
-	private KryptonLabel labelReadableDesignationHeader;
-	private KryptonLabel labelValueHeader;
-	private KryptonLabel labelReadableDesignation01;
-	private KryptonLabel labelReadableDesignation02;
-	private KryptonLabel labelReadableDesignation03;
-	private KryptonLabel labelReadableDesignation04;
-	private KryptonLabel labelReadableDesignation05;
-	private KryptonLabel labelReadableDesignation06;
-	private KryptonLabel labelReadableDesignation07;
-	private KryptonLabel labelReadableDesignation08;
-	private KryptonLabel labelReadableDesignation09;
-	private KryptonLabel labelReadableDesignation10;
-	private KryptonLabel labelValue01;
-	private KryptonLabel labelValue02;
-	private KryptonLabel labelValue03;
-	private KryptonLabel labelValue04;
-	private KryptonLabel labelValue05;
-	private KryptonLabel labelValue06;
-	private KryptonLabel labelValue07;
-	private KryptonLabel labelValue08;
-	private KryptonLabel labelValue09;
-	private KryptonLabel labelValue10;
-	private KryptonButton buttonGoto10;
-	private ToolStripSeparator toolStripSeparator1;
-	private ToolStripMenuItem toolStripMenuItemSaveAsTypst;
+
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+
+	/// <summary>Provides a context menu for copying content to the clipboard.</summary>
+	private ContextMenuStrip contextMenuCopyToClipboard;
+
+	/// <summary>Represents the button that navigates to the tenth top 10 record.</summary>
+	private KryptonButton buttonGoto10;
+
+	/// <summary>Represents the button that navigates to the ninth top 10 record.</summary>
+	private KryptonButton buttonGoto09;
+
+	/// <summary>Represents the button that navigates to the eighth top 10 record.</summary>
+	private KryptonButton buttonGoto08;
+
+	/// <summary>Represents the button that navigates to the seventh top 10 record.</summary>
+	private KryptonButton buttonGoto07;
+
+	/// <summary>Represents the button that navigates to the sixth top 10 record.</summary>
+	private KryptonButton buttonGoto06;
+
+	/// <summary>Represents the button that navigates to the fifth top 10 record.</summary>
+	private KryptonButton buttonGoto05;
+
+	/// <summary>Represents the button that navigates to the fourth top 10 record.</summary>
+	private KryptonButton buttonGoto04;
+
+	/// <summary>Represents the button that navigates to the third top 10 record.</summary>
+	private KryptonButton buttonGoto03;
+
+	/// <summary>Represents the button that navigates to the second top 10 record.</summary>
+	private KryptonButton buttonGoto02;
+
+	/// <summary>Represents the button that navigates to the first top 10 record.</summary>
+	private KryptonButton buttonGoto01;
+	
+	/// <summary>Gets or sets the label that displays the place header.</summary>
+	private KryptonLabel labelPlaceHeader;
+	
+	/// <summary>Gets or sets the label that displays the go-to-object header.</summary>
+	private KryptonLabel labelGoToObjectHeader;
+	
+	/// <summary>Represents the label for place 01.</summary>
+	private KryptonLabel labelPlace01;
+
+	/// <summary>Represents the label for place 02.</summary>
+	private KryptonLabel labelPlace02;
+
+	/// <summary>Represents the label for place 03.</summary>
+	private KryptonLabel labelPlace03;
+
+	/// <summary>Represents the label for place 04.</summary>
+	private KryptonLabel labelPlace04;
+
+	/// <summary>Represents the label for place 05.</summary>
+	private KryptonLabel labelPlace05;
+
+	/// <summary>Represents the label for place 06.</summary>
+	private KryptonLabel labelPlace06;
+
+	/// <summary>Represents the label for place 07.</summary>
+	private KryptonLabel labelPlace07;
+
+	/// <summary>Represents the label for place 08.</summary>
+	private KryptonLabel labelPlace08;
+
+	/// <summary>Represents the label for place 09.</summary>
+	private KryptonLabel labelPlace09;
+
+	/// <summary>Represents the label for place 10.</summary>
+	private KryptonLabel labelPlace10;
+	
+	/// <summary>Gets or sets the label that displays the readable designation header.</summary>
+	private KryptonLabel labelReadableDesignationHeader;
+	
+	/// <summary>Represents the label that displays the value header.</summary>
+	private KryptonLabel labelValueHeader;
+	
+	/// <summary>Represents the label for the readable designation of the first record.</summary>
+	private KryptonLabel labelReadableDesignation01;
+
+	/// <summary>Represents the label for the readable designation of the second record.</summary>
+	private KryptonLabel labelReadableDesignation02;
+
+	/// <summary>Represents the label for the readable designation of the third record.</summary>
+	private KryptonLabel labelReadableDesignation03;
+
+	/// <summary>Represents the label for the readable designation of the four record.</summary>
+	private KryptonLabel labelReadableDesignation04;
+
+	/// <summary>Represents the label for the readable designation of the fifth record.</summary>
+	private KryptonLabel labelReadableDesignation05;
+
+	/// <summary>Represents the label for the readable designation of the sixth record.</summary>
+	private KryptonLabel labelReadableDesignation06;
+
+	/// <summary>Represents the label for the readable designation of the seventh record.</summary>
+	private KryptonLabel labelReadableDesignation07;
+
+	/// <summary>Represents the label for the readable designation of the eighth record.</summary>
+	private KryptonLabel labelReadableDesignation08;
+
+	/// <summary>Represents the label for the readable designation of the ninth record.</summary>
+	private KryptonLabel labelReadableDesignation09;
+
+	/// <summary>Represents the label for the readable designation of the tenth record.</summary>
+	private KryptonLabel labelReadableDesignation10;
+
+	/// <summary>Represents the label for the value of the first record.</summary>
+	private KryptonLabel labelValue01;
+
+	/// <summary>Represents the label for the value of the second record.</summary>
+	private KryptonLabel labelValue02;
+
+	/// <summary>Represents the label for the value of the third record.</summary>
+	private KryptonLabel labelValue03;
+
+	/// <summary>Represents the label for the value of the fourth record.</summary>
+	private KryptonLabel labelValue04;
+
+	/// <summary>Represents the label for the value of the fifth record.</summary>
+	private KryptonLabel labelValue05;
+
+	/// <summary>Represents the label for the value of the sixth record.</summary>
+	private KryptonLabel labelValue06;
+
+	/// <summary>Represents the label for the value of the seventh record.</summary>
+	private KryptonLabel labelValue07;
+
+	/// <summary>Represents the label for the value of the eighth record.</summary>
+	private KryptonLabel labelValue08;
+
+	/// <summary>Represents the label for the value of the ninth record.</summary>
+	private KryptonLabel labelValue09;
+
+	/// <summary>Represents the label for the value of the tenth record.</summary>
+	private KryptonLabel labelValue10;
+	
+	/// <summary>Gets or sets the Krypton list box used to display records.</summary>
+	private KryptonListBox listBox;
+	
+	/// <summary>Represents the Krypton panel used for the left splitter container.</summary>
+	private KryptonPanel panelSplitterContainerLeft;
+
+	/// <summary>Represents the Krypton panel used for the right splitter container.</summary>
+	private KryptonPanel panelSplitterContainerRight;
+	
+	/// <summary>The main Krypton panel.</summary>
+	private KryptonPanel panelMain;
+
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
+	private KryptonManager kryptonManager;
+	
+	/// <summary>Represents the progress bar tool strip item.</summary>
+	private KryptonProgressBarToolStripItem progressBar;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>The table layout panel that arranges controls in the form.</summary>
+	private KryptonTableLayoutPanel tableLayoutPanel;
+	
+	/// <summary>Represents the tool strip used to generate a list.</summary>
+	private KryptonToolStrip toolStripGenerateList;
+	
+	/// <summary>Gets or sets the tool strip used to display progress.</summary>
+	private KryptonToolStrip toolStripProgress;
+	
+	/// <summary>Represents the main split container for organizing the form's primary panes.</summary>
+	private SplitContainer splitContainerMain;
+	
+	/// <summary>Gets or sets the button that starts the operation.</summary>
+	private ToolStripButton buttonStart;
+	
+	/// <summary>Gets or sets the tool strip button that cancels the current operation.</summary>
+	private ToolStripButton buttonCancel;
+	
+	/// <summary>Gets or sets the tool strip button used to sort records in ascending order.</summary>
+	private ToolStripButton buttonSortOrderAscending;
+	
+	/// <summary>Represents the tool strip button that selects descending sort order.</summary>
+	private ToolStripButton buttonSortOrderDescending;
+
+	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
+	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>The drop-down button for saving lists in the toolbar.</summary>
+	/// <remarks>This field is used to represent the drop-down button that provides options for saving the list in various formats.</remarks>
+	private ToolStripDropDownButton dropDownButtonSaveList;
+	
+	/// <summary>Displays progress status in the application.</summary>
+	private ToolStripLabel labelProgress;
+
+	/// <summary>Gets or sets the menu item that copies the selected value to the clipboard from the context menu.</summary>
+	private ToolStripMenuItem menuItemCopyToClipboardInContextMenu;
+
+	/// <summary>Represents the menu item used to access text-file options.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to text files.</remarks>
+	private ToolStripMenuItem menuItemTextFiles;
+
+	/// <summary>Gets or sets the menu item used to save data in text format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in text format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsText;
+
+	/// <summary>Gets or sets the menu item used to save data in LaTeX format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in LaTeX format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsLatex;
+
+	/// <summary>Gets or sets the menu item used to save data in Markdown format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Markdown format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsMarkdown;
+
+	/// <summary>Gets or sets the menu item used to save data in Ascii format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Ascii format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsAsciiDoc;
+
+	/// <summary>Gets or sets the menu item used to save data in ReStructuredText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ReStructuredText format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsReStructuredText;
+
+	/// <summary>Gets or sets the menu item used to save data in Textile format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Textile format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTextile;
+
+	/// <summary>Gets or sets the menu item for writer documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to writer documents.</remarks>
+	private ToolStripMenuItem menuItemWriterDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in Word format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Word format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsWord;
+	/// <summary>Gets or sets the menu item used to save data in OpenDocumentText format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentText format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsOdt;
+
+	/// <summary>Gets or sets the menu item used to save data in RichTextFormat format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in RichTextFormat format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsRtf;
+
+	/// <summary>Gets or sets the menu item used to save data in Abiword format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Abiword format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsAbiword;
+
+	/// <summary>Gets or sets the menu item used to save data in WPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in WPS format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsWps;
+
+	/// <summary>The menu item for spreadsheet document actions.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to spreadsheet documents.</remarks>
+	private ToolStripMenuItem menuItemSpreadsheetDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in Excel format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Excel format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsExcel;
+
+	/// <summary>Gets or sets the menu item used to save data in OpenDocumentSpreadsheet format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in OpenDocumentSpreadsheet format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsOds;
+
+	/// <summary>Gets or sets the menu item used to save data in CommaSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CommaSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsCsv;
+
+	/// <summary>Gets or sets the menu item used to save data in TabSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in TabSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTsv;
+
+	/// <summary>Gets or sets the menu item used to save data in PipeSeparatedValue format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PipeSeparatedValue format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPsv;
+
+	/// <summary>Gets or sets the menu item used to save data in ET format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in ET format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsEt;
+
+	/// <summary>Provides the menu item used to access XML documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to XML documents.</remarks>
+	private ToolStripMenuItem menuItemXmlDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in HTML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in HTML format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsHtml;
+
+	/// <summary>Gets or sets the menu item used to save data in XML format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XML format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsXml;
+
+	/// <summary>Gets or sets the menu item used to save data in DocBook format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in DocBook format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsDocBook;
+
+	/// <summary>Gets or sets the menu item that provides access to configuration file operations.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to configuration files.</remarks>
+	private ToolStripMenuItem menuItemConfigurationFiles;
+
+	/// <summary>Gets or sets the menu item used to save data in JSON format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in JSON format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsJson;
+
+	/// <summary>Gets or sets the menu item used to save data in Yaml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Yaml format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsYaml;
+
+	/// <summary>Gets or sets the menu item used to save data in Toml format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Toml format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsToml;
+
+	/// <summary>Gets or sets the menu item used to access database script commands.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access database script commands.</remarks>
+	private ToolStripMenuItem menuItemDatabaseScripts;
+
+	/// <summary>Gets or sets the menu item used to save data in SQL format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQL format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsSql;
+
+	/// <summary>Gets or sets the menu item used to save data in SQLite format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in SQLite format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsSqlite;
+
+	/// <summary>Represents the menu item for portable documents.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to access options related to portable documents.</remarks>
+	private ToolStripMenuItem menuItemPortableDocuments;
+
+	/// <summary>Gets or sets the menu item used to save data in PDF format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PDF format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPdf;
+
+	/// <summary>Gets or sets the menu item used to save data in PostScript format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in PostScript format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsPostScript;
+
+	/// <summary>Gets or sets the menu item used to save data in Epub format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Epub format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsEpub;
+
+	/// <summary>Gets or sets the menu item used to save data in Mobi format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Mobi format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsMobi;
+
+	/// <summary>Gets or sets the menu item used to save data in XPS format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in XPS format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsXps;
+
+	/// <summary>Gets or sets the menu item used to save data in FictionBook2 format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in FictionBook2 format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsFictionBook2;
+
+	/// <summary>Gets or sets the menu item used to save data in CHM format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in CHM format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsChm;
+
+	/// <summary>Gets or sets the menu item used to save data in Typst format.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to save the planetary information in Typst format.</remarks>
+	private ToolStripMenuItem menuItemSaveAsTypst;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+	
+	/// <summary>Separates adjacent toolbar items in the records top 10 toolbar.</summary>
+	private ToolStripSeparator separator1;
+
+	/// <summary>Separates adjacent toolbar items in the records top 10 toolbar.</summary>
+	private ToolStripSeparator separator2;
+
+	/// <summary>Separates adjacent toolbar items in the records top 10 toolbar.</summary>
+	private ToolStripSeparator separator3;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
 }
