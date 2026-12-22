@@ -31,21 +31,7 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class RecordsTop10Form : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the table layout panel used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's table layout panel.</remarks>
-	protected override TableLayoutPanel? ExportTableLayoutPanel => tableLayoutPanel;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "Top Ten Records";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "Top-Ten-Records";
-
-	#endregion
+	#region Fields
 
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the database downloader.</remarks>
@@ -63,11 +49,33 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 	/// <remarks>When null, no scan is currently active.</remarks>
 	private CancellationTokenSource? cancellationTokenSource;
 
+	#endregion
+
+	#region Export override properties
+
+	/// <summary>Gets the table layout panel used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's table layout panel.</remarks>
+	protected override TableLayoutPanel? ExportTableLayoutPanel => tableLayoutPanel;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "Top Ten Records";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "Top-Ten-Records";
+
+	#endregion
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
-	#region constructor
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="RecordsTop10Form"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -128,7 +136,7 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 		}
 		// Enable double buffering on the table layout panel to reduce flickering during updates. This is done via reflection since the DoubleBuffered property is protected on Control. If this fails, we log a warning but continue without double buffering.
 		SetGotoButtonsEnabled(isEnabled: false);
-		toolStripButtonCancel.Enabled = false;
+		buttonCancel.Enabled = false;
 		// Enable double buffering on the table layout panel to reduce flickering during updates
 		DoubleBufferingHelper.EnableDoubleBuffering(control: tableLayoutPanel);
 	}
@@ -401,10 +409,10 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 	private void HandleProgressUpdate(int percent, List<TopRecordEntry>? updatedEntries)
 	{
 		// Update the progress bar if the percentage has changed to avoid unnecessary UI updates. The progress bar's value is set to the current percentage, and the text is updated to show the percentage as well. Additionally, we update the taskbar progress indicator for this window to reflect the current scan progress.
-		if (kryptonProgressBar.Value != percent)
+		if (progressBar.Value != percent)
 		{
-			kryptonProgressBar.Value = percent;
-			kryptonProgressBar.Text = $"{percent} %";
+			progressBar.Value = percent;
+			progressBar.Text = $"{percent} %";
 			TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)percent, progressMax: 100);
 		}
 
@@ -442,7 +450,7 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the Load event of the form.</summary>
 	/// <param name="sender">The event source.</param>
@@ -460,7 +468,7 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 		AudioPlayback.PlayOpenSound();
 		// On form load, we clear the status bar to ensure it starts in a clean state, disable the Cancel button since no scan is active, and disable the "Goto" buttons since there are no records to navigate to yet. This sets up the initial state of the UI for the user when they first open the form.
 		ClearStatusBar(label: labelInformation);
-		toolStripButtonCancel.Enabled = false;
+		buttonCancel.Enabled = false;
 		SetGotoButtonsEnabled(isEnabled: false);
 	}
 
@@ -514,47 +522,47 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 		cancellationTokenSource?.Dispose();
 		cancellationTokenSource = new CancellationTokenSource();
 		ResetLabels();
-		toolStripButtonStart.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		toolStripButtonSortOrderAscending.Enabled = false;
-		toolStripButtonSortOrderDescending.Enabled = false;
+		buttonStart.Enabled = false;
+		buttonCancel.Enabled = true;
+		buttonSortOrderAscending.Enabled = false;
+		buttonSortOrderDescending.Enabled = false;
 		listBox.Enabled = false;
-		toolStripDropDownButtonSaveList.Enabled = false;
+		dropDownButtonSaveList.Enabled = false;
 		contextMenuSaveToFile.Enabled = false;
 		SetGotoButtonsEnabled(isEnabled: false);
-		kryptonProgressBar.Value = 0;
-		kryptonProgressBar.Text = "0 %";
+		progressBar.Value = 0;
+		progressBar.Text = "0 %";
 		// Determine the active sort order based on the state of the sort order buttons. If the ascending button is checked, we set isAscending to true; if the descending button is checked, we set isAscending to false. This will be used to determine how we maintain the top-ten list during the scan, whether we are looking for the smallest values (ascending) or the largest values (descending) for the selected orbital element.
-		bool isAscending = toolStripButtonSortOrderAscending.Checked;
+		bool isAscending = buttonSortOrderAscending.Checked;
 		Progress<(int Percent, List<TopRecordEntry>? UpdatedEntries)> progress = new(handler: update => HandleProgressUpdate(percent: update.Percent, updatedEntries: update.UpdatedEntries));
 		// Run the scan asynchronously and await its completion. We pass the selected orbital element index, the active sort order, the cancellation token for cooperative cancellation, and the progress callback to receive updates during the scan. If the scan completes successfully, we set the progress bar text to "100 %". If the scan is cancelled, we catch the OperationCanceledException and update the progress bar text to indicate that the scan was cancelled. If any other exceptions occur during the scan, we log an error with the exception details and update the progress bar text to show an error message. Finally, in the finally block, we reset the enabled state of the buttons and controls to allow for a new scan to be started, enable navigation if there are valid top-ten records, and dispose of the cancellation token source to clean up resources.
 		try
 		{
 			logger.Info(message: "Starting top-ten scan asynchronously.");
 			await ScanTopRecordsAsync(selectedElementIndex: listBox.SelectedIndex, isAscending: isAscending, token: cancellationTokenSource.Token, progress: progress).ConfigureAwait(continueOnCapturedContext: true);
-			kryptonProgressBar.Text = "100 %";
+			progressBar.Text = "100 %";
 		}
 		// Catch the OperationCanceledException to handle the case when the scan is cancelled by the user. We update the progress bar text to indicate that the scan was cancelled, providing feedback to the user that their cancellation request was acknowledged and processed.
 		catch (OperationCanceledException)
 		{
 			logger.Warn(message: "Scan was cancelled by the user.");
-			kryptonProgressBar.Text = "Scan cancelled";
+			progressBar.Text = "Scan cancelled";
 		}
 		// Catch any other exceptions that may occur during the scan, log an error with the exception details, and update the progress bar text to show an error message. This ensures that we handle unexpected errors gracefully and provide feedback to the user about what went wrong.
 		catch (Exception ex)
 		{
 			logger.Error(exception: ex, message: $"An error occurred during the scan: {ex.Message}");
-			kryptonProgressBar.Text = I18nStrings.ErrorCaption;
+			progressBar.Text = I18nStrings.ErrorCaption;
 		}
 		// In the finally block, we reset the enabled state of the buttons and controls to allow for a new scan to be started, enable navigation if there are valid top-ten records, and dispose of the cancellation token source to clean up resources. This ensures that the UI is returned to a ready state for the user to start a new scan or navigate to records after the current scan has completed or been cancelled.
 		finally
 		{
-			toolStripButtonStart.Enabled = true;
-			toolStripButtonCancel.Enabled = false;
-			toolStripButtonSortOrderAscending.Enabled = true;
-			toolStripButtonSortOrderDescending.Enabled = true;
+			buttonStart.Enabled = true;
+			buttonCancel.Enabled = false;
+			buttonSortOrderAscending.Enabled = true;
+			buttonSortOrderDescending.Enabled = true;
 			listBox.Enabled = true;
-			toolStripDropDownButtonSaveList.Enabled = true;
+			dropDownButtonSaveList.Enabled = true;
 			contextMenuSaveToFile.Enabled = true;
 			SetGotoButtonsEnabled(isEnabled: topRecords.Count > 0);
 			cancellationTokenSource?.Dispose();
@@ -575,7 +583,7 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 		// When the Cancel button is clicked, we call Cancel on the cancellation token source to signal that the ongoing scan should be cancelled. We also disable the Cancel button to prevent multiple cancellation requests while the cancellation is being processed. The actual handling of the cancellation will occur in the ScanTopRecordsAsync method, where we check for cancellation and throw an OperationCanceledException to exit the scan loop gracefully.
 		cancellationTokenSource?.Cancel();
 		logger.Warn(message: "Scan was cancelled by the user.");
-		toolStripButtonCancel.Enabled = false;
+		buttonCancel.Enabled = false;
 	}
 
 	/// <summary>Handles the Click event of the Goto01 control. Navigates to the first record.</summary>
@@ -729,13 +737,13 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If neither sort order button is currently checked, we default to checking the ascending sort order button. This ensures that there is always a valid sort order selected, even if the user clicks on the currently unchecked button.
-		if (!toolStripButtonSortOrderAscending.Checked && !toolStripButtonSortOrderDescending.Checked)
+		if (!buttonSortOrderAscending.Checked && !buttonSortOrderDescending.Checked)
 		{
-			toolStripButtonSortOrderAscending.Checked = true;
+			buttonSortOrderAscending.Checked = true;
 		}
 		// Ensure that only one sort order button is checked at a time by setting the opposite button's checked state to the inverse of the current button's checked state. This maintains a consistent state where either ascending or descending is selected, but not both.
-		toolStripButtonSortOrderDescending.Checked = !toolStripButtonSortOrderAscending.Checked;
-		logger.Info(message: $"Sort order changed to {(toolStripButtonSortOrderAscending.Checked ? "ascending" : "descending")}.");
+		buttonSortOrderDescending.Checked = !buttonSortOrderAscending.Checked;
+		logger.Info(message: $"Sort order changed to {(buttonSortOrderAscending.Checked ? "ascending" : "descending")}.");
 	}
 
 	/// <summary>Handles the Click event of the descending sort order button.</summary>
@@ -749,19 +757,19 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// If neither sort order button is currently checked, we default to checking the descending sort order button. This ensures that there is always a valid sort order selected, even if the user clicks on the currently unchecked button.
-		if (!toolStripButtonSortOrderDescending.Checked && !toolStripButtonSortOrderAscending.Checked)
+		if (!buttonSortOrderDescending.Checked && !buttonSortOrderAscending.Checked)
 		{
-			toolStripButtonSortOrderDescending.Checked = true;
+			buttonSortOrderDescending.Checked = true;
 		}
 		// Ensure that only one sort order button is checked at a time by setting the opposite button's checked state to the inverse of the current button's checked state. This maintains a consistent state where either ascending or descending is selected, but not both.
-		toolStripButtonSortOrderAscending.Checked = !toolStripButtonSortOrderDescending.Checked;
-		logger.Info(message: $"Sort order changed to {(toolStripButtonSortOrderAscending.Checked ? "ascending" : "descending")}.");
+		buttonSortOrderAscending.Checked = !buttonSortOrderDescending.Checked;
+		logger.Info(message: $"Sort order changed to {(buttonSortOrderAscending.Checked ? "ascending" : "descending")}.");
 	}
 
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -769,7 +777,7 @@ internal partial class RecordsTop10Form : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
