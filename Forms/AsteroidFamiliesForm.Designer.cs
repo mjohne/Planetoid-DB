@@ -495,13 +495,13 @@ partial class AsteroidFamiliesForm
 		labelProgress.MouseEnter += Control_Enter;
 		labelProgress.MouseLeave += Control_Leave;
 		// 
-		// kryptonProgressBarToolStripItem
+		// progressBar
 		// 
 		kryptonProgressBarToolStripItem.AccessibleDescription = "Shows the progress bar of the detection";
 		kryptonProgressBarToolStripItem.AccessibleName = "Progress bar of the detection";
 		kryptonProgressBarToolStripItem.AccessibleRole = AccessibleRole.ProgressBar;
 		kryptonProgressBarToolStripItem.AutoToolTip = true;
-		kryptonProgressBarToolStripItem.Name = "kryptonProgressBarToolStripItem";
+		kryptonProgressBarToolStripItem.Name = "progressBar";
 		kryptonProgressBarToolStripItem.Size = new Size(400, 23);
 		kryptonProgressBarToolStripItem.MouseEnter += Control_Enter;
 		kryptonProgressBarToolStripItem.MouseLeave += Control_Leave;

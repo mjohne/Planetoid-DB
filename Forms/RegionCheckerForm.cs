@@ -31,9 +31,14 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class RegionCheckerForm : BaseKryptonForm
 {
+
+	#region Protected override properties
+
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
+
+	#endregion
 
 	#region Constructor
 
@@ -51,7 +56,7 @@ internal partial class RegionCheckerForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Gets a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -88,26 +93,26 @@ internal partial class RegionCheckerForm : BaseKryptonForm
 		(decimal result1, decimal result2, bool isGreater) = SwapIfGreater(a: value1, b: value2);
 		if (isGreater)
 		{
-			kryptonNumericUpDownRectascensionMinimum.Value = result2;
-			kryptonNumericUpDownRectascensionMaximum.Value = result1;
+			numericUpDownRectascensionMinimum.Value = result2;
+			numericUpDownRectascensionMaximum.Value = result1;
 			logger.Info($"Values swapped: {result1} <-> {result2}");
 			_ = KryptonMessageBox.Show(text: text, caption: caption, buttons: KryptonMessageBoxButtons.OK, icon: KryptonMessageBoxIcon.Information);
 		}
 	}
 
-	private void SwaptIfGreaterAtRectascensionValues()
+	private void SwapIfGreaterAtRectascensionValues()
 	{
-		SwapIfGreaterAtValues(value1: kryptonNumericUpDownDeclinationMinimum.Value, value2: kryptonNumericUpDownDeclinationMaximum.Value, text: "The two right ascension values were swapped, as the maximum value had been entered first instead of the minimum value.", caption: "Values swapped");
+		SwapIfGreaterAtValues(value1: numericUpDownDeclinationMinimum.Value, value2: numericUpDownDeclinationMaximum.Value, text: "The two right ascension values were swapped, as the maximum value had been entered first instead of the minimum value.", caption: "Values swapped");
 	}
 
-	private void SwaptIfGreaterAtDeclinationValues()
+	private void SwapIfGreaterAtDeclinationValues()
 	{
-		SwapIfGreaterAtValues(value1: kryptonNumericUpDownRectascensionMinimum.Value, value2: kryptonNumericUpDownRectascensionMaximum.Value, text: "The two declination values were swapped, as the maximum value had been entered first instead of the minimum value.", caption: "Values swapped");
+		SwapIfGreaterAtValues(value1: numericUpDownRectascensionMinimum.Value, value2: numericUpDownRectascensionMaximum.Value, text: "The two declination values were swapped, as the maximum value had been entered first instead of the minimum value.", caption: "Values swapped");
 	}
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the Load event of the form.</summary>
 	/// <param name="sender">The event source.</param>
@@ -146,7 +151,23 @@ internal partial class RegionCheckerForm : BaseKryptonForm
 
 	#region Click event handlers
 
-	private void ToolStripButtonCheck_Click(object sender, EventArgs e)
+	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
+	{
+		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
+		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
+		// Ensure that an event source was supplied
+		ArgumentNullException.ThrowIfNull(argument: sender);
+		// Ensure that the event data was supplied
+		ArgumentNullException.ThrowIfNull(argument: e);
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
+		// Log the new state of the visibility of the information label
+		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
+	}
+
+	private void Check_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -154,7 +175,7 @@ internal partial class RegionCheckerForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 	}
 
-	private void ToolStripButtonGoToObject_Click(object sender, EventArgs e)
+	private void GoToObject_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -162,7 +183,7 @@ internal partial class RegionCheckerForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 	}
 
-	private void KryptonButtonConversionRectascension_Click(object sender, EventArgs e)
+	private void ConversionRectascension_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -170,7 +191,7 @@ internal partial class RegionCheckerForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 	}
 
-	private void KryptonButtonConversionDeclination_Click(object sender, EventArgs e)
+	private void ConversionDeclination_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -182,43 +203,56 @@ internal partial class RegionCheckerForm : BaseKryptonForm
 
 	#region Leave event handlers
 
-	private void KryptonNumericUpDownRectascensionMinimum_Leave(object sender, EventArgs e)
+	/// <summary>Handles the event raised when the minimum right ascension numeric control loses focus.</summary>
+	/// <remarks>Ensures that the minimum and maximum right ascension values are ordered correctly before applying the common leave-event handling.</remarks>
+	/// <param name="sender">The source of the event.</param>
+	/// <param name="e">The event data.</param>
+	private void RectascensionMinimum_Leave(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		SwaptIfGreaterAtRectascensionValues();
+		SwapIfGreaterAtRectascensionValues();
 		Control_Leave(sender: sender, e: e);
 	}
 
-	private void KryptonNumericUpDownDeclinationMinimum_Leave(object sender, EventArgs e)
+	/// <summary>Handles the leave event for the minimum declination numeric control.</summary>
+	/// <param name="sender">The control that raised the event.</param>
+	/// <param name="e">The event data associated with the leave event.</param>
+	private void DeclinationMinimum_Leave(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		SwaptIfGreaterAtDeclinationValues();
+		SwapIfGreaterAtDeclinationValues();
 		Control_Leave(sender: sender, e: e);
 	}
 
-	private void KryptonNumericUpDownRectascensionMaximum_Leave(object sender, EventArgs e)
+	/// <summary>Handles the event raised when the maximum rectascension control loses focus.</summary>
+	/// <param name="sender">The control that raised the event.</param>
+	/// <param name="e">The event data.</param>
+	private void RectascensionMaximum_Leave(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		SwaptIfGreaterAtRectascensionValues();
+		SwapIfGreaterAtRectascensionValues();
 		Control_Leave(sender: sender, e: e);
 	}
 
-	private void KryptonNumericUpDownDeclinationMaximum_Leave(object sender, EventArgs e)
+	/// <summary>Handles the leave event for the maximum declination numeric control.</summary>
+	/// <param name="sender">The control that raised the event.</param>
+	/// <param name="e">The event data.</param>
+	private void DeclinationMaximum_Leave(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		SwaptIfGreaterAtDeclinationValues();
+		SwapIfGreaterAtDeclinationValues();
 		Control_Leave(sender: sender, e: e);
 	}
 
