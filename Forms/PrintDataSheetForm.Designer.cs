@@ -51,32 +51,32 @@ namespace Planetoid_DB.Forms;
 		components = new Container();
 		ComponentResourceManager resources = new ComponentResourceManager(typeof(PrintDataSheetForm));
 		checkedListBoxOrbitalElements = new KryptonCheckedListBox();
-		kryptonPanelMain = new KryptonPanel();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		panelMain = new KryptonPanel();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
-		toolStripProgressBarPrinting = new ToolStripProgressBar();
+		progressBarPrinting = new ToolStripProgressBar();
 		kryptonManager = new KryptonManager(components);
 		toolStripContainer = new ToolStripContainer();
-		kryptonToolStripIcons = new KryptonToolStrip();
-		toolStripButtonPrint = new ToolStripButton();
-		toolStripButtonCancelPrint = new ToolStripButton();
-		toolStripSeparator1 = new ToolStripSeparator();
-		toolStripButtonPrintPreview = new ToolStripButton();
-		toolStripButtonPrintSetup = new ToolStripButton();
-		toolStripSeparator2 = new ToolStripSeparator();
-		toolStripButtonMarkAll = new ToolStripButton();
-		toolStripButtonUnmarkAll = new ToolStripButton();
-		((ISupportInitialize)kryptonPanelMain).BeginInit();
-		kryptonPanelMain.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		toolStripIcons = new KryptonToolStrip();
+		buttonPrint = new ToolStripButton();
+		buttonCancelPrint = new ToolStripButton();
+		separator1 = new ToolStripSeparator();
+		buttonPrintPreview = new ToolStripButton();
+		buttonPrintSetup = new ToolStripButton();
+		separator2 = new ToolStripSeparator();
+		buttonMarkAll = new ToolStripButton();
+		buttonUnmarkAll = new ToolStripButton();
+		((ISupportInitialize)panelMain).BeginInit();
+		panelMain.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonToolStripIcons.SuspendLayout();
+		toolStripIcons.SuspendLayout();
 		SuspendLayout();
 		// 
 		// checkedListBoxOrbitalElements
@@ -105,41 +105,47 @@ namespace Planetoid_DB.Forms;
 		// 
 		// panelMain
 		// 
-		kryptonPanelMain.AccessibleDescription = "Groups the data";
-		kryptonPanelMain.AccessibleName = "Panel";
-		kryptonPanelMain.AccessibleRole = AccessibleRole.Pane;
-		kryptonPanelMain.AutoScroll = true;
-		kryptonPanelMain.Controls.Add(checkedListBoxOrbitalElements);
-		kryptonPanelMain.Dock = DockStyle.Fill;
-		kryptonPanelMain.Location = new Point(0, 0);
-		kryptonPanelMain.Name = "panelMain";
-		kryptonPanelMain.PanelBackStyle = PaletteBackStyle.FormMain;
-		kryptonPanelMain.Size = new Size(313, 308);
-		kryptonPanelMain.TabIndex = 0;
-		kryptonPanelMain.TabStop = true;
+		panelMain.AccessibleDescription = "Groups the data";
+		panelMain.AccessibleName = "Panel";
+		panelMain.AccessibleRole = AccessibleRole.Pane;
+		panelMain.AutoScroll = true;
+		panelMain.Controls.Add(checkedListBoxOrbitalElements);
+		panelMain.Dock = DockStyle.Fill;
+		panelMain.Location = new Point(0, 0);
+		panelMain.Name = "panelMain";
+		panelMain.PanelBackStyle = PaletteBackStyle.FormMain;
+		panelMain.Size = new Size(313, 308);
+		panelMain.TabIndex = 0;
+		panelMain.TabStop = true;
+		panelMain.Enter += Control_Enter;
+		panelMain.Leave += Control_Leave;
+		panelMain.MouseEnter += Control_Enter;
+		panelMain.MouseLeave += Control_Leave;
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation, toolStripProgressBarPrinting });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.Padding = new Padding(1, 0, 16, 0);
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(313, 22);
-		kryptonStatusStrip.TabIndex = 3;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Leave;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation, progressBarPrinting });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.Padding = new Padding(1, 0, 16, 0);
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(313, 22);
+		statusStrip.TabIndex = 3;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Leave;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Leave;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -148,7 +154,7 @@ namespace Planetoid_DB.Forms;
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
@@ -158,20 +164,20 @@ namespace Planetoid_DB.Forms;
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -186,20 +192,20 @@ namespace Planetoid_DB.Forms;
 		labelInformation.MouseEnter += Control_Enter;
 		labelInformation.MouseLeave += Control_Leave;
 		// 
-		// toolStripProgressBarPrinting
+		// progressBarPrinting
 		// 
-		toolStripProgressBarPrinting.AccessibleDescription = "Shows the progress bar of the printing progress";
-		toolStripProgressBarPrinting.AccessibleName = "Printing progress";
-		toolStripProgressBarPrinting.AccessibleRole = AccessibleRole.ProgressBar;
-		toolStripProgressBarPrinting.AutoToolTip = true;
-		toolStripProgressBarPrinting.Name = "toolStripProgressBarPrinting";
-		toolStripProgressBarPrinting.Size = new Size(150, 16);
-		toolStripProgressBarPrinting.Style = ProgressBarStyle.Continuous;
-		toolStripProgressBarPrinting.ToolTipText = "Printing progress";
-		toolStripProgressBarPrinting.Enter += Control_Enter;
-		toolStripProgressBarPrinting.Leave += Control_Leave;
-		toolStripProgressBarPrinting.MouseEnter += Control_Enter;
-		toolStripProgressBarPrinting.MouseLeave += Control_Leave;
+		progressBarPrinting.AccessibleDescription = "Shows the progress bar of the printing progress";
+		progressBarPrinting.AccessibleName = "Printing progress";
+		progressBarPrinting.AccessibleRole = AccessibleRole.ProgressBar;
+		progressBarPrinting.AutoToolTip = true;
+		progressBarPrinting.Name = "progressBarPrinting";
+		progressBarPrinting.Size = new Size(150, 16);
+		progressBarPrinting.Style = ProgressBarStyle.Continuous;
+		progressBarPrinting.ToolTipText = "Printing progress";
+		progressBarPrinting.Enter += Control_Enter;
+		progressBarPrinting.Leave += Control_Leave;
+		progressBarPrinting.MouseEnter += Control_Enter;
+		progressBarPrinting.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -210,20 +216,24 @@ namespace Planetoid_DB.Forms;
 		toolStripContainer.AccessibleDescription = "Container to arrange the toolbars";
 		toolStripContainer.AccessibleName = "Container to arrange the toolbars";
 		toolStripContainer.AccessibleRole = AccessibleRole.Grouping;
+		toolStripContainer.Enter += Control_Enter;
+		toolStripContainer.Leave += Control_Leave;
+		toolStripContainer.MouseEnter += Control_Enter;
+		toolStripContainer.MouseLeave += Control_Leave;
 		// 
 		// toolStripContainer.BottomToolStripPanel
 		// 
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
 		toolStripContainer.ContentPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.ContentPanel.AccessibleName = "Content panel";
 		toolStripContainer.ContentPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.ContentPanel.Controls.Add(kryptonPanelMain);
+		toolStripContainer.ContentPanel.Controls.Add(panelMain);
 		toolStripContainer.ContentPanel.Size = new Size(313, 308);
 		toolStripContainer.Dock = DockStyle.Fill;
 		// 
@@ -249,129 +259,133 @@ namespace Planetoid_DB.Forms;
 		toolStripContainer.TopToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.TopToolStripPanel.AccessibleName = "Top panel";
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStripIcons);
+		toolStripContainer.TopToolStripPanel.Controls.Add(toolStripIcons);
 		// 
 		// toolStripIcons
 		// 
-		kryptonToolStripIcons.AccessibleDescription = "Toolbar of printing values of orbital elements";
-		kryptonToolStripIcons.AccessibleName = "Toolbar of printing values of orbital elements";
-		kryptonToolStripIcons.AccessibleRole = AccessibleRole.ToolBar;
-		kryptonToolStripIcons.AllowClickThrough = true;
-		kryptonToolStripIcons.AllowItemReorder = true;
-		kryptonToolStripIcons.Dock = DockStyle.None;
-		kryptonToolStripIcons.Font = new Font("Segoe UI", 9F);
-		kryptonToolStripIcons.Items.AddRange(new ToolStripItem[] { toolStripButtonPrint, toolStripButtonCancelPrint, toolStripSeparator1, toolStripButtonPrintPreview, toolStripButtonPrintSetup, toolStripSeparator2, toolStripButtonMarkAll, toolStripButtonUnmarkAll });
-		kryptonToolStripIcons.Location = new Point(0, 0);
-		kryptonToolStripIcons.Name = "toolStripIcons";
-		kryptonToolStripIcons.Size = new Size(313, 25);
-		kryptonToolStripIcons.Stretch = true;
-		kryptonToolStripIcons.TabIndex = 0;
-		kryptonToolStripIcons.TabStop = true;
-		kryptonToolStripIcons.Text = "Toolbar of printing values of orbital elements";
-		kryptonToolStripIcons.Enter += Control_Enter;
-		kryptonToolStripIcons.Leave += Control_Leave;
-		kryptonToolStripIcons.MouseEnter += Control_Enter;
-		kryptonToolStripIcons.MouseLeave += Control_Leave;
+		toolStripIcons.AccessibleDescription = "Toolbar of printing values of orbital elements";
+		toolStripIcons.AccessibleName = "Toolbar of printing values of orbital elements";
+		toolStripIcons.AccessibleRole = AccessibleRole.ToolBar;
+		toolStripIcons.AllowClickThrough = true;
+		toolStripIcons.AllowItemReorder = true;
+		toolStripIcons.Dock = DockStyle.None;
+		toolStripIcons.Font = new Font("Segoe UI", 9F);
+		toolStripIcons.Items.AddRange(new ToolStripItem[] { buttonPrint, buttonCancelPrint, separator1, buttonPrintPreview, buttonPrintSetup, separator2, buttonMarkAll, buttonUnmarkAll });
+		toolStripIcons.Location = new Point(0, 0);
+		toolStripIcons.Name = "toolStripIcons";
+		toolStripIcons.Size = new Size(313, 25);
+		toolStripIcons.Stretch = true;
+		toolStripIcons.TabIndex = 0;
+		toolStripIcons.TabStop = true;
+		toolStripIcons.Text = "Toolbar of printing values of orbital elements";
+		toolStripIcons.Enter += Control_Enter;
+		toolStripIcons.Leave += Control_Leave;
+		toolStripIcons.MouseEnter += Control_Enter;
+		toolStripIcons.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonPrint
+		// buttonPrint
 		// 
-		toolStripButtonPrint.AccessibleDescription = "Prints a data sheet with some orbit elements";
-		toolStripButtonPrint.AccessibleName = "Print data sheet";
-		toolStripButtonPrint.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonPrint.Image = FatcowIcons16px.fatcow_printer_16px;
-		toolStripButtonPrint.ImageTransparentColor = Color.Magenta;
-		toolStripButtonPrint.Name = "toolStripButtonPrint";
-		toolStripButtonPrint.Size = new Size(52, 22);
-		toolStripButtonPrint.Text = "&Print";
-		toolStripButtonPrint.Click += ButtonPrintDataSheet_Click;
-		toolStripButtonPrint.MouseEnter += Control_Enter;
-		toolStripButtonPrint.MouseLeave += Control_Leave;
+		buttonPrint.AccessibleDescription = "Prints a data sheet with some orbit elements";
+		buttonPrint.AccessibleName = "Print data sheet";
+		buttonPrint.AccessibleRole = AccessibleRole.PushButton;
+		buttonPrint.Image = FatcowIcons16px.fatcow_printer_16px;
+		buttonPrint.ImageTransparentColor = Color.Magenta;
+		buttonPrint.Name = "buttonPrint";
+		buttonPrint.Size = new Size(52, 22);
+		buttonPrint.Text = "&Print";
+		buttonPrint.Click += PrintDataSheet_Click;
+		buttonPrint.MouseEnter += Control_Enter;
+		buttonPrint.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonCancelPrint
+		// buttonCancelPrint
 		// 
-		toolStripButtonCancelPrint.AccessibleDescription = "Cancels the printing";
-		toolStripButtonCancelPrint.AccessibleName = "Cancel print";
-		toolStripButtonCancelPrint.AccessibleRole = AccessibleRole.Text;
-		toolStripButtonCancelPrint.Image = FatcowIcons16px.fatcow_cancel_16px;
-		toolStripButtonCancelPrint.ImageTransparentColor = Color.Magenta;
-		toolStripButtonCancelPrint.Name = "toolStripButtonCancelPrint";
-		toolStripButtonCancelPrint.Size = new Size(91, 22);
-		toolStripButtonCancelPrint.Text = "&Cancel print";
-		toolStripButtonCancelPrint.Click += ToolStripButtonCancelPrint_Click;
-		toolStripButtonCancelPrint.MouseEnter += Control_Enter;
-		toolStripButtonCancelPrint.MouseLeave += Control_Leave;
+		buttonCancelPrint.AccessibleDescription = "Cancels the printing";
+		buttonCancelPrint.AccessibleName = "Cancel print";
+		buttonCancelPrint.AccessibleRole = AccessibleRole.Text;
+		buttonCancelPrint.Image = FatcowIcons16px.fatcow_cancel_16px;
+		buttonCancelPrint.ImageTransparentColor = Color.Magenta;
+		buttonCancelPrint.Name = "buttonCancelPrint";
+		buttonCancelPrint.Size = new Size(91, 22);
+		buttonCancelPrint.Text = "&Cancel print";
+		buttonCancelPrint.Click += CancelPrint_Click;
+		buttonCancelPrint.MouseEnter += Control_Enter;
+		buttonCancelPrint.MouseLeave += Control_Leave;
 		// 
 		// separator1
 		// 
-		toolStripSeparator1.AccessibleDescription = "Just a separator";
-		toolStripSeparator1.AccessibleName = "Just a separator";
-		toolStripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator1.Name = "separator1";
-		toolStripSeparator1.Size = new Size(6, 25);
+		separator1.AccessibleDescription = "Just a separator";
+		separator1.AccessibleName = "Just a separator";
+		separator1.AccessibleRole = AccessibleRole.Separator;
+		separator1.Name = "separator1";
+		separator1.Size = new Size(6, 25);
+		separator1.MouseEnter += Control_Enter;
+		separator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonPrintPreview
+		// buttonPrintPreview
 		// 
-		toolStripButtonPrintPreview.AccessibleDescription = "Shows the print preview";
-		toolStripButtonPrintPreview.AccessibleName = "Print preview";
-		toolStripButtonPrintPreview.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonPrintPreview.Image = FatcowIcons16px.fatcow_page_white_magnify_16px;
-		toolStripButtonPrintPreview.ImageTransparentColor = Color.Magenta;
-		toolStripButtonPrintPreview.Name = "toolStripButtonPrintPreview";
-		toolStripButtonPrintPreview.Size = new Size(68, 22);
-		toolStripButtonPrintPreview.Text = "Pre&view";
-		toolStripButtonPrintPreview.Click += ToolStripButtonPrintPreview_Click;
-		toolStripButtonPrintPreview.MouseEnter += Control_Enter;
-		toolStripButtonPrintPreview.MouseLeave += Control_Leave;
+		buttonPrintPreview.AccessibleDescription = "Shows the print preview";
+		buttonPrintPreview.AccessibleName = "Print preview";
+		buttonPrintPreview.AccessibleRole = AccessibleRole.PushButton;
+		buttonPrintPreview.Image = FatcowIcons16px.fatcow_page_white_magnify_16px;
+		buttonPrintPreview.ImageTransparentColor = Color.Magenta;
+		buttonPrintPreview.Name = "buttonPrintPreview";
+		buttonPrintPreview.Size = new Size(68, 22);
+		buttonPrintPreview.Text = "Pre&view";
+		buttonPrintPreview.Click += PrintPreview_Click;
+		buttonPrintPreview.MouseEnter += Control_Enter;
+		buttonPrintPreview.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonPrintSetup
+		// buttonPrintSetup
 		// 
-		toolStripButtonPrintSetup.AccessibleDescription = "Shows the printer setup";
-		toolStripButtonPrintSetup.AccessibleName = "Printer setup";
-		toolStripButtonPrintSetup.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonPrintSetup.Image = FatcowIcons16px.fatcow_wrench_orange_16px;
-		toolStripButtonPrintSetup.ImageTransparentColor = Color.Magenta;
-		toolStripButtonPrintSetup.Name = "toolStripButtonPrintSetup";
-		toolStripButtonPrintSetup.Size = new Size(57, 22);
-		toolStripButtonPrintSetup.Text = "&Setup";
-		toolStripButtonPrintSetup.Click += ToolStripButtonPageSetup_Click;
-		toolStripButtonPrintSetup.MouseEnter += Control_Enter;
-		toolStripButtonPrintSetup.MouseLeave += Control_Leave;
+		buttonPrintSetup.AccessibleDescription = "Shows the printer setup";
+		buttonPrintSetup.AccessibleName = "Printer setup";
+		buttonPrintSetup.AccessibleRole = AccessibleRole.PushButton;
+		buttonPrintSetup.Image = FatcowIcons16px.fatcow_wrench_orange_16px;
+		buttonPrintSetup.ImageTransparentColor = Color.Magenta;
+		buttonPrintSetup.Name = "buttonPrintSetup";
+		buttonPrintSetup.Size = new Size(57, 22);
+		buttonPrintSetup.Text = "&Setup";
+		buttonPrintSetup.Click += PageSetup_Click;
+		buttonPrintSetup.MouseEnter += Control_Enter;
+		buttonPrintSetup.MouseLeave += Control_Leave;
 		// 
 		// separator2
 		// 
-		toolStripSeparator2.AccessibleDescription = "Just a separator";
-		toolStripSeparator2.AccessibleName = "Just a separator";
-		toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		toolStripSeparator2.Name = "separator2";
-		toolStripSeparator2.Size = new Size(6, 25);
+		separator2.AccessibleDescription = "Just a separator";
+		separator2.AccessibleName = "Just a separator";
+		separator2.AccessibleRole = AccessibleRole.Separator;
+		separator2.Name = "separator2";
+		separator2.Size = new Size(6, 25);
+		separator2.MouseEnter += Control_Enter;
+		separator2.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonMarkAll
+		// buttonMarkAll
 		// 
-		toolStripButtonMarkAll.AccessibleDescription = "Marks all orbital elements in the list";
-		toolStripButtonMarkAll.AccessibleName = "Mark all orbital elements";
-		toolStripButtonMarkAll.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonMarkAll.Image = FatcowIcons16px.fatcow_check_box_16px;
-		toolStripButtonMarkAll.ImageTransparentColor = Color.Magenta;
-		toolStripButtonMarkAll.Name = "toolStripButtonMarkAll";
-		toolStripButtonMarkAll.Size = new Size(69, 22);
-		toolStripButtonMarkAll.Text = "&Mark all";
-		toolStripButtonMarkAll.Click += ToolStripButtonMarkAll_Click;
-		toolStripButtonMarkAll.MouseEnter += Control_Enter;
-		toolStripButtonMarkAll.MouseLeave += Control_Leave;
+		buttonMarkAll.AccessibleDescription = "Marks all orbital elements in the list";
+		buttonMarkAll.AccessibleName = "Mark all orbital elements";
+		buttonMarkAll.AccessibleRole = AccessibleRole.PushButton;
+		buttonMarkAll.Image = FatcowIcons16px.fatcow_check_box_16px;
+		buttonMarkAll.ImageTransparentColor = Color.Magenta;
+		buttonMarkAll.Name = "buttonMarkAll";
+		buttonMarkAll.Size = new Size(69, 22);
+		buttonMarkAll.Text = "&Mark all";
+		buttonMarkAll.Click += MarkAll_Click;
+		buttonMarkAll.MouseEnter += Control_Enter;
+		buttonMarkAll.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonUnmarkAll
+		// buttonUnmarkAll
 		// 
-		toolStripButtonUnmarkAll.AccessibleDescription = "Unmarks all orbital elements in the list";
-		toolStripButtonUnmarkAll.AccessibleName = "Unmark all orbital elements";
-		toolStripButtonUnmarkAll.AccessibleRole = AccessibleRole.PushButton;
-		toolStripButtonUnmarkAll.Image = FatcowIcons16px.fatcow_check_box_uncheck_16px;
-		toolStripButtonUnmarkAll.ImageTransparentColor = Color.Magenta;
-		toolStripButtonUnmarkAll.Name = "toolStripButtonUnmarkAll";
-		toolStripButtonUnmarkAll.Size = new Size(84, 22);
-		toolStripButtonUnmarkAll.Text = "&Unmark all";
-		toolStripButtonUnmarkAll.Click += ToolStripButtonUnmarkAll_Click;
-		toolStripButtonUnmarkAll.MouseEnter += Control_Enter;
-		toolStripButtonUnmarkAll.MouseLeave += Control_Leave;
+		buttonUnmarkAll.AccessibleDescription = "Unmarks all orbital elements in the list";
+		buttonUnmarkAll.AccessibleName = "Unmark all orbital elements";
+		buttonUnmarkAll.AccessibleRole = AccessibleRole.PushButton;
+		buttonUnmarkAll.Image = FatcowIcons16px.fatcow_check_box_uncheck_16px;
+		buttonUnmarkAll.ImageTransparentColor = Color.Magenta;
+		buttonUnmarkAll.Name = "buttonUnmarkAll";
+		buttonUnmarkAll.Size = new Size(84, 22);
+		buttonUnmarkAll.Text = "&Unmark all";
+		buttonUnmarkAll.Click += UnmarkAll_Click;
+		buttonUnmarkAll.MouseEnter += Control_Enter;
+		buttonUnmarkAll.MouseLeave += Control_Leave;
 		// 
 		// PrintDataSheetForm
 		// 
@@ -380,6 +394,7 @@ namespace Planetoid_DB.Forms;
 		AccessibleRole = AccessibleRole.Dialog;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(313, 355);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
@@ -390,10 +405,14 @@ namespace Planetoid_DB.Forms;
 		Text = "Print data sheet";
 		FormClosing += PrintDataSheetForm_FormClosing;
 		Load += PrintDataSheetForm_Load;
-		((ISupportInitialize)kryptonPanelMain).EndInit();
-		kryptonPanelMain.ResumeLayout(false);
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
+		((ISupportInitialize)panelMain).EndInit();
+		panelMain.ResumeLayout(false);
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
@@ -402,30 +421,70 @@ namespace Planetoid_DB.Forms;
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonToolStripIcons.ResumeLayout(false);
-		kryptonToolStripIcons.PerformLayout();
+		toolStripIcons.ResumeLayout(false);
+		toolStripIcons.PerformLayout();
 		ResumeLayout(false);
-
 	}
 
 	#endregion
 
-	private KryptonCheckedListBox checkedListBoxOrbitalElements;
-		private KryptonPanel kryptonPanelMain;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private ToolStripProgressBar toolStripProgressBarPrinting;
-	private KryptonManager kryptonManager;
-	private ToolStripContainer toolStripContainer;
-	private KryptonToolStrip kryptonToolStripIcons;
-	private ToolStripButton toolStripButtonPrint;
-	private ToolStripSeparator toolStripSeparator2;
-	private ToolStripButton toolStripButtonMarkAll;
-	private ToolStripButton toolStripButtonUnmarkAll;
-	private ToolStripButton toolStripButtonPrintPreview;
-	private ToolStripButton toolStripButtonPrintSetup;
-	private ToolStripButton toolStripButtonCancelPrint;
-	private ToolStripSeparator toolStripSeparator1;
+	/// <summary>Gets or sets the context menu that controls which elements are shown in the status bar.</summary>
+	/// <remarks>This field is used to represent the context menu that allows users to show or hide specific controls in the status bar.</remarks>
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+
+	/// <summary>Contains the orbital elements available for selection.</summary>
+	private KryptonCheckedListBox checkedListBoxOrbitalElements;
+
+	/// <summary>Manages Krypton theme and visual style settings for the form.</summary>
+	/// <remarks>This field is used to represent the KryptonManager component that manages the visual style and theme of the form.</remarks>
+	private KryptonManager kryptonManager;
+
+	/// <summary>Gets or sets the main panel of the form.</summary>
+	private KryptonPanel panelMain;
+
+	/// <summary>The status strip displayed at the bottom of the form.</summary>
+	/// <remarks>This field is used to represent the status strip that displays information and status messages at the bottom of the form.</remarks>
+	private KryptonStatusStrip statusStrip;
+
+	/// <summary>Gets or sets the tool strip that contains the application icons.</summary>
+	private KryptonToolStrip toolStripIcons;
+
+	/// <summary>Represents the button that prints the data sheet.</summary>
+	private ToolStripButton buttonPrint;
+
+	/// <summary>Represents the tool strip button used to mark all items.</summary>
+	private ToolStripButton buttonMarkAll;
+
+	/// <summary>Represents the button that unmarks all items.</summary>
+	private ToolStripButton buttonUnmarkAll;
+
+	/// <summary>Gets or sets the tool strip button used to preview printing.</summary>
+	private ToolStripButton buttonPrintPreview;
+
+	/// <summary>The tool strip button that opens the print setup dialog.</summary>
+	private ToolStripButton buttonPrintSetup;
+
+	/// <summary>Represents the button used to cancel a print operation.</summary>
+	private ToolStripButton buttonCancelPrint;
+
+	/// <summary>Gets or sets the container that provides tool strip layout and hosting.</summary>
+	/// <remarks>This field is used to represent the container that hosts the tool strip and manages its layout.</remarks>
+	private ToolStripContainer toolStripContainer;
+
+	/// <summary>Gets or sets the menu item that toggles the visibility of the information label.</summary>
+	/// <remarks>This field is used to represent the menu item that allows users to toggle the visibility of the information label.</remarks>
+	private ToolStripMenuItem menuItemShowInformationLabel;
+
+	/// <summary>Represents the progress bar displayed while printing a data sheet.</summary>
+	private ToolStripProgressBar progressBarPrinting;
+
+	/// <summary>Gets or sets the status label that displays informational text.</summary>
+	/// <remarks>This field is used to represent the status label that displays informational text.</remarks>
+	private ToolStripStatusLabel labelInformation;
+
+	/// <summary>Separates groups of items in a tool strip.</summary>
+	private ToolStripSeparator separator1;
+
+	/// <summary>Separates groups of items in a tool strip.</summary>
+	private ToolStripSeparator separator2;
 }
