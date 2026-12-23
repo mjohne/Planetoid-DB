@@ -235,6 +235,7 @@ partial class PlanetoidDbForm
 		menuItemOrbitalResonances = new ToolStripMenuItem();
 		menuItemOrbitalResonancesOfOneMinorPlanet = new ToolStripMenuItem();
 		menuItemOrbitalResonancesOfAllMinorPlanets = new ToolStripMenuItem();
+		separator37 = new ToolStripSeparator();
 		menuItemMoids = new ToolStripMenuItem();
 		menuItemMoidsOfOneMinorPlanet = new ToolStripMenuItem();
 		menuItemMoidsOfAllMinorPlanets = new ToolStripMenuItem();
@@ -771,7 +772,6 @@ partial class PlanetoidDbForm
 		fileSystemWatcherSystemDirectory = new FileSystemWatcher();
 		timerProcessorUsage = new Timer(components);
 		timerSelectionDebounce = new Timer(components);
-		separator37 = new ToolStripSeparator();
 		contextMenuNavigationStep.SuspendLayout();
 		tableLayoutPanelMpcorbData.SuspendLayout();
 		contextMenuCopyToClipboard.SuspendLayout();
@@ -1196,7 +1196,7 @@ partial class PlanetoidDbForm
 		tableLayoutPanelMpcorbData.RowStyles.Add(new RowStyle());
 		tableLayoutPanelMpcorbData.RowStyles.Add(new RowStyle());
 		tableLayoutPanelMpcorbData.RowStyles.Add(new RowStyle());
-		tableLayoutPanelMpcorbData.Size = new Size(701, 223);
+		tableLayoutPanelMpcorbData.Size = new Size(711, 223);
 		tableLayoutPanelMpcorbData.TabIndex = 0;
 		tableLayoutPanelMpcorbData.TabStop = true;
 		tableLayoutPanelMpcorbData.Enter += (this.Control_Enter);
@@ -1526,7 +1526,7 @@ partial class PlanetoidDbForm
 		labelMpcorbSlopeParameterData.Location = new Point(545, 20);
 		labelMpcorbSlopeParameterData.Margin = new Padding(0);
 		labelMpcorbSlopeParameterData.Name = "labelMpcorbSlopeParameterData";
-		labelMpcorbSlopeParameterData.Size = new Size(156, 20);
+		labelMpcorbSlopeParameterData.Size = new Size(166, 20);
 		labelMpcorbSlopeParameterData.TabIndex = 23;
 		labelMpcorbSlopeParameterData.ToolTipValues.Description = "Shows the information of \"Slope parameter, G\".\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelMpcorbSlopeParameterData.ToolTipValues.EnableToolTips = true;
@@ -1552,7 +1552,7 @@ partial class PlanetoidDbForm
 		labelMpcorbReferenceData.Location = new Point(545, 40);
 		labelMpcorbReferenceData.Margin = new Padding(0);
 		labelMpcorbReferenceData.Name = "labelMpcorbReferenceData";
-		labelMpcorbReferenceData.Size = new Size(156, 20);
+		labelMpcorbReferenceData.Size = new Size(166, 20);
 		labelMpcorbReferenceData.TabIndex = 25;
 		labelMpcorbReferenceData.ToolTipValues.Description = "Shows the information of \"Reference\".\r\nClick to decode or double-click/right-click to copy the information to the clipboard.";
 		labelMpcorbReferenceData.ToolTipValues.EnableToolTips = true;
@@ -1578,7 +1578,7 @@ partial class PlanetoidDbForm
 		labelMpcorbNumberOfOppositionsData.Location = new Point(545, 60);
 		labelMpcorbNumberOfOppositionsData.Margin = new Padding(0);
 		labelMpcorbNumberOfOppositionsData.Name = "labelMpcorbNumberOfOppositionsData";
-		labelMpcorbNumberOfOppositionsData.Size = new Size(156, 20);
+		labelMpcorbNumberOfOppositionsData.Size = new Size(166, 20);
 		labelMpcorbNumberOfOppositionsData.TabIndex = 27;
 		labelMpcorbNumberOfOppositionsData.ToolTipValues.Description = "Shows the information of \"Number of oppositions\".\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelMpcorbNumberOfOppositionsData.ToolTipValues.EnableToolTips = true;
@@ -1603,7 +1603,7 @@ partial class PlanetoidDbForm
 		labelMpcorbNumberOfObservationsData.Location = new Point(545, 80);
 		labelMpcorbNumberOfObservationsData.Margin = new Padding(0);
 		labelMpcorbNumberOfObservationsData.Name = "labelMpcorbNumberOfObservationsData";
-		labelMpcorbNumberOfObservationsData.Size = new Size(156, 20);
+		labelMpcorbNumberOfObservationsData.Size = new Size(166, 20);
 		labelMpcorbNumberOfObservationsData.TabIndex = 29;
 		labelMpcorbNumberOfObservationsData.ToolTipValues.Description = "Shows the information of \"Number of observations\".\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelMpcorbNumberOfObservationsData.ToolTipValues.EnableToolTips = true;
@@ -1628,7 +1628,7 @@ partial class PlanetoidDbForm
 		labelMpcorbObservationSpanData.Location = new Point(545, 100);
 		labelMpcorbObservationSpanData.Margin = new Padding(0);
 		labelMpcorbObservationSpanData.Name = "labelMpcorbObservationSpanData";
-		labelMpcorbObservationSpanData.Size = new Size(156, 20);
+		labelMpcorbObservationSpanData.Size = new Size(166, 20);
 		labelMpcorbObservationSpanData.TabIndex = 31;
 		labelMpcorbObservationSpanData.ToolTipValues.Description = "Shows the information of \"Observation span\".\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelMpcorbObservationSpanData.ToolTipValues.EnableToolTips = true;
@@ -1653,7 +1653,7 @@ partial class PlanetoidDbForm
 		labelMpcorbRmsResidualData.Location = new Point(545, 120);
 		labelMpcorbRmsResidualData.Margin = new Padding(0);
 		labelMpcorbRmsResidualData.Name = "labelMpcorbRmsResidualData";
-		labelMpcorbRmsResidualData.Size = new Size(156, 20);
+		labelMpcorbRmsResidualData.Size = new Size(166, 20);
 		labelMpcorbRmsResidualData.TabIndex = 33;
 		labelMpcorbRmsResidualData.ToolTipValues.Description = "Shows the information of \"r.m.s residual (\")\".\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelMpcorbRmsResidualData.ToolTipValues.EnableToolTips = true;
@@ -1678,7 +1678,7 @@ partial class PlanetoidDbForm
 		labelMpcorbComputerNameData.Location = new Point(545, 140);
 		labelMpcorbComputerNameData.Margin = new Padding(0);
 		labelMpcorbComputerNameData.Name = "labelMpcorbComputerNameData";
-		labelMpcorbComputerNameData.Size = new Size(156, 20);
+		labelMpcorbComputerNameData.Size = new Size(166, 20);
 		labelMpcorbComputerNameData.TabIndex = 35;
 		labelMpcorbComputerNameData.ToolTipValues.Description = "Shows the information of \"Computer name\".\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelMpcorbComputerNameData.ToolTipValues.EnableToolTips = true;
@@ -1704,7 +1704,7 @@ partial class PlanetoidDbForm
 		labelMpcorbFlagsData.Location = new Point(545, 160);
 		labelMpcorbFlagsData.Margin = new Padding(0);
 		labelMpcorbFlagsData.Name = "labelMpcorbFlagsData";
-		labelMpcorbFlagsData.Size = new Size(156, 20);
+		labelMpcorbFlagsData.Size = new Size(166, 20);
 		labelMpcorbFlagsData.TabIndex = 37;
 		labelMpcorbFlagsData.ToolTipValues.Description = "Shows the information of \"4-hexdigit flags\".\r\nDouble-click to decode or right-click to copy the information to the clipboard.";
 		labelMpcorbFlagsData.ToolTipValues.EnableToolTips = true;
@@ -1731,7 +1731,7 @@ partial class PlanetoidDbForm
 		labelMpcorbDateLastObservationData.Location = new Point(545, 180);
 		labelMpcorbDateLastObservationData.Margin = new Padding(0);
 		labelMpcorbDateLastObservationData.Name = "labelMpcorbDateLastObservationData";
-		labelMpcorbDateLastObservationData.Size = new Size(156, 20);
+		labelMpcorbDateLastObservationData.Size = new Size(166, 20);
 		labelMpcorbDateLastObservationData.TabIndex = 39;
 		labelMpcorbDateLastObservationData.ToolTipValues.Description = "Shows the information of \"Date of last observation\".\r\nDouble-click or right-click to copy the information to the clipboard.";
 		labelMpcorbDateLastObservationData.ToolTipValues.EnableToolTips = true;
@@ -3006,7 +3006,7 @@ partial class PlanetoidDbForm
 		menuStrip.Name = "menuStrip";
 		menuStrip.Padding = new Padding(0);
 		menuStrip.ShowItemToolTips = true;
-		menuStrip.Size = new Size(1264, 24);
+		menuStrip.Size = new Size(1354, 24);
 		menuStrip.TabIndex = 0;
 		menuStrip.TabStop = true;
 		menuStrip.Text = "Menu";
@@ -3791,9 +3791,9 @@ partial class PlanetoidDbForm
 		menuItemWorldMap.Size = new Size(259, 22);
 		menuItemWorldMap.Text = "&World map";
 		menuItemWorldMap.Click += (this.WorldMap_Click);
-		menuItemWorldMap.MouseMove += (this.MouseCoordinates_MouseMove);
 		menuItemWorldMap.MouseEnter += (this.Control_Enter);
 		menuItemWorldMap.MouseLeave += (this.Control_Leave);
+		menuItemWorldMap.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemCities
 		// 
@@ -4067,6 +4067,17 @@ partial class PlanetoidDbForm
 		menuItemOrbitalResonancesOfAllMinorPlanets.MouseLeave += (this.Control_Leave);
 		menuItemOrbitalResonancesOfAllMinorPlanets.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
+		// separator37
+		// 
+		separator37.AccessibleDescription = "Just a separator";
+		separator37.AccessibleName = "Just a separator";
+		separator37.AccessibleRole = AccessibleRole.Separator;
+		separator37.Name = "separator37";
+		separator37.Size = new Size(292, 6);
+		separator37.MouseEnter += (this.Control_Enter);
+		separator37.MouseLeave += (this.Control_Leave);
+		separator37.MouseMove += (this.MouseCoordinates_MouseMove);
+		// 
 		// menuItemMoids
 		// 
 		menuItemMoids.AccessibleDescription = "Shows the MOIDs";
@@ -4291,9 +4302,6 @@ partial class PlanetoidDbForm
 		separator36.AccessibleRole = AccessibleRole.Separator;
 		separator36.Name = "separator36";
 		separator36.Size = new Size(292, 6);
-		separator32.MouseEnter += (this.Control_Enter);
-		separator32.MouseLeave += (this.Control_Leave);
-		separator32.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
 		// menuItemAsteroidFamiliesDetection
 		// 
@@ -6131,7 +6139,7 @@ partial class PlanetoidDbForm
 		container.ContentPanel.Controls.Add(splitContainerContentOuterLeftMiddle);
 		container.ContentPanel.Margin = new Padding(4, 3, 4, 3);
 		container.ContentPanel.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		container.ContentPanel.Size = new Size(1264, 825);
+		container.ContentPanel.Size = new Size(1354, 825);
 		container.Dock = DockStyle.Fill;
 		// 
 		// container.LeftToolStripPanel
@@ -6147,7 +6155,7 @@ partial class PlanetoidDbForm
 		container.RightToolStripPanel.AccessibleDescription = "Right part of the toolStripContainer panel";
 		container.RightToolStripPanel.AccessibleName = "Right part of the toolStripContainer panel";
 		container.RightToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		container.Size = new Size(1264, 921);
+		container.Size = new Size(1354, 921);
 		container.TabIndex = 16;
 		// 
 		// container.TopToolStripPanel
@@ -6180,7 +6188,7 @@ partial class PlanetoidDbForm
 		statusStrip.Name = "statusStrip";
 		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
 		statusStrip.ShowItemToolTips = true;
-		statusStrip.Size = new Size(1264, 22);
+		statusStrip.Size = new Size(1354, 22);
 		statusStrip.TabIndex = 0;
 		statusStrip.TabStop = true;
 		statusStrip.Text = "Status bar";
@@ -6562,8 +6570,8 @@ partial class PlanetoidDbForm
 		splitContainerContentOuterLeftMiddle.Panel2.MouseEnter += (this.Control_Enter);
 		splitContainerContentOuterLeftMiddle.Panel2.MouseLeave += (this.Control_Leave);
 		splitContainerContentOuterLeftMiddle.Panel2.MouseMove += (this.MouseCoordinates_MouseMove);
-		splitContainerContentOuterLeftMiddle.Size = new Size(1264, 825);
-		splitContainerContentOuterLeftMiddle.SplitterDistance = 274;
+		splitContainerContentOuterLeftMiddle.Size = new Size(1354, 825);
+		splitContainerContentOuterLeftMiddle.SplitterDistance = 286;
 		splitContainerContentOuterLeftMiddle.TabIndex = 2;
 		splitContainerContentOuterLeftMiddle.Enter += (this.Control_Enter);
 		splitContainerContentOuterLeftMiddle.Leave += (this.Control_Leave);
@@ -6588,7 +6596,7 @@ partial class PlanetoidDbForm
 		listViewReadableDesignations.MultiSelect = false;
 		listViewReadableDesignations.Name = "listViewReadableDesignations";
 		listViewReadableDesignations.ShowItemToolTips = true;
-		listViewReadableDesignations.Size = new Size(274, 825);
+		listViewReadableDesignations.Size = new Size(286, 825);
 		listViewReadableDesignations.TabIndex = 11;
 		listViewReadableDesignations.UseCompatibleStateImageBehavior = false;
 		listViewReadableDesignations.View = View.Details;
@@ -7370,8 +7378,8 @@ partial class PlanetoidDbForm
 		splitContainerContentInnerMiddleRight.Panel2.MouseEnter += (this.Control_Enter);
 		splitContainerContentInnerMiddleRight.Panel2.MouseLeave += (this.Control_Leave);
 		splitContainerContentInnerMiddleRight.Panel2.MouseMove += (this.MouseCoordinates_MouseMove);
-		splitContainerContentInnerMiddleRight.Size = new Size(986, 825);
-		splitContainerContentInnerMiddleRight.SplitterDistance = 703;
+		splitContainerContentInnerMiddleRight.Size = new Size(1064, 825);
+		splitContainerContentInnerMiddleRight.SplitterDistance = 713;
 		splitContainerContentInnerMiddleRight.TabIndex = 3;
 		splitContainerContentInnerMiddleRight.Enter += (this.Control_Enter);
 		splitContainerContentInnerMiddleRight.Leave += (this.Control_Leave);
@@ -7425,7 +7433,7 @@ partial class PlanetoidDbForm
 		kryptonNavigatorMain.Owner = this;
 		kryptonNavigatorMain.Pages.AddRange(new KryptonPage[] { kryptonPageMpcorbDat, kryptonPageMpcorbJson, kryptonPageAstorbDat, kryptonPageAllnumCat, kryptonPageSingoppCat, kryptonPageUfitobsCat });
 		kryptonNavigatorMain.SelectedIndex = 0;
-		kryptonNavigatorMain.Size = new Size(703, 825);
+		kryptonNavigatorMain.Size = new Size(713, 825);
 		kryptonNavigatorMain.TabIndex = 0;
 		kryptonNavigatorMain.Text = "kryptonNavigatorMain";
 		kryptonNavigatorMain.ToolTipValues.Description = "Shows the database navigator";
@@ -7445,7 +7453,7 @@ partial class PlanetoidDbForm
 		kryptonPageMpcorbDat.LastVisibleSet = true;
 		kryptonPageMpcorbDat.MinimumSize = new Size(150, 50);
 		kryptonPageMpcorbDat.Name = "kryptonPageMpcorbDat";
-		kryptonPageMpcorbDat.Size = new Size(701, 798);
+		kryptonPageMpcorbDat.Size = new Size(711, 798);
 		kryptonPageMpcorbDat.Text = "MPCORB.DAT";
 		kryptonPageMpcorbDat.TextDescription = "Shows the MPCORB.DAT";
 		kryptonPageMpcorbDat.TextTitle = "MPCORB.DAT";
@@ -7475,7 +7483,7 @@ partial class PlanetoidDbForm
 		listViewDerivedData.MultiSelect = false;
 		listViewDerivedData.Name = "listViewDerivedData";
 		listViewDerivedData.ShowItemToolTips = true;
-		listViewDerivedData.Size = new Size(701, 575);
+		listViewDerivedData.Size = new Size(711, 575);
 		listViewDerivedData.TabIndex = 12;
 		listViewDerivedData.UseCompatibleStateImageBehavior = false;
 		listViewDerivedData.View = View.Details;
@@ -11887,9 +11895,9 @@ partial class PlanetoidDbForm
 		tableLayoutPanelRightSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 217F));
 		tableLayoutPanelRightSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 188F));
 		tableLayoutPanelRightSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 190F));
-		tableLayoutPanelRightSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 156F));
-		tableLayoutPanelRightSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 10F));
-		tableLayoutPanelRightSidebar.Size = new Size(279, 825);
+		tableLayoutPanelRightSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 161F));
+		tableLayoutPanelRightSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 18F));
+		tableLayoutPanelRightSidebar.Size = new Size(347, 825);
 		tableLayoutPanelRightSidebar.TabIndex = 0;
 		tableLayoutPanelRightSidebar.TabStop = true;
 		tableLayoutPanelRightSidebar.Enter += (this.Control_Enter);
@@ -11919,7 +11927,7 @@ partial class PlanetoidDbForm
 		groupBoxMoidAndMaxoid.Panel.MouseEnter += (this.Control_Enter);
 		groupBoxMoidAndMaxoid.Panel.MouseLeave += (this.Control_Leave);
 		groupBoxMoidAndMaxoid.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
-		groupBoxMoidAndMaxoid.Size = new Size(279, 214);
+		groupBoxMoidAndMaxoid.Size = new Size(347, 214);
 		groupBoxMoidAndMaxoid.TabIndex = 0;
 		groupBoxMoidAndMaxoid.ToolTipValues.Description = "Groups the MOID && MAXOID";
 		groupBoxMoidAndMaxoid.ToolTipValues.EnableToolTips = true;
@@ -11985,7 +11993,7 @@ partial class PlanetoidDbForm
 		tableLayoutPanelMoidAndMaxoid.RowStyles.Add(new RowStyle());
 		tableLayoutPanelMoidAndMaxoid.RowStyles.Add(new RowStyle());
 		tableLayoutPanelMoidAndMaxoid.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-		tableLayoutPanelMoidAndMaxoid.Size = new Size(275, 190);
+		tableLayoutPanelMoidAndMaxoid.Size = new Size(343, 190);
 		tableLayoutPanelMoidAndMaxoid.TabIndex = 5;
 		tableLayoutPanelMoidAndMaxoid.TabStop = true;
 		tableLayoutPanelMoidAndMaxoid.Tag = new Point(0, 0);
@@ -12047,7 +12055,7 @@ partial class PlanetoidDbForm
 		labelMaxoidHeader.Location = new Point(142, 0);
 		labelMaxoidHeader.Margin = new Padding(0);
 		labelMaxoidHeader.Name = "labelMaxoidHeader";
-		labelMaxoidHeader.Size = new Size(133, 20);
+		labelMaxoidHeader.Size = new Size(201, 20);
 		labelMaxoidHeader.TabIndex = 2;
 		labelMaxoidHeader.Values.Text = "MAXOID";
 		labelMaxoidHeader.DoubleClick += (this.CopyToClipboard_DoubleClick);
@@ -12068,7 +12076,7 @@ partial class PlanetoidDbForm
 		labelNeptuneMaxoidData.Location = new Point(142, 160);
 		labelNeptuneMaxoidData.Margin = new Padding(0);
 		labelNeptuneMaxoidData.Name = "labelNeptuneMaxoidData";
-		labelNeptuneMaxoidData.Size = new Size(133, 20);
+		labelNeptuneMaxoidData.Size = new Size(201, 20);
 		labelNeptuneMaxoidData.TabIndex = 23;
 		labelNeptuneMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Neptune in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelNeptuneMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12093,7 +12101,7 @@ partial class PlanetoidDbForm
 		labelUranusMaxoidData.Location = new Point(142, 140);
 		labelUranusMaxoidData.Margin = new Padding(0);
 		labelUranusMaxoidData.Name = "labelUranusMaxoidData";
-		labelUranusMaxoidData.Size = new Size(133, 20);
+		labelUranusMaxoidData.Size = new Size(201, 20);
 		labelUranusMaxoidData.TabIndex = 22;
 		labelUranusMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Uranus in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelUranusMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12118,7 +12126,7 @@ partial class PlanetoidDbForm
 		labelSaturnMaxoidData.Location = new Point(142, 120);
 		labelSaturnMaxoidData.Margin = new Padding(0);
 		labelSaturnMaxoidData.Name = "labelSaturnMaxoidData";
-		labelSaturnMaxoidData.Size = new Size(133, 20);
+		labelSaturnMaxoidData.Size = new Size(201, 20);
 		labelSaturnMaxoidData.TabIndex = 21;
 		labelSaturnMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Saturn in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelSaturnMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12143,7 +12151,7 @@ partial class PlanetoidDbForm
 		labelJupiterMaxoidData.Location = new Point(142, 100);
 		labelJupiterMaxoidData.Margin = new Padding(0);
 		labelJupiterMaxoidData.Name = "labelJupiterMaxoidData";
-		labelJupiterMaxoidData.Size = new Size(133, 20);
+		labelJupiterMaxoidData.Size = new Size(201, 20);
 		labelJupiterMaxoidData.TabIndex = 20;
 		labelJupiterMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Jupiter in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelJupiterMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12168,7 +12176,7 @@ partial class PlanetoidDbForm
 		labelMarsMaxoidData.Location = new Point(142, 80);
 		labelMarsMaxoidData.Margin = new Padding(0);
 		labelMarsMaxoidData.Name = "labelMarsMaxoidData";
-		labelMarsMaxoidData.Size = new Size(133, 20);
+		labelMarsMaxoidData.Size = new Size(201, 20);
 		labelMarsMaxoidData.TabIndex = 19;
 		labelMarsMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Mars in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMarsMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12193,7 +12201,7 @@ partial class PlanetoidDbForm
 		labelEarthMaxoidData.Location = new Point(142, 60);
 		labelEarthMaxoidData.Margin = new Padding(0);
 		labelEarthMaxoidData.Name = "labelEarthMaxoidData";
-		labelEarthMaxoidData.Size = new Size(133, 20);
+		labelEarthMaxoidData.Size = new Size(201, 20);
 		labelEarthMaxoidData.TabIndex = 18;
 		labelEarthMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Earth in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelEarthMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12218,7 +12226,7 @@ partial class PlanetoidDbForm
 		labelVenusMaxoidData.Location = new Point(142, 40);
 		labelVenusMaxoidData.Margin = new Padding(0);
 		labelVenusMaxoidData.Name = "labelVenusMaxoidData";
-		labelVenusMaxoidData.Size = new Size(133, 20);
+		labelVenusMaxoidData.Size = new Size(201, 20);
 		labelVenusMaxoidData.TabIndex = 17;
 		labelVenusMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Venus in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelVenusMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12243,7 +12251,7 @@ partial class PlanetoidDbForm
 		labelMercuryMaxoidData.Location = new Point(142, 20);
 		labelMercuryMaxoidData.Margin = new Padding(0);
 		labelMercuryMaxoidData.Name = "labelMercuryMaxoidData";
-		labelMercuryMaxoidData.Size = new Size(133, 20);
+		labelMercuryMaxoidData.Size = new Size(201, 20);
 		labelMercuryMaxoidData.TabIndex = 16;
 		labelMercuryMaxoidData.ToolTipValues.Description = "Shows the MAXOID relative to Mercury in AU.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMercuryMaxoidData.ToolTipValues.EnableToolTips = true;
@@ -12695,7 +12703,7 @@ partial class PlanetoidDbForm
 		groupBoxTisserandParameter.Panel.MouseEnter += (this.Control_Enter);
 		groupBoxTisserandParameter.Panel.MouseLeave += (this.Control_Leave);
 		groupBoxTisserandParameter.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
-		groupBoxTisserandParameter.Size = new Size(279, 188);
+		groupBoxTisserandParameter.Size = new Size(347, 188);
 		groupBoxTisserandParameter.TabIndex = 1;
 		groupBoxTisserandParameter.ToolTipValues.Description = "Groups the Tisserand parameters";
 		groupBoxTisserandParameter.ToolTipValues.EnableToolTips = true;
@@ -12748,7 +12756,7 @@ partial class PlanetoidDbForm
 		tableLayoutPanelTisserandParameter.RowStyles.Add(new RowStyle());
 		tableLayoutPanelTisserandParameter.RowStyles.Add(new RowStyle());
 		tableLayoutPanelTisserandParameter.RowStyles.Add(new RowStyle());
-		tableLayoutPanelTisserandParameter.Size = new Size(275, 164);
+		tableLayoutPanelTisserandParameter.Size = new Size(343, 164);
 		tableLayoutPanelTisserandParameter.TabIndex = 5;
 		tableLayoutPanelTisserandParameter.TabStop = true;
 		tableLayoutPanelTisserandParameter.Tag = new Point(0, 0);
@@ -12794,7 +12802,7 @@ partial class PlanetoidDbForm
 		labelMercuryTisserandData.Location = new Point(61, 0);
 		labelMercuryTisserandData.Margin = new Padding(0);
 		labelMercuryTisserandData.Name = "labelMercuryTisserandData";
-		labelMercuryTisserandData.Size = new Size(214, 20);
+		labelMercuryTisserandData.Size = new Size(282, 20);
 		labelMercuryTisserandData.TabIndex = 1;
 		labelMercuryTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMercuryTisserandData.ToolTipValues.EnableToolTips = true;
@@ -12845,7 +12853,7 @@ partial class PlanetoidDbForm
 		labelVenusTisserandData.Location = new Point(61, 20);
 		labelVenusTisserandData.Margin = new Padding(0);
 		labelVenusTisserandData.Name = "labelVenusTisserandData";
-		labelVenusTisserandData.Size = new Size(214, 20);
+		labelVenusTisserandData.Size = new Size(282, 20);
 		labelVenusTisserandData.TabIndex = 3;
 		labelVenusTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelVenusTisserandData.ToolTipValues.EnableToolTips = true;
@@ -12896,7 +12904,7 @@ partial class PlanetoidDbForm
 		labelEarthTisserandData.Location = new Point(61, 40);
 		labelEarthTisserandData.Margin = new Padding(0);
 		labelEarthTisserandData.Name = "labelEarthTisserandData";
-		labelEarthTisserandData.Size = new Size(214, 20);
+		labelEarthTisserandData.Size = new Size(282, 20);
 		labelEarthTisserandData.TabIndex = 5;
 		labelEarthTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelEarthTisserandData.ToolTipValues.EnableToolTips = true;
@@ -12947,7 +12955,7 @@ partial class PlanetoidDbForm
 		labelMarsTisserandData.Location = new Point(61, 60);
 		labelMarsTisserandData.Margin = new Padding(0);
 		labelMarsTisserandData.Name = "labelMarsTisserandData";
-		labelMarsTisserandData.Size = new Size(214, 20);
+		labelMarsTisserandData.Size = new Size(282, 20);
 		labelMarsTisserandData.TabIndex = 7;
 		labelMarsTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMarsTisserandData.ToolTipValues.EnableToolTips = true;
@@ -12998,7 +13006,7 @@ partial class PlanetoidDbForm
 		labelJupiterTisserandData.Location = new Point(61, 80);
 		labelJupiterTisserandData.Margin = new Padding(0);
 		labelJupiterTisserandData.Name = "labelJupiterTisserandData";
-		labelJupiterTisserandData.Size = new Size(214, 20);
+		labelJupiterTisserandData.Size = new Size(282, 20);
 		labelJupiterTisserandData.TabIndex = 9;
 		labelJupiterTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelJupiterTisserandData.ToolTipValues.EnableToolTips = true;
@@ -13049,7 +13057,7 @@ partial class PlanetoidDbForm
 		labelSaturnTisserandData.Location = new Point(61, 100);
 		labelSaturnTisserandData.Margin = new Padding(0);
 		labelSaturnTisserandData.Name = "labelSaturnTisserandData";
-		labelSaturnTisserandData.Size = new Size(214, 20);
+		labelSaturnTisserandData.Size = new Size(282, 20);
 		labelSaturnTisserandData.TabIndex = 11;
 		labelSaturnTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelSaturnTisserandData.ToolTipValues.EnableToolTips = true;
@@ -13100,7 +13108,7 @@ partial class PlanetoidDbForm
 		labelUranusTisserandData.Location = new Point(61, 120);
 		labelUranusTisserandData.Margin = new Padding(0);
 		labelUranusTisserandData.Name = "labelUranusTisserandData";
-		labelUranusTisserandData.Size = new Size(214, 20);
+		labelUranusTisserandData.Size = new Size(282, 20);
 		labelUranusTisserandData.TabIndex = 13;
 		labelUranusTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelUranusTisserandData.ToolTipValues.EnableToolTips = true;
@@ -13151,7 +13159,7 @@ partial class PlanetoidDbForm
 		labelNeptuneTisserandData.Location = new Point(61, 140);
 		labelNeptuneTisserandData.Margin = new Padding(0);
 		labelNeptuneTisserandData.Name = "labelNeptuneTisserandData";
-		labelNeptuneTisserandData.Size = new Size(214, 20);
+		labelNeptuneTisserandData.Size = new Size(282, 20);
 		labelNeptuneTisserandData.TabIndex = 15;
 		labelNeptuneTisserandData.ToolTipValues.Description = "Shows the Tisserand parameter relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelNeptuneTisserandData.ToolTipValues.EnableToolTips = true;
@@ -13186,7 +13194,7 @@ partial class PlanetoidDbForm
 		groupBoxEncounterVelocity.Panel.MouseEnter += (this.Control_Enter);
 		groupBoxEncounterVelocity.Panel.MouseLeave += (this.Control_Leave);
 		groupBoxEncounterVelocity.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
-		groupBoxEncounterVelocity.Size = new Size(273, 184);
+		groupBoxEncounterVelocity.Size = new Size(341, 184);
 		groupBoxEncounterVelocity.TabIndex = 3;
 		groupBoxEncounterVelocity.ToolTipValues.Description = "Groups the encounter velocities";
 		groupBoxEncounterVelocity.ToolTipValues.EnableToolTips = true;
@@ -13239,7 +13247,7 @@ partial class PlanetoidDbForm
 		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
 		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
 		tableLayoutPanelEncounterVelocity.RowStyles.Add(new RowStyle());
-		tableLayoutPanelEncounterVelocity.Size = new Size(269, 160);
+		tableLayoutPanelEncounterVelocity.Size = new Size(337, 160);
 		tableLayoutPanelEncounterVelocity.TabIndex = 5;
 		tableLayoutPanelEncounterVelocity.TabStop = true;
 		tableLayoutPanelEncounterVelocity.Tag = new Point(0, 0);
@@ -13286,7 +13294,7 @@ partial class PlanetoidDbForm
 		labelMercuryEncounterVelocityData.Location = new Point(93, 0);
 		labelMercuryEncounterVelocityData.Margin = new Padding(0);
 		labelMercuryEncounterVelocityData.Name = "labelMercuryEncounterVelocityData";
-		labelMercuryEncounterVelocityData.Size = new Size(176, 20);
+		labelMercuryEncounterVelocityData.Size = new Size(244, 20);
 		labelMercuryEncounterVelocityData.TabIndex = 1;
 		labelMercuryEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Mercury.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMercuryEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13338,7 +13346,7 @@ partial class PlanetoidDbForm
 		labelVenusEncounterVelocityData.Location = new Point(93, 20);
 		labelVenusEncounterVelocityData.Margin = new Padding(0);
 		labelVenusEncounterVelocityData.Name = "labelVenusEncounterVelocityData";
-		labelVenusEncounterVelocityData.Size = new Size(176, 20);
+		labelVenusEncounterVelocityData.Size = new Size(244, 20);
 		labelVenusEncounterVelocityData.TabIndex = 3;
 		labelVenusEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Venus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelVenusEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13390,7 +13398,7 @@ partial class PlanetoidDbForm
 		labelEarthEncounterVelocityData.Location = new Point(93, 40);
 		labelEarthEncounterVelocityData.Margin = new Padding(0);
 		labelEarthEncounterVelocityData.Name = "labelEarthEncounterVelocityData";
-		labelEarthEncounterVelocityData.Size = new Size(176, 20);
+		labelEarthEncounterVelocityData.Size = new Size(244, 20);
 		labelEarthEncounterVelocityData.TabIndex = 5;
 		labelEarthEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Earth.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelEarthEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13442,7 +13450,7 @@ partial class PlanetoidDbForm
 		labelMarsEncounterVelocityData.Location = new Point(93, 60);
 		labelMarsEncounterVelocityData.Margin = new Padding(0);
 		labelMarsEncounterVelocityData.Name = "labelMarsEncounterVelocityData";
-		labelMarsEncounterVelocityData.Size = new Size(176, 20);
+		labelMarsEncounterVelocityData.Size = new Size(244, 20);
 		labelMarsEncounterVelocityData.TabIndex = 7;
 		labelMarsEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Mars.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelMarsEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13494,7 +13502,7 @@ partial class PlanetoidDbForm
 		labelJupiterEncounterVelocityData.Location = new Point(93, 80);
 		labelJupiterEncounterVelocityData.Margin = new Padding(0);
 		labelJupiterEncounterVelocityData.Name = "labelJupiterEncounterVelocityData";
-		labelJupiterEncounterVelocityData.Size = new Size(176, 20);
+		labelJupiterEncounterVelocityData.Size = new Size(244, 20);
 		labelJupiterEncounterVelocityData.TabIndex = 9;
 		labelJupiterEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Jupiter.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelJupiterEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13546,7 +13554,7 @@ partial class PlanetoidDbForm
 		labelSaturnEncounterVelocityData.Location = new Point(93, 100);
 		labelSaturnEncounterVelocityData.Margin = new Padding(0);
 		labelSaturnEncounterVelocityData.Name = "labelSaturnEncounterVelocityData";
-		labelSaturnEncounterVelocityData.Size = new Size(176, 20);
+		labelSaturnEncounterVelocityData.Size = new Size(244, 20);
 		labelSaturnEncounterVelocityData.TabIndex = 11;
 		labelSaturnEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Saturn.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelSaturnEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13598,7 +13606,7 @@ partial class PlanetoidDbForm
 		labelUranusEncounterVelocityData.Location = new Point(93, 120);
 		labelUranusEncounterVelocityData.Margin = new Padding(0);
 		labelUranusEncounterVelocityData.Name = "labelUranusEncounterVelocityData";
-		labelUranusEncounterVelocityData.Size = new Size(176, 20);
+		labelUranusEncounterVelocityData.Size = new Size(244, 20);
 		labelUranusEncounterVelocityData.TabIndex = 13;
 		labelUranusEncounterVelocityData.ToolTipValues.Description = "Shows the encounter velocity relative to Uranus.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelUranusEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13650,7 +13658,7 @@ partial class PlanetoidDbForm
 		labelNeptuneEncounterVelocityData.Location = new Point(93, 140);
 		labelNeptuneEncounterVelocityData.Margin = new Padding(0);
 		labelNeptuneEncounterVelocityData.Name = "labelNeptuneEncounterVelocityData";
-		labelNeptuneEncounterVelocityData.Size = new Size(176, 20);
+		labelNeptuneEncounterVelocityData.Size = new Size(244, 20);
 		labelNeptuneEncounterVelocityData.TabIndex = 15;
 		labelNeptuneEncounterVelocityData.ToolTipValues.Description = "Shows the Encounter velocity relative to Neptune.\r\nDouble-click or right-click to copy the value to the clipboard.";
 		labelNeptuneEncounterVelocityData.ToolTipValues.EnableToolTips = true;
@@ -13685,7 +13693,7 @@ partial class PlanetoidDbForm
 		groupBoxFlagsInformation.Panel.MouseEnter += (this.Control_Enter);
 		groupBoxFlagsInformation.Panel.MouseLeave += (this.Control_Leave);
 		groupBoxFlagsInformation.Panel.MouseMove += (this.MouseCoordinates_MouseMove);
-		groupBoxFlagsInformation.Size = new Size(273, 150);
+		groupBoxFlagsInformation.Size = new Size(341, 155);
 		groupBoxFlagsInformation.TabIndex = 4;
 		groupBoxFlagsInformation.ToolTipValues.Description = "Groups the flags information";
 		groupBoxFlagsInformation.ToolTipValues.EnableToolTips = true;
@@ -13730,7 +13738,7 @@ partial class PlanetoidDbForm
 		tableLayoutPanelFlagsInformation.RowStyles.Add(new RowStyle());
 		tableLayoutPanelFlagsInformation.RowStyles.Add(new RowStyle());
 		tableLayoutPanelFlagsInformation.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-		tableLayoutPanelFlagsInformation.Size = new Size(269, 126);
+		tableLayoutPanelFlagsInformation.Size = new Size(337, 131);
 		tableLayoutPanelFlagsInformation.TabIndex = 0;
 		tableLayoutPanelFlagsInformation.TabStop = true;
 		tableLayoutPanelFlagsInformation.Tag = new Point(0, 0);
@@ -13776,7 +13784,7 @@ partial class PlanetoidDbForm
 		labelOrbitClassificationData.Location = new Point(160, 0);
 		labelOrbitClassificationData.Margin = new Padding(0);
 		labelOrbitClassificationData.Name = "labelOrbitClassificationData";
-		labelOrbitClassificationData.Size = new Size(109, 20);
+		labelOrbitClassificationData.Size = new Size(177, 20);
 		labelOrbitClassificationData.TabIndex = 1;
 		labelOrbitClassificationData.ToolTipValues.Description = "Shows the orbit classification";
 		labelOrbitClassificationData.ToolTipValues.EnableToolTips = true;
@@ -13905,7 +13913,7 @@ partial class PlanetoidDbForm
 		labelIsANeoData.Location = new Point(160, 20);
 		labelIsANeoData.Margin = new Padding(0);
 		labelIsANeoData.Name = "labelIsANeoData";
-		labelIsANeoData.Size = new Size(109, 20);
+		labelIsANeoData.Size = new Size(177, 20);
 		labelIsANeoData.TabIndex = 6;
 		labelIsANeoData.ToolTipValues.Description = "Shows whether is a near Earth object";
 		labelIsANeoData.ToolTipValues.EnableToolTips = true;
@@ -13930,7 +13938,7 @@ partial class PlanetoidDbForm
 		labelIsAPhaData.Location = new Point(160, 40);
 		labelIsAPhaData.Margin = new Padding(0);
 		labelIsAPhaData.Name = "labelIsAPhaData";
-		labelIsAPhaData.Size = new Size(109, 20);
+		labelIsAPhaData.Size = new Size(177, 20);
 		labelIsAPhaData.TabIndex = 7;
 		labelIsAPhaData.ToolTipValues.Description = "Shows whether is a potentially hazardous asteroid (PHA)";
 		labelIsAPhaData.ToolTipValues.EnableToolTips = true;
@@ -13955,7 +13963,7 @@ partial class PlanetoidDbForm
 		labelIsAOneOppositionObjectData.Location = new Point(160, 60);
 		labelIsAOneOppositionObjectData.Margin = new Padding(0);
 		labelIsAOneOppositionObjectData.Name = "labelIsAOneOppositionObjectData";
-		labelIsAOneOppositionObjectData.Size = new Size(109, 20);
+		labelIsAOneOppositionObjectData.Size = new Size(177, 20);
 		labelIsAOneOppositionObjectData.TabIndex = 8;
 		labelIsAOneOppositionObjectData.ToolTipValues.Description = "Shows whether is a 1-opposition-object";
 		labelIsAOneOppositionObjectData.ToolTipValues.EnableToolTips = true;
@@ -13980,7 +13988,7 @@ partial class PlanetoidDbForm
 		labelIsACriticalListNumberedObjectData.Location = new Point(160, 80);
 		labelIsACriticalListNumberedObjectData.Margin = new Padding(0);
 		labelIsACriticalListNumberedObjectData.Name = "labelIsACriticalListNumberedObjectData";
-		labelIsACriticalListNumberedObjectData.Size = new Size(109, 20);
+		labelIsACriticalListNumberedObjectData.Size = new Size(177, 20);
 		labelIsACriticalListNumberedObjectData.TabIndex = 9;
 		labelIsACriticalListNumberedObjectData.ToolTipValues.Description = "Shows whether is a critical list numbered object";
 		labelIsACriticalListNumberedObjectData.ToolTipValues.EnableToolTips = true;
@@ -14031,7 +14039,7 @@ partial class PlanetoidDbForm
 		labelIsInnerMarsOrbitData.Location = new Point(160, 100);
 		labelIsInnerMarsOrbitData.Margin = new Padding(0);
 		labelIsInnerMarsOrbitData.Name = "labelIsInnerMarsOrbitData";
-		labelIsInnerMarsOrbitData.Size = new Size(109, 20);
+		labelIsInnerMarsOrbitData.Size = new Size(177, 20);
 		labelIsInnerMarsOrbitData.TabIndex = 11;
 		labelIsInnerMarsOrbitData.ToolTipValues.Description = "Shows whether is inner the Mars orbit";
 		labelIsInnerMarsOrbitData.ToolTipValues.EnableToolTips = true;
@@ -14046,7 +14054,7 @@ partial class PlanetoidDbForm
 		labelIsInnerMarsOrbitData.MouseLeave += (this.Control_Leave);
 		labelIsInnerMarsOrbitData.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// toolStripIcons
+		// kryptonToolStripIcons
 		// 
 		kryptonToolStripIcons.AccessibleDescription = "Toolbar of main functions";
 		kryptonToolStripIcons.AccessibleName = "Toolbar of main functions";
@@ -14058,8 +14066,8 @@ partial class PlanetoidDbForm
 		kryptonToolStripIcons.Items.AddRange(new ToolStripItem[] { buttonOpenLocalMpcorbDat, buttonExportEntry, buttonPrint, separator14, buttonArchive, buttonCompareDatabases, separator15, dropDownButtonCopyToClipboard, buttonSearch, separator4, buttonDatabaseInformation, buttonTableMode, buttonTerminology, separator3, splitButtonTopTenRecords, buttonDistributions, buttonScatterPlots, dropDownButtonOrbit, separator5, dropDownButtonExternalDataPages, separator17, dropDownButtonCheckUpdates, dropDownButtonDownloadDatabases, separator1, buttonAbout, buttonLicense, buttonOpenWebsitePDB, buttonAcknowledgements, buttonLogViewer });
 		kryptonToolStripIcons.LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow;
 		kryptonToolStripIcons.Location = new Point(0, 24);
-		kryptonToolStripIcons.Name = "toolStripIcons";
-		kryptonToolStripIcons.Size = new Size(1264, 25);
+		kryptonToolStripIcons.Name = "kryptonToolStripIcons";
+		kryptonToolStripIcons.Size = new Size(1354, 25);
 		kryptonToolStripIcons.Stretch = true;
 		kryptonToolStripIcons.TabIndex = 1;
 		kryptonToolStripIcons.TabStop = true;
@@ -14188,12 +14196,12 @@ partial class PlanetoidDbForm
 		buttonSearch.MouseLeave += (this.Control_Leave);
 		buttonSearch.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// separator2
+		// separator4
 		// 
 		separator4.AccessibleDescription = "Just a separator";
 		separator4.AccessibleName = "Just a separator";
 		separator4.AccessibleRole = AccessibleRole.Separator;
-		separator4.Name = "separator2";
+		separator4.Name = "separator4";
 		separator4.Size = new Size(6, 25);
 		separator4.MouseEnter += (this.Control_Enter);
 		separator4.MouseLeave += (this.Control_Leave);
@@ -14292,12 +14300,12 @@ partial class PlanetoidDbForm
 		buttonScatterPlots.MouseLeave += (this.Control_Leave);
 		buttonScatterPlots.MouseMove += (this.MouseCoordinates_MouseMove);
 		// 
-		// separator3
+		// separator5
 		// 
 		separator5.AccessibleDescription = "Just a separator";
 		separator5.AccessibleName = "Just a separator";
 		separator5.AccessibleRole = AccessibleRole.Separator;
-		separator5.Name = "separator3";
+		separator5.Name = "separator5";
 		separator5.Size = new Size(6, 25);
 		separator5.MouseEnter += (this.Control_Enter);
 		separator5.MouseLeave += (this.Control_Leave);
@@ -14417,7 +14425,7 @@ partial class PlanetoidDbForm
 		toolStripNavigation.Items.AddRange(new ToolStripItem[] { buttonStepToBegin, splitButtonStepBackward, buttonStepBackwardOne, buttonStepForwardOne, splitButtonStepForward, buttonStepToEnd, separator6, splitButtonHistoryBack, splitButtonHistoryForward, separator8, buttonLoadRandomMinorPlanet, separatorHistory, labelIndexPosition, separator7, labelGoToIndex, textBoxGoToIndex, buttonGoToIndex, separator9, buttonFilter, buttonFilterResetToDefault, separatorBookmark, buttonBookmark });
 		toolStripNavigation.Location = new Point(0, 49);
 		toolStripNavigation.Name = "toolStripNavigation";
-		toolStripNavigation.Size = new Size(1264, 25);
+		toolStripNavigation.Size = new Size(1354, 25);
 		toolStripNavigation.Stretch = true;
 		toolStripNavigation.TabIndex = 2;
 		toolStripNavigation.TabStop = true;
@@ -14765,17 +14773,6 @@ partial class PlanetoidDbForm
 		timerSelectionDebounce.Interval = 75;
 		timerSelectionDebounce.Tick += (this.TimerSelectionDebounce_Tick);
 		// 
-		// separator37
-		// 
-		separator37.AccessibleDescription = "Just a separator";
-		separator37.AccessibleName = "Just a separator";
-		separator37.AccessibleRole = AccessibleRole.Separator;
-		separator37.Name = "separator37";
-		separator37.Size = new Size(6, 6);
-		separator37.MouseEnter += (this.Control_Enter);
-		separator37.MouseLeave += (this.Control_Leave);
-		separator37.MouseMove += (this.MouseCoordinates_MouseMove);
-		// 
 		// PlanetoidDbForm
 		// 
 		this.AccessibleDescription = "Viewer for the MPC Orbit (MPCORB) Database";
@@ -14785,7 +14782,7 @@ partial class PlanetoidDbForm
 		this.AutoScaleMode = AutoScaleMode.Font;
 		this.AutoScroll = true;
 		this.AutoValidate = AutoValidate.EnablePreventFocusChange;
-		this.ClientSize = new Size(1264, 921);
+		this.ClientSize = new Size(1354, 921);
 		this.Controls.Add(container);
 		this.FormTitleAlign = PaletteRelativeAlign.Center;
 		this.Icon = (Icon)resources.GetObject("$this.Icon");
@@ -14795,6 +14792,7 @@ partial class PlanetoidDbForm
 		this.SizeGripStyle = SizeGripStyle.Hide;
 		this.StartPosition = FormStartPosition.CenterScreen;
 		this.Text = "Planetoid-DB";
+		this.WindowState = FormWindowState.Maximized;
 		this.FormClosing += (this.PlanetoidDBForm_FormClosing);
 		this.Load += (this.PlanetoidDBForm_Load);
 		this.Shown += (this.PlanetoidDBForm_Shown);

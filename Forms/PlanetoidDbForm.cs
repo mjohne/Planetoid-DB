@@ -43,6 +43,9 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// <summary>Ending position of the delimiter preceding the readable designation in an MPCORB.DAT record.</summary>
 	private const int mpcorbDatReadableDesignationDelimiterEnd = 194;
 
+	/// <summary>Represents Earth's average orbital velocity in kilometers per second.</summary>
+	private const double orbitalEarthVelocityInKm = 29.78498;
+
 	/// <summary>NLog logger instance.</summary>
 	/// <remarks>This logger is used throughout the application to log important events and errors.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
@@ -53,7 +56,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 
 	/// <summary>Stores the current tag text of the control.</summary>
 	/// <remarks>This string is used to store the current tag text of the control for clipboard operations.</remarks>
-	private readonly string currentTagText = string.Empty;
+	private string currentTagText = string.Empty;
 
 	/// <summary>Stores the current position in the planetoids database and the step position for navigation.</summary>
 	/// <remarks>This integer is used to store the current position in the planetoids database and the step position for navigation.</remarks>
@@ -105,7 +108,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 
 	/// <summary>Stores a backup of the planetoids database.</summary>
 	/// <remarks>This list is used to store a backup of the planetoids database entries, which can be used for comparison or restoration purposes.</remarks>
-	private readonly List<string> planetoidsDatabaseBackup = [];
+	private List<string> planetoidsDatabaseBackup = [];
 
 	/// <summary>Stores the back-navigation history stack of visited planetoid positions.</summary>
 	/// <remarks>Each entry is a zero-based index into <see cref="planetoidsDatabase"/>. The top of the stack is the previous position relative to the current one.</remarks>
@@ -201,7 +204,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 
 	/// <summary>Stores the index of the currently sorted column.</summary>
 	/// <remarks>This field stores the index of the currently sorted column.</remarks>
-	private readonly int sortColumn = -1;
+	private int sortColumn = -1;
 
 	/// <summary>The value indicates how items in the currently sorted column are ordered:
 	/// <list type="bullet">
@@ -211,8 +214,7 @@ public partial class PlanetoidDbForm : BaseKryptonForm
 	/// </list>
 	/// This field is typically updated when the user clicks a column header in the list view to toggle the sort order.</summary>
 	/// <remarks>This field stores the current sort order of the list view.</remarks>
-	private readonly SortOrder sortOrder = SortOrder.None;
-
+	private SortOrder sortOrder = SortOrder.None;
 
 	/*
 	private readonly IProgress<int>? downloadProgress;

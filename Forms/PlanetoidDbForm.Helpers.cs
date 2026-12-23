@@ -731,7 +731,12 @@ public partial class PlanetoidDbForm
 				labelNeptuneEncounterVelocityData.Text = (DerivedElements.CalculateEncounterVelocityRelativeToNeptune(semiMajorAxis: semiMajorAxis, numericalEccentricity: numericalEccentricity, inclination: inclination) * orbitalEarthVelocityInKm).ToString(format: "F6", provider: CultureInfo.CurrentCulture);
 			}
 
-
+			labelOrbitClassificationData.Text = GetOrbitTypeName();
+			labelIsANeoData.Text = IsNearEarthObjectLargerThan1km() ? "yes, larger than 1km" : IsNearEarthObject() ? "yes" : "no";
+			labelIsAPhaData.Text = IsPotentiallyHazardousAsteroid() ? "yes" : "no";
+			labelIsAOneOppositionObjectData.Text = HasJustOneOpposition() ? "yes" : "no";
+			labelIsACriticalListNumberedObjectData.Text = IsCriticalListNumberedObject() ? "yes" : "no";
+			labelIsInnerMarsOrbitData.Text = IsInnerMarsOrbit() ? "yes" : "no";
 
 		}
 		catch (Exception ex)
