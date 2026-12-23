@@ -31,29 +31,11 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class RecordsForm : BaseKryptonForm
 {
-	#region Export override properties
-
-	/// <summary>Gets the table layout panel used for export operations.</summary>
-	/// <remarks>Overrides the base export source to use this form's table layout panel.</remarks>
-	protected override TableLayoutPanel? ExportTableLayoutPanel => tableLayoutPanel;
-
-	/// <summary>Gets the title used for exported data.</summary>
-	/// <remarks>Overrides the base export title for this form's content.</remarks>
-	protected override string ExportTitle => "Records";
-
-	/// <summary>Gets the file name prefix used for exported files.</summary>
-	/// <remarks>Overrides the default export file prefix for this form.</remarks>
-	protected override string ExportFilePrefix => "Records";
-
-	#endregion
+	#region Fields
 
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the records form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>Stores the planetoids database.</summary>
 	/// <remarks>This list holds a copy of all planetoid database entries for scanning.</remarks>
@@ -71,7 +53,33 @@ internal partial class RecordsForm : BaseKryptonForm
 	/// <remarks>These string values are displayed in the UI as-is, preserving the original format from the main application.</remarks>
 	private readonly string[] recordStringValues = new string[12];
 
-	#region constructor
+	#endregion
+
+	#region Export override properties
+
+	/// <summary>Gets the table layout panel used for export operations.</summary>
+	/// <remarks>Overrides the base export source to use this form's table layout panel.</remarks>
+	protected override TableLayoutPanel? ExportTableLayoutPanel => tableLayoutPanel;
+
+	/// <summary>Gets the title used for exported data.</summary>
+	/// <remarks>Overrides the base export title for this form's content.</remarks>
+	protected override string ExportTitle => "Records";
+
+	/// <summary>Gets the file name prefix used for exported files.</summary>
+	/// <remarks>Overrides the default export file prefix for this form.</remarks>
+	protected override string ExportFilePrefix => "Records";
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="RecordsForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components and wires up BackgroundWorker events.</remarks>
@@ -95,7 +103,7 @@ internal partial class RecordsForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -124,7 +132,7 @@ internal partial class RecordsForm : BaseKryptonForm
 			valueLabels[i].Values.Text = "-";
 		}
 		// Reset tracking arrays
-		bool isAscending = toolStripButtonSortOrderDescending.Checked;
+		bool isAscending = buttonSortOrderDescending.Checked;
 		for (int i = 0; i < recordValues.Length; i++)
 		{
 			recordValues[i] = isAscending ? double.MinValue : double.MaxValue;
@@ -149,11 +157,7 @@ internal partial class RecordsForm : BaseKryptonForm
 	/// <remarks>The array is ordered to match the orbital element order used in record tracking.</remarks>
 	private KryptonLabel[] GetValueLabels()
 	{
-		return [
-		labelValueMeanAnomalyAtTheEpoch, labelValueArgumentOfThePerihelion, labelValueLongitudeOfTheAscendingNode, labelValueInclinationToTheEcliptic,
-		labelValueOrbitalEccentricity, labelValueMeanDailyMotion, labelValueSemiMajorAxis, labelValueAbsoluteMagnitude,
-		labelValueSlopeParameter, labelValueNumberOfOppositions, labelValueNumberOfObservations, labelValueRmsResidual
-		];
+		return [labelValueMeanAnomalyAtTheEpoch, labelValueArgumentOfThePerihelion, labelValueLongitudeOfTheAscendingNode, labelValueInclinationToTheEcliptic, labelValueOrbitalEccentricity, labelValueMeanDailyMotion, labelValueSemiMajorAxis, labelValueAbsoluteMagnitude, labelValueSlopeParameter, labelValueNumberOfOppositions, labelValueNumberOfObservations, labelValueRmsResidual];
 	}
 
 	/// <summary>Checks whether a numeric value beats the current record for the given element index and, if so, fires a <see cref="BackgroundWorker.ReportProgress(int, object)"/> event so the UI labels can be updated safely on the UI thread.</summary>
@@ -266,7 +270,7 @@ internal partial class RecordsForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the Load event of the form.</summary>
 	/// <param name="sender">The event source.</param>
@@ -285,7 +289,7 @@ internal partial class RecordsForm : BaseKryptonForm
 		// Clear the status bar when the form loads
 		ClearStatusBar(label: labelInformation);
 		// Ensure the Cancel button is disabled at startup
-		toolStripButtonCancel.Enabled = false;
+		buttonCancel.Enabled = false;
 	}
 
 	/// <summary>Handles the form-closing event for the records form.</summary>
@@ -370,10 +374,10 @@ internal partial class RecordsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Update the progress bar value and text if the percentage has changed
 		int percent = e.ProgressPercentage;
-		if (kryptonProgressBar.Value != percent)
+		if (progressBar.Value != percent)
 		{
-			kryptonProgressBar.Value = percent;
-			kryptonProgressBar.Text = $"{percent} %";
+			progressBar.Value = percent;
+			progressBar.Text = $"{percent} %";
 			TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)percent, progressMax: 100);
 		}
 		// If this progress report carries a record update, apply it to the labels
@@ -398,28 +402,28 @@ internal partial class RecordsForm : BaseKryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Reset UI state to allow starting a new scan
-		toolStripButtonCancel.Enabled = false;
-		toolStripButtonStart.Enabled = true;
-		toolStripButtonSortOrderAscending.Enabled = true;
-		toolStripButtonSortOrderDescending.Enabled = true;
-		toolStripDropDownButtonSaveList.Enabled = true;
+		buttonCancel.Enabled = false;
+		buttonStart.Enabled = true;
+		buttonSortOrderAscending.Enabled = true;
+		buttonSortOrderDescending.Enabled = true;
+		dropDownButtonSaveList.Enabled = true;
 		contextMenuSaveToFile.Enabled = true;
 		// Update the progress bar text based on whether the scan was cancelled, completed with an error, or completed successfully
 		if (e.Cancelled)
 		{
-			kryptonProgressBar.Text = "Scan cancelled";
+			progressBar.Text = "Scan cancelled";
 			ClearStatusBar(label: labelInformation);
 			logger.Warn(message: "Record scan cancelled by user.");
 		}
 		else if (e.Error != null)
 		{
 			logger.Error(exception: e.Error, message: $"An error occurred during the record scan: {e.Error.Message}");
-			kryptonProgressBar.Text = I18nStrings.ErrorCaption;
+			progressBar.Text = I18nStrings.ErrorCaption;
 			ClearStatusBar(label: labelInformation);
 		}
 		else
 		{
-			kryptonProgressBar.Text = "100 %";
+			progressBar.Text = "100 %";
 		}
 	}
 
@@ -430,7 +434,7 @@ internal partial class RecordsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -438,7 +442,7 @@ internal partial class RecordsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
@@ -464,16 +468,16 @@ internal partial class RecordsForm : BaseKryptonForm
 		isCancelled = false;
 		ResetLabels();
 		// Update UI for scan in progress
-		toolStripButtonStart.Enabled = false;
-		toolStripButtonCancel.Enabled = true;
-		kryptonProgressBar.Value = 0;
-		kryptonProgressBar.Text = "0 %";
-		toolStripButtonSortOrderAscending.Enabled = false;
-		toolStripButtonSortOrderDescending.Enabled = false;
-		toolStripDropDownButtonSaveList.Enabled = false;
+		buttonStart.Enabled = false;
+		buttonCancel.Enabled = true;
+		progressBar.Value = 0;
+		progressBar.Text = "0 %";
+		buttonSortOrderAscending.Enabled = false;
+		buttonSortOrderDescending.Enabled = false;
+		dropDownButtonSaveList.Enabled = false;
 		contextMenuSaveToFile.Enabled = false;
 		// Wire up BackgroundWorker events and start the scan
-		backgroundWorker.RunWorkerAsync(argument: toolStripButtonSortOrderDescending.Checked);
+		backgroundWorker.RunWorkerAsync(argument: buttonSortOrderDescending.Checked);
 	}
 
 	/// <summary>Handles the Click event of the ButtonCancel control. Cancels the ongoing record detection scan.</summary>
@@ -489,7 +493,7 @@ internal partial class RecordsForm : BaseKryptonForm
 		// Set the cancellation flag and request the BackgroundWorker to cancel. The actual stopping will be handled cooperatively in the DoWork method, and the UI will be updated in the RunWorkerCompleted handler.
 		isCancelled = true;
 		backgroundWorker.CancelAsync();
-		toolStripButtonCancel.Enabled = false;
+		buttonCancel.Enabled = false;
 		logger.Info(message: "User cancelled the record detection scan.");
 	}
 
@@ -503,8 +507,8 @@ internal partial class RecordsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		toolStripButtonSortOrderDescending.Checked = !toolStripButtonSortOrderAscending.Checked;
-		logger.Info(message: $"User selected ascending sort order. Descending sort order is now {(toolStripButtonSortOrderDescending.Checked ? "checked" : "unchecked")}.");
+		buttonSortOrderDescending.Checked = !buttonSortOrderAscending.Checked;
+		logger.Info(message: $"User selected ascending sort order. Descending sort order is now {(buttonSortOrderDescending.Checked ? "checked" : "unchecked")}.");
 	}
 
 	/// <summary>Handles the Click event of the ToolStripButtonSortOrderDescending control. Selects descending sort order and deselects ascending sort order.</summary>
@@ -517,8 +521,8 @@ internal partial class RecordsForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		toolStripButtonSortOrderAscending.Checked = !toolStripButtonSortOrderDescending.Checked;
-		logger.Info(message: $"User selected descending sort order. Ascending sort order is now {(toolStripButtonSortOrderAscending.Checked ? "checked" : "unchecked")}.");
+		buttonSortOrderAscending.Checked = !buttonSortOrderDescending.Checked;
+		logger.Info(message: $"User selected descending sort order. Ascending sort order is now {(buttonSortOrderAscending.Checked ? "checked" : "unchecked")}.");
 	}
 
 	/// <summary>Handles the click event for the ToolStripMenuItemRecordsMeanAnomalyAtTheEpoch. Shows the top ten records form for mean anomaly at the epoch.</summary>
