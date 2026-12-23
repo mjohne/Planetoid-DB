@@ -148,6 +148,99 @@ public partial class PlanetoidDbForm
 		}
 	}
 
+	/// <summary>Attempts to parse the displayed MPCORB flags as a hexadecimal integer.</summary>
+	/// <remarks>The input is trimmed before parsing.</remarks>
+	/// <param name="flagValue">When this method returns, contains the parsed hexadecimal flag value if parsing succeeds; otherwise, zero.</param>
+	/// <returns><see langword="true"/> if the displayed value is a valid hexadecimal integer; otherwise, <see langword="false"/>.</returns>
+	private bool TryParseMpcorbFlags(out int flagValue)
+	{
+		flagValue = 0;
+		string flagText = labelMpcorbFlagsData.Text;
+
+		if (string.IsNullOrWhiteSpace(value: flagText))
+		{
+			return false;
+		}
+
+		try
+		{
+			flagValue = Convert.ToInt32(value: flagText.Trim(), fromBase: 16);
+			return true;
+		}
+		catch (Exception ex) when (ex is FormatException or OverflowException)
+		{
+			logger.Warn(exception: ex, message: $"Failed to parse MPCORB flag value '{flagText}'");
+			return false;
+		}
+	}
+
+	/// <summary>Determines whether the parsed MPCORB flags identify the object as a near-Earth object.</summary>
+	/// <returns><see langword="true"/> if the MPCORB flags contain the near-Earth object flag; otherwise, <see langword="false"/>.</returns>
+	private bool IsNearEarthObject()
+	{
+		return TryParseMpcorbFlags(out int flagValue) && (flagValue & 2048) != 0;
+	}
+
+	/// <summary>Determines whether the parsed MPCORB flags identify the object as a 1-km (or larger) Near-Earth Object.</summary>
+	/// <returns><see langword="true"/> if the MPCORB flags contain the near-Earth object larger tha 1 km flag; otherwise, <see langword="false"/>.</returns>
+	private bool IsNearEarthObjectLargerThan1km()
+	{
+		return TryParseMpcorbFlags(out int flagValue) && (flagValue & 4096) != 0;
+	}
+
+	/// <summary>Determines whether the parsed MPCORB flags identify the object as a 1-opposition object seen at an earlier opposition.</summary>
+	/// <returns><see langword="true"/> if the MPCORB flags contain the one opposition object flag; otherwise, <see langword="false"/>.</returns>
+	private bool HasJustOneOpposition()
+	{
+		return TryParseMpcorbFlags(out int flagValue) && (flagValue & 8192) != 0;
+	}
+
+	/// <summary>Determines whether the parsed MPCORB flags identify the object as a critical-list numbered object.</summary>
+	/// <returns><see langword="true"/> if the MPCORB flags contain the near-Earth object flag; otherwise, <see langword="false"/>.</returns>
+	private bool IsCriticalListNumberedObject()
+	{
+		return TryParseMpcorbFlags(out int flagValue) && (flagValue & 16384) != 0;
+	}
+
+	/// <summary>Determines whether the parsed MPCORB flags identify the object as a Potentially Hazardous Asteroid.</summary>
+	/// <returns><see langword="true"/> if the MPCORB flags contain the critical list numbered object flag; otherwise, <see langword="false"/>.</returns>
+	private bool IsPotentiallyHazardousAsteroid()
+	{
+		return TryParseMpcorbFlags(out int flagValue) && (flagValue & 32768) != 0;
+	}
+
+	/// <summary>Determines whether the parsed MPCORB flags identify the object is inner the Mars orbit.</summary>
+	/// <returns><see langword="true"/> if the MPCORB flags contain the q &lt; 1.665 AU flag; otherwise, <see langword="false"/>.</returns>
+	private bool IsInnerMarsOrbit()
+	{
+		return TryParseMpcorbFlags(out int flagValue) && (flagValue & 0x3F) == 5;
+	}
+
+	/// <summary>Gets the MPCORB orbit type name.</summary>
+	/// <returns>The orbit type name, or an empty string if MPCORB flags cannot be parsed.</returns>
+	private string GetOrbitTypeName()
+	{
+		if (!TryParseMpcorbFlags(out int flagValue))
+		{
+			return string.Empty;
+		}
+		int orbitType = flagValue & 0x3F;
+		return orbitType switch
+		{
+			1 => "Atira",
+			2 => "Aten",
+			3 => "Apollo",
+			4 => "Amor",
+			5 => "Object with q < 1.665 AU",
+			6 => "Hungaria",
+			7 => "Unused or internal MPC use only",
+			8 => "Hilda",
+			9 => "Jupiter Trojan",
+			10 => "Distant object",
+			_ => $"Undefined (value: {orbitType})"
+		};
+	}
+
 	/// <summary>Decodes the compressed reference code from MPCORB.DAT and displays the full reference in a KryptonMessageBox.</summary>
 	/// <remarks>Decodes various reference formats according to MPC specifications at http://www.minorplanetcenter.org/iau/info/References.html</remarks>
 	private void DecodeMpcorbReference()
