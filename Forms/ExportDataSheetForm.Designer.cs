@@ -701,28 +701,28 @@ partial class ExportDataSheetForm
 		toolStripSeparator1.MouseEnter += Control_Enter;
 		toolStripSeparator1.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonMarkAll
+		// buttonMarkAll
 		// 
 		toolStripButtonMarkAll.AccessibleDescription = "Marks all orbital elements in the list";
 		toolStripButtonMarkAll.AccessibleName = "Mark all orbital elements";
 		toolStripButtonMarkAll.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonMarkAll.Image = FatcowIcons16px.fatcow_check_box_16px;
 		toolStripButtonMarkAll.ImageTransparentColor = Color.Magenta;
-		toolStripButtonMarkAll.Name = "toolStripButtonMarkAll";
+		toolStripButtonMarkAll.Name = "buttonMarkAll";
 		toolStripButtonMarkAll.Size = new Size(69, 22);
 		toolStripButtonMarkAll.Text = "&Mark all";
 		toolStripButtonMarkAll.Click += ToolStripButtonMarkAll_Click;
 		toolStripButtonMarkAll.MouseEnter += Control_Enter;
 		toolStripButtonMarkAll.MouseLeave += Control_Leave;
 		// 
-		// toolStripButtonUnmarkAll
+		// buttonUnmarkAll
 		// 
 		toolStripButtonUnmarkAll.AccessibleDescription = "Unmarks all orbital elements in the list";
 		toolStripButtonUnmarkAll.AccessibleName = "Unmark all orbital elements";
 		toolStripButtonUnmarkAll.AccessibleRole = AccessibleRole.PushButton;
 		toolStripButtonUnmarkAll.Image = FatcowIcons16px.fatcow_check_box_uncheck_16px;
 		toolStripButtonUnmarkAll.ImageTransparentColor = Color.Magenta;
-		toolStripButtonUnmarkAll.Name = "toolStripButtonUnmarkAll";
+		toolStripButtonUnmarkAll.Name = "buttonUnmarkAll";
 		toolStripButtonUnmarkAll.Size = new Size(84, 22);
 		toolStripButtonUnmarkAll.Text = "&Unmark all";
 		toolStripButtonUnmarkAll.Click += ToolStripButtonUnmarkAll_Click;

@@ -32,13 +32,11 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class PrintDataSheetForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger for logging messages and errors.</summary>
 	/// <remarks>This logger is used to log messages and errors that occur within the form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
 
 	/// <summary>Print document used for printing data sheets.</summary>
 	/// <remarks>This document is owned by the form component toolStripContainer and is disposed when the form is disposed.</remarks>
@@ -56,7 +54,17 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <remarks>This field is used to track the cancellation state of the printing process.</remarks>
 	private bool cancelPrinting;
 
-	#region constructor
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
+
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="PrintDataSheetForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components and sets up the print document.</remarks>
@@ -81,7 +89,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 
 	#endregion
 
-	#region helper methods
+	#region Helper methods
 
 	/// <summary>Sets the database of orbital elements.</summary>
 	/// <param name="db">The list of orbital elements.</param>
@@ -132,7 +140,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 
 	#endregion
 
-	#region form event handlers
+	#region Form event handlers
 
 	/// <summary>Handles the Load event of the form. Checks all items in the checked list box when the form loads.</summary>
 	/// <param name="sender">The event source.</param>
@@ -151,9 +159,9 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 		// Clear the status bar when the form loads
 		ClearStatusBar(label: labelInformation);
 		// Disable the progress bar
-		toolStripProgressBarPrinting.Visible = false;
+		progressBarPrinting.Visible = false;
 		// Disable the cancel print button
-		toolStripButtonCancelPrint.Enabled = false;
+		buttonCancelPrint.Enabled = false;
 		// Check if the checked list box has items
 		if (checkedListBoxOrbitalElements.Items.Count == 0)
 		{
@@ -192,7 +200,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the print button is clicked.</remarks>
-	private void ButtonPrintDataSheet_Click(object sender, EventArgs e)
+	private void PrintDataSheet_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -210,11 +218,11 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 			logger.Error(message: "Print dialog was canceled or failed to open.");
 			return;
 		}
-		toolStripProgressBarPrinting.Visible = true;
-		toolStripProgressBarPrinting.Value = 0;
-		toolStripButtonPrint.Enabled = false;
+		progressBarPrinting.Visible = true;
+		progressBarPrinting.Value = 0;
+		buttonPrint.Enabled = false;
 		cancelPrinting = false;
-		toolStripButtonCancelPrint.Enabled = true;
+		buttonCancelPrint.Enabled = true;
 		// Try to print the document
 		try
 		{
@@ -232,9 +240,9 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 		finally
 		{
 			// Reset the progress bar and re-enable the print button
-			toolStripProgressBarPrinting.Visible = false;
-			toolStripButtonPrint.Enabled = true;
-			toolStripButtonCancelPrint.Enabled = false;
+			progressBarPrinting.Visible = false;
+			buttonPrint.Enabled = true;
+			buttonCancelPrint.Enabled = false;
 		}
 	}
 
@@ -242,7 +250,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the print preview button is clicked.</remarks>
-	private void ToolStripButtonPrintPreview_Click(object sender, EventArgs e)
+	private void PrintPreview_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -261,7 +269,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is called when the page setup button is clicked.</remarks>
-	private void ToolStripButtonPageSetup_Click(object sender, EventArgs e)
+	private void PageSetup_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -286,7 +294,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method sets the cancelPrinting flag to true, indicating that the printing process should be canceled.</remarks>
-	private void ToolStripButtonCancelPrint_Click(object sender, EventArgs e)
+	private void CancelPrint_Click(object sender, EventArgs e)
 	{
 		// Log a warning message indicating that the user requested to cancel printing
 		logger.Warn(message: "User requested to cancel printing.");
@@ -302,7 +310,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to mark all items in the orbital elements checklist.</remarks>
-	private void ToolStripButtonMarkAll_Click(object sender, EventArgs e)
+	private void MarkAll_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -316,7 +324,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The event data associated with the click event.</param>
 	/// <remarks>This method is used to unmark all items in the orbital elements checklist.</remarks>
-	private void ToolStripButtonUnmarkAll_Click(object sender, EventArgs e)
+	private void UnmarkAll_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -329,7 +337,7 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -337,14 +345,14 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
 
 	#endregion
 
-	#region PrintPage event handlers
+	#region PrintDoc event handlers
 
 	/// <summary>Handles the BeginPrint event of the PrintDocument. Resets the index for pagination.</summary>
 	/// <param name="sender">The event source.</param>
@@ -358,8 +366,8 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Reset the last printed index to 0 at the beginning of the print job
 		lastPrintedIndex = 0;
-		toolStripProgressBarPrinting.Value = 0;
-		toolStripProgressBarPrinting.Text = "0%";
+		progressBarPrinting.Value = 0;
+		progressBarPrinting.Text = "0%";
 	}
 
 	/// <summary>Handles the PrintPage event of the PrintDocument. Configures the print settings and content.</summary>
@@ -452,8 +460,8 @@ internal partial class PrintDataSheetForm : BaseKryptonForm
 			progress = Math.Min(100, progress);
 			_ = BeginInvoke(method: new Action(() =>
 			{
-				toolStripProgressBarPrinting.Value = progress;
-				toolStripProgressBarPrinting.Text = $"{progress}%";
+				progressBarPrinting.Value = progress;
+				progressBarPrinting.Text = $"{progress}%";
 				//progressBar.Refresh(); // Sofortiges Neuzeichnen erzwingen
 			}));
 		}
