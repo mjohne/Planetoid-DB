@@ -24,7 +24,7 @@ internal partial class DerivedElements
 		/// <summary>Carbonaceous asteroid (C-type), average density ~1.3 g/cm³.</summary>
 		CType,
 
-		/// <summary>Silicaceous asteroid (S-type), average density ~2.7 g/cm³.</summary>
+		/// <summary>Siliceous asteroid (S-type), average density ~2.7 g/cm³.</summary>
 		SType,
 
 		/// <summary>Metallic asteroid (M-type), average density ~4.5 g/cm³.</summary>

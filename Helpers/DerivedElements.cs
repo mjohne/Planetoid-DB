@@ -501,7 +501,7 @@ internal partial class DerivedElements
 	/// <param name="semiMinorAxis">The semi-minor axis in AU.</param>
 	/// <returns>The mean orbital velocity at semi-minor axis in AU/year.</returns>
 	/// <remarks>Calculated as v_mean = 2πb/T(b), which equals the circular-equivalent speed sqrt(GM/b).</remarks>
-	public static double CalculateMeanOrbitalVelocityatSemiMinorAxis(double semiMinorAxis)
+	public static double CalculateMeanOrbitalVelocityFromSemiMinorAxis(double semiMinorAxis)
 	{
 		// The circular-equivalent mean velocity at radius b follows from v = 2πb/T with the period from Kepler's third law.
 		return 2.0 * Math.PI * semiMinorAxis / CalculateSiderealOrbitalPeriod(semiMajorAxis: semiMinorAxis);
@@ -511,7 +511,7 @@ internal partial class DerivedElements
 	/// <param name="semiMajorAxis">The semi-major axis in AU.</param>
 	/// <returns>The mean orbital velocity at semi-mayor in AU/year.</returns>
 	/// <remarks>Calculated as v_mean = 2πa/T.</remarks>
-	public static double CalculateMeanOrbitalVelocityatSemiMajorAxis(double semiMajorAxis)
+	public static double CalculateMeanOrbitalVelocityFromSemiMajorAxis(double semiMajorAxis)
 	{
 		// The mean orbital velocity (v_mean) can be calculated using the formula: v_mean = 2πa/T, where a is the semi-major axis and T is the orbital period.
 		return 2.0 * Math.PI * semiMajorAxis / CalculateSiderealOrbitalPeriod(semiMajorAxis: semiMajorAxis);
@@ -632,9 +632,9 @@ internal partial class DerivedElements
 		// Convert the flight path angle back to degrees and return it.
 		return double.RadiansToDegrees(radians: angle);
 	}
-	
+
 	#region Apsidal passages (Perihelion & Aphelion dates and times)
-	
+
 	/// <summary>Calculates the Julian Date of the perihelion passage prior to or near the reference epoch.</summary>
 	/// <param name="meanAnomaly">The mean anomaly at epoch in degrees.</param>
 	/// <param name="semiMajorAxis">The semi-major axis in AU.</param>
@@ -658,7 +658,7 @@ internal partial class DerivedElements
 		// Calculate the Julian Date of aphelion passage using the formula: T_a = EpochJD - ((M - 180°) / 360°) * Period * 365.25, where M is the mean anomaly in degrees, and Period is the sidereal orbital period in years.
 		return epochJd - (NormalizeAngle360(degrees: meanAnomaly - 180.0) / 360.0 * CalculateSiderealOrbitalPeriod(semiMajorAxis: semiMajorAxis) * 365.25);
 	}
-	
+
 	/// <summary>Calculates the Julian Date of the previous perihelion passage prior to or at the reference epoch.</summary>
 	/// <param name="meanAnomaly">The mean anomaly at epoch in degrees.</param>
 	/// <param name="semiMajorAxis">The semi-major axis in AU.</param>
@@ -760,7 +760,7 @@ internal partial class DerivedElements
 		// Return the time since aphelion by multiplying the normalized anomaly from aphelion by the orbital period.
 		return anomalyFromAphelion / 360.0 * period;
 	}
-	
+
 	/// <summary>Calculates the elapsed time since the last perihelion passage.</summary>
 	/// <param name="meanAnomaly">The current mean anomaly in degrees.</param>
 	/// <param name="semiMajorAxis">The semi-major axis in AU.</param>
@@ -802,7 +802,7 @@ internal partial class DerivedElements
 			? -CalculateTimeSinceAphelion(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis)
 			: CalculateTimeToNextAphelion(meanAnomaly: meanAnomaly, semiMajorAxis: semiMajorAxis);
 	}
-	
+
 	#region Apsidal passage times in days
 
 	/// <summary>Calculates the elapsed time since perihelion passage in days.</summary>
@@ -1266,7 +1266,7 @@ internal partial class DerivedElements
 	/// <param name="semiMajorAxis">The semi-major axis of the ellipse in AU.</param>
 	/// <param name="numericalEccentricity">The numerical eccentricity of the ellipse.</param>
 	/// <returns>The mean daily orbital motion in AU/days.</returns>
-	/// <remarks>Calculated using the formula = p/365.242188, where p is the orbital perimenter and 365.242188 is the sidereal orbital period in 365 days, 5 hours, 48 minutes and 45 seconds.</remarks>
+	/// <remarks>Calculated using the formula = p/365.242188, where p is the orbital perimeter and 365.242188 is the sidereal orbital period in 365 days, 5 hours, 48 minutes and 45 seconds.</remarks>
 	public static double CalculateMeanDailyOrbitalMotion(double semiMajorAxis, double numericalEccentricity)
 	{
 		// The mean daily orbital motion can be calculated by dividing the orbital perimeter by the sidereal Earth year in days (365.242188).
@@ -1787,7 +1787,7 @@ internal partial class DerivedElements
 		// Calculate the sidereal period of the planetoid once.
 		double period = CalculateSiderealOrbitalPeriod(semiMajorAxis: semiMajorAxis);
 		// Prepare one result entry per planet.
-		List<SynodicPeriod> results = new(capacity: SolarSystemPlanets.Length);
+		List<SynodicPeriod> results = [with(capacity: SolarSystemPlanets.Length)];
 		// Compare the planetoid with each planet of the solar system.
 		foreach ((string planetName, double planetPeriod) in SolarSystemPlanets)
 		{
