@@ -78,7 +78,7 @@ internal partial class DerivedDataForm : BaseKryptonForm
 
 	#endregion
 
-	#region constructor
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="DerivedDataForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -274,7 +274,7 @@ internal partial class DerivedDataForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");

@@ -366,7 +366,7 @@ partial class DerivedDataForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(197, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
 		menuItemShowInformationLabel.MouseEnter += Control_Enter;
 		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
