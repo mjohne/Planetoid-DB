@@ -26,13 +26,21 @@ namespace Planetoid_DB.Forms;
 [DebuggerDisplay(value: $"{{{nameof(DebuggerDisplay)},nq}}")]
 internal partial class NeaListDownloadForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger instance for the class.</summary>
 	/// <remarks>This logger is used to log messages for the form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
+	#endregion
+
+	#region Protected override properties
+
 	/// <summary>Gets the status label to be used for displaying information.</summary>
 	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
 	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+	#endregion
 
 	#region Constructor
 
@@ -50,7 +58,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 
 	#endregion
 
-	#region Helpers
+	#region Helper methods
 
 	/// <summary>Gets a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -182,7 +190,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
@@ -190,7 +198,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		labelInformation.Visible = toolStripMenuItemShowInformationLabel.Checked;
+		labelInformation.Visible = menuItemShowInformationLabel.Checked;
 		// Log the new state of the visibility of the information label
 		logger.Info(message: $"Set the visibility of the information label to {labelInformation.Visible}.");
 	}
@@ -198,7 +206,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 15 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus15Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus15Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp15.txt", autoClose: false);
 	}
@@ -206,7 +214,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 14 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus14Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus14Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp14.txt", autoClose: false);
 	}
@@ -214,7 +222,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 13 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus13Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus13Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp13.txt", autoClose: false);
 	}
@@ -222,7 +230,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 12 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus12Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus12Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp12.txt", autoClose: false);
 	}
@@ -230,7 +238,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 11 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus11Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus11Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp11.txt", autoClose: false);
 	}
@@ -238,7 +246,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 10 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus10Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus10Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp10.txt", autoClose: false);
 	}
@@ -246,7 +254,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 9 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus09Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus09Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp09.txt", autoClose: false);
 	}
@@ -254,7 +262,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 8 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus08Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus08Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp08.txt", autoClose: false);
 	}
@@ -262,7 +270,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 7 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus07Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus07Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp07.txt", autoClose: false);
 	}
@@ -270,7 +278,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 6 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus06Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus06Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp06.txt", autoClose: false);
 	}
@@ -278,7 +286,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 5 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus05Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus05Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp05.txt", autoClose: false);
 	}
@@ -286,7 +294,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 4 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus04Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus04Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp04.txt", autoClose: false);
 	}
@@ -294,7 +302,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 3 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus03Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus03Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp03.txt", autoClose: false);
 	}
@@ -302,7 +310,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 2 days.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus02Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus02Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp02.txt", autoClose: false);
 	}
@@ -310,7 +318,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list covering today and the next 1 day.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus01Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus01Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAp01.txt", autoClose: false);
 	}
@@ -318,7 +326,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads today's Near-Earth Asteroid list.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListToday_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListToday_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm00.txt", autoClose: false);
 	}
@@ -326,7 +334,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for one day before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus01Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus01Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm01.txt", autoClose: false);
 	}
@@ -334,7 +342,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 2 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus02Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus02Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm02.txt", autoClose: false);
 	}
@@ -342,7 +350,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 3 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus03Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus03Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm03.txt", autoClose: false);
 	}
@@ -350,7 +358,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 4 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus04Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus04Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm04.txt", autoClose: false);
 	}
@@ -358,7 +366,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 5 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus05Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus05Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm05.txt", autoClose: false);
 	}
@@ -366,7 +374,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 6 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus06Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus06Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm06.txt", autoClose: false);
 	}
@@ -374,7 +382,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 7 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus07Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus07Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm07.txt", autoClose: false);
 	}
@@ -382,7 +390,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 8 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus08Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus08Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm08.txt", autoClose: false);
 	}
@@ -390,7 +398,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 9 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus09Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus09Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm09.txt", autoClose: false);
 	}
@@ -398,7 +406,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 10 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus10Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus10Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm10.txt", autoClose: false);
 	}
@@ -406,7 +414,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 11 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus11Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus11Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm11.txt", autoClose: false);
 	}
@@ -414,7 +422,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 12 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus12Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus12Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm12.txt", autoClose: false);
 	}
@@ -422,7 +430,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 13 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus13Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus13Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm13.txt", autoClose: false);
 	}
@@ -430,7 +438,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 14 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus14Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus14Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm14.txt", autoClose: false);
 	}
@@ -438,7 +446,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list for 15 days before today.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus15Days_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus15Days_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://www.minorplanetcenter.net/iau/MPCORB/NEAm15.txt", autoClose: false);
 	}
@@ -446,7 +454,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 15 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus15DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus15DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap15_extended.dat.gz", autoClose: false);
 	}
@@ -454,7 +462,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 14 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus14DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus14DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap14_extended.dat.gz", autoClose: false);
 	}
@@ -462,7 +470,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 13 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus13DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus13DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap13_extended.dat.gz", autoClose: false);
 	}
@@ -470,7 +478,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 12 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus12DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus12DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap12_extended.dat.gz", autoClose: false);
 	}
@@ -478,7 +486,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 11 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus11DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus11DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap11_extended.dat.gz", autoClose: false);
 	}
@@ -486,7 +494,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 10 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus10DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus10DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap10_extended.dat.gz", autoClose: false);
 	}
@@ -494,7 +502,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 9 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus09DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus09DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap09_extended.dat.gz", autoClose: false);
 	}
@@ -502,7 +510,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 8 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus08DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus08DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap08_extended.dat.gz", autoClose: false);
 	}
@@ -510,7 +518,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 7 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus07DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus07DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap07_extended.dat.gz", autoClose: false);
 	}
@@ -518,7 +526,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 6 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus06DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus06DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap06_extended.dat.gz", autoClose: false);
 	}
@@ -526,7 +534,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 5 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus05DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus05DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap05_extended.dat.gz", autoClose: false);
 	}
@@ -534,7 +542,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 4 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus04DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus04DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap04_extended.dat.gz", autoClose: false);
 	}
@@ -542,7 +550,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 3 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus03DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus03DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap03_extended.dat.gz", autoClose: false);
 	}
@@ -550,7 +558,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 2 days.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus02DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus02DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap02_extended.dat.gz", autoClose: false);
 	}
@@ -558,7 +566,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the near-Earth asteroid list for today and the next 1 day.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus01DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus01DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap01_extended.dat.gz", autoClose: false);
 	}
@@ -566,7 +574,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads today's extended near-Earth asteroid data list.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam00_extended.dat.gz", autoClose: false);
 	}
@@ -574,7 +582,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended Near-Earth Asteroid list for the previous day.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus01DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus01DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam01_extended.dat.gz", autoClose: false);
 	}
@@ -582,7 +590,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 2 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus02DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus02DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam02_extended.dat.gz", autoClose: false);
 	}
@@ -590,7 +598,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 3 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus03DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus03DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam03_extended.dat.gz", autoClose: false);
 	}
@@ -598,7 +606,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 4 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus04DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus04DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam04_extended.dat.gz", autoClose: false);
 	}
@@ -606,7 +614,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 5 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus05DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus05DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam05_extended.dat.gz", autoClose: false);
 	}
@@ -614,7 +622,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 6 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus06DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus06DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam06_extended.dat.gz", autoClose: false);
 	}
@@ -622,7 +630,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 7 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus07DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus07DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam07_extended.dat.gz", autoClose: false);
 	}
@@ -630,7 +638,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 8 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus08DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus08DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam08_extended.dat.gz", autoClose: false);
 	}
@@ -638,7 +646,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 9 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus09DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus09DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam09_extended.dat.gz", autoClose: false);
 	}
@@ -646,7 +654,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 10 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus10DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus10DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam10_extended.dat.gz", autoClose: false);
 	}
@@ -654,7 +662,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 11 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus11DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus11DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam11_extended.dat.gz", autoClose: false);
 	}
@@ -662,7 +670,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 12 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus12DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus12DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam12_extended.dat.gz", autoClose: false);
 	}
@@ -670,7 +678,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 13 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus13DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus13DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam13_extended.dat.gz", autoClose: false);
 	}
@@ -678,7 +686,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 14 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus14DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus14DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam14_extended.dat.gz", autoClose: false);
 	}
@@ -686,7 +694,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the Near-Earth Asteroid list dated 15 days ago from the Minor Planet Center.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus15DaysExtDat_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus15DaysExtDat_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam15_extended.dat.gz", autoClose: false);
 	}
@@ -694,7 +702,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 15 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus15DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus15DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap15_extended.json.gz", autoClose: false);
 	}
@@ -702,7 +710,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 14 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus14DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus14DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap14_extended.json.gz", autoClose: false);
 	}
@@ -710,7 +718,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 13 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus13DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus13DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap13_extended.json.gz", autoClose: false);
 	}
@@ -718,7 +726,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 12 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus12DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus12DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap12_extended.json.gz", autoClose: false);
 	}
@@ -726,7 +734,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 11 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus11DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus11DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap11_extended.json.gz", autoClose: false);
 	}
@@ -734,7 +742,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 10 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus10DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus10DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap10_extended.json.gz", autoClose: false);
 	}
@@ -742,7 +750,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 9 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus09DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus09DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap09_extended.json.gz", autoClose: false);
 	}
@@ -750,7 +758,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 8 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus08DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus08DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap08_extended.json.gz", autoClose: false);
 	}
@@ -758,7 +766,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 7 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus07DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus07DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap07_extended.json.gz", autoClose: false);
 	}
@@ -766,7 +774,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 6 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus06DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus06DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap06_extended.json.gz", autoClose: false);
 	}
@@ -774,7 +782,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 5 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus05DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus05DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap05_extended.json.gz", autoClose: false);
 	}
@@ -782,7 +790,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 4 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus04DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus04DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap04_extended.json.gz", autoClose: false);
 	}
@@ -790,7 +798,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 3 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus03DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus03DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap03_extended.json.gz", autoClose: false);
 	}
@@ -798,7 +806,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 2 days in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus02DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus02DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap02_extended.json.gz", autoClose: false);
 	}
@@ -806,7 +814,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended near-Earth object list for today and the next 1 day in JSON format.</summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayPlus01DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayPlus01DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neap01_extended.json.gz", autoClose: false);
 	}
@@ -816,7 +824,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// </summary>
 	/// <param name="sender">The object that raised the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam00_extended.json.gz", autoClose: false);
 	}
@@ -824,7 +832,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for one day ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus01DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus01DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam01_extended.json.gz", autoClose: false);
 	}
@@ -832,7 +840,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 2 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus02DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus02DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam02_extended.json.gz", autoClose: false);
 	}
@@ -840,7 +848,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 3 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus03DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus03DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam03_extended.json.gz", autoClose: false);
 	}
@@ -848,7 +856,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 4 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus04DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus04DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam04_extended.json.gz", autoClose: false);
 	}
@@ -856,7 +864,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 5 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus05DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus05DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam05_extended.json.gz", autoClose: false);
 	}
@@ -864,7 +872,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 6 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus06DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus06DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam06_extended.json.gz", autoClose: false);
 	}
@@ -872,7 +880,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 7 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus07DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus07DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam07_extended.json.gz", autoClose: false);
 	}
@@ -880,7 +888,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 8 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus08DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus08DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam08_extended.json.gz", autoClose: false);
 	}
@@ -888,7 +896,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 9 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus09DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus09DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam09_extended.json.gz", autoClose: false);
 	}
@@ -896,7 +904,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 10 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus10DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus10DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam10_extended.json.gz", autoClose: false);
 	}
@@ -904,7 +912,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 11 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus11DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus11DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam11_extended.json.gz", autoClose: false);
 	}
@@ -912,7 +920,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 12 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus12DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus12DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam12_extended.json.gz", autoClose: false);
 	}
@@ -920,7 +928,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 13 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus13DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus13DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam13_extended.json.gz", autoClose: false);
 	}
@@ -928,7 +936,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 14 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus14DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus14DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam14_extended.json.gz", autoClose: false);
 	}
@@ -936,7 +944,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended JSON Near-Earth Asteroid list for 15 days ago.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void KryptonButtonDownloadNeaListTodayMinus15DaysExtJson_Click(object? sender, EventArgs? e)
+	private void DownloadNeaListTodayMinus15DaysExtJson_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaList(url: "https://minorplanetcenter.net/Extended_Files/neam15_extended.json.gz", autoClose: false);
 	}
@@ -944,7 +952,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the bulk NEA list text files from the Minor Planet Center and closes the menu after the operation starts.</summary>
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The event data for the click.</param>
-	private void ToolStripMenuItemBulkDownloadsTxt_Click(object? sender, EventArgs? e)
+	private void BulkDownloadsTxt_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaLists(urls: ["https://www.minorplanetcenter.net/iau/MPCORB/NEAp15.txt",
 			"https://www.minorplanetcenter.net/iau/MPCORB/NEAp14.txt",
@@ -985,7 +993,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <remarks>The method initiates a bulk download of the extended NEA .dat.gz files for the available monthly archives and uses the automatic close option once the operation finishes.</remarks>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data associated with the click.</param>
-	private void ToolStripMenuItemBulkDownloadsExtendedDatGz_Click(object? sender, EventArgs? e)
+	private void BulkDownloadsExtendedDatGz_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaLists(urls: ["https://www.minorplanetcenter.net/Extended_Files/neap15_extended.dat.gz",
 			"https://www.minorplanetcenter.net/Extended_Files/neap14_extended.dat.gz",
@@ -1023,7 +1031,7 @@ internal partial class NeaListDownloadForm : BaseKryptonForm
 	/// <summary>Downloads the extended NEA JSON.gz datasets from the Minor Planet Center.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void ToolStripMenuItemBulkDownloadsExtendedJsonGz_Click(object? sender, EventArgs? e)
+	private void BulkDownloadsExtendedJsonGz_Click(object? sender, EventArgs? e)
 	{
 		DownloadNeaLists(urls: ["https://www.minorplanetcenter.net/Extended_Files/neap15_extended.json.gz",
 			"https://www.minorplanetcenter.net/Extended_Files/neap14_extended.json.gz",
