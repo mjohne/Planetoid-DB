@@ -46,150 +46,150 @@ partial class NeaListDownloadForm
 		components = new System.ComponentModel.Container();
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NeaListDownloadForm));
 		toolStripContainer = new ToolStripContainer();
-		kryptonStatusStrip = new KryptonStatusStrip();
+		statusStrip = new KryptonStatusStrip();
 		contextMenuShowControlsInStatusBar = new ContextMenuStrip(components);
-		toolStripMenuItemShowInformationLabel = new ToolStripMenuItem();
+		menuItemShowInformationLabel = new ToolStripMenuItem();
 		labelInformation = new ToolStripStatusLabel();
 		tableLayoutPanel = new KryptonTableLayoutPanel();
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus15Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus14Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus13Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus12Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus11Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus10Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus09Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus08Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus07Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus06Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus05Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus04Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus03Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus02Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayMinus01Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListToday = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus01Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus02Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus03Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus04Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus05Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus06Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus07Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus08Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus09Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus10Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus11Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus12Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus13Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus14Days = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson = new KryptonButton();
-		kryptonLabelNeaListTodayPlus15Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus14Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus13Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus12Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus11Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus10Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus09Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus08Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus07Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus06Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus05Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus04Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus03Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus02Days = new KryptonLabel();
-		kryptonLabelNeaListTodayPlus01Days = new KryptonLabel();
-		kryptonLabelNeaListToday = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus01Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus02Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus03Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus04Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus05Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus06Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus07Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus08Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus09Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus10Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus11Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus12Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus13Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus14Days = new KryptonLabel();
-		kryptonLabelNeaListTodayMinus15Days = new KryptonLabel();
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat = new KryptonButton();
-		kryptonButtonDownloadNeaListTodayPlus15Days = new KryptonButton();
-		kryptonToolStrip = new KryptonToolStrip();
-		toolStripDropDownButtonBulkDownloadNeaLists = new ToolStripDropDownButton();
+		buttonDownloadNeaListTodayMinus15DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus15DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus15Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus14DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus14DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus14Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus13DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus13DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus13Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus12DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus12DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus12Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus11DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus11DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus11Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus10DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus10DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus10Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus09DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus09DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus09Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus08DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus08DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus08Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus07DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus07DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus07Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus06DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus06DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus06Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus05DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus05DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus05Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus04DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus04DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus04Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus03DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus03DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus03Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus02DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus02DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus02Days = new KryptonButton();
+		buttonDownloadNeaListTodayMinus01DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayMinus01DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayMinus01Days = new KryptonButton();
+		buttonDownloadNeaListTodayExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayExtDat = new KryptonButton();
+		buttonDownloadNeaListToday = new KryptonButton();
+		buttonDownloadNeaListTodayPlus01DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus01DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus01Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus02DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus02DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus02Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus03DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus03DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus03Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus04DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus04DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus04Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus05DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus05DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus05Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus06DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus06DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus06Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus07DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus07DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus07Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus08DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus08DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus08Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus09DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus09DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus09Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus10DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus10DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus10Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus11DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus11DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus11Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus12DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus12DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus12Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus13DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus13DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus13Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus14DaysExtJson = new KryptonButton();
+		buttonDownloadNeaListTodayPlus14DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus14Days = new KryptonButton();
+		buttonDownloadNeaListTodayPlus15DaysExtJson = new KryptonButton();
+		labelNeaListTodayPlus15Days = new KryptonLabel();
+		labelNeaListTodayPlus14Days = new KryptonLabel();
+		labelNeaListTodayPlus13Days = new KryptonLabel();
+		labelNeaListTodayPlus12Days = new KryptonLabel();
+		labelNeaListTodayPlus11Days = new KryptonLabel();
+		labelNeaListTodayPlus10Days = new KryptonLabel();
+		labelNeaListTodayPlus09Days = new KryptonLabel();
+		labelNeaListTodayPlus08Days = new KryptonLabel();
+		labelNeaListTodayPlus07Days = new KryptonLabel();
+		labelNeaListTodayPlus06Days = new KryptonLabel();
+		labelNeaListTodayPlus05Days = new KryptonLabel();
+		labelNeaListTodayPlus04Days = new KryptonLabel();
+		labelNeaListTodayPlus03Days = new KryptonLabel();
+		labelNeaListTodayPlus02Days = new KryptonLabel();
+		labelNeaListTodayPlus01Days = new KryptonLabel();
+		labelNeaListToday = new KryptonLabel();
+		labelNeaListTodayMinus01Days = new KryptonLabel();
+		labelNeaListTodayMinus02Days = new KryptonLabel();
+		labelNeaListTodayMinus03Days = new KryptonLabel();
+		labelNeaListTodayMinus04Days = new KryptonLabel();
+		labelNeaListTodayMinus05Days = new KryptonLabel();
+		labelNeaListTodayMinus06Days = new KryptonLabel();
+		labelNeaListTodayMinus07Days = new KryptonLabel();
+		labelNeaListTodayMinus08Days = new KryptonLabel();
+		labelNeaListTodayMinus09Days = new KryptonLabel();
+		labelNeaListTodayMinus10Days = new KryptonLabel();
+		labelNeaListTodayMinus11Days = new KryptonLabel();
+		labelNeaListTodayMinus12Days = new KryptonLabel();
+		labelNeaListTodayMinus13Days = new KryptonLabel();
+		labelNeaListTodayMinus14Days = new KryptonLabel();
+		labelNeaListTodayMinus15Days = new KryptonLabel();
+		buttonDownloadNeaListTodayPlus15DaysExtDat = new KryptonButton();
+		buttonDownloadNeaListTodayPlus15Days = new KryptonButton();
+		toolStrip = new KryptonToolStrip();
+		dropDownButtonBulkDownloadNeaLists = new ToolStripDropDownButton();
 		contextMenuStripBulkDownloads = new ContextMenuStrip(components);
-		toolStripMenuItemBulkDownloadsTxt = new ToolStripMenuItem();
-		toolStripMenuItemBulkDownloadsExtendedDatGz = new ToolStripMenuItem();
-		toolStripMenuItemBulkDownloadsExtendedJsonGz = new ToolStripMenuItem();
+		menuItemBulkDownloadsTxt = new ToolStripMenuItem();
+		menuItemBulkDownloadsExtendedDatGz = new ToolStripMenuItem();
+		menuItemBulkDownloadsExtendedJsonGz = new ToolStripMenuItem();
 		kryptonManager = new KryptonManager(components);
 		toolStripContainer.BottomToolStripPanel.SuspendLayout();
 		toolStripContainer.ContentPanel.SuspendLayout();
 		toolStripContainer.TopToolStripPanel.SuspendLayout();
 		toolStripContainer.SuspendLayout();
-		kryptonStatusStrip.SuspendLayout();
+		statusStrip.SuspendLayout();
 		contextMenuShowControlsInStatusBar.SuspendLayout();
 		tableLayoutPanel.SuspendLayout();
-		kryptonToolStrip.SuspendLayout();
+		toolStrip.SuspendLayout();
 		contextMenuStripBulkDownloads.SuspendLayout();
 		SuspendLayout();
 		// 
@@ -204,7 +204,7 @@ partial class NeaListDownloadForm
 		toolStripContainer.BottomToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleName = "Bottom panel";
 		toolStripContainer.BottomToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.BottomToolStripPanel.Controls.Add(kryptonStatusStrip);
+		toolStripContainer.BottomToolStripPanel.Controls.Add(statusStrip);
 		// 
 		// toolStripContainer.ContentPanel
 		// 
@@ -238,7 +238,7 @@ partial class NeaListDownloadForm
 		toolStripContainer.TopToolStripPanel.AccessibleDescription = "Just a panel";
 		toolStripContainer.TopToolStripPanel.AccessibleName = "Top panel";
 		toolStripContainer.TopToolStripPanel.AccessibleRole = AccessibleRole.Pane;
-		toolStripContainer.TopToolStripPanel.Controls.Add(kryptonToolStrip);
+		toolStripContainer.TopToolStripPanel.Controls.Add(toolStrip);
 		toolStripContainer.Enter += Control_Enter;
 		toolStripContainer.Leave += Control_Enter;
 		toolStripContainer.MouseEnter += Control_Enter;
@@ -246,27 +246,27 @@ partial class NeaListDownloadForm
 		// 
 		// statusStrip
 		// 
-		kryptonStatusStrip.AccessibleDescription = "Shows some information";
-		kryptonStatusStrip.AccessibleName = "Status bar with some information";
-		kryptonStatusStrip.AccessibleRole = AccessibleRole.StatusBar;
-		kryptonStatusStrip.AllowClickThrough = true;
-		kryptonStatusStrip.AllowItemReorder = true;
-		kryptonStatusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
-		kryptonStatusStrip.Dock = DockStyle.None;
-		kryptonStatusStrip.Font = new Font("Segoe UI", 9F);
-		kryptonStatusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
-		kryptonStatusStrip.Location = new Point(0, 0);
-		kryptonStatusStrip.Name = "statusStrip";
-		kryptonStatusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
-		kryptonStatusStrip.ShowItemToolTips = true;
-		kryptonStatusStrip.Size = new Size(731, 22);
-		kryptonStatusStrip.TabIndex = 0;
-		kryptonStatusStrip.TabStop = true;
-		kryptonStatusStrip.Text = "Status bar";
-		kryptonStatusStrip.Enter += Control_Enter;
-		kryptonStatusStrip.Leave += Control_Enter;
-		kryptonStatusStrip.MouseEnter += Control_Enter;
-		kryptonStatusStrip.MouseLeave += Control_Enter;
+		statusStrip.AccessibleDescription = "Shows some information";
+		statusStrip.AccessibleName = "Status bar with some information";
+		statusStrip.AccessibleRole = AccessibleRole.StatusBar;
+		statusStrip.AllowClickThrough = true;
+		statusStrip.AllowItemReorder = true;
+		statusStrip.ContextMenuStrip = contextMenuShowControlsInStatusBar;
+		statusStrip.Dock = DockStyle.None;
+		statusStrip.Font = new Font("Segoe UI", 9F);
+		statusStrip.Items.AddRange(new ToolStripItem[] { labelInformation });
+		statusStrip.Location = new Point(0, 0);
+		statusStrip.Name = "statusStrip";
+		statusStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+		statusStrip.ShowItemToolTips = true;
+		statusStrip.Size = new Size(731, 22);
+		statusStrip.TabIndex = 0;
+		statusStrip.TabStop = true;
+		statusStrip.Text = "Status bar";
+		statusStrip.Enter += Control_Enter;
+		statusStrip.Leave += Control_Enter;
+		statusStrip.MouseEnter += Control_Enter;
+		statusStrip.MouseLeave += Control_Enter;
 		// 
 		// contextMenuShowControlsInStatusBar
 		// 
@@ -275,30 +275,32 @@ partial class NeaListDownloadForm
 		contextMenuShowControlsInStatusBar.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuShowControlsInStatusBar.AllowClickThrough = true;
 		contextMenuShowControlsInStatusBar.Font = new Font("Segoe UI", 9F);
-		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { toolStripMenuItemShowInformationLabel });
+		contextMenuShowControlsInStatusBar.Items.AddRange(new ToolStripItem[] { menuItemShowInformationLabel });
 		contextMenuShowControlsInStatusBar.Name = "contextMenuStrip";
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.Enter += Control_Enter;
+		contextMenuShowControlsInStatusBar.Leave += Control_Leave;
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
 		// menuItemShowInformationLabel
 		// 
-		toolStripMenuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
-		toolStripMenuItemShowInformationLabel.AccessibleName = "Information label";
-		toolStripMenuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemShowInformationLabel.AutoToolTip = true;
-		toolStripMenuItemShowInformationLabel.Checked = true;
-		toolStripMenuItemShowInformationLabel.CheckOnClick = true;
-		toolStripMenuItemShowInformationLabel.CheckState = CheckState.Checked;
-		toolStripMenuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
-		toolStripMenuItemShowInformationLabel.ShortcutKeyDisplayString = "";
-		toolStripMenuItemShowInformationLabel.Size = new Size(197, 22);
-		toolStripMenuItemShowInformationLabel.Text = "Show &information label";
-		toolStripMenuItemShowInformationLabel.Click += ToolStripMenuItemShowInformationLabel_Click;
-		toolStripMenuItemShowInformationLabel.MouseEnter += Control_Enter;
-		toolStripMenuItemShowInformationLabel.MouseLeave += Control_Leave;
+		menuItemShowInformationLabel.AccessibleDescription = "Determines whether the information label is visible or hidden";
+		menuItemShowInformationLabel.AccessibleName = "Information label";
+		menuItemShowInformationLabel.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemShowInformationLabel.AutoToolTip = true;
+		menuItemShowInformationLabel.Checked = true;
+		menuItemShowInformationLabel.CheckOnClick = true;
+		menuItemShowInformationLabel.CheckState = CheckState.Checked;
+		menuItemShowInformationLabel.Name = "menuItemShowInformationLabel";
+		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
+		menuItemShowInformationLabel.Size = new Size(197, 22);
+		menuItemShowInformationLabel.Text = "Show &information label";
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
+		menuItemShowInformationLabel.MouseEnter += Control_Enter;
+		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
 		// labelInformation
 		// 
@@ -324,130 +326,130 @@ partial class NeaListDownloadForm
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
 		tableLayoutPanel.ColumnStyles.Add(new ColumnStyle());
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus15DaysExtJson, 3, 30);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus15DaysExtDat, 2, 30);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus15Days, 1, 30);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus14DaysExtJson, 3, 29);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus14DaysExtDat, 2, 29);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus14Days, 1, 29);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus13DaysExtJson, 3, 28);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus13DaysExtDat, 2, 28);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus13Days, 1, 28);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus12DaysExtJson, 3, 27);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus12DaysExtDat, 2, 27);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus12Days, 1, 27);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus11DaysExtJson, 3, 26);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus11DaysExtDat, 2, 26);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus11Days, 1, 26);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus10DaysExtJson, 3, 25);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus10DaysExtDat, 2, 25);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus10Days, 1, 25);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus09DaysExtJson, 3, 24);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus09DaysExtDat, 2, 24);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus09Days, 1, 24);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus08DaysExtJson, 3, 23);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus08DaysExtDat, 2, 23);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus08Days, 1, 23);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus07DaysExtJson, 3, 22);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus07DaysExtDat, 2, 22);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus07Days, 1, 22);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus06DaysExtJson, 3, 21);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus06DaysExtDat, 2, 21);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus06Days, 1, 21);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus05DaysExtJson, 3, 20);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus05DaysExtDat, 2, 20);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus05Days, 1, 20);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus04DaysExtJson, 3, 19);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus04DaysExtDat, 2, 19);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus04Days, 1, 19);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus03DaysExtJson, 3, 18);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus03DaysExtDat, 2, 18);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus03Days, 1, 18);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus02DaysExtJson, 3, 17);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus02DaysExtDat, 2, 17);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus02Days, 1, 17);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus01DaysExtJson, 3, 16);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus01DaysExtDat, 2, 16);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayMinus01Days, 1, 16);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayExtJson, 3, 15);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayExtDat, 2, 15);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListToday, 1, 15);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus01DaysExtJson, 3, 14);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus01DaysExtDat, 2, 14);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus01Days, 1, 14);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus02DaysExtJson, 3, 13);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus02DaysExtDat, 2, 13);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus02Days, 1, 13);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus03DaysExtJson, 3, 12);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus03DaysExtDat, 2, 12);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus03Days, 1, 12);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus04DaysExtJson, 3, 11);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus04DaysExtDat, 2, 11);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus04Days, 1, 11);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus05DaysExtJson, 3, 10);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus05DaysExtDat, 2, 10);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus05Days, 1, 10);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus06DaysExtJson, 3, 9);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus06DaysExtDat, 2, 9);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus06Days, 1, 9);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus07DaysExtJson, 3, 8);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus07DaysExtDat, 2, 8);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus07Days, 1, 8);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus08DaysExtJson, 3, 7);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus08DaysExtDat, 2, 7);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus08Days, 1, 7);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus09DaysExtJson, 3, 6);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus09DaysExtDat, 2, 6);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus09Days, 1, 6);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus10DaysExtJson, 3, 5);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus10DaysExtDat, 2, 5);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus10Days, 1, 5);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus11DaysExtJson, 3, 4);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus11DaysExtDat, 2, 4);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus11Days, 1, 4);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus12DaysExtJson, 3, 3);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus12DaysExtDat, 2, 3);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus12Days, 1, 3);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus13DaysExtJson, 3, 2);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus13DaysExtDat, 2, 2);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus13Days, 1, 2);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus14DaysExtJson, 3, 1);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus14DaysExtDat, 2, 1);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus14Days, 1, 1);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus15DaysExtJson, 3, 0);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus15Days, 0, 0);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus14Days, 0, 1);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus13Days, 0, 2);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus12Days, 0, 3);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus11Days, 0, 4);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus10Days, 0, 5);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus09Days, 0, 6);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus08Days, 0, 7);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus07Days, 0, 8);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus06Days, 0, 9);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus05Days, 0, 10);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus04Days, 0, 11);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus03Days, 0, 12);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus02Days, 0, 13);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayPlus01Days, 0, 14);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListToday, 0, 15);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus01Days, 0, 16);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus02Days, 0, 17);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus03Days, 0, 18);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus04Days, 0, 19);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus05Days, 0, 20);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus06Days, 0, 21);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus07Days, 0, 22);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus08Days, 0, 23);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus09Days, 0, 24);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus10Days, 0, 25);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus11Days, 0, 26);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus12Days, 0, 27);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus13Days, 0, 28);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus14Days, 0, 29);
-		tableLayoutPanel.Controls.Add(kryptonLabelNeaListTodayMinus15Days, 0, 30);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus15DaysExtDat, 2, 0);
-		tableLayoutPanel.Controls.Add(kryptonButtonDownloadNeaListTodayPlus15Days, 1, 0);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus15DaysExtJson, 3, 30);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus15DaysExtDat, 2, 30);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus15Days, 1, 30);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus14DaysExtJson, 3, 29);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus14DaysExtDat, 2, 29);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus14Days, 1, 29);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus13DaysExtJson, 3, 28);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus13DaysExtDat, 2, 28);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus13Days, 1, 28);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus12DaysExtJson, 3, 27);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus12DaysExtDat, 2, 27);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus12Days, 1, 27);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus11DaysExtJson, 3, 26);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus11DaysExtDat, 2, 26);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus11Days, 1, 26);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus10DaysExtJson, 3, 25);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus10DaysExtDat, 2, 25);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus10Days, 1, 25);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus09DaysExtJson, 3, 24);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus09DaysExtDat, 2, 24);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus09Days, 1, 24);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus08DaysExtJson, 3, 23);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus08DaysExtDat, 2, 23);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus08Days, 1, 23);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus07DaysExtJson, 3, 22);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus07DaysExtDat, 2, 22);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus07Days, 1, 22);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus06DaysExtJson, 3, 21);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus06DaysExtDat, 2, 21);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus06Days, 1, 21);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus05DaysExtJson, 3, 20);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus05DaysExtDat, 2, 20);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus05Days, 1, 20);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus04DaysExtJson, 3, 19);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus04DaysExtDat, 2, 19);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus04Days, 1, 19);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus03DaysExtJson, 3, 18);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus03DaysExtDat, 2, 18);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus03Days, 1, 18);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus02DaysExtJson, 3, 17);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus02DaysExtDat, 2, 17);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus02Days, 1, 17);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus01DaysExtJson, 3, 16);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus01DaysExtDat, 2, 16);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayMinus01Days, 1, 16);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayExtJson, 3, 15);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayExtDat, 2, 15);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListToday, 1, 15);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus01DaysExtJson, 3, 14);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus01DaysExtDat, 2, 14);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus01Days, 1, 14);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus02DaysExtJson, 3, 13);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus02DaysExtDat, 2, 13);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus02Days, 1, 13);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus03DaysExtJson, 3, 12);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus03DaysExtDat, 2, 12);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus03Days, 1, 12);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus04DaysExtJson, 3, 11);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus04DaysExtDat, 2, 11);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus04Days, 1, 11);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus05DaysExtJson, 3, 10);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus05DaysExtDat, 2, 10);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus05Days, 1, 10);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus06DaysExtJson, 3, 9);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus06DaysExtDat, 2, 9);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus06Days, 1, 9);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus07DaysExtJson, 3, 8);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus07DaysExtDat, 2, 8);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus07Days, 1, 8);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus08DaysExtJson, 3, 7);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus08DaysExtDat, 2, 7);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus08Days, 1, 7);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus09DaysExtJson, 3, 6);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus09DaysExtDat, 2, 6);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus09Days, 1, 6);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus10DaysExtJson, 3, 5);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus10DaysExtDat, 2, 5);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus10Days, 1, 5);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus11DaysExtJson, 3, 4);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus11DaysExtDat, 2, 4);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus11Days, 1, 4);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus12DaysExtJson, 3, 3);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus12DaysExtDat, 2, 3);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus12Days, 1, 3);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus13DaysExtJson, 3, 2);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus13DaysExtDat, 2, 2);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus13Days, 1, 2);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus14DaysExtJson, 3, 1);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus14DaysExtDat, 2, 1);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus14Days, 1, 1);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus15DaysExtJson, 3, 0);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus15Days, 0, 0);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus14Days, 0, 1);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus13Days, 0, 2);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus12Days, 0, 3);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus11Days, 0, 4);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus10Days, 0, 5);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus09Days, 0, 6);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus08Days, 0, 7);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus07Days, 0, 8);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus06Days, 0, 9);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus05Days, 0, 10);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus04Days, 0, 11);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus03Days, 0, 12);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus02Days, 0, 13);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayPlus01Days, 0, 14);
+		tableLayoutPanel.Controls.Add(labelNeaListToday, 0, 15);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus01Days, 0, 16);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus02Days, 0, 17);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus03Days, 0, 18);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus04Days, 0, 19);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus05Days, 0, 20);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus06Days, 0, 21);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus07Days, 0, 22);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus08Days, 0, 23);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus09Days, 0, 24);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus10Days, 0, 25);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus11Days, 0, 26);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus12Days, 0, 27);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus13Days, 0, 28);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus14Days, 0, 29);
+		tableLayoutPanel.Controls.Add(labelNeaListTodayMinus15Days, 0, 30);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus15DaysExtDat, 2, 0);
+		tableLayoutPanel.Controls.Add(buttonDownloadNeaListTodayPlus15Days, 1, 0);
 		tableLayoutPanel.Dock = DockStyle.Fill;
 		tableLayoutPanel.Location = new Point(0, 0);
 		tableLayoutPanel.Name = "tableLayoutPanelEncounterVelocity";
@@ -491,2826 +493,2830 @@ partial class NeaListDownloadForm
 		tableLayoutPanel.MouseEnter += Control_Enter;
 		tableLayoutPanel.MouseLeave += Control_Enter;
 		// 
-		// kryptonButtonDownloadNeaListTodayMinus15DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.AccessibleDescription = "Downloads NEAs today - 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.AccessibleName = "NEAs today - 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Location = new Point(491, 780);
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus15DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Size = new Size(240, 30);
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.TabIndex = 0;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Heading = "NEAs today - 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus15DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus15DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.AccessibleDescription = "Downloads NEAs today - 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.AccessibleName = "NEAs today - 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Location = new Point(273, 780);
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus15DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Size = new Size(218, 30);
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.TabIndex = 123;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Heading = "NEAs today - 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus15DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus15DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus15Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus15Days.AccessibleDescription = "Downloads NEAs today - 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus15Days.AccessibleName = "NEAs today - 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus15Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus15Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus15Days.Location = new Point(130, 780);
-		kryptonButtonDownloadNeaListTodayMinus15Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus15Days.Name = "kryptonButtonDownloadNeaListTodayMinus15Days";
-		kryptonButtonDownloadNeaListTodayMinus15Days.Size = new Size(143, 30);
-		kryptonButtonDownloadNeaListTodayMinus15Days.TabIndex = 122;
-		kryptonButtonDownloadNeaListTodayMinus15Days.ToolTipValues.Description = "Downloads NEAs today - 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus15Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus15Days.ToolTipValues.Heading = "NEAs today - 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus15Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus15Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus15Days.Click += KryptonButtonDownloadNeaListTodayMinus15Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus15Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus15Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus15Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus15Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus14DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.AccessibleDescription = "Downloads NEAs today - 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.AccessibleName = "NEAs today - 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Location = new Point(491, 754);
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus14DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.TabIndex = 120;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Heading = "NEAs today - 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus14DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus14DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.AccessibleDescription = "Downloads NEAs today - 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.AccessibleName = "NEAs today - 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Location = new Point(273, 754);
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus14DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.TabIndex = 119;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Heading = "NEAs today - 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus14DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus14DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus14Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus14Days.AccessibleDescription = "Downloads NEAs today - 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus14Days.AccessibleName = "NEAs today - 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus14Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus14Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus14Days.Location = new Point(130, 754);
-		kryptonButtonDownloadNeaListTodayMinus14Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus14Days.Name = "kryptonButtonDownloadNeaListTodayMinus14Days";
-		kryptonButtonDownloadNeaListTodayMinus14Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus14Days.TabIndex = 118;
-		kryptonButtonDownloadNeaListTodayMinus14Days.ToolTipValues.Description = "Downloads NEAs today - 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus14Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus14Days.ToolTipValues.Heading = "NEAs today - 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus14Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus14Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus14Days.Click += KryptonButtonDownloadNeaListTodayMinus14Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus14Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus14Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus14Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus14Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus13DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.AccessibleDescription = "Downloads NEAs today - 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.AccessibleName = "NEAs today - 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Location = new Point(491, 728);
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus13DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.TabIndex = 116;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Heading = "NEAs today - 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus13DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus13DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.AccessibleDescription = "Downloads NEAs today - 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.AccessibleName = "NEAs today - 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Location = new Point(273, 728);
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus13DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.TabIndex = 115;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Heading = "NEAs today - 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus13DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus13DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus13Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus13Days.AccessibleDescription = "Downloads NEAs today - 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus13Days.AccessibleName = "NEAs today - 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus13Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus13Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus13Days.Location = new Point(130, 728);
-		kryptonButtonDownloadNeaListTodayMinus13Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus13Days.Name = "kryptonButtonDownloadNeaListTodayMinus13Days";
-		kryptonButtonDownloadNeaListTodayMinus13Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus13Days.TabIndex = 114;
-		kryptonButtonDownloadNeaListTodayMinus13Days.ToolTipValues.Description = "Downloads NEAs today - 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus13Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus13Days.ToolTipValues.Heading = "NEAs today - 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus13Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus13Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus13Days.Click += KryptonButtonDownloadNeaListTodayMinus13Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus13Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus13Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus13Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus13Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus12DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.AccessibleDescription = "Downloads NEAs today - 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.AccessibleName = "NEAs today - 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Location = new Point(491, 702);
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus12DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.TabIndex = 112;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Heading = "NEAs today - 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus12DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus12DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.AccessibleDescription = "Downloads NEAs today - 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.AccessibleName = "NEAs today - 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Location = new Point(273, 702);
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus12DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.TabIndex = 111;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Heading = "NEAs today - 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus12DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus12DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus12Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus12Days.AccessibleDescription = "Downloads NEAs today - 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus12Days.AccessibleName = "NEAs today - 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus12Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus12Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus12Days.Location = new Point(130, 702);
-		kryptonButtonDownloadNeaListTodayMinus12Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus12Days.Name = "kryptonButtonDownloadNeaListTodayMinus12Days";
-		kryptonButtonDownloadNeaListTodayMinus12Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus12Days.TabIndex = 110;
-		kryptonButtonDownloadNeaListTodayMinus12Days.ToolTipValues.Description = "Downloads NEAs today - 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus12Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus12Days.ToolTipValues.Heading = "NEAs today - 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus12Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus12Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus12Days.Click += KryptonButtonDownloadNeaListTodayMinus12Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus12Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus12Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus12Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus12Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus11DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.AccessibleDescription = "Downloads NEAs today - 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.AccessibleName = "NEAs today - 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Location = new Point(491, 676);
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus11DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.TabIndex = 108;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Heading = "NEAs today - 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus11DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus11DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.AccessibleDescription = "Downloads NEAs today - 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.AccessibleName = "NEAs today - 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Location = new Point(273, 676);
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus11DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.TabIndex = 107;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Heading = "NEAs today - 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus11DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus11DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus11Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus11Days.AccessibleDescription = "Downloads NEAs today - 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus11Days.AccessibleName = "NEAs today - 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus11Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus11Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus11Days.Location = new Point(130, 676);
-		kryptonButtonDownloadNeaListTodayMinus11Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus11Days.Name = "kryptonButtonDownloadNeaListTodayMinus11Days";
-		kryptonButtonDownloadNeaListTodayMinus11Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus11Days.TabIndex = 106;
-		kryptonButtonDownloadNeaListTodayMinus11Days.ToolTipValues.Description = "Downloads NEAs today - 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus11Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus11Days.ToolTipValues.Heading = "NEAs today - 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus11Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus11Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus11Days.Click += KryptonButtonDownloadNeaListTodayMinus11Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus11Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus11Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus11Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus11Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus10DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.AccessibleDescription = "Downloads NEAs today - 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.AccessibleName = "NEAs today - 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Location = new Point(491, 650);
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus10DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.TabIndex = 103;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Heading = "NEAs today - 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus10DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus10DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.AccessibleDescription = "Downloads NEAs today - 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.AccessibleName = "NEAs today - 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Location = new Point(273, 650);
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus10DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.TabIndex = 102;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Heading = "NEAs today - 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus10DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus10DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus10Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus10Days.AccessibleDescription = "Downloads NEAs today - 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus10Days.AccessibleName = "NEAs today - 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus10Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus10Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus10Days.Location = new Point(130, 650);
-		kryptonButtonDownloadNeaListTodayMinus10Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus10Days.Name = "kryptonButtonDownloadNeaListTodayMinus10Days";
-		kryptonButtonDownloadNeaListTodayMinus10Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus10Days.TabIndex = 101;
-		kryptonButtonDownloadNeaListTodayMinus10Days.ToolTipValues.Description = "Downloads NEAs today - 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus10Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus10Days.ToolTipValues.Heading = "NEAs today - 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus10Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus10Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus10Days.Click += KryptonButtonDownloadNeaListTodayMinus10Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus10Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus10Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus10Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus10Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus09DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.AccessibleDescription = "Downloads NEAs today - 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.AccessibleName = "NEAs today - 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Location = new Point(491, 624);
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus09DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.TabIndex = 99;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Heading = "NEAs today - 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus09DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus09DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.AccessibleDescription = "Downloads NEAs today - 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.AccessibleName = "NEAs today - 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Location = new Point(273, 624);
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus09DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.TabIndex = 98;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Heading = "NEAs today - 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus09DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus09DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus09Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus09Days.AccessibleDescription = "Downloads NEAs today - 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus09Days.AccessibleName = "NEAs today - 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus09Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus09Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus09Days.Location = new Point(130, 624);
-		kryptonButtonDownloadNeaListTodayMinus09Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus09Days.Name = "kryptonButtonDownloadNeaListTodayMinus09Days";
-		kryptonButtonDownloadNeaListTodayMinus09Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus09Days.TabIndex = 97;
-		kryptonButtonDownloadNeaListTodayMinus09Days.ToolTipValues.Description = "Downloads NEAs today - 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus09Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus09Days.ToolTipValues.Heading = "NEAs today - 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus09Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus09Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus09Days.Click += KryptonButtonDownloadNeaListTodayMinus09Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus09Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus09Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus09Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus09Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus08DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.AccessibleDescription = "Downloads NEAs today - 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.AccessibleName = "NEAs today - 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Location = new Point(491, 598);
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus08DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.TabIndex = 95;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Heading = "NEAs today - 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus08DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus08DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.AccessibleDescription = "Downloads NEAs today - 8 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.AccessibleName = "NEAs today - 8 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Location = new Point(273, 598);
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus08DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.TabIndex = 94;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + - 8 as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Heading = "NEAs today - 8 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus08DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus08DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus08Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus08Days.AccessibleDescription = "Downloads NEAs today - 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus08Days.AccessibleName = "NEAs today - 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus08Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus08Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus08Days.Location = new Point(130, 598);
-		kryptonButtonDownloadNeaListTodayMinus08Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus08Days.Name = "kryptonButtonDownloadNeaListTodayMinus08Days";
-		kryptonButtonDownloadNeaListTodayMinus08Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus08Days.TabIndex = 93;
-		kryptonButtonDownloadNeaListTodayMinus08Days.ToolTipValues.Description = "Downloads NEAs today - 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus08Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus08Days.ToolTipValues.Heading = "NEAs today - 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus08Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus08Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus08Days.Click += KryptonButtonDownloadNeaListTodayMinus08Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus08Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus08Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus08Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus08Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus07DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.AccessibleDescription = "Downloads NEAs today - 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.AccessibleName = "NEAs today - 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Location = new Point(491, 572);
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus07DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.TabIndex = 91;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Heading = "NEAs today - 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus07DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus07DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.AccessibleDescription = "Downloads NEAs today - 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.AccessibleName = "NEAs today - 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Location = new Point(273, 572);
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus07DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.TabIndex = 90;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Heading = "NEAs today - 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus07DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus07DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus07Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus07Days.AccessibleDescription = "Downloads NEAs today - 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus07Days.AccessibleName = "NEAs today - 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus07Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus07Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus07Days.Location = new Point(130, 572);
-		kryptonButtonDownloadNeaListTodayMinus07Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus07Days.Name = "kryptonButtonDownloadNeaListTodayMinus07Days";
-		kryptonButtonDownloadNeaListTodayMinus07Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus07Days.TabIndex = 89;
-		kryptonButtonDownloadNeaListTodayMinus07Days.ToolTipValues.Description = "Downloads NEAs today - 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus07Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus07Days.ToolTipValues.Heading = "NEAs today - 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus07Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus07Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus07Days.Click += KryptonButtonDownloadNeaListTodayMinus07Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus07Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus07Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus07Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus07Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus06DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.AccessibleDescription = "Downloads NEAs today - 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.AccessibleName = "NEAs today - 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Location = new Point(491, 546);
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus06DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.TabIndex = 87;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Heading = "NEAs today - 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus06DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus06DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.AccessibleDescription = "Downloads NEAs today - 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.AccessibleName = "NEAs today - 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Location = new Point(273, 546);
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus06DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.TabIndex = 86;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Heading = "NEAs today - 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus06DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus06DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus06Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus06Days.AccessibleDescription = "Downloads NEAs today - 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus06Days.AccessibleName = "NEAs today - 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus06Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus06Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus06Days.Location = new Point(130, 546);
-		kryptonButtonDownloadNeaListTodayMinus06Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus06Days.Name = "kryptonButtonDownloadNeaListTodayMinus06Days";
-		kryptonButtonDownloadNeaListTodayMinus06Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus06Days.TabIndex = 85;
-		kryptonButtonDownloadNeaListTodayMinus06Days.ToolTipValues.Description = "Downloads NEAs today - 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus06Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus06Days.ToolTipValues.Heading = "NEAs today - 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus06Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus06Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus06Days.Click += KryptonButtonDownloadNeaListTodayMinus06Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus06Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus06Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus06Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus06Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus05DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.AccessibleDescription = "Downloads NEAs today - 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.AccessibleName = "NEAs today - 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Location = new Point(491, 520);
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus05DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.TabIndex = 83;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Heading = "NEAs today - 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus05DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus05DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.AccessibleDescription = "Downloads NEAs today - 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.AccessibleName = "NEAs today - 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Location = new Point(273, 520);
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus05DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.TabIndex = 82;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Heading = "NEAs today - 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus05DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus05DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus05Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus05Days.AccessibleDescription = "Downloads NEAs today - 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus05Days.AccessibleName = "NEAs today - 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus05Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus05Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus05Days.Location = new Point(130, 520);
-		kryptonButtonDownloadNeaListTodayMinus05Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus05Days.Name = "kryptonButtonDownloadNeaListTodayMinus05Days";
-		kryptonButtonDownloadNeaListTodayMinus05Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus05Days.TabIndex = 81;
-		kryptonButtonDownloadNeaListTodayMinus05Days.ToolTipValues.Description = "Downloads NEAs today - 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus05Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus05Days.ToolTipValues.Heading = "NEAs today - 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus05Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus05Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus05Days.Click += KryptonButtonDownloadNeaListTodayMinus05Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus05Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus05Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus05Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus05Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus04DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.AccessibleDescription = "Downloads NEAs today - 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.AccessibleName = "NEAs today - 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Location = new Point(491, 494);
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus04DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.TabIndex = 79;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Heading = "NEAs today - 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus04DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus04DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.AccessibleDescription = "Downloads NEAs today - 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.AccessibleName = "NEAs today - 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Location = new Point(273, 494);
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus04DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.TabIndex = 78;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Heading = "NEAs today - 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus04DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus04DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus04Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus04Days.AccessibleDescription = "Downloads NEAs today - 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus04Days.AccessibleName = "NEAs today - 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus04Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus04Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus04Days.Location = new Point(130, 494);
-		kryptonButtonDownloadNeaListTodayMinus04Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus04Days.Name = "kryptonButtonDownloadNeaListTodayMinus04Days";
-		kryptonButtonDownloadNeaListTodayMinus04Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus04Days.TabIndex = 77;
-		kryptonButtonDownloadNeaListTodayMinus04Days.ToolTipValues.Description = "Downloads NEAs today - 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus04Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus04Days.ToolTipValues.Heading = "NEAs today - 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus04Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus04Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus04Days.Click += KryptonButtonDownloadNeaListTodayMinus04Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus04Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus04Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus04Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus04Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus03DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.AccessibleDescription = "Downloads NEAs today - 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.AccessibleName = "NEAs today - 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Location = new Point(491, 468);
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus03DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.TabIndex = 75;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Heading = "NEAs today - 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus03DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus03DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.AccessibleDescription = "Downloads NEAs today  - 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.AccessibleName = "NEAs today  - 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Location = new Point(273, 468);
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus03DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.TabIndex = 74;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Heading = "NEAs today - 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus03DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus03DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus03Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus03Days.AccessibleDescription = "Downloads NEAs today - 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus03Days.AccessibleName = "NEAs today - 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus03Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus03Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus03Days.Location = new Point(130, 468);
-		kryptonButtonDownloadNeaListTodayMinus03Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus03Days.Name = "kryptonButtonDownloadNeaListTodayMinus03Days";
-		kryptonButtonDownloadNeaListTodayMinus03Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus03Days.TabIndex = 73;
-		kryptonButtonDownloadNeaListTodayMinus03Days.ToolTipValues.Description = "Downloads NEAs today - 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus03Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus03Days.ToolTipValues.Heading = "NEAs today - 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus03Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus03Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus03Days.Click += KryptonButtonDownloadNeaListTodayMinus03Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus03Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus03Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus03Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus03Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus02DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.AccessibleDescription = "Downloads NEAs today - 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.AccessibleName = "NEAs today - 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Location = new Point(491, 442);
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus02DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.TabIndex = 71;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Heading = "NEAs today - 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus02DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus02DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.AccessibleDescription = "Downloads NEAs today - 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.AccessibleName = "NEAs today  - 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Location = new Point(273, 442);
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus02DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.TabIndex = 70;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Description = "Downloads NEAs today  - 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Heading = "NEAs today  - 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus02DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus02DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus02Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus02Days.AccessibleDescription = "Downloads NEAs today - 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus02Days.AccessibleName = "NEAs today - 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus02Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus02Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus02Days.Location = new Point(130, 442);
-		kryptonButtonDownloadNeaListTodayMinus02Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus02Days.Name = "kryptonButtonDownloadNeaListTodayMinus02Days";
-		kryptonButtonDownloadNeaListTodayMinus02Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus02Days.TabIndex = 69;
-		kryptonButtonDownloadNeaListTodayMinus02Days.ToolTipValues.Description = "Downloads NEAs today - 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus02Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus02Days.ToolTipValues.Heading = "NEAs today - 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus02Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus02Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus02Days.Click += KryptonButtonDownloadNeaListTodayMinus02Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus02Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus02Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus02Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus02Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus01DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.AccessibleDescription = "Downloads NEAs today - 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.AccessibleName = "NEAs today - 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Location = new Point(491, 416);
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayMinus01DaysExtJson";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.TabIndex = 67;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Heading = "NEAs today - 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Click += KryptonButtonDownloadNeaListTodayMinus01DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus01DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.AccessibleDescription = "Downloads NEAs today - 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.AccessibleName = "NEAs today - 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Location = new Point(273, 416);
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayMinus01DaysExtDat";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.TabIndex = 66;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Heading = "NEAs today - 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Click += KryptonButtonDownloadNeaListTodayMinus01DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus01DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayMinus01Days
-		// 
-		kryptonButtonDownloadNeaListTodayMinus01Days.AccessibleDescription = "Downloads NEAs today -1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus01Days.AccessibleName = "NEAs today -1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus01Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayMinus01Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayMinus01Days.Location = new Point(130, 416);
-		kryptonButtonDownloadNeaListTodayMinus01Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayMinus01Days.Name = "kryptonButtonDownloadNeaListTodayMinus01Days";
-		kryptonButtonDownloadNeaListTodayMinus01Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayMinus01Days.TabIndex = 65;
-		kryptonButtonDownloadNeaListTodayMinus01Days.ToolTipValues.Description = "Downloads NEAs today -1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus01Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayMinus01Days.ToolTipValues.Heading = "NEAs today -1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayMinus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayMinus01Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayMinus01Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayMinus01Days.Click += KryptonButtonDownloadNeaListTodayMinus01Days_Click;
-		kryptonButtonDownloadNeaListTodayMinus01Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus01Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayMinus01Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayMinus01Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayExtJson.AccessibleDescription = "Downloads NEAs today as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayExtJson.AccessibleName = "NEAs today as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayExtJson.Location = new Point(491, 390);
-		kryptonButtonDownloadNeaListTodayExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayExtJson.Name = "kryptonButtonDownloadNeaListTodayExtJson";
-		kryptonButtonDownloadNeaListTodayExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayExtJson.TabIndex = 63;
-		kryptonButtonDownloadNeaListTodayExtJson.ToolTipValues.Description = "Downloads NEAs today as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayExtJson.ToolTipValues.Heading = "NEAs today as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayExtJson.Click += KryptonButtonDownloadNeaListTodayExtJson_Click;
-		kryptonButtonDownloadNeaListTodayExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayExtDat.AccessibleDescription = "Downloads NEAs today as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayExtDat.AccessibleName = "NEAs today as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayExtDat.Location = new Point(273, 390);
-		kryptonButtonDownloadNeaListTodayExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayExtDat.Name = "kryptonButtonDownloadNeaListTodayExtDat";
-		kryptonButtonDownloadNeaListTodayExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayExtDat.TabIndex = 62;
-		kryptonButtonDownloadNeaListTodayExtDat.ToolTipValues.Description = "Downloads NEAs today as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayExtDat.ToolTipValues.Heading = "NEAs today as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayExtDat.Click += KryptonButtonDownloadNeaListTodayExtDat_Click;
-		kryptonButtonDownloadNeaListTodayExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListToday
-		// 
-		kryptonButtonDownloadNeaListToday.AccessibleDescription = "Downloads NEAs today as .TXT file";
-		kryptonButtonDownloadNeaListToday.AccessibleName = "NEAs today as .TXT file";
-		kryptonButtonDownloadNeaListToday.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListToday.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListToday.Location = new Point(130, 390);
-		kryptonButtonDownloadNeaListToday.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListToday.Name = "kryptonButtonDownloadNeaListToday";
-		kryptonButtonDownloadNeaListToday.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListToday.TabIndex = 61;
-		kryptonButtonDownloadNeaListToday.ToolTipValues.Description = "Downloads NEAs today as .TXT file";
-		kryptonButtonDownloadNeaListToday.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListToday.ToolTipValues.Heading = "NEAs today as .TXT file";
-		kryptonButtonDownloadNeaListToday.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListToday.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListToday.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListToday.Click += KryptonButtonDownloadNeaListToday_Click;
-		kryptonButtonDownloadNeaListToday.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListToday.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListToday.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListToday.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus01DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.AccessibleDescription = "Downloads NEAs today + 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.AccessibleName = "NEAs today + 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Location = new Point(491, 364);
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus01DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.TabIndex = 59;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Heading = "NEAs today + 1 day as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus01DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus01DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.AccessibleDescription = "Downloads NEAs today + 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.AccessibleName = "NEAs today + 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Location = new Point(273, 364);
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus01DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.TabIndex = 58;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Heading = "NEAs today 1 day as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus01DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus01DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus01Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus01Days.AccessibleDescription = "Downloads NEAs today + 1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus01Days.AccessibleName = "NEAs today + 1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus01Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus01Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus01Days.Location = new Point(130, 364);
-		kryptonButtonDownloadNeaListTodayPlus01Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus01Days.Name = "kryptonButtonDownloadNeaListTodayPlus01Days";
-		kryptonButtonDownloadNeaListTodayPlus01Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus01Days.TabIndex = 57;
-		kryptonButtonDownloadNeaListTodayPlus01Days.ToolTipValues.Description = "Downloads NEAs today + 1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus01Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus01Days.ToolTipValues.Heading = "NEAs today + 1 day as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus01Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus01Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus01Days.Click += KryptonButtonDownloadNeaListTodayPlus01Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus01Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus01Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus01Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus01Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus02DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.AccessibleDescription = "Downloads NEAs today + 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.AccessibleName = "NEAs today + 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Location = new Point(491, 338);
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus02DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.TabIndex = 55;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Heading = "NEAs today + 2 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus02DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus02DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.AccessibleDescription = "Downloads NEAs today + 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.AccessibleName = "NEAs today + 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Location = new Point(273, 338);
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus02DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.TabIndex = 54;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Heading = "NEAs today + 2 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus02DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus02DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus02Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus02Days.AccessibleDescription = "Downloads NEAs today + 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus02Days.AccessibleName = "NEAs today + 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus02Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus02Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus02Days.Location = new Point(130, 338);
-		kryptonButtonDownloadNeaListTodayPlus02Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus02Days.Name = "kryptonButtonDownloadNeaListTodayPlus02Days";
-		kryptonButtonDownloadNeaListTodayPlus02Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus02Days.TabIndex = 53;
-		kryptonButtonDownloadNeaListTodayPlus02Days.ToolTipValues.Description = "Downloads NEAs today + 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus02Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus02Days.ToolTipValues.Heading = "NEAs today + 2 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus02Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus02Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus02Days.Click += KryptonButtonDownloadNeaListTodayPlus02Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus02Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus02Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus02Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus02Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus03DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.AccessibleDescription = "Downloads NEAs today + 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.AccessibleName = "NEAs today + 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Location = new Point(491, 312);
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus03DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.TabIndex = 51;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Heading = "NEAs today + 3 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus03DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus03DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.AccessibleDescription = "Downloads NEAs today + 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.AccessibleName = "NEAs today + 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Location = new Point(273, 312);
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus03DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.TabIndex = 50;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Heading = "NEAs today + 3 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus03DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus03DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus03Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus03Days.AccessibleDescription = "Downloads NEAs today + 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus03Days.AccessibleName = "NEAs today + 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus03Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus03Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus03Days.Location = new Point(130, 312);
-		kryptonButtonDownloadNeaListTodayPlus03Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus03Days.Name = "kryptonButtonDownloadNeaListTodayPlus03Days";
-		kryptonButtonDownloadNeaListTodayPlus03Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus03Days.TabIndex = 49;
-		kryptonButtonDownloadNeaListTodayPlus03Days.ToolTipValues.Description = "Downloads NEAs today + 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus03Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus03Days.ToolTipValues.Heading = "NEAs today + 3 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus03Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus03Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus03Days.Click += KryptonButtonDownloadNeaListTodayPlus03Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus03Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus03Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus03Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus03Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus04DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.AccessibleDescription = "Downloads NEAs today + 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.AccessibleName = "NEAs today + 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Location = new Point(491, 286);
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus04DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.TabIndex = 47;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Heading = "NEAs today + 4 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus04DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus04DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.AccessibleDescription = "Downloads NEAs today + 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.AccessibleName = "NEAs today + 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Location = new Point(273, 286);
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus04DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.TabIndex = 46;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Heading = "NEAs today + 4 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus04DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus04DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus04Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus04Days.AccessibleDescription = "Downloads NEAs today + 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus04Days.AccessibleName = "NEAs today + 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus04Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus04Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus04Days.Location = new Point(130, 286);
-		kryptonButtonDownloadNeaListTodayPlus04Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus04Days.Name = "kryptonButtonDownloadNeaListTodayPlus04Days";
-		kryptonButtonDownloadNeaListTodayPlus04Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus04Days.TabIndex = 45;
-		kryptonButtonDownloadNeaListTodayPlus04Days.ToolTipValues.Description = "Downloads NEAs today + 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus04Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus04Days.ToolTipValues.Heading = "NEAs today + 4 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus04Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus04Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus04Days.Click += KryptonButtonDownloadNeaListTodayPlus04Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus04Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus04Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus04Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus04Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus05DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.AccessibleDescription = "Downloads NEAs today + 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.AccessibleName = "NEAs today + 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Location = new Point(491, 260);
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus05DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.TabIndex = 43;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Heading = "NEAs today + 5 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus05DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus05DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.AccessibleDescription = "Downloads NEAs today + 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.AccessibleName = "NEAs today + 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Location = new Point(273, 260);
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus05DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.TabIndex = 42;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Heading = "NEAs today + 5 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus05DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus05DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus05Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus05Days.AccessibleDescription = "Downloads NEAs today + 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus05Days.AccessibleName = "NEAs today + 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus05Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus05Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus05Days.Location = new Point(130, 260);
-		kryptonButtonDownloadNeaListTodayPlus05Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus05Days.Name = "kryptonButtonDownloadNeaListTodayPlus05Days";
-		kryptonButtonDownloadNeaListTodayPlus05Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus05Days.TabIndex = 41;
-		kryptonButtonDownloadNeaListTodayPlus05Days.ToolTipValues.Description = "Downloads NEAs today + 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus05Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus05Days.ToolTipValues.Heading = "NEAs today + 5 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus05Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus05Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus05Days.Click += KryptonButtonDownloadNeaListTodayPlus05Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus05Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus05Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus05Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus05Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus06DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.AccessibleDescription = "Downloads NEAs today + 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.AccessibleName = "NEAs today + 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Location = new Point(491, 234);
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus06DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.TabIndex = 39;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Heading = "NEAs today + 6 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus06DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus06DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.AccessibleDescription = "Downloads NEAs today + 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.AccessibleName = "NEAs today + 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Location = new Point(273, 234);
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus06DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.TabIndex = 38;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Heading = "NEAs today + 6 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus06DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus06DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus06Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus06Days.AccessibleDescription = "Downloads NEAs today + 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus06Days.AccessibleName = "NEAs today + 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus06Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus06Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus06Days.Location = new Point(130, 234);
-		kryptonButtonDownloadNeaListTodayPlus06Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus06Days.Name = "kryptonButtonDownloadNeaListTodayPlus06Days";
-		kryptonButtonDownloadNeaListTodayPlus06Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus06Days.TabIndex = 37;
-		kryptonButtonDownloadNeaListTodayPlus06Days.ToolTipValues.Description = "Downloads NEAs today + 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus06Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus06Days.ToolTipValues.Heading = "NEAs today + 6 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus06Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus06Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus06Days.Click += KryptonButtonDownloadNeaListTodayPlus06Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus06Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus06Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus06Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus06Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus07DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.AccessibleDescription = "Downloads NEAs today + 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.AccessibleName = "NEAs today + 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Location = new Point(491, 208);
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus07DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.TabIndex = 35;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Heading = "NEAs today + 7 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus07DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus07DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.AccessibleDescription = "Downloads NEAs today + 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.AccessibleName = "NEAs today + 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Location = new Point(273, 208);
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus07DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.TabIndex = 34;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Heading = "NEAs today + 7 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus07DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus07DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus07Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus07Days.AccessibleDescription = "Downloads NEAs today + 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus07Days.AccessibleName = "NEAs today + 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus07Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus07Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus07Days.Location = new Point(130, 208);
-		kryptonButtonDownloadNeaListTodayPlus07Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus07Days.Name = "kryptonButtonDownloadNeaListTodayPlus07Days";
-		kryptonButtonDownloadNeaListTodayPlus07Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus07Days.TabIndex = 33;
-		kryptonButtonDownloadNeaListTodayPlus07Days.ToolTipValues.Description = "Downloads NEAs today + 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus07Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus07Days.ToolTipValues.Heading = "NEAs today + 7 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus07Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus07Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus07Days.Click += KryptonButtonDownloadNeaListTodayPlus07Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus07Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus07Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus07Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus07Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus08DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.AccessibleDescription = "Downloads NEAs today + 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.AccessibleName = "NEAs today + 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Location = new Point(491, 182);
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus08DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.TabIndex = 31;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Heading = "NEAs today + 8 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus08DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus08DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.AccessibleDescription = "Downloads NEAs today + 8 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.AccessibleName = "NEAs today + 8 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Location = new Point(273, 182);
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus08DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.TabIndex = 30;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 8 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Heading = "NEAs today + 8 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus08DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus08DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus08Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus08Days.AccessibleDescription = "Downloads NEAs today + 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus08Days.AccessibleName = "NEAs today + 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus08Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus08Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus08Days.Location = new Point(130, 182);
-		kryptonButtonDownloadNeaListTodayPlus08Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus08Days.Name = "kryptonButtonDownloadNeaListTodayPlus08Days";
-		kryptonButtonDownloadNeaListTodayPlus08Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus08Days.TabIndex = 29;
-		kryptonButtonDownloadNeaListTodayPlus08Days.ToolTipValues.Description = "Downloads NEAs today + 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus08Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus08Days.ToolTipValues.Heading = "NEAs today + 8 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus08Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus08Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus08Days.Click += KryptonButtonDownloadNeaListTodayPlus08Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus08Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus08Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus08Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus08Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus09DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.AccessibleDescription = "Downloads NEAs today + 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.AccessibleName = "NEAs today + 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Location = new Point(491, 156);
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus09DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.TabIndex = 27;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Heading = "NEAs today + 9 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus09DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus09DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.AccessibleDescription = "Downloads NEAs today + 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.AccessibleName = "NEAs today + 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Location = new Point(273, 156);
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus09DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.TabIndex = 26;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Heading = "NEAs today + 9 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus09DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus09DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus09Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus09Days.AccessibleDescription = "Downloads NEAs today + 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus09Days.AccessibleName = "NEAs today + 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus09Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus09Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus09Days.Location = new Point(130, 156);
-		kryptonButtonDownloadNeaListTodayPlus09Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus09Days.Name = "kryptonButtonDownloadNeaListTodayPlus09Days";
-		kryptonButtonDownloadNeaListTodayPlus09Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus09Days.TabIndex = 25;
-		kryptonButtonDownloadNeaListTodayPlus09Days.ToolTipValues.Description = "Downloads NEAs today + 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus09Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus09Days.ToolTipValues.Heading = "NEAs today + 9 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus09Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus09Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus09Days.Click += KryptonButtonDownloadNeaListTodayPlus09Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus09Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus09Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus09Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus09Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus10DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.AccessibleDescription = "Downloads NEAs today + 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.AccessibleName = "NEAs today + 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Location = new Point(491, 130);
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus10DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.TabIndex = 23;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Heading = "NEAs today + 10 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus10DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus10DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.AccessibleDescription = "Downloads NEAs today + 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.AccessibleName = "NEAs today + 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Location = new Point(273, 130);
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus10DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.TabIndex = 22;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Heading = "NEAs today + 10 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus10DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus10DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus10Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus10Days.AccessibleDescription = "Downloads NEAs today + 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus10Days.AccessibleName = "NEAs today + 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus10Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus10Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus10Days.Location = new Point(130, 130);
-		kryptonButtonDownloadNeaListTodayPlus10Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus10Days.Name = "kryptonButtonDownloadNeaListTodayPlus10Days";
-		kryptonButtonDownloadNeaListTodayPlus10Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus10Days.TabIndex = 21;
-		kryptonButtonDownloadNeaListTodayPlus10Days.ToolTipValues.Description = "Downloads NEAs today + 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus10Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus10Days.ToolTipValues.Heading = "NEAs today + 10 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus10Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus10Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus10Days.Click += KryptonButtonDownloadNeaListTodayPlus10Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus10Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus10Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus10Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus10Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus11DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.AccessibleDescription = "Downloads NEAs today + 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.AccessibleName = "NEAs today + 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Location = new Point(491, 104);
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus11DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.TabIndex = 19;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Heading = "NEAs today + 11 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus11DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus11DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.AccessibleDescription = "Downloads NEAs today + 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.AccessibleName = "NEAs today + 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Location = new Point(273, 104);
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus11DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.TabIndex = 18;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Heading = "NEAs today + 11 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus11DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus11DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus11Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus11Days.AccessibleDescription = "Downloads NEAs today + 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus11Days.AccessibleName = "NEAs today + 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus11Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus11Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus11Days.Location = new Point(130, 104);
-		kryptonButtonDownloadNeaListTodayPlus11Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus11Days.Name = "kryptonButtonDownloadNeaListTodayPlus11Days";
-		kryptonButtonDownloadNeaListTodayPlus11Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus11Days.TabIndex = 17;
-		kryptonButtonDownloadNeaListTodayPlus11Days.ToolTipValues.Description = "Downloads NEAs today + 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus11Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus11Days.ToolTipValues.Heading = "NEAs today + 11 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus11Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus11Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus11Days.Click += KryptonButtonDownloadNeaListTodayPlus11Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus11Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus11Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus11Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus11Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus12DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.AccessibleDescription = "Downloads NEAs today + 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.AccessibleName = "NEAs today + 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Location = new Point(491, 78);
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus12DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.TabIndex = 15;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Heading = "NEAs today + 12 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus12DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus12DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.AccessibleDescription = "Downloads NEAs today + 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.AccessibleName = "NEAs today + 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Location = new Point(273, 78);
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus12DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.TabIndex = 14;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Heading = "NEAs today + 12 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus12DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus12DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus12Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus12Days.AccessibleDescription = "Downloads NEAs today + 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus12Days.AccessibleName = "NEAs today + 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus12Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus12Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus12Days.Location = new Point(130, 78);
-		kryptonButtonDownloadNeaListTodayPlus12Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus12Days.Name = "kryptonButtonDownloadNeaListTodayPlus12Days";
-		kryptonButtonDownloadNeaListTodayPlus12Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus12Days.TabIndex = 13;
-		kryptonButtonDownloadNeaListTodayPlus12Days.ToolTipValues.Description = "Downloads NEAs today + 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus12Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus12Days.ToolTipValues.Heading = "NEAs today + 12 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus12Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus12Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus12Days.Click += KryptonButtonDownloadNeaListTodayPlus12Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus12Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus12Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus12Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus12Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus13DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.AccessibleDescription = "Downloads NEAs today + 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.AccessibleName = "NEAs today + 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Location = new Point(491, 52);
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus13DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.TabIndex = 11;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Heading = "NEAs today + 13 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus13DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus13DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.AccessibleDescription = "Downloads NEAs today + 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.AccessibleName = "NEAs today + 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Location = new Point(273, 52);
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus13DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.TabIndex = 10;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Heading = "NEAs today + 13 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus13DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus13DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus13Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus13Days.AccessibleDescription = "Downloads NEAs today + 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus13Days.AccessibleName = "NEAs today + 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus13Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus13Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus13Days.Location = new Point(130, 52);
-		kryptonButtonDownloadNeaListTodayPlus13Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus13Days.Name = "kryptonButtonDownloadNeaListTodayPlus13Days";
-		kryptonButtonDownloadNeaListTodayPlus13Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus13Days.TabIndex = 9;
-		kryptonButtonDownloadNeaListTodayPlus13Days.ToolTipValues.Description = "Downloads NEAs today + 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus13Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus13Days.ToolTipValues.Heading = "NEAs today + 13 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus13Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus13Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus13Days.Click += KryptonButtonDownloadNeaListTodayPlus13Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus13Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus13Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus13Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus13Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus14DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.AccessibleDescription = "Downloads NEAs today + 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.AccessibleName = "NEAs today + 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Location = new Point(491, 26);
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus14DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.TabIndex = 7;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Heading = "NEAs today + 14 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus14DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus14DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.AccessibleDescription = "Downloads NEAs today + 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.AccessibleName = "NEAs today + 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Location = new Point(273, 26);
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus14DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.TabIndex = 6;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Heading = "NEAs today + 14 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus14DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus14DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus14Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus14Days.AccessibleDescription = "Downloads NEAs today + 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus14Days.AccessibleName = "NEAs today + 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus14Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus14Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus14Days.Location = new Point(130, 26);
-		kryptonButtonDownloadNeaListTodayPlus14Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus14Days.Name = "kryptonButtonDownloadNeaListTodayPlus14Days";
-		kryptonButtonDownloadNeaListTodayPlus14Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus14Days.TabIndex = 5;
-		kryptonButtonDownloadNeaListTodayPlus14Days.ToolTipValues.Description = "Downloads NEAs today + 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus14Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus14Days.ToolTipValues.Heading = "NEAs today + 14 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus14Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus14Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus14Days.Click += KryptonButtonDownloadNeaListTodayPlus14Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus14Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus14Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus14Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus14Days.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus15DaysExtJson
-		// 
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.AccessibleDescription = "Downloads NEAs today + 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.AccessibleName = "NEAs today + 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Location = new Point(491, 0);
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Name = "kryptonButtonDownloadNeaListTodayPlus15DaysExtJson";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Size = new Size(240, 26);
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.TabIndex = 3;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Heading = "NEAs today + 15 days as .EXTENDED.JSON.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Click += KryptonButtonDownloadNeaListTodayPlus15DaysExtJson_Click;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtJson.MouseLeave += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus15Days
-		// 
-		kryptonLabelNeaListTodayPlus15Days.AccessibleDescription = "Downloads NEAs today + 15 days";
-		kryptonLabelNeaListTodayPlus15Days.AccessibleName = "NEAs today + 15 days";
-		kryptonLabelNeaListTodayPlus15Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus15Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus15Days.Location = new Point(0, 0);
-		kryptonLabelNeaListTodayPlus15Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus15Days.Name = "kryptonLabelNeaListTodayPlus15Days";
-		kryptonLabelNeaListTodayPlus15Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus15Days.TabIndex = 0;
-		kryptonLabelNeaListTodayPlus15Days.ToolTipValues.Description = "Downloads NEAs today + 15 days";
-		kryptonLabelNeaListTodayPlus15Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus15Days.ToolTipValues.Heading = "NEAs today + 15 days";
-		kryptonLabelNeaListTodayPlus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus15Days.Values.Text = "NEAs today + 15 days";
-		kryptonLabelNeaListTodayPlus15Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus15Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus15Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus15Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus14Days
-		// 
-		kryptonLabelNeaListTodayPlus14Days.AccessibleDescription = "Downloads NEAs today + 14 days";
-		kryptonLabelNeaListTodayPlus14Days.AccessibleName = "NEAs today + 14 days";
-		kryptonLabelNeaListTodayPlus14Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus14Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus14Days.Location = new Point(0, 26);
-		kryptonLabelNeaListTodayPlus14Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus14Days.Name = "kryptonLabelNeaListTodayPlus14Days";
-		kryptonLabelNeaListTodayPlus14Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus14Days.TabIndex = 4;
-		kryptonLabelNeaListTodayPlus14Days.ToolTipValues.Description = "Downloads NEAs today + 14 days";
-		kryptonLabelNeaListTodayPlus14Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus14Days.ToolTipValues.Heading = "NEAs today + 14 days";
-		kryptonLabelNeaListTodayPlus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus14Days.Values.Text = "NEAs today + 14 days";
-		kryptonLabelNeaListTodayPlus14Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus14Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus14Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus14Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus13Days
-		// 
-		kryptonLabelNeaListTodayPlus13Days.AccessibleDescription = "Downloads NEAs today + 13 days";
-		kryptonLabelNeaListTodayPlus13Days.AccessibleName = "NEAs today + 13 days";
-		kryptonLabelNeaListTodayPlus13Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus13Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus13Days.Location = new Point(0, 52);
-		kryptonLabelNeaListTodayPlus13Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus13Days.Name = "kryptonLabelNeaListTodayPlus13Days";
-		kryptonLabelNeaListTodayPlus13Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus13Days.TabIndex = 8;
-		kryptonLabelNeaListTodayPlus13Days.ToolTipValues.Description = "Downloads NEAs today + 13 days";
-		kryptonLabelNeaListTodayPlus13Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus13Days.ToolTipValues.Heading = "NEAs today + 13 days";
-		kryptonLabelNeaListTodayPlus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus13Days.Values.Text = "NEAs today + 13 days";
-		kryptonLabelNeaListTodayPlus13Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus13Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus13Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus13Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus12Days
-		// 
-		kryptonLabelNeaListTodayPlus12Days.AccessibleDescription = "Downloads NEAs today + 12 days";
-		kryptonLabelNeaListTodayPlus12Days.AccessibleName = "NEAs today + 12 days";
-		kryptonLabelNeaListTodayPlus12Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus12Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus12Days.Location = new Point(0, 78);
-		kryptonLabelNeaListTodayPlus12Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus12Days.Name = "kryptonLabelNeaListTodayPlus12Days";
-		kryptonLabelNeaListTodayPlus12Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus12Days.TabIndex = 12;
-		kryptonLabelNeaListTodayPlus12Days.ToolTipValues.Description = "Downloads NEAs today + 12 days";
-		kryptonLabelNeaListTodayPlus12Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus12Days.ToolTipValues.Heading = "NEAs today + 12 days";
-		kryptonLabelNeaListTodayPlus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus12Days.Values.Text = "NEAs today + 12 days";
-		kryptonLabelNeaListTodayPlus12Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus12Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus12Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus12Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus11Days
-		// 
-		kryptonLabelNeaListTodayPlus11Days.AccessibleDescription = "Downloads NEAs today + 11 days";
-		kryptonLabelNeaListTodayPlus11Days.AccessibleName = "NEAs today + 11 days";
-		kryptonLabelNeaListTodayPlus11Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus11Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus11Days.Location = new Point(0, 104);
-		kryptonLabelNeaListTodayPlus11Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus11Days.Name = "kryptonLabelNeaListTodayPlus11Days";
-		kryptonLabelNeaListTodayPlus11Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus11Days.TabIndex = 16;
-		kryptonLabelNeaListTodayPlus11Days.ToolTipValues.Description = "Downloads NEAs today + 11 days";
-		kryptonLabelNeaListTodayPlus11Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus11Days.ToolTipValues.Heading = "NEAs today + 11 days";
-		kryptonLabelNeaListTodayPlus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus11Days.Values.Text = "NEAs today + 11 days";
-		kryptonLabelNeaListTodayPlus11Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus11Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus11Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus11Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus10Days
-		// 
-		kryptonLabelNeaListTodayPlus10Days.AccessibleDescription = "Downloads NEAs today + 10 days";
-		kryptonLabelNeaListTodayPlus10Days.AccessibleName = "NEAs today + 10 days";
-		kryptonLabelNeaListTodayPlus10Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus10Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus10Days.Location = new Point(0, 130);
-		kryptonLabelNeaListTodayPlus10Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus10Days.Name = "kryptonLabelNeaListTodayPlus10Days";
-		kryptonLabelNeaListTodayPlus10Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus10Days.TabIndex = 20;
-		kryptonLabelNeaListTodayPlus10Days.ToolTipValues.Description = "Downloads NEAs today + 10 days";
-		kryptonLabelNeaListTodayPlus10Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus10Days.ToolTipValues.Heading = "NEAs today + 10 days";
-		kryptonLabelNeaListTodayPlus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus10Days.Values.Text = "NEAs today + 10 days";
-		kryptonLabelNeaListTodayPlus10Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus10Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus10Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus10Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus09Days
-		// 
-		kryptonLabelNeaListTodayPlus09Days.AccessibleDescription = "Downloads NEAs today + 9 days";
-		kryptonLabelNeaListTodayPlus09Days.AccessibleName = "NEAs today + 9 days";
-		kryptonLabelNeaListTodayPlus09Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus09Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus09Days.Location = new Point(0, 156);
-		kryptonLabelNeaListTodayPlus09Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus09Days.Name = "kryptonLabelNeaListTodayPlus09Days";
-		kryptonLabelNeaListTodayPlus09Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus09Days.TabIndex = 24;
-		kryptonLabelNeaListTodayPlus09Days.ToolTipValues.Description = "Downloads NEAs today + 9 days";
-		kryptonLabelNeaListTodayPlus09Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus09Days.ToolTipValues.Heading = "NEAs today + 9 days";
-		kryptonLabelNeaListTodayPlus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus09Days.Values.Text = "NEAs today + 9 days";
-		kryptonLabelNeaListTodayPlus09Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus09Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus09Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus09Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus08Days
-		// 
-		kryptonLabelNeaListTodayPlus08Days.AccessibleDescription = "Downloads NEAs today + 8 days";
-		kryptonLabelNeaListTodayPlus08Days.AccessibleName = "NEAs today + 8 days";
-		kryptonLabelNeaListTodayPlus08Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus08Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus08Days.Location = new Point(0, 182);
-		kryptonLabelNeaListTodayPlus08Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus08Days.Name = "kryptonLabelNeaListTodayPlus08Days";
-		kryptonLabelNeaListTodayPlus08Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus08Days.TabIndex = 28;
-		kryptonLabelNeaListTodayPlus08Days.ToolTipValues.Description = "Downloads NEAs today + 8 days";
-		kryptonLabelNeaListTodayPlus08Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus08Days.ToolTipValues.Heading = "NEAs today + 8 days";
-		kryptonLabelNeaListTodayPlus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus08Days.Values.Text = "NEAs today + 8 days";
-		kryptonLabelNeaListTodayPlus08Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus08Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus08Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus08Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus07Days
-		// 
-		kryptonLabelNeaListTodayPlus07Days.AccessibleDescription = "Downloads NEAs today + 7 days";
-		kryptonLabelNeaListTodayPlus07Days.AccessibleName = "NEAs today + 7 days";
-		kryptonLabelNeaListTodayPlus07Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus07Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus07Days.Location = new Point(0, 208);
-		kryptonLabelNeaListTodayPlus07Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus07Days.Name = "kryptonLabelNeaListTodayPlus07Days";
-		kryptonLabelNeaListTodayPlus07Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus07Days.TabIndex = 32;
-		kryptonLabelNeaListTodayPlus07Days.ToolTipValues.Description = "Downloads NEAs today + 7 days";
-		kryptonLabelNeaListTodayPlus07Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus07Days.ToolTipValues.Heading = "NEAs today + 7 days";
-		kryptonLabelNeaListTodayPlus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus07Days.Values.Text = "NEAs today + 7 days";
-		kryptonLabelNeaListTodayPlus07Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus07Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus07Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus07Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus06Days
-		// 
-		kryptonLabelNeaListTodayPlus06Days.AccessibleDescription = "Downloads NEAs today + 6 days";
-		kryptonLabelNeaListTodayPlus06Days.AccessibleName = "NEAs today + 6 days";
-		kryptonLabelNeaListTodayPlus06Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus06Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus06Days.Location = new Point(0, 234);
-		kryptonLabelNeaListTodayPlus06Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus06Days.Name = "kryptonLabelNeaListTodayPlus06Days";
-		kryptonLabelNeaListTodayPlus06Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus06Days.TabIndex = 36;
-		kryptonLabelNeaListTodayPlus06Days.ToolTipValues.Description = "Downloads NEAs today + 6 days";
-		kryptonLabelNeaListTodayPlus06Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus06Days.ToolTipValues.Heading = "NEAs today + 6 days";
-		kryptonLabelNeaListTodayPlus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus06Days.Values.Text = "NEAs today + 6 days";
-		kryptonLabelNeaListTodayPlus06Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus06Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus06Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus06Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus05Days
-		// 
-		kryptonLabelNeaListTodayPlus05Days.AccessibleDescription = "Downloads NEAs today + 5 days";
-		kryptonLabelNeaListTodayPlus05Days.AccessibleName = "NEAs today + 5 days";
-		kryptonLabelNeaListTodayPlus05Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus05Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus05Days.Location = new Point(0, 260);
-		kryptonLabelNeaListTodayPlus05Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus05Days.Name = "kryptonLabelNeaListTodayPlus05Days";
-		kryptonLabelNeaListTodayPlus05Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus05Days.TabIndex = 40;
-		kryptonLabelNeaListTodayPlus05Days.ToolTipValues.Description = "Downloads NEAs today + 5 days";
-		kryptonLabelNeaListTodayPlus05Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus05Days.ToolTipValues.Heading = "NEAs today + 5 days";
-		kryptonLabelNeaListTodayPlus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus05Days.Values.Text = "NEAs today + 5 days";
-		kryptonLabelNeaListTodayPlus05Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus05Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus05Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus05Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus04Days
-		// 
-		kryptonLabelNeaListTodayPlus04Days.AccessibleDescription = "Downloads NEAs today + 4 days";
-		kryptonLabelNeaListTodayPlus04Days.AccessibleName = "NEAs today + 4 days";
-		kryptonLabelNeaListTodayPlus04Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus04Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus04Days.Location = new Point(0, 286);
-		kryptonLabelNeaListTodayPlus04Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus04Days.Name = "kryptonLabelNeaListTodayPlus04Days";
-		kryptonLabelNeaListTodayPlus04Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus04Days.TabIndex = 44;
-		kryptonLabelNeaListTodayPlus04Days.ToolTipValues.Description = "Downloads NEAs today + 4 days";
-		kryptonLabelNeaListTodayPlus04Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus04Days.ToolTipValues.Heading = "NEAs today + 4 days";
-		kryptonLabelNeaListTodayPlus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus04Days.Values.Text = "NEAs today + 4 days";
-		kryptonLabelNeaListTodayPlus04Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus04Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus04Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus04Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus03Days
-		// 
-		kryptonLabelNeaListTodayPlus03Days.AccessibleDescription = "Downloads NEAs today + 3 days";
-		kryptonLabelNeaListTodayPlus03Days.AccessibleName = "NEAs today + 3 days";
-		kryptonLabelNeaListTodayPlus03Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus03Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus03Days.Location = new Point(0, 312);
-		kryptonLabelNeaListTodayPlus03Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus03Days.Name = "kryptonLabelNeaListTodayPlus03Days";
-		kryptonLabelNeaListTodayPlus03Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus03Days.TabIndex = 48;
-		kryptonLabelNeaListTodayPlus03Days.ToolTipValues.Description = "Downloads NEAs today + 3 days";
-		kryptonLabelNeaListTodayPlus03Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus03Days.ToolTipValues.Heading = "NEAs today + 3 days";
-		kryptonLabelNeaListTodayPlus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus03Days.Values.Text = "NEAs today + 3 days";
-		kryptonLabelNeaListTodayPlus03Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus03Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus03Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus03Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus02Days
-		// 
-		kryptonLabelNeaListTodayPlus02Days.AccessibleDescription = "Downloads NEAs today + 2 days";
-		kryptonLabelNeaListTodayPlus02Days.AccessibleName = "NEAs today + 2 days";
-		kryptonLabelNeaListTodayPlus02Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus02Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus02Days.Location = new Point(0, 338);
-		kryptonLabelNeaListTodayPlus02Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus02Days.Name = "kryptonLabelNeaListTodayPlus02Days";
-		kryptonLabelNeaListTodayPlus02Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus02Days.TabIndex = 52;
-		kryptonLabelNeaListTodayPlus02Days.ToolTipValues.Description = "Downloads NEAs today + 2 days";
-		kryptonLabelNeaListTodayPlus02Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus02Days.ToolTipValues.Heading = "NEAs today + 2 days";
-		kryptonLabelNeaListTodayPlus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus02Days.Values.Text = "NEAs today + 2 days";
-		kryptonLabelNeaListTodayPlus02Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus02Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus02Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus02Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayPlus01Days
-		// 
-		kryptonLabelNeaListTodayPlus01Days.AccessibleDescription = "Downloads NEAs today + 1 day";
-		kryptonLabelNeaListTodayPlus01Days.AccessibleName = "NEAs today + 1 day";
-		kryptonLabelNeaListTodayPlus01Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayPlus01Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayPlus01Days.Location = new Point(0, 364);
-		kryptonLabelNeaListTodayPlus01Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayPlus01Days.Name = "kryptonLabelNeaListTodayPlus01Days";
-		kryptonLabelNeaListTodayPlus01Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayPlus01Days.TabIndex = 56;
-		kryptonLabelNeaListTodayPlus01Days.ToolTipValues.Description = "Downloads NEAs today + 1 days";
-		kryptonLabelNeaListTodayPlus01Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayPlus01Days.ToolTipValues.Heading = "NEAs today + 1 days";
-		kryptonLabelNeaListTodayPlus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayPlus01Days.Values.Text = "NEAs today + 1 day";
-		kryptonLabelNeaListTodayPlus01Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayPlus01Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayPlus01Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayPlus01Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListToday
-		// 
-		kryptonLabelNeaListToday.AccessibleDescription = "Downloads NEAs today";
-		kryptonLabelNeaListToday.AccessibleName = "NEAs today";
-		kryptonLabelNeaListToday.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListToday.Dock = DockStyle.Fill;
-		kryptonLabelNeaListToday.Location = new Point(0, 390);
-		kryptonLabelNeaListToday.Margin = new Padding(0);
-		kryptonLabelNeaListToday.Name = "kryptonLabelNeaListToday";
-		kryptonLabelNeaListToday.Size = new Size(130, 26);
-		kryptonLabelNeaListToday.TabIndex = 60;
-		kryptonLabelNeaListToday.ToolTipValues.Description = "Downloads NEAs today";
-		kryptonLabelNeaListToday.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListToday.ToolTipValues.Heading = "NEAs today";
-		kryptonLabelNeaListToday.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListToday.Values.Text = "NEAs today";
-		kryptonLabelNeaListToday.Enter += Control_Enter;
-		kryptonLabelNeaListToday.Leave += Control_Leave;
-		kryptonLabelNeaListToday.MouseEnter += Control_Enter;
-		kryptonLabelNeaListToday.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus01Days
-		// 
-		kryptonLabelNeaListTodayMinus01Days.AccessibleDescription = "Downloads NEAs today - 1 day";
-		kryptonLabelNeaListTodayMinus01Days.AccessibleName = "NEAs today - 1 day";
-		kryptonLabelNeaListTodayMinus01Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus01Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus01Days.Location = new Point(0, 416);
-		kryptonLabelNeaListTodayMinus01Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus01Days.Name = "kryptonLabelNeaListTodayMinus01Days";
-		kryptonLabelNeaListTodayMinus01Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus01Days.TabIndex = 64;
-		kryptonLabelNeaListTodayMinus01Days.ToolTipValues.Description = "Downloads NEAs today - 1 day";
-		kryptonLabelNeaListTodayMinus01Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus01Days.ToolTipValues.Heading = "NEAs today - 1 day";
-		kryptonLabelNeaListTodayMinus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus01Days.Values.Text = "NEAs today - 1 day";
-		kryptonLabelNeaListTodayMinus01Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus01Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus01Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus01Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus02Days
-		// 
-		kryptonLabelNeaListTodayMinus02Days.AccessibleDescription = "Downloads NEAs today - 2 days";
-		kryptonLabelNeaListTodayMinus02Days.AccessibleName = "NEAs today - 2 days";
-		kryptonLabelNeaListTodayMinus02Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus02Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus02Days.Location = new Point(0, 442);
-		kryptonLabelNeaListTodayMinus02Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus02Days.Name = "kryptonLabelNeaListTodayMinus02Days";
-		kryptonLabelNeaListTodayMinus02Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus02Days.TabIndex = 68;
-		kryptonLabelNeaListTodayMinus02Days.ToolTipValues.Description = "Downloads NEAs today - 2 days";
-		kryptonLabelNeaListTodayMinus02Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus02Days.ToolTipValues.Heading = "NEAs today - 2 days";
-		kryptonLabelNeaListTodayMinus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus02Days.Values.Text = "NEAs today - 2 days";
-		kryptonLabelNeaListTodayMinus02Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus02Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus02Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus02Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus03Days
-		// 
-		kryptonLabelNeaListTodayMinus03Days.AccessibleDescription = "Downloads NEAs today - 3 days";
-		kryptonLabelNeaListTodayMinus03Days.AccessibleName = "NEAs today - 3 days";
-		kryptonLabelNeaListTodayMinus03Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus03Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus03Days.Location = new Point(0, 468);
-		kryptonLabelNeaListTodayMinus03Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus03Days.Name = "kryptonLabelNeaListTodayMinus03Days";
-		kryptonLabelNeaListTodayMinus03Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus03Days.TabIndex = 72;
-		kryptonLabelNeaListTodayMinus03Days.ToolTipValues.Description = "Downloads NEAs today - 3 days";
-		kryptonLabelNeaListTodayMinus03Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus03Days.ToolTipValues.Heading = "NEAs today - 3 days";
-		kryptonLabelNeaListTodayMinus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus03Days.Values.Text = "NEAs today - 3 days";
-		kryptonLabelNeaListTodayMinus03Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus03Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus03Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus03Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus04Days
-		// 
-		kryptonLabelNeaListTodayMinus04Days.AccessibleDescription = "Downloads NEAs today - 4 days";
-		kryptonLabelNeaListTodayMinus04Days.AccessibleName = "NEAs today - 4 days";
-		kryptonLabelNeaListTodayMinus04Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus04Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus04Days.Location = new Point(0, 494);
-		kryptonLabelNeaListTodayMinus04Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus04Days.Name = "kryptonLabelNeaListTodayMinus04Days";
-		kryptonLabelNeaListTodayMinus04Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus04Days.TabIndex = 76;
-		kryptonLabelNeaListTodayMinus04Days.ToolTipValues.Description = "Downloads NEAs today - 4 days";
-		kryptonLabelNeaListTodayMinus04Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus04Days.ToolTipValues.Heading = "NEAs today - 4 days";
-		kryptonLabelNeaListTodayMinus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus04Days.Values.Text = "NEAs today - 4 days";
-		kryptonLabelNeaListTodayMinus04Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus04Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus04Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus04Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus05Days
-		// 
-		kryptonLabelNeaListTodayMinus05Days.AccessibleDescription = "Downloads NEAs today - 5 days";
-		kryptonLabelNeaListTodayMinus05Days.AccessibleName = "NEAs today - 5 days";
-		kryptonLabelNeaListTodayMinus05Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus05Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus05Days.Location = new Point(0, 520);
-		kryptonLabelNeaListTodayMinus05Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus05Days.Name = "kryptonLabelNeaListTodayMinus05Days";
-		kryptonLabelNeaListTodayMinus05Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus05Days.TabIndex = 80;
-		kryptonLabelNeaListTodayMinus05Days.ToolTipValues.Description = "Downloads NEAs today - 5 days";
-		kryptonLabelNeaListTodayMinus05Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus05Days.ToolTipValues.Heading = "NEAs today - 5 days";
-		kryptonLabelNeaListTodayMinus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus05Days.Values.Text = "NEAs today - 5 days";
-		kryptonLabelNeaListTodayMinus05Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus05Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus05Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus05Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus06Days
-		// 
-		kryptonLabelNeaListTodayMinus06Days.AccessibleDescription = "Downloads NEAs today - 6 days";
-		kryptonLabelNeaListTodayMinus06Days.AccessibleName = "NEAs today - 6 days";
-		kryptonLabelNeaListTodayMinus06Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus06Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus06Days.Location = new Point(0, 546);
-		kryptonLabelNeaListTodayMinus06Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus06Days.Name = "kryptonLabelNeaListTodayMinus06Days";
-		kryptonLabelNeaListTodayMinus06Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus06Days.TabIndex = 84;
-		kryptonLabelNeaListTodayMinus06Days.ToolTipValues.Description = "Downloads NEAs today - 6 days";
-		kryptonLabelNeaListTodayMinus06Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus06Days.ToolTipValues.Heading = "NEAs today - 6 days";
-		kryptonLabelNeaListTodayMinus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus06Days.Values.Text = "NEAs today - 6 days";
-		kryptonLabelNeaListTodayMinus06Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus06Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus06Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus06Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus07Days
-		// 
-		kryptonLabelNeaListTodayMinus07Days.AccessibleDescription = "Downloads NEAs today - 7 days";
-		kryptonLabelNeaListTodayMinus07Days.AccessibleName = "NEAs today - 7 days";
-		kryptonLabelNeaListTodayMinus07Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus07Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus07Days.Location = new Point(0, 572);
-		kryptonLabelNeaListTodayMinus07Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus07Days.Name = "kryptonLabelNeaListTodayMinus07Days";
-		kryptonLabelNeaListTodayMinus07Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus07Days.TabIndex = 88;
-		kryptonLabelNeaListTodayMinus07Days.ToolTipValues.Description = "Downloads NEAs today - 7 days";
-		kryptonLabelNeaListTodayMinus07Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus07Days.ToolTipValues.Heading = "NEAs today - 7 days";
-		kryptonLabelNeaListTodayMinus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus07Days.Values.Text = "NEAs today - 7 days";
-		kryptonLabelNeaListTodayMinus07Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus07Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus07Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus07Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus08Days
-		// 
-		kryptonLabelNeaListTodayMinus08Days.AccessibleDescription = "Downloads NEAs today - 8 days";
-		kryptonLabelNeaListTodayMinus08Days.AccessibleName = "NEAs today - 8 days";
-		kryptonLabelNeaListTodayMinus08Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus08Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus08Days.Location = new Point(0, 598);
-		kryptonLabelNeaListTodayMinus08Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus08Days.Name = "kryptonLabelNeaListTodayMinus08Days";
-		kryptonLabelNeaListTodayMinus08Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus08Days.TabIndex = 92;
-		kryptonLabelNeaListTodayMinus08Days.ToolTipValues.Description = "Downloads NEAs today - 8 days";
-		kryptonLabelNeaListTodayMinus08Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus08Days.ToolTipValues.Heading = "NEAs today - 8 days";
-		kryptonLabelNeaListTodayMinus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus08Days.Values.Text = "NEAs today - 8 days";
-		kryptonLabelNeaListTodayMinus08Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus08Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus08Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus08Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus09Days
-		// 
-		kryptonLabelNeaListTodayMinus09Days.AccessibleDescription = "Downloads NEAs today - 9 days";
-		kryptonLabelNeaListTodayMinus09Days.AccessibleName = "NEAs today - 9 days";
-		kryptonLabelNeaListTodayMinus09Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus09Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus09Days.Location = new Point(0, 624);
-		kryptonLabelNeaListTodayMinus09Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus09Days.Name = "kryptonLabelNeaListTodayMinus09Days";
-		kryptonLabelNeaListTodayMinus09Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus09Days.TabIndex = 96;
-		kryptonLabelNeaListTodayMinus09Days.ToolTipValues.Description = "Downloads NEAs today - 9 days";
-		kryptonLabelNeaListTodayMinus09Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus09Days.ToolTipValues.Heading = "NEAs today - 9 days";
-		kryptonLabelNeaListTodayMinus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus09Days.Values.Text = "NEAs today - 9 days";
-		kryptonLabelNeaListTodayMinus09Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus09Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus09Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus09Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus10Days
-		// 
-		kryptonLabelNeaListTodayMinus10Days.AccessibleDescription = "Downloads NEAs today - 10 days";
-		kryptonLabelNeaListTodayMinus10Days.AccessibleName = "NEAs today - 10 days";
-		kryptonLabelNeaListTodayMinus10Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus10Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus10Days.Location = new Point(0, 650);
-		kryptonLabelNeaListTodayMinus10Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus10Days.Name = "kryptonLabelNeaListTodayMinus10Days";
-		kryptonLabelNeaListTodayMinus10Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus10Days.TabIndex = 100;
-		kryptonLabelNeaListTodayMinus10Days.ToolTipValues.Description = "Downloads NEAs today - 10 days";
-		kryptonLabelNeaListTodayMinus10Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus10Days.ToolTipValues.Heading = "NEAs today - 10 days";
-		kryptonLabelNeaListTodayMinus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus10Days.Values.Text = "NEAs today - 10 days";
-		kryptonLabelNeaListTodayMinus10Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus10Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus10Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus10Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus11Days
-		// 
-		kryptonLabelNeaListTodayMinus11Days.AccessibleDescription = "Downloads NEAs today - 11 days";
-		kryptonLabelNeaListTodayMinus11Days.AccessibleName = "NEAs today - 11 days";
-		kryptonLabelNeaListTodayMinus11Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus11Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus11Days.Location = new Point(0, 676);
-		kryptonLabelNeaListTodayMinus11Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus11Days.Name = "kryptonLabelNeaListTodayMinus11Days";
-		kryptonLabelNeaListTodayMinus11Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus11Days.TabIndex = 104;
-		kryptonLabelNeaListTodayMinus11Days.ToolTipValues.Description = "Downloads NEAs today - 11 days";
-		kryptonLabelNeaListTodayMinus11Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus11Days.ToolTipValues.Heading = "NEAs today - 11 days";
-		kryptonLabelNeaListTodayMinus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus11Days.Values.Text = "NEAs today - 11 days";
-		kryptonLabelNeaListTodayMinus11Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus11Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus11Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus11Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus12Days
-		// 
-		kryptonLabelNeaListTodayMinus12Days.AccessibleDescription = "Downloads NEAs today - 12 days";
-		kryptonLabelNeaListTodayMinus12Days.AccessibleName = "NEAs today - 12 days";
-		kryptonLabelNeaListTodayMinus12Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus12Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus12Days.Location = new Point(0, 702);
-		kryptonLabelNeaListTodayMinus12Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus12Days.Name = "kryptonLabelNeaListTodayMinus12Days";
-		kryptonLabelNeaListTodayMinus12Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus12Days.TabIndex = 109;
-		kryptonLabelNeaListTodayMinus12Days.ToolTipValues.Description = "Downloads NEAs today - 12 days";
-		kryptonLabelNeaListTodayMinus12Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus12Days.ToolTipValues.Heading = "NEAs today - 12 days";
-		kryptonLabelNeaListTodayMinus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus12Days.Values.Text = "NEAs today - 12 days";
-		kryptonLabelNeaListTodayMinus12Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus12Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus12Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus12Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus13Days
-		// 
-		kryptonLabelNeaListTodayMinus13Days.AccessibleDescription = "Downloads NEAs today - 13 days";
-		kryptonLabelNeaListTodayMinus13Days.AccessibleName = "NEAs today - 13 days";
-		kryptonLabelNeaListTodayMinus13Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus13Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus13Days.Location = new Point(0, 728);
-		kryptonLabelNeaListTodayMinus13Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus13Days.Name = "kryptonLabelNeaListTodayMinus13Days";
-		kryptonLabelNeaListTodayMinus13Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus13Days.TabIndex = 113;
-		kryptonLabelNeaListTodayMinus13Days.ToolTipValues.Description = "Downloads NEAs today - 13 days";
-		kryptonLabelNeaListTodayMinus13Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus13Days.ToolTipValues.Heading = "NEAs today - 13 days";
-		kryptonLabelNeaListTodayMinus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus13Days.Values.Text = "NEAs today - 13 days";
-		kryptonLabelNeaListTodayMinus13Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus13Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus13Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus13Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus14Days
-		// 
-		kryptonLabelNeaListTodayMinus14Days.AccessibleDescription = "Downloads NEAs today - 14 days";
-		kryptonLabelNeaListTodayMinus14Days.AccessibleName = "NEAs today - 14 days";
-		kryptonLabelNeaListTodayMinus14Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus14Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus14Days.Location = new Point(0, 754);
-		kryptonLabelNeaListTodayMinus14Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus14Days.Name = "kryptonLabelNeaListTodayMinus14Days";
-		kryptonLabelNeaListTodayMinus14Days.Size = new Size(130, 26);
-		kryptonLabelNeaListTodayMinus14Days.TabIndex = 117;
-		kryptonLabelNeaListTodayMinus14Days.ToolTipValues.Description = "Downloads NEAs today - 14 days";
-		kryptonLabelNeaListTodayMinus14Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus14Days.ToolTipValues.Heading = "NEAs today - 14 days";
-		kryptonLabelNeaListTodayMinus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus14Days.Values.Text = "NEAs today - 14 days";
-		kryptonLabelNeaListTodayMinus14Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus14Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus14Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus14Days.MouseHover += Control_Leave;
-		// 
-		// kryptonLabelNeaListTodayMinus15Days
-		// 
-		kryptonLabelNeaListTodayMinus15Days.AccessibleDescription = "Downloads NEAs today - 15 days";
-		kryptonLabelNeaListTodayMinus15Days.AccessibleName = "NEAs today - 15 days";
-		kryptonLabelNeaListTodayMinus15Days.AccessibleRole = AccessibleRole.StaticText;
-		kryptonLabelNeaListTodayMinus15Days.Dock = DockStyle.Fill;
-		kryptonLabelNeaListTodayMinus15Days.Location = new Point(0, 780);
-		kryptonLabelNeaListTodayMinus15Days.Margin = new Padding(0);
-		kryptonLabelNeaListTodayMinus15Days.Name = "kryptonLabelNeaListTodayMinus15Days";
-		kryptonLabelNeaListTodayMinus15Days.Size = new Size(130, 30);
-		kryptonLabelNeaListTodayMinus15Days.TabIndex = 121;
-		kryptonLabelNeaListTodayMinus15Days.ToolTipValues.Description = "Downloads NEAs today - 15 days";
-		kryptonLabelNeaListTodayMinus15Days.ToolTipValues.EnableToolTips = true;
-		kryptonLabelNeaListTodayMinus15Days.ToolTipValues.Heading = "NEAs today - 15 days";
-		kryptonLabelNeaListTodayMinus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonLabelNeaListTodayMinus15Days.Values.Text = "NEAs today - 15 days";
-		kryptonLabelNeaListTodayMinus15Days.Enter += Control_Enter;
-		kryptonLabelNeaListTodayMinus15Days.Leave += Control_Leave;
-		kryptonLabelNeaListTodayMinus15Days.MouseEnter += Control_Enter;
-		kryptonLabelNeaListTodayMinus15Days.MouseHover += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus15DaysExtDat
-		// 
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.AccessibleDescription = "Downloads NEAs today + 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.AccessibleName = "NEAs today + 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Location = new Point(273, 0);
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Name = "kryptonButtonDownloadNeaListTodayPlus15DaysExtDat";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Size = new Size(218, 26);
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.TabIndex = 2;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Heading = "NEAs today + 15 days as .EXTENDED.DAT.GZ file";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Click += KryptonButtonDownloadNeaListTodayPlus15DaysExtDat_Click;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus15DaysExtDat.MouseLeave += Control_Leave;
-		// 
-		// kryptonButtonDownloadNeaListTodayPlus15Days
-		// 
-		kryptonButtonDownloadNeaListTodayPlus15Days.AccessibleDescription = "Downloads NEAs today + 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus15Days.AccessibleName = "NEAs today + 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus15Days.AccessibleRole = AccessibleRole.PushButton;
-		kryptonButtonDownloadNeaListTodayPlus15Days.Dock = DockStyle.Fill;
-		kryptonButtonDownloadNeaListTodayPlus15Days.Location = new Point(130, 0);
-		kryptonButtonDownloadNeaListTodayPlus15Days.Margin = new Padding(0);
-		kryptonButtonDownloadNeaListTodayPlus15Days.Name = "kryptonButtonDownloadNeaListTodayPlus15Days";
-		kryptonButtonDownloadNeaListTodayPlus15Days.Size = new Size(143, 26);
-		kryptonButtonDownloadNeaListTodayPlus15Days.TabIndex = 1;
-		kryptonButtonDownloadNeaListTodayPlus15Days.ToolTipValues.Description = "Downloads NEAs today + 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus15Days.ToolTipValues.EnableToolTips = true;
-		kryptonButtonDownloadNeaListTodayPlus15Days.ToolTipValues.Heading = "NEAs today + 15 days as .TXT file";
-		kryptonButtonDownloadNeaListTodayPlus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
-		kryptonButtonDownloadNeaListTodayPlus15Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		kryptonButtonDownloadNeaListTodayPlus15Days.Values.Text = "Download .TXT";
-		kryptonButtonDownloadNeaListTodayPlus15Days.Click += KryptonButtonDownloadNeaListTodayPlus15Days_Click;
-		kryptonButtonDownloadNeaListTodayPlus15Days.Enter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus15Days.Leave += Control_Leave;
-		kryptonButtonDownloadNeaListTodayPlus15Days.MouseEnter += Control_Enter;
-		kryptonButtonDownloadNeaListTodayPlus15Days.MouseLeave += Control_Leave;
+		// buttonDownloadNeaListTodayMinus15DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus15DaysExtJson.AccessibleDescription = "Downloads NEAs today - 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtJson.AccessibleName = "NEAs today - 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Location = new Point(491, 780);
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Name = "buttonDownloadNeaListTodayMinus15DaysExtJson";
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Size = new Size(240, 30);
+		buttonDownloadNeaListTodayMinus15DaysExtJson.TabIndex = 0;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Heading = "NEAs today - 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Click += DownloadNeaListTodayMinus15DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus15DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus15DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus15DaysExtDat.AccessibleDescription = "Downloads NEAs today - 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtDat.AccessibleName = "NEAs today - 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Location = new Point(273, 780);
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Name = "buttonDownloadNeaListTodayMinus15DaysExtDat";
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Size = new Size(218, 30);
+		buttonDownloadNeaListTodayMinus15DaysExtDat.TabIndex = 123;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Heading = "NEAs today - 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus15DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Click += DownloadNeaListTodayMinus15DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus15DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus15Days
+		// 
+		buttonDownloadNeaListTodayMinus15Days.AccessibleDescription = "Downloads NEAs today - 15 days as .TXT file";
+		buttonDownloadNeaListTodayMinus15Days.AccessibleName = "NEAs today - 15 days as .TXT file";
+		buttonDownloadNeaListTodayMinus15Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus15Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus15Days.Location = new Point(130, 780);
+		buttonDownloadNeaListTodayMinus15Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus15Days.Name = "buttonDownloadNeaListTodayMinus15Days";
+		buttonDownloadNeaListTodayMinus15Days.Size = new Size(143, 30);
+		buttonDownloadNeaListTodayMinus15Days.TabIndex = 122;
+		buttonDownloadNeaListTodayMinus15Days.ToolTipValues.Description = "Downloads NEAs today - 15 days as .TXT file";
+		buttonDownloadNeaListTodayMinus15Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus15Days.ToolTipValues.Heading = "NEAs today - 15 days as .TXT file";
+		buttonDownloadNeaListTodayMinus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus15Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus15Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus15Days.Click += DownloadNeaListTodayMinus15Days_Click;
+		buttonDownloadNeaListTodayMinus15Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus15Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus15Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus15Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus14DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus14DaysExtJson.AccessibleDescription = "Downloads NEAs today - 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtJson.AccessibleName = "NEAs today - 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Location = new Point(491, 754);
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Name = "buttonDownloadNeaListTodayMinus14DaysExtJson";
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus14DaysExtJson.TabIndex = 120;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Heading = "NEAs today - 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Click += DownloadNeaListTodayMinus14DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus14DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus14DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus14DaysExtDat.AccessibleDescription = "Downloads NEAs today - 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtDat.AccessibleName = "NEAs today - 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Location = new Point(273, 754);
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Name = "buttonDownloadNeaListTodayMinus14DaysExtDat";
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus14DaysExtDat.TabIndex = 119;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Heading = "NEAs today - 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus14DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Click += DownloadNeaListTodayMinus14DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus14DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus14Days
+		// 
+		buttonDownloadNeaListTodayMinus14Days.AccessibleDescription = "Downloads NEAs today - 14 days as .TXT file";
+		buttonDownloadNeaListTodayMinus14Days.AccessibleName = "NEAs today - 14 days as .TXT file";
+		buttonDownloadNeaListTodayMinus14Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus14Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus14Days.Location = new Point(130, 754);
+		buttonDownloadNeaListTodayMinus14Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus14Days.Name = "buttonDownloadNeaListTodayMinus14Days";
+		buttonDownloadNeaListTodayMinus14Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus14Days.TabIndex = 118;
+		buttonDownloadNeaListTodayMinus14Days.ToolTipValues.Description = "Downloads NEAs today - 14 days as .TXT file";
+		buttonDownloadNeaListTodayMinus14Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus14Days.ToolTipValues.Heading = "NEAs today - 14 days as .TXT file";
+		buttonDownloadNeaListTodayMinus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus14Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus14Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus14Days.Click += DownloadNeaListTodayMinus14Days_Click;
+		buttonDownloadNeaListTodayMinus14Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus14Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus14Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus14Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus13DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus13DaysExtJson.AccessibleDescription = "Downloads NEAs today - 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtJson.AccessibleName = "NEAs today - 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Location = new Point(491, 728);
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Name = "buttonDownloadNeaListTodayMinus13DaysExtJson";
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus13DaysExtJson.TabIndex = 116;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Heading = "NEAs today - 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Click += DownloadNeaListTodayMinus13DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus13DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus13DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus13DaysExtDat.AccessibleDescription = "Downloads NEAs today - 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtDat.AccessibleName = "NEAs today - 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Location = new Point(273, 728);
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Name = "buttonDownloadNeaListTodayMinus13DaysExtDat";
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus13DaysExtDat.TabIndex = 115;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Heading = "NEAs today - 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus13DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Click += DownloadNeaListTodayMinus13DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus13DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus13Days
+		// 
+		buttonDownloadNeaListTodayMinus13Days.AccessibleDescription = "Downloads NEAs today - 13 days as .TXT file";
+		buttonDownloadNeaListTodayMinus13Days.AccessibleName = "NEAs today - 13 days as .TXT file";
+		buttonDownloadNeaListTodayMinus13Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus13Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus13Days.Location = new Point(130, 728);
+		buttonDownloadNeaListTodayMinus13Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus13Days.Name = "buttonDownloadNeaListTodayMinus13Days";
+		buttonDownloadNeaListTodayMinus13Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus13Days.TabIndex = 114;
+		buttonDownloadNeaListTodayMinus13Days.ToolTipValues.Description = "Downloads NEAs today - 13 days as .TXT file";
+		buttonDownloadNeaListTodayMinus13Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus13Days.ToolTipValues.Heading = "NEAs today - 13 days as .TXT file";
+		buttonDownloadNeaListTodayMinus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus13Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus13Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus13Days.Click += DownloadNeaListTodayMinus13Days_Click;
+		buttonDownloadNeaListTodayMinus13Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus13Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus13Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus13Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus12DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus12DaysExtJson.AccessibleDescription = "Downloads NEAs today - 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtJson.AccessibleName = "NEAs today - 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Location = new Point(491, 702);
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Name = "buttonDownloadNeaListTodayMinus12DaysExtJson";
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus12DaysExtJson.TabIndex = 112;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Heading = "NEAs today - 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Click += DownloadNeaListTodayMinus12DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus12DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus12DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus12DaysExtDat.AccessibleDescription = "Downloads NEAs today - 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtDat.AccessibleName = "NEAs today - 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Location = new Point(273, 702);
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Name = "buttonDownloadNeaListTodayMinus12DaysExtDat";
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus12DaysExtDat.TabIndex = 111;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Heading = "NEAs today - 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus12DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Click += DownloadNeaListTodayMinus12DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus12DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus12Days
+		// 
+		buttonDownloadNeaListTodayMinus12Days.AccessibleDescription = "Downloads NEAs today - 12 days as .TXT file";
+		buttonDownloadNeaListTodayMinus12Days.AccessibleName = "NEAs today - 12 days as .TXT file";
+		buttonDownloadNeaListTodayMinus12Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus12Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus12Days.Location = new Point(130, 702);
+		buttonDownloadNeaListTodayMinus12Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus12Days.Name = "buttonDownloadNeaListTodayMinus12Days";
+		buttonDownloadNeaListTodayMinus12Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus12Days.TabIndex = 110;
+		buttonDownloadNeaListTodayMinus12Days.ToolTipValues.Description = "Downloads NEAs today - 12 days as .TXT file";
+		buttonDownloadNeaListTodayMinus12Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus12Days.ToolTipValues.Heading = "NEAs today - 12 days as .TXT file";
+		buttonDownloadNeaListTodayMinus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus12Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus12Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus12Days.Click += DownloadNeaListTodayMinus12Days_Click;
+		buttonDownloadNeaListTodayMinus12Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus12Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus12Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus12Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus11DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus11DaysExtJson.AccessibleDescription = "Downloads NEAs today - 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtJson.AccessibleName = "NEAs today - 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Location = new Point(491, 676);
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Name = "buttonDownloadNeaListTodayMinus11DaysExtJson";
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus11DaysExtJson.TabIndex = 108;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Heading = "NEAs today - 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Click += DownloadNeaListTodayMinus11DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus11DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus11DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus11DaysExtDat.AccessibleDescription = "Downloads NEAs today - 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtDat.AccessibleName = "NEAs today - 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Location = new Point(273, 676);
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Name = "buttonDownloadNeaListTodayMinus11DaysExtDat";
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus11DaysExtDat.TabIndex = 107;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Heading = "NEAs today - 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus11DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Click += DownloadNeaListTodayMinus11DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus11DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus11Days
+		// 
+		buttonDownloadNeaListTodayMinus11Days.AccessibleDescription = "Downloads NEAs today - 11 days as .TXT file";
+		buttonDownloadNeaListTodayMinus11Days.AccessibleName = "NEAs today - 11 days as .TXT file";
+		buttonDownloadNeaListTodayMinus11Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus11Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus11Days.Location = new Point(130, 676);
+		buttonDownloadNeaListTodayMinus11Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus11Days.Name = "buttonDownloadNeaListTodayMinus11Days";
+		buttonDownloadNeaListTodayMinus11Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus11Days.TabIndex = 106;
+		buttonDownloadNeaListTodayMinus11Days.ToolTipValues.Description = "Downloads NEAs today - 11 days as .TXT file";
+		buttonDownloadNeaListTodayMinus11Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus11Days.ToolTipValues.Heading = "NEAs today - 11 days as .TXT file";
+		buttonDownloadNeaListTodayMinus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus11Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus11Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus11Days.Click += DownloadNeaListTodayMinus11Days_Click;
+		buttonDownloadNeaListTodayMinus11Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus11Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus11Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus11Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus10DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus10DaysExtJson.AccessibleDescription = "Downloads NEAs today - 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtJson.AccessibleName = "NEAs today - 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Location = new Point(491, 650);
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Name = "buttonDownloadNeaListTodayMinus10DaysExtJson";
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus10DaysExtJson.TabIndex = 103;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Heading = "NEAs today - 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Click += DownloadNeaListTodayMinus10DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus10DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus10DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus10DaysExtDat.AccessibleDescription = "Downloads NEAs today - 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtDat.AccessibleName = "NEAs today - 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Location = new Point(273, 650);
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Name = "buttonDownloadNeaListTodayMinus10DaysExtDat";
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus10DaysExtDat.TabIndex = 102;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Heading = "NEAs today - 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus10DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Click += DownloadNeaListTodayMinus10DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus10DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus10Days
+		// 
+		buttonDownloadNeaListTodayMinus10Days.AccessibleDescription = "Downloads NEAs today - 10 days as .TXT file";
+		buttonDownloadNeaListTodayMinus10Days.AccessibleName = "NEAs today - 10 days as .TXT file";
+		buttonDownloadNeaListTodayMinus10Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus10Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus10Days.Location = new Point(130, 650);
+		buttonDownloadNeaListTodayMinus10Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus10Days.Name = "buttonDownloadNeaListTodayMinus10Days";
+		buttonDownloadNeaListTodayMinus10Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus10Days.TabIndex = 101;
+		buttonDownloadNeaListTodayMinus10Days.ToolTipValues.Description = "Downloads NEAs today - 10 days as .TXT file";
+		buttonDownloadNeaListTodayMinus10Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus10Days.ToolTipValues.Heading = "NEAs today - 10 days as .TXT file";
+		buttonDownloadNeaListTodayMinus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus10Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus10Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus10Days.Click += DownloadNeaListTodayMinus10Days_Click;
+		buttonDownloadNeaListTodayMinus10Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus10Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus10Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus10Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus09DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus09DaysExtJson.AccessibleDescription = "Downloads NEAs today - 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtJson.AccessibleName = "NEAs today - 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Location = new Point(491, 624);
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Name = "buttonDownloadNeaListTodayMinus09DaysExtJson";
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus09DaysExtJson.TabIndex = 99;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Heading = "NEAs today - 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Click += DownloadNeaListTodayMinus09DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus09DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus09DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus09DaysExtDat.AccessibleDescription = "Downloads NEAs today - 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtDat.AccessibleName = "NEAs today - 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Location = new Point(273, 624);
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Name = "buttonDownloadNeaListTodayMinus09DaysExtDat";
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus09DaysExtDat.TabIndex = 98;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Heading = "NEAs today - 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus09DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Click += DownloadNeaListTodayMinus09DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus09DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus09Days
+		// 
+		buttonDownloadNeaListTodayMinus09Days.AccessibleDescription = "Downloads NEAs today - 9 days as .TXT file";
+		buttonDownloadNeaListTodayMinus09Days.AccessibleName = "NEAs today - 9 days as .TXT file";
+		buttonDownloadNeaListTodayMinus09Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus09Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus09Days.Location = new Point(130, 624);
+		buttonDownloadNeaListTodayMinus09Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus09Days.Name = "buttonDownloadNeaListTodayMinus09Days";
+		buttonDownloadNeaListTodayMinus09Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus09Days.TabIndex = 97;
+		buttonDownloadNeaListTodayMinus09Days.ToolTipValues.Description = "Downloads NEAs today - 9 days as .TXT file";
+		buttonDownloadNeaListTodayMinus09Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus09Days.ToolTipValues.Heading = "NEAs today - 9 days as .TXT file";
+		buttonDownloadNeaListTodayMinus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus09Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus09Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus09Days.Click += DownloadNeaListTodayMinus09Days_Click;
+		buttonDownloadNeaListTodayMinus09Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus09Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus09Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus09Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus08DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus08DaysExtJson.AccessibleDescription = "Downloads NEAs today - 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtJson.AccessibleName = "NEAs today - 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Location = new Point(491, 598);
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Name = "buttonDownloadNeaListTodayMinus08DaysExtJson";
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus08DaysExtJson.TabIndex = 95;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Heading = "NEAs today - 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Click += DownloadNeaListTodayMinus08DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus08DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus08DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus08DaysExtDat.AccessibleDescription = "Downloads NEAs today - 8 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtDat.AccessibleName = "NEAs today - 8 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Location = new Point(273, 598);
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Name = "buttonDownloadNeaListTodayMinus08DaysExtDat";
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus08DaysExtDat.TabIndex = 94;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + - 8 as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Heading = "NEAs today - 8 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus08DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Click += DownloadNeaListTodayMinus08DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus08DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus08Days
+		// 
+		buttonDownloadNeaListTodayMinus08Days.AccessibleDescription = "Downloads NEAs today - 8 days as .TXT file";
+		buttonDownloadNeaListTodayMinus08Days.AccessibleName = "NEAs today - 8 days as .TXT file";
+		buttonDownloadNeaListTodayMinus08Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus08Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus08Days.Location = new Point(130, 598);
+		buttonDownloadNeaListTodayMinus08Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus08Days.Name = "buttonDownloadNeaListTodayMinus08Days";
+		buttonDownloadNeaListTodayMinus08Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus08Days.TabIndex = 93;
+		buttonDownloadNeaListTodayMinus08Days.ToolTipValues.Description = "Downloads NEAs today - 8 days as .TXT file";
+		buttonDownloadNeaListTodayMinus08Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus08Days.ToolTipValues.Heading = "NEAs today - 8 days as .TXT file";
+		buttonDownloadNeaListTodayMinus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus08Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus08Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus08Days.Click += DownloadNeaListTodayMinus08Days_Click;
+		buttonDownloadNeaListTodayMinus08Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus08Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus08Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus08Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus07DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus07DaysExtJson.AccessibleDescription = "Downloads NEAs today - 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtJson.AccessibleName = "NEAs today - 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Location = new Point(491, 572);
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Name = "buttonDownloadNeaListTodayMinus07DaysExtJson";
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus07DaysExtJson.TabIndex = 91;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Heading = "NEAs today - 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Click += DownloadNeaListTodayMinus07DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus07DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus07DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus07DaysExtDat.AccessibleDescription = "Downloads NEAs today - 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtDat.AccessibleName = "NEAs today - 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Location = new Point(273, 572);
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Name = "buttonDownloadNeaListTodayMinus07DaysExtDat";
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus07DaysExtDat.TabIndex = 90;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Heading = "NEAs today - 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus07DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Click += DownloadNeaListTodayMinus07DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus07DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus07Days
+		// 
+		buttonDownloadNeaListTodayMinus07Days.AccessibleDescription = "Downloads NEAs today - 7 days as .TXT file";
+		buttonDownloadNeaListTodayMinus07Days.AccessibleName = "NEAs today - 7 days as .TXT file";
+		buttonDownloadNeaListTodayMinus07Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus07Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus07Days.Location = new Point(130, 572);
+		buttonDownloadNeaListTodayMinus07Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus07Days.Name = "buttonDownloadNeaListTodayMinus07Days";
+		buttonDownloadNeaListTodayMinus07Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus07Days.TabIndex = 89;
+		buttonDownloadNeaListTodayMinus07Days.ToolTipValues.Description = "Downloads NEAs today - 7 days as .TXT file";
+		buttonDownloadNeaListTodayMinus07Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus07Days.ToolTipValues.Heading = "NEAs today - 7 days as .TXT file";
+		buttonDownloadNeaListTodayMinus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus07Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus07Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus07Days.Click += DownloadNeaListTodayMinus07Days_Click;
+		buttonDownloadNeaListTodayMinus07Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus07Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus07Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus07Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus06DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus06DaysExtJson.AccessibleDescription = "Downloads NEAs today - 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtJson.AccessibleName = "NEAs today - 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Location = new Point(491, 546);
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Name = "buttonDownloadNeaListTodayMinus06DaysExtJson";
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus06DaysExtJson.TabIndex = 87;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Heading = "NEAs today - 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Click += DownloadNeaListTodayMinus06DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus06DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus06DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus06DaysExtDat.AccessibleDescription = "Downloads NEAs today - 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtDat.AccessibleName = "NEAs today - 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Location = new Point(273, 546);
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Name = "buttonDownloadNeaListTodayMinus06DaysExtDat";
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus06DaysExtDat.TabIndex = 86;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Heading = "NEAs today - 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus06DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Click += DownloadNeaListTodayMinus06DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus06DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus06Days
+		// 
+		buttonDownloadNeaListTodayMinus06Days.AccessibleDescription = "Downloads NEAs today - 6 days as .TXT file";
+		buttonDownloadNeaListTodayMinus06Days.AccessibleName = "NEAs today - 6 days as .TXT file";
+		buttonDownloadNeaListTodayMinus06Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus06Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus06Days.Location = new Point(130, 546);
+		buttonDownloadNeaListTodayMinus06Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus06Days.Name = "buttonDownloadNeaListTodayMinus06Days";
+		buttonDownloadNeaListTodayMinus06Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus06Days.TabIndex = 85;
+		buttonDownloadNeaListTodayMinus06Days.ToolTipValues.Description = "Downloads NEAs today - 6 days as .TXT file";
+		buttonDownloadNeaListTodayMinus06Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus06Days.ToolTipValues.Heading = "NEAs today - 6 days as .TXT file";
+		buttonDownloadNeaListTodayMinus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus06Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus06Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus06Days.Click += DownloadNeaListTodayMinus06Days_Click;
+		buttonDownloadNeaListTodayMinus06Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus06Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus06Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus06Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus05DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus05DaysExtJson.AccessibleDescription = "Downloads NEAs today - 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtJson.AccessibleName = "NEAs today - 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Location = new Point(491, 520);
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Name = "buttonDownloadNeaListTodayMinus05DaysExtJson";
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus05DaysExtJson.TabIndex = 83;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Heading = "NEAs today - 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Click += DownloadNeaListTodayMinus05DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus05DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus05DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus05DaysExtDat.AccessibleDescription = "Downloads NEAs today - 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtDat.AccessibleName = "NEAs today - 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Location = new Point(273, 520);
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Name = "buttonDownloadNeaListTodayMinus05DaysExtDat";
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus05DaysExtDat.TabIndex = 82;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Heading = "NEAs today - 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus05DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Click += DownloadNeaListTodayMinus05DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus05DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus05Days
+		// 
+		buttonDownloadNeaListTodayMinus05Days.AccessibleDescription = "Downloads NEAs today - 5 days as .TXT file";
+		buttonDownloadNeaListTodayMinus05Days.AccessibleName = "NEAs today - 5 days as .TXT file";
+		buttonDownloadNeaListTodayMinus05Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus05Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus05Days.Location = new Point(130, 520);
+		buttonDownloadNeaListTodayMinus05Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus05Days.Name = "buttonDownloadNeaListTodayMinus05Days";
+		buttonDownloadNeaListTodayMinus05Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus05Days.TabIndex = 81;
+		buttonDownloadNeaListTodayMinus05Days.ToolTipValues.Description = "Downloads NEAs today - 5 days as .TXT file";
+		buttonDownloadNeaListTodayMinus05Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus05Days.ToolTipValues.Heading = "NEAs today - 5 days as .TXT file";
+		buttonDownloadNeaListTodayMinus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus05Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus05Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus05Days.Click += DownloadNeaListTodayMinus05Days_Click;
+		buttonDownloadNeaListTodayMinus05Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus05Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus05Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus05Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus04DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus04DaysExtJson.AccessibleDescription = "Downloads NEAs today - 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtJson.AccessibleName = "NEAs today - 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Location = new Point(491, 494);
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Name = "buttonDownloadNeaListTodayMinus04DaysExtJson";
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus04DaysExtJson.TabIndex = 79;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Heading = "NEAs today - 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Click += DownloadNeaListTodayMinus04DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus04DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus04DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus04DaysExtDat.AccessibleDescription = "Downloads NEAs today - 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtDat.AccessibleName = "NEAs today - 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Location = new Point(273, 494);
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Name = "buttonDownloadNeaListTodayMinus04DaysExtDat";
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus04DaysExtDat.TabIndex = 78;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Heading = "NEAs today - 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus04DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Click += DownloadNeaListTodayMinus04DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus04DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus04Days
+		// 
+		buttonDownloadNeaListTodayMinus04Days.AccessibleDescription = "Downloads NEAs today - 4 days as .TXT file";
+		buttonDownloadNeaListTodayMinus04Days.AccessibleName = "NEAs today - 4 days as .TXT file";
+		buttonDownloadNeaListTodayMinus04Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus04Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus04Days.Location = new Point(130, 494);
+		buttonDownloadNeaListTodayMinus04Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus04Days.Name = "buttonDownloadNeaListTodayMinus04Days";
+		buttonDownloadNeaListTodayMinus04Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus04Days.TabIndex = 77;
+		buttonDownloadNeaListTodayMinus04Days.ToolTipValues.Description = "Downloads NEAs today - 4 days as .TXT file";
+		buttonDownloadNeaListTodayMinus04Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus04Days.ToolTipValues.Heading = "NEAs today - 4 days as .TXT file";
+		buttonDownloadNeaListTodayMinus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus04Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus04Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus04Days.Click += DownloadNeaListTodayMinus04Days_Click;
+		buttonDownloadNeaListTodayMinus04Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus04Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus04Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus04Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus03DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus03DaysExtJson.AccessibleDescription = "Downloads NEAs today - 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtJson.AccessibleName = "NEAs today - 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Location = new Point(491, 468);
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Name = "buttonDownloadNeaListTodayMinus03DaysExtJson";
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus03DaysExtJson.TabIndex = 75;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Heading = "NEAs today - 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Click += DownloadNeaListTodayMinus03DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus03DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus03DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus03DaysExtDat.AccessibleDescription = "Downloads NEAs today  - 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtDat.AccessibleName = "NEAs today  - 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Location = new Point(273, 468);
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Name = "buttonDownloadNeaListTodayMinus03DaysExtDat";
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus03DaysExtDat.TabIndex = 74;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Heading = "NEAs today - 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus03DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Click += DownloadNeaListTodayMinus03DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus03DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus03Days
+		// 
+		buttonDownloadNeaListTodayMinus03Days.AccessibleDescription = "Downloads NEAs today - 3 days as .TXT file";
+		buttonDownloadNeaListTodayMinus03Days.AccessibleName = "NEAs today - 3 days as .TXT file";
+		buttonDownloadNeaListTodayMinus03Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus03Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus03Days.Location = new Point(130, 468);
+		buttonDownloadNeaListTodayMinus03Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus03Days.Name = "buttonDownloadNeaListTodayMinus03Days";
+		buttonDownloadNeaListTodayMinus03Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus03Days.TabIndex = 73;
+		buttonDownloadNeaListTodayMinus03Days.ToolTipValues.Description = "Downloads NEAs today - 3 days as .TXT file";
+		buttonDownloadNeaListTodayMinus03Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus03Days.ToolTipValues.Heading = "NEAs today - 3 days as .TXT file";
+		buttonDownloadNeaListTodayMinus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus03Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus03Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus03Days.Click += DownloadNeaListTodayMinus03Days_Click;
+		buttonDownloadNeaListTodayMinus03Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus03Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus03Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus03Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus02DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus02DaysExtJson.AccessibleDescription = "Downloads NEAs today - 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtJson.AccessibleName = "NEAs today - 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Location = new Point(491, 442);
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Name = "buttonDownloadNeaListTodayMinus02DaysExtJson";
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus02DaysExtJson.TabIndex = 71;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Heading = "NEAs today - 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Click += DownloadNeaListTodayMinus02DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus02DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus02DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus02DaysExtDat.AccessibleDescription = "Downloads NEAs today - 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtDat.AccessibleName = "NEAs today  - 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Location = new Point(273, 442);
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Name = "buttonDownloadNeaListTodayMinus02DaysExtDat";
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus02DaysExtDat.TabIndex = 70;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Description = "Downloads NEAs today  - 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Heading = "NEAs today  - 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus02DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Click += DownloadNeaListTodayMinus02DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus02DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus02Days
+		// 
+		buttonDownloadNeaListTodayMinus02Days.AccessibleDescription = "Downloads NEAs today - 2 days as .TXT file";
+		buttonDownloadNeaListTodayMinus02Days.AccessibleName = "NEAs today - 2 days as .TXT file";
+		buttonDownloadNeaListTodayMinus02Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus02Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus02Days.Location = new Point(130, 442);
+		buttonDownloadNeaListTodayMinus02Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus02Days.Name = "buttonDownloadNeaListTodayMinus02Days";
+		buttonDownloadNeaListTodayMinus02Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus02Days.TabIndex = 69;
+		buttonDownloadNeaListTodayMinus02Days.ToolTipValues.Description = "Downloads NEAs today - 2 days as .TXT file";
+		buttonDownloadNeaListTodayMinus02Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus02Days.ToolTipValues.Heading = "NEAs today - 2 days as .TXT file";
+		buttonDownloadNeaListTodayMinus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus02Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus02Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus02Days.Click += DownloadNeaListTodayMinus02Days_Click;
+		buttonDownloadNeaListTodayMinus02Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus02Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus02Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus02Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus01DaysExtJson
+		// 
+		buttonDownloadNeaListTodayMinus01DaysExtJson.AccessibleDescription = "Downloads NEAs today - 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtJson.AccessibleName = "NEAs today - 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Location = new Point(491, 416);
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Name = "buttonDownloadNeaListTodayMinus01DaysExtJson";
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayMinus01DaysExtJson.TabIndex = 67;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Description = "Downloads NEAs today - 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Heading = "NEAs today - 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Click += DownloadNeaListTodayMinus01DaysExtJson_Click;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus01DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus01DaysExtDat
+		// 
+		buttonDownloadNeaListTodayMinus01DaysExtDat.AccessibleDescription = "Downloads NEAs today - 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtDat.AccessibleName = "NEAs today - 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Location = new Point(273, 416);
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Name = "buttonDownloadNeaListTodayMinus01DaysExtDat";
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayMinus01DaysExtDat.TabIndex = 66;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Description = "Downloads NEAs today - 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Heading = "NEAs today - 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayMinus01DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Click += DownloadNeaListTodayMinus01DaysExtDat_Click;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus01DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayMinus01Days
+		// 
+		buttonDownloadNeaListTodayMinus01Days.AccessibleDescription = "Downloads NEAs today -1 day as .TXT file";
+		buttonDownloadNeaListTodayMinus01Days.AccessibleName = "NEAs today -1 day as .TXT file";
+		buttonDownloadNeaListTodayMinus01Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayMinus01Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayMinus01Days.Location = new Point(130, 416);
+		buttonDownloadNeaListTodayMinus01Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayMinus01Days.Name = "buttonDownloadNeaListTodayMinus01Days";
+		buttonDownloadNeaListTodayMinus01Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayMinus01Days.TabIndex = 65;
+		buttonDownloadNeaListTodayMinus01Days.ToolTipValues.Description = "Downloads NEAs today -1 day as .TXT file";
+		buttonDownloadNeaListTodayMinus01Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayMinus01Days.ToolTipValues.Heading = "NEAs today -1 day as .TXT file";
+		buttonDownloadNeaListTodayMinus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayMinus01Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayMinus01Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayMinus01Days.Click += DownloadNeaListTodayMinus01Days_Click;
+		buttonDownloadNeaListTodayMinus01Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayMinus01Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayMinus01Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayMinus01Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayExtJson
+		// 
+		buttonDownloadNeaListTodayExtJson.AccessibleDescription = "Downloads NEAs today as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayExtJson.AccessibleName = "NEAs today as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayExtJson.Location = new Point(491, 390);
+		buttonDownloadNeaListTodayExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayExtJson.Name = "buttonDownloadNeaListTodayExtJson";
+		buttonDownloadNeaListTodayExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayExtJson.TabIndex = 63;
+		buttonDownloadNeaListTodayExtJson.ToolTipValues.Description = "Downloads NEAs today as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayExtJson.ToolTipValues.Heading = "NEAs today as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayExtJson.Click += DownloadNeaListTodayExtJson_Click;
+		buttonDownloadNeaListTodayExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayExtDat
+		// 
+		buttonDownloadNeaListTodayExtDat.AccessibleDescription = "Downloads NEAs today as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayExtDat.AccessibleName = "NEAs today as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayExtDat.Location = new Point(273, 390);
+		buttonDownloadNeaListTodayExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayExtDat.Name = "buttonDownloadNeaListTodayExtDat";
+		buttonDownloadNeaListTodayExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayExtDat.TabIndex = 62;
+		buttonDownloadNeaListTodayExtDat.ToolTipValues.Description = "Downloads NEAs today as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayExtDat.ToolTipValues.Heading = "NEAs today as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayExtDat.Click += DownloadNeaListTodayExtDat_Click;
+		buttonDownloadNeaListTodayExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListToday
+		// 
+		buttonDownloadNeaListToday.AccessibleDescription = "Downloads NEAs today as .TXT file";
+		buttonDownloadNeaListToday.AccessibleName = "NEAs today as .TXT file";
+		buttonDownloadNeaListToday.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListToday.Dock = DockStyle.Fill;
+		buttonDownloadNeaListToday.Location = new Point(130, 390);
+		buttonDownloadNeaListToday.Margin = new Padding(0);
+		buttonDownloadNeaListToday.Name = "buttonDownloadNeaListToday";
+		buttonDownloadNeaListToday.Size = new Size(143, 26);
+		buttonDownloadNeaListToday.TabIndex = 61;
+		buttonDownloadNeaListToday.ToolTipValues.Description = "Downloads NEAs today as .TXT file";
+		buttonDownloadNeaListToday.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListToday.ToolTipValues.Heading = "NEAs today as .TXT file";
+		buttonDownloadNeaListToday.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListToday.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListToday.Values.Text = "Download .TXT";
+		buttonDownloadNeaListToday.Click += DownloadNeaListToday_Click;
+		buttonDownloadNeaListToday.Enter += Control_Enter;
+		buttonDownloadNeaListToday.Leave += Control_Leave;
+		buttonDownloadNeaListToday.MouseEnter += Control_Enter;
+		buttonDownloadNeaListToday.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus01DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus01DaysExtJson.AccessibleDescription = "Downloads NEAs today + 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtJson.AccessibleName = "NEAs today + 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Location = new Point(491, 364);
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Name = "buttonDownloadNeaListTodayPlus01DaysExtJson";
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus01DaysExtJson.TabIndex = 59;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Heading = "NEAs today + 1 day as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Click += DownloadNeaListTodayPlus01DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus01DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus01DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus01DaysExtDat.AccessibleDescription = "Downloads NEAs today + 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtDat.AccessibleName = "NEAs today + 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Location = new Point(273, 364);
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Name = "buttonDownloadNeaListTodayPlus01DaysExtDat";
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus01DaysExtDat.TabIndex = 58;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Heading = "NEAs today 1 day as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus01DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Click += DownloadNeaListTodayPlus01DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus01DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus01Days
+		// 
+		buttonDownloadNeaListTodayPlus01Days.AccessibleDescription = "Downloads NEAs today + 1 day as .TXT file";
+		buttonDownloadNeaListTodayPlus01Days.AccessibleName = "NEAs today + 1 day as .TXT file";
+		buttonDownloadNeaListTodayPlus01Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus01Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus01Days.Location = new Point(130, 364);
+		buttonDownloadNeaListTodayPlus01Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus01Days.Name = "buttonDownloadNeaListTodayPlus01Days";
+		buttonDownloadNeaListTodayPlus01Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus01Days.TabIndex = 57;
+		buttonDownloadNeaListTodayPlus01Days.ToolTipValues.Description = "Downloads NEAs today + 1 day as .TXT file";
+		buttonDownloadNeaListTodayPlus01Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus01Days.ToolTipValues.Heading = "NEAs today + 1 day as .TXT file";
+		buttonDownloadNeaListTodayPlus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus01Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus01Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus01Days.Click += DownloadNeaListTodayPlus01Days_Click;
+		buttonDownloadNeaListTodayPlus01Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus01Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus01Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus01Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus02DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus02DaysExtJson.AccessibleDescription = "Downloads NEAs today + 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtJson.AccessibleName = "NEAs today + 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Location = new Point(491, 338);
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Name = "buttonDownloadNeaListTodayPlus02DaysExtJson";
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus02DaysExtJson.TabIndex = 55;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Heading = "NEAs today + 2 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Click += DownloadNeaListTodayPlus02DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus02DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus02DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus02DaysExtDat.AccessibleDescription = "Downloads NEAs today + 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtDat.AccessibleName = "NEAs today + 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Location = new Point(273, 338);
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Name = "buttonDownloadNeaListTodayPlus02DaysExtDat";
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus02DaysExtDat.TabIndex = 54;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Heading = "NEAs today + 2 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus02DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Click += DownloadNeaListTodayPlus02DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus02DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus02Days
+		// 
+		buttonDownloadNeaListTodayPlus02Days.AccessibleDescription = "Downloads NEAs today + 2 days as .TXT file";
+		buttonDownloadNeaListTodayPlus02Days.AccessibleName = "NEAs today + 2 days as .TXT file";
+		buttonDownloadNeaListTodayPlus02Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus02Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus02Days.Location = new Point(130, 338);
+		buttonDownloadNeaListTodayPlus02Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus02Days.Name = "buttonDownloadNeaListTodayPlus02Days";
+		buttonDownloadNeaListTodayPlus02Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus02Days.TabIndex = 53;
+		buttonDownloadNeaListTodayPlus02Days.ToolTipValues.Description = "Downloads NEAs today + 2 days as .TXT file";
+		buttonDownloadNeaListTodayPlus02Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus02Days.ToolTipValues.Heading = "NEAs today + 2 days as .TXT file";
+		buttonDownloadNeaListTodayPlus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus02Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus02Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus02Days.Click += DownloadNeaListTodayPlus02Days_Click;
+		buttonDownloadNeaListTodayPlus02Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus02Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus02Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus02Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus03DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus03DaysExtJson.AccessibleDescription = "Downloads NEAs today + 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtJson.AccessibleName = "NEAs today + 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Location = new Point(491, 312);
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Name = "buttonDownloadNeaListTodayPlus03DaysExtJson";
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus03DaysExtJson.TabIndex = 51;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Heading = "NEAs today + 3 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Click += DownloadNeaListTodayPlus03DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus03DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus03DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus03DaysExtDat.AccessibleDescription = "Downloads NEAs today + 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtDat.AccessibleName = "NEAs today + 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Location = new Point(273, 312);
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Name = "buttonDownloadNeaListTodayPlus03DaysExtDat";
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus03DaysExtDat.TabIndex = 50;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Heading = "NEAs today + 3 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus03DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Click += DownloadNeaListTodayPlus03DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus03DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus03Days
+		// 
+		buttonDownloadNeaListTodayPlus03Days.AccessibleDescription = "Downloads NEAs today + 3 days as .TXT file";
+		buttonDownloadNeaListTodayPlus03Days.AccessibleName = "NEAs today + 3 days as .TXT file";
+		buttonDownloadNeaListTodayPlus03Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus03Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus03Days.Location = new Point(130, 312);
+		buttonDownloadNeaListTodayPlus03Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus03Days.Name = "buttonDownloadNeaListTodayPlus03Days";
+		buttonDownloadNeaListTodayPlus03Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus03Days.TabIndex = 49;
+		buttonDownloadNeaListTodayPlus03Days.ToolTipValues.Description = "Downloads NEAs today + 3 days as .TXT file";
+		buttonDownloadNeaListTodayPlus03Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus03Days.ToolTipValues.Heading = "NEAs today + 3 days as .TXT file";
+		buttonDownloadNeaListTodayPlus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus03Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus03Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus03Days.Click += DownloadNeaListTodayPlus03Days_Click;
+		buttonDownloadNeaListTodayPlus03Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus03Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus03Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus03Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus04DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus04DaysExtJson.AccessibleDescription = "Downloads NEAs today + 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtJson.AccessibleName = "NEAs today + 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Location = new Point(491, 286);
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Name = "buttonDownloadNeaListTodayPlus04DaysExtJson";
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus04DaysExtJson.TabIndex = 47;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Heading = "NEAs today + 4 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Click += DownloadNeaListTodayPlus04DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus04DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus04DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus04DaysExtDat.AccessibleDescription = "Downloads NEAs today + 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtDat.AccessibleName = "NEAs today + 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Location = new Point(273, 286);
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Name = "buttonDownloadNeaListTodayPlus04DaysExtDat";
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus04DaysExtDat.TabIndex = 46;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Heading = "NEAs today + 4 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus04DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Click += DownloadNeaListTodayPlus04DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus04DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus04Days
+		// 
+		buttonDownloadNeaListTodayPlus04Days.AccessibleDescription = "Downloads NEAs today + 4 days as .TXT file";
+		buttonDownloadNeaListTodayPlus04Days.AccessibleName = "NEAs today + 4 days as .TXT file";
+		buttonDownloadNeaListTodayPlus04Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus04Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus04Days.Location = new Point(130, 286);
+		buttonDownloadNeaListTodayPlus04Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus04Days.Name = "buttonDownloadNeaListTodayPlus04Days";
+		buttonDownloadNeaListTodayPlus04Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus04Days.TabIndex = 45;
+		buttonDownloadNeaListTodayPlus04Days.ToolTipValues.Description = "Downloads NEAs today + 4 days as .TXT file";
+		buttonDownloadNeaListTodayPlus04Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus04Days.ToolTipValues.Heading = "NEAs today + 4 days as .TXT file";
+		buttonDownloadNeaListTodayPlus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus04Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus04Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus04Days.Click += DownloadNeaListTodayPlus04Days_Click;
+		buttonDownloadNeaListTodayPlus04Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus04Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus04Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus04Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus05DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus05DaysExtJson.AccessibleDescription = "Downloads NEAs today + 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtJson.AccessibleName = "NEAs today + 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Location = new Point(491, 260);
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Name = "buttonDownloadNeaListTodayPlus05DaysExtJson";
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus05DaysExtJson.TabIndex = 43;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Heading = "NEAs today + 5 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Click += DownloadNeaListTodayPlus05DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus05DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus05DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus05DaysExtDat.AccessibleDescription = "Downloads NEAs today + 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtDat.AccessibleName = "NEAs today + 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Location = new Point(273, 260);
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Name = "buttonDownloadNeaListTodayPlus05DaysExtDat";
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus05DaysExtDat.TabIndex = 42;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Heading = "NEAs today + 5 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus05DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Click += DownloadNeaListTodayPlus05DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus05DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus05Days
+		// 
+		buttonDownloadNeaListTodayPlus05Days.AccessibleDescription = "Downloads NEAs today + 5 days as .TXT file";
+		buttonDownloadNeaListTodayPlus05Days.AccessibleName = "NEAs today + 5 days as .TXT file";
+		buttonDownloadNeaListTodayPlus05Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus05Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus05Days.Location = new Point(130, 260);
+		buttonDownloadNeaListTodayPlus05Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus05Days.Name = "buttonDownloadNeaListTodayPlus05Days";
+		buttonDownloadNeaListTodayPlus05Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus05Days.TabIndex = 41;
+		buttonDownloadNeaListTodayPlus05Days.ToolTipValues.Description = "Downloads NEAs today + 5 days as .TXT file";
+		buttonDownloadNeaListTodayPlus05Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus05Days.ToolTipValues.Heading = "NEAs today + 5 days as .TXT file";
+		buttonDownloadNeaListTodayPlus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus05Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus05Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus05Days.Click += DownloadNeaListTodayPlus05Days_Click;
+		buttonDownloadNeaListTodayPlus05Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus05Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus05Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus05Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus06DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus06DaysExtJson.AccessibleDescription = "Downloads NEAs today + 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtJson.AccessibleName = "NEAs today + 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Location = new Point(491, 234);
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Name = "buttonDownloadNeaListTodayPlus06DaysExtJson";
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus06DaysExtJson.TabIndex = 39;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Heading = "NEAs today + 6 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Click += DownloadNeaListTodayPlus06DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus06DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus06DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus06DaysExtDat.AccessibleDescription = "Downloads NEAs today + 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtDat.AccessibleName = "NEAs today + 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Location = new Point(273, 234);
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Name = "buttonDownloadNeaListTodayPlus06DaysExtDat";
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus06DaysExtDat.TabIndex = 38;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Heading = "NEAs today + 6 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus06DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Click += DownloadNeaListTodayPlus06DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus06DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus06Days
+		// 
+		buttonDownloadNeaListTodayPlus06Days.AccessibleDescription = "Downloads NEAs today + 6 days as .TXT file";
+		buttonDownloadNeaListTodayPlus06Days.AccessibleName = "NEAs today + 6 days as .TXT file";
+		buttonDownloadNeaListTodayPlus06Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus06Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus06Days.Location = new Point(130, 234);
+		buttonDownloadNeaListTodayPlus06Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus06Days.Name = "buttonDownloadNeaListTodayPlus06Days";
+		buttonDownloadNeaListTodayPlus06Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus06Days.TabIndex = 37;
+		buttonDownloadNeaListTodayPlus06Days.ToolTipValues.Description = "Downloads NEAs today + 6 days as .TXT file";
+		buttonDownloadNeaListTodayPlus06Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus06Days.ToolTipValues.Heading = "NEAs today + 6 days as .TXT file";
+		buttonDownloadNeaListTodayPlus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus06Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus06Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus06Days.Click += DownloadNeaListTodayPlus06Days_Click;
+		buttonDownloadNeaListTodayPlus06Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus06Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus06Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus06Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus07DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus07DaysExtJson.AccessibleDescription = "Downloads NEAs today + 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtJson.AccessibleName = "NEAs today + 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Location = new Point(491, 208);
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Name = "buttonDownloadNeaListTodayPlus07DaysExtJson";
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus07DaysExtJson.TabIndex = 35;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Heading = "NEAs today + 7 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Click += DownloadNeaListTodayPlus07DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus07DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus07DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus07DaysExtDat.AccessibleDescription = "Downloads NEAs today + 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtDat.AccessibleName = "NEAs today + 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Location = new Point(273, 208);
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Name = "buttonDownloadNeaListTodayPlus07DaysExtDat";
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus07DaysExtDat.TabIndex = 34;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Heading = "NEAs today + 7 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus07DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Click += DownloadNeaListTodayPlus07DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus07DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus07Days
+		// 
+		buttonDownloadNeaListTodayPlus07Days.AccessibleDescription = "Downloads NEAs today + 7 days as .TXT file";
+		buttonDownloadNeaListTodayPlus07Days.AccessibleName = "NEAs today + 7 days as .TXT file";
+		buttonDownloadNeaListTodayPlus07Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus07Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus07Days.Location = new Point(130, 208);
+		buttonDownloadNeaListTodayPlus07Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus07Days.Name = "buttonDownloadNeaListTodayPlus07Days";
+		buttonDownloadNeaListTodayPlus07Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus07Days.TabIndex = 33;
+		buttonDownloadNeaListTodayPlus07Days.ToolTipValues.Description = "Downloads NEAs today + 7 days as .TXT file";
+		buttonDownloadNeaListTodayPlus07Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus07Days.ToolTipValues.Heading = "NEAs today + 7 days as .TXT file";
+		buttonDownloadNeaListTodayPlus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus07Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus07Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus07Days.Click += DownloadNeaListTodayPlus07Days_Click;
+		buttonDownloadNeaListTodayPlus07Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus07Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus07Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus07Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus08DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus08DaysExtJson.AccessibleDescription = "Downloads NEAs today + 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtJson.AccessibleName = "NEAs today + 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Location = new Point(491, 182);
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Name = "buttonDownloadNeaListTodayPlus08DaysExtJson";
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus08DaysExtJson.TabIndex = 31;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Heading = "NEAs today + 8 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Click += DownloadNeaListTodayPlus08DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus08DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus08DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus08DaysExtDat.AccessibleDescription = "Downloads NEAs today + 8 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtDat.AccessibleName = "NEAs today + 8 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Location = new Point(273, 182);
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Name = "buttonDownloadNeaListTodayPlus08DaysExtDat";
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus08DaysExtDat.TabIndex = 30;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 8 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Heading = "NEAs today + 8 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus08DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Click += DownloadNeaListTodayPlus08DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus08DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus08Days
+		// 
+		buttonDownloadNeaListTodayPlus08Days.AccessibleDescription = "Downloads NEAs today + 8 days as .TXT file";
+		buttonDownloadNeaListTodayPlus08Days.AccessibleName = "NEAs today + 8 days as .TXT file";
+		buttonDownloadNeaListTodayPlus08Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus08Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus08Days.Location = new Point(130, 182);
+		buttonDownloadNeaListTodayPlus08Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus08Days.Name = "buttonDownloadNeaListTodayPlus08Days";
+		buttonDownloadNeaListTodayPlus08Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus08Days.TabIndex = 29;
+		buttonDownloadNeaListTodayPlus08Days.ToolTipValues.Description = "Downloads NEAs today + 8 days as .TXT file";
+		buttonDownloadNeaListTodayPlus08Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus08Days.ToolTipValues.Heading = "NEAs today + 8 days as .TXT file";
+		buttonDownloadNeaListTodayPlus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus08Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus08Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus08Days.Click += DownloadNeaListTodayPlus08Days_Click;
+		buttonDownloadNeaListTodayPlus08Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus08Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus08Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus08Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus09DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus09DaysExtJson.AccessibleDescription = "Downloads NEAs today + 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtJson.AccessibleName = "NEAs today + 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Location = new Point(491, 156);
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Name = "buttonDownloadNeaListTodayPlus09DaysExtJson";
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus09DaysExtJson.TabIndex = 27;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Heading = "NEAs today + 9 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Click += DownloadNeaListTodayPlus09DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus09DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus09DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus09DaysExtDat.AccessibleDescription = "Downloads NEAs today + 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtDat.AccessibleName = "NEAs today + 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Location = new Point(273, 156);
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Name = "buttonDownloadNeaListTodayPlus09DaysExtDat";
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus09DaysExtDat.TabIndex = 26;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Heading = "NEAs today + 9 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus09DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Click += DownloadNeaListTodayPlus09DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus09DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus09Days
+		// 
+		buttonDownloadNeaListTodayPlus09Days.AccessibleDescription = "Downloads NEAs today + 9 days as .TXT file";
+		buttonDownloadNeaListTodayPlus09Days.AccessibleName = "NEAs today + 9 days as .TXT file";
+		buttonDownloadNeaListTodayPlus09Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus09Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus09Days.Location = new Point(130, 156);
+		buttonDownloadNeaListTodayPlus09Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus09Days.Name = "buttonDownloadNeaListTodayPlus09Days";
+		buttonDownloadNeaListTodayPlus09Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus09Days.TabIndex = 25;
+		buttonDownloadNeaListTodayPlus09Days.ToolTipValues.Description = "Downloads NEAs today + 9 days as .TXT file";
+		buttonDownloadNeaListTodayPlus09Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus09Days.ToolTipValues.Heading = "NEAs today + 9 days as .TXT file";
+		buttonDownloadNeaListTodayPlus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus09Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus09Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus09Days.Click += DownloadNeaListTodayPlus09Days_Click;
+		buttonDownloadNeaListTodayPlus09Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus09Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus09Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus09Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus10DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus10DaysExtJson.AccessibleDescription = "Downloads NEAs today + 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtJson.AccessibleName = "NEAs today + 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Location = new Point(491, 130);
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Name = "buttonDownloadNeaListTodayPlus10DaysExtJson";
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus10DaysExtJson.TabIndex = 23;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Heading = "NEAs today + 10 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Click += DownloadNeaListTodayPlus10DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus10DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus10DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus10DaysExtDat.AccessibleDescription = "Downloads NEAs today + 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtDat.AccessibleName = "NEAs today + 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Location = new Point(273, 130);
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Name = "buttonDownloadNeaListTodayPlus10DaysExtDat";
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus10DaysExtDat.TabIndex = 22;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Heading = "NEAs today + 10 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus10DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Click += DownloadNeaListTodayPlus10DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus10DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus10Days
+		// 
+		buttonDownloadNeaListTodayPlus10Days.AccessibleDescription = "Downloads NEAs today + 10 days as .TXT file";
+		buttonDownloadNeaListTodayPlus10Days.AccessibleName = "NEAs today + 10 days as .TXT file";
+		buttonDownloadNeaListTodayPlus10Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus10Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus10Days.Location = new Point(130, 130);
+		buttonDownloadNeaListTodayPlus10Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus10Days.Name = "buttonDownloadNeaListTodayPlus10Days";
+		buttonDownloadNeaListTodayPlus10Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus10Days.TabIndex = 21;
+		buttonDownloadNeaListTodayPlus10Days.ToolTipValues.Description = "Downloads NEAs today + 10 days as .TXT file";
+		buttonDownloadNeaListTodayPlus10Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus10Days.ToolTipValues.Heading = "NEAs today + 10 days as .TXT file";
+		buttonDownloadNeaListTodayPlus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus10Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus10Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus10Days.Click += DownloadNeaListTodayPlus10Days_Click;
+		buttonDownloadNeaListTodayPlus10Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus10Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus10Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus10Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus11DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus11DaysExtJson.AccessibleDescription = "Downloads NEAs today + 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtJson.AccessibleName = "NEAs today + 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Location = new Point(491, 104);
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Name = "buttonDownloadNeaListTodayPlus11DaysExtJson";
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus11DaysExtJson.TabIndex = 19;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Heading = "NEAs today + 11 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Click += DownloadNeaListTodayPlus11DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus11DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus11DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus11DaysExtDat.AccessibleDescription = "Downloads NEAs today + 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtDat.AccessibleName = "NEAs today + 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Location = new Point(273, 104);
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Name = "buttonDownloadNeaListTodayPlus11DaysExtDat";
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus11DaysExtDat.TabIndex = 18;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Heading = "NEAs today + 11 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus11DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Click += DownloadNeaListTodayPlus11DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus11DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus11Days
+		// 
+		buttonDownloadNeaListTodayPlus11Days.AccessibleDescription = "Downloads NEAs today + 11 days as .TXT file";
+		buttonDownloadNeaListTodayPlus11Days.AccessibleName = "NEAs today + 11 days as .TXT file";
+		buttonDownloadNeaListTodayPlus11Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus11Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus11Days.Location = new Point(130, 104);
+		buttonDownloadNeaListTodayPlus11Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus11Days.Name = "buttonDownloadNeaListTodayPlus11Days";
+		buttonDownloadNeaListTodayPlus11Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus11Days.TabIndex = 17;
+		buttonDownloadNeaListTodayPlus11Days.ToolTipValues.Description = "Downloads NEAs today + 11 days as .TXT file";
+		buttonDownloadNeaListTodayPlus11Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus11Days.ToolTipValues.Heading = "NEAs today + 11 days as .TXT file";
+		buttonDownloadNeaListTodayPlus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus11Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus11Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus11Days.Click += DownloadNeaListTodayPlus11Days_Click;
+		buttonDownloadNeaListTodayPlus11Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus11Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus11Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus11Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus12DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus12DaysExtJson.AccessibleDescription = "Downloads NEAs today + 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtJson.AccessibleName = "NEAs today + 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Location = new Point(491, 78);
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Name = "buttonDownloadNeaListTodayPlus12DaysExtJson";
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus12DaysExtJson.TabIndex = 15;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Heading = "NEAs today + 12 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Click += DownloadNeaListTodayPlus12DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus12DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus12DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus12DaysExtDat.AccessibleDescription = "Downloads NEAs today + 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtDat.AccessibleName = "NEAs today + 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Location = new Point(273, 78);
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Name = "buttonDownloadNeaListTodayPlus12DaysExtDat";
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus12DaysExtDat.TabIndex = 14;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Heading = "NEAs today + 12 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus12DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Click += DownloadNeaListTodayPlus12DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus12DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus12Days
+		// 
+		buttonDownloadNeaListTodayPlus12Days.AccessibleDescription = "Downloads NEAs today + 12 days as .TXT file";
+		buttonDownloadNeaListTodayPlus12Days.AccessibleName = "NEAs today + 12 days as .TXT file";
+		buttonDownloadNeaListTodayPlus12Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus12Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus12Days.Location = new Point(130, 78);
+		buttonDownloadNeaListTodayPlus12Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus12Days.Name = "buttonDownloadNeaListTodayPlus12Days";
+		buttonDownloadNeaListTodayPlus12Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus12Days.TabIndex = 13;
+		buttonDownloadNeaListTodayPlus12Days.ToolTipValues.Description = "Downloads NEAs today + 12 days as .TXT file";
+		buttonDownloadNeaListTodayPlus12Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus12Days.ToolTipValues.Heading = "NEAs today + 12 days as .TXT file";
+		buttonDownloadNeaListTodayPlus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus12Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus12Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus12Days.Click += DownloadNeaListTodayPlus12Days_Click;
+		buttonDownloadNeaListTodayPlus12Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus12Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus12Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus12Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus13DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus13DaysExtJson.AccessibleDescription = "Downloads NEAs today + 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtJson.AccessibleName = "NEAs today + 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Location = new Point(491, 52);
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Name = "buttonDownloadNeaListTodayPlus13DaysExtJson";
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus13DaysExtJson.TabIndex = 11;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Heading = "NEAs today + 13 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Click += DownloadNeaListTodayPlus13DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus13DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus13DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus13DaysExtDat.AccessibleDescription = "Downloads NEAs today + 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtDat.AccessibleName = "NEAs today + 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Location = new Point(273, 52);
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Name = "buttonDownloadNeaListTodayPlus13DaysExtDat";
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus13DaysExtDat.TabIndex = 10;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Heading = "NEAs today + 13 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus13DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Click += DownloadNeaListTodayPlus13DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus13DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus13Days
+		// 
+		buttonDownloadNeaListTodayPlus13Days.AccessibleDescription = "Downloads NEAs today + 13 days as .TXT file";
+		buttonDownloadNeaListTodayPlus13Days.AccessibleName = "NEAs today + 13 days as .TXT file";
+		buttonDownloadNeaListTodayPlus13Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus13Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus13Days.Location = new Point(130, 52);
+		buttonDownloadNeaListTodayPlus13Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus13Days.Name = "buttonDownloadNeaListTodayPlus13Days";
+		buttonDownloadNeaListTodayPlus13Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus13Days.TabIndex = 9;
+		buttonDownloadNeaListTodayPlus13Days.ToolTipValues.Description = "Downloads NEAs today + 13 days as .TXT file";
+		buttonDownloadNeaListTodayPlus13Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus13Days.ToolTipValues.Heading = "NEAs today + 13 days as .TXT file";
+		buttonDownloadNeaListTodayPlus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus13Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus13Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus13Days.Click += DownloadNeaListTodayPlus13Days_Click;
+		buttonDownloadNeaListTodayPlus13Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus13Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus13Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus13Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus14DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus14DaysExtJson.AccessibleDescription = "Downloads NEAs today + 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtJson.AccessibleName = "NEAs today + 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Location = new Point(491, 26);
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Name = "buttonDownloadNeaListTodayPlus14DaysExtJson";
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus14DaysExtJson.TabIndex = 7;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Heading = "NEAs today + 14 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Click += DownloadNeaListTodayPlus14DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus14DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus14DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus14DaysExtDat.AccessibleDescription = "Downloads NEAs today + 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtDat.AccessibleName = "NEAs today + 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Location = new Point(273, 26);
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Name = "buttonDownloadNeaListTodayPlus14DaysExtDat";
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus14DaysExtDat.TabIndex = 6;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Heading = "NEAs today + 14 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus14DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Click += DownloadNeaListTodayPlus14DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus14DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus14Days
+		// 
+		buttonDownloadNeaListTodayPlus14Days.AccessibleDescription = "Downloads NEAs today + 14 days as .TXT file";
+		buttonDownloadNeaListTodayPlus14Days.AccessibleName = "NEAs today + 14 days as .TXT file";
+		buttonDownloadNeaListTodayPlus14Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus14Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus14Days.Location = new Point(130, 26);
+		buttonDownloadNeaListTodayPlus14Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus14Days.Name = "buttonDownloadNeaListTodayPlus14Days";
+		buttonDownloadNeaListTodayPlus14Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus14Days.TabIndex = 5;
+		buttonDownloadNeaListTodayPlus14Days.ToolTipValues.Description = "Downloads NEAs today + 14 days as .TXT file";
+		buttonDownloadNeaListTodayPlus14Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus14Days.ToolTipValues.Heading = "NEAs today + 14 days as .TXT file";
+		buttonDownloadNeaListTodayPlus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus14Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus14Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus14Days.Click += DownloadNeaListTodayPlus14Days_Click;
+		buttonDownloadNeaListTodayPlus14Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus14Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus14Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus14Days.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus15DaysExtJson
+		// 
+		buttonDownloadNeaListTodayPlus15DaysExtJson.AccessibleDescription = "Downloads NEAs today + 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtJson.AccessibleName = "NEAs today + 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtJson.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Location = new Point(491, 0);
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Name = "buttonDownloadNeaListTodayPlus15DaysExtJson";
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Size = new Size(240, 26);
+		buttonDownloadNeaListTodayPlus15DaysExtJson.TabIndex = 3;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Description = "Downloads NEAs today + 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Heading = "NEAs today + 15 days as .EXTENDED.JSON.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtJson.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Values.Text = "Download .EXTENDED.JSON.GZ";
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Click += DownloadNeaListTodayPlus15DaysExtJson_Click;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus15DaysExtJson.MouseLeave += Control_Leave;
+		// 
+		// labelNeaListTodayPlus15Days
+		// 
+		labelNeaListTodayPlus15Days.AccessibleDescription = "Downloads NEAs today + 15 days";
+		labelNeaListTodayPlus15Days.AccessibleName = "NEAs today + 15 days";
+		labelNeaListTodayPlus15Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus15Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus15Days.Location = new Point(0, 0);
+		labelNeaListTodayPlus15Days.Margin = new Padding(0);
+		labelNeaListTodayPlus15Days.Name = "labelNeaListTodayPlus15Days";
+		labelNeaListTodayPlus15Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus15Days.TabIndex = 0;
+		labelNeaListTodayPlus15Days.ToolTipValues.Description = "Downloads NEAs today + 15 days";
+		labelNeaListTodayPlus15Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus15Days.ToolTipValues.Heading = "NEAs today + 15 days";
+		labelNeaListTodayPlus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus15Days.Values.Text = "NEAs today + 15 days";
+		labelNeaListTodayPlus15Days.Enter += Control_Enter;
+		labelNeaListTodayPlus15Days.Leave += Control_Leave;
+		labelNeaListTodayPlus15Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus15Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus14Days
+		// 
+		labelNeaListTodayPlus14Days.AccessibleDescription = "Downloads NEAs today + 14 days";
+		labelNeaListTodayPlus14Days.AccessibleName = "NEAs today + 14 days";
+		labelNeaListTodayPlus14Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus14Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus14Days.Location = new Point(0, 26);
+		labelNeaListTodayPlus14Days.Margin = new Padding(0);
+		labelNeaListTodayPlus14Days.Name = "labelNeaListTodayPlus14Days";
+		labelNeaListTodayPlus14Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus14Days.TabIndex = 4;
+		labelNeaListTodayPlus14Days.ToolTipValues.Description = "Downloads NEAs today + 14 days";
+		labelNeaListTodayPlus14Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus14Days.ToolTipValues.Heading = "NEAs today + 14 days";
+		labelNeaListTodayPlus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus14Days.Values.Text = "NEAs today + 14 days";
+		labelNeaListTodayPlus14Days.Enter += Control_Enter;
+		labelNeaListTodayPlus14Days.Leave += Control_Leave;
+		labelNeaListTodayPlus14Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus14Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus13Days
+		// 
+		labelNeaListTodayPlus13Days.AccessibleDescription = "Downloads NEAs today + 13 days";
+		labelNeaListTodayPlus13Days.AccessibleName = "NEAs today + 13 days";
+		labelNeaListTodayPlus13Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus13Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus13Days.Location = new Point(0, 52);
+		labelNeaListTodayPlus13Days.Margin = new Padding(0);
+		labelNeaListTodayPlus13Days.Name = "labelNeaListTodayPlus13Days";
+		labelNeaListTodayPlus13Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus13Days.TabIndex = 8;
+		labelNeaListTodayPlus13Days.ToolTipValues.Description = "Downloads NEAs today + 13 days";
+		labelNeaListTodayPlus13Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus13Days.ToolTipValues.Heading = "NEAs today + 13 days";
+		labelNeaListTodayPlus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus13Days.Values.Text = "NEAs today + 13 days";
+		labelNeaListTodayPlus13Days.Enter += Control_Enter;
+		labelNeaListTodayPlus13Days.Leave += Control_Leave;
+		labelNeaListTodayPlus13Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus13Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus12Days
+		// 
+		labelNeaListTodayPlus12Days.AccessibleDescription = "Downloads NEAs today + 12 days";
+		labelNeaListTodayPlus12Days.AccessibleName = "NEAs today + 12 days";
+		labelNeaListTodayPlus12Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus12Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus12Days.Location = new Point(0, 78);
+		labelNeaListTodayPlus12Days.Margin = new Padding(0);
+		labelNeaListTodayPlus12Days.Name = "labelNeaListTodayPlus12Days";
+		labelNeaListTodayPlus12Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus12Days.TabIndex = 12;
+		labelNeaListTodayPlus12Days.ToolTipValues.Description = "Downloads NEAs today + 12 days";
+		labelNeaListTodayPlus12Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus12Days.ToolTipValues.Heading = "NEAs today + 12 days";
+		labelNeaListTodayPlus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus12Days.Values.Text = "NEAs today + 12 days";
+		labelNeaListTodayPlus12Days.Enter += Control_Enter;
+		labelNeaListTodayPlus12Days.Leave += Control_Leave;
+		labelNeaListTodayPlus12Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus12Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus11Days
+		// 
+		labelNeaListTodayPlus11Days.AccessibleDescription = "Downloads NEAs today + 11 days";
+		labelNeaListTodayPlus11Days.AccessibleName = "NEAs today + 11 days";
+		labelNeaListTodayPlus11Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus11Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus11Days.Location = new Point(0, 104);
+		labelNeaListTodayPlus11Days.Margin = new Padding(0);
+		labelNeaListTodayPlus11Days.Name = "labelNeaListTodayPlus11Days";
+		labelNeaListTodayPlus11Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus11Days.TabIndex = 16;
+		labelNeaListTodayPlus11Days.ToolTipValues.Description = "Downloads NEAs today + 11 days";
+		labelNeaListTodayPlus11Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus11Days.ToolTipValues.Heading = "NEAs today + 11 days";
+		labelNeaListTodayPlus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus11Days.Values.Text = "NEAs today + 11 days";
+		labelNeaListTodayPlus11Days.Enter += Control_Enter;
+		labelNeaListTodayPlus11Days.Leave += Control_Leave;
+		labelNeaListTodayPlus11Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus11Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus10Days
+		// 
+		labelNeaListTodayPlus10Days.AccessibleDescription = "Downloads NEAs today + 10 days";
+		labelNeaListTodayPlus10Days.AccessibleName = "NEAs today + 10 days";
+		labelNeaListTodayPlus10Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus10Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus10Days.Location = new Point(0, 130);
+		labelNeaListTodayPlus10Days.Margin = new Padding(0);
+		labelNeaListTodayPlus10Days.Name = "labelNeaListTodayPlus10Days";
+		labelNeaListTodayPlus10Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus10Days.TabIndex = 20;
+		labelNeaListTodayPlus10Days.ToolTipValues.Description = "Downloads NEAs today + 10 days";
+		labelNeaListTodayPlus10Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus10Days.ToolTipValues.Heading = "NEAs today + 10 days";
+		labelNeaListTodayPlus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus10Days.Values.Text = "NEAs today + 10 days";
+		labelNeaListTodayPlus10Days.Enter += Control_Enter;
+		labelNeaListTodayPlus10Days.Leave += Control_Leave;
+		labelNeaListTodayPlus10Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus10Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus09Days
+		// 
+		labelNeaListTodayPlus09Days.AccessibleDescription = "Downloads NEAs today + 9 days";
+		labelNeaListTodayPlus09Days.AccessibleName = "NEAs today + 9 days";
+		labelNeaListTodayPlus09Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus09Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus09Days.Location = new Point(0, 156);
+		labelNeaListTodayPlus09Days.Margin = new Padding(0);
+		labelNeaListTodayPlus09Days.Name = "labelNeaListTodayPlus09Days";
+		labelNeaListTodayPlus09Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus09Days.TabIndex = 24;
+		labelNeaListTodayPlus09Days.ToolTipValues.Description = "Downloads NEAs today + 9 days";
+		labelNeaListTodayPlus09Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus09Days.ToolTipValues.Heading = "NEAs today + 9 days";
+		labelNeaListTodayPlus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus09Days.Values.Text = "NEAs today + 9 days";
+		labelNeaListTodayPlus09Days.Enter += Control_Enter;
+		labelNeaListTodayPlus09Days.Leave += Control_Leave;
+		labelNeaListTodayPlus09Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus09Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus08Days
+		// 
+		labelNeaListTodayPlus08Days.AccessibleDescription = "Downloads NEAs today + 8 days";
+		labelNeaListTodayPlus08Days.AccessibleName = "NEAs today + 8 days";
+		labelNeaListTodayPlus08Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus08Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus08Days.Location = new Point(0, 182);
+		labelNeaListTodayPlus08Days.Margin = new Padding(0);
+		labelNeaListTodayPlus08Days.Name = "labelNeaListTodayPlus08Days";
+		labelNeaListTodayPlus08Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus08Days.TabIndex = 28;
+		labelNeaListTodayPlus08Days.ToolTipValues.Description = "Downloads NEAs today + 8 days";
+		labelNeaListTodayPlus08Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus08Days.ToolTipValues.Heading = "NEAs today + 8 days";
+		labelNeaListTodayPlus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus08Days.Values.Text = "NEAs today + 8 days";
+		labelNeaListTodayPlus08Days.Enter += Control_Enter;
+		labelNeaListTodayPlus08Days.Leave += Control_Leave;
+		labelNeaListTodayPlus08Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus08Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus07Days
+		// 
+		labelNeaListTodayPlus07Days.AccessibleDescription = "Downloads NEAs today + 7 days";
+		labelNeaListTodayPlus07Days.AccessibleName = "NEAs today + 7 days";
+		labelNeaListTodayPlus07Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus07Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus07Days.Location = new Point(0, 208);
+		labelNeaListTodayPlus07Days.Margin = new Padding(0);
+		labelNeaListTodayPlus07Days.Name = "labelNeaListTodayPlus07Days";
+		labelNeaListTodayPlus07Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus07Days.TabIndex = 32;
+		labelNeaListTodayPlus07Days.ToolTipValues.Description = "Downloads NEAs today + 7 days";
+		labelNeaListTodayPlus07Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus07Days.ToolTipValues.Heading = "NEAs today + 7 days";
+		labelNeaListTodayPlus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus07Days.Values.Text = "NEAs today + 7 days";
+		labelNeaListTodayPlus07Days.Enter += Control_Enter;
+		labelNeaListTodayPlus07Days.Leave += Control_Leave;
+		labelNeaListTodayPlus07Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus07Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus06Days
+		// 
+		labelNeaListTodayPlus06Days.AccessibleDescription = "Downloads NEAs today + 6 days";
+		labelNeaListTodayPlus06Days.AccessibleName = "NEAs today + 6 days";
+		labelNeaListTodayPlus06Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus06Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus06Days.Location = new Point(0, 234);
+		labelNeaListTodayPlus06Days.Margin = new Padding(0);
+		labelNeaListTodayPlus06Days.Name = "labelNeaListTodayPlus06Days";
+		labelNeaListTodayPlus06Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus06Days.TabIndex = 36;
+		labelNeaListTodayPlus06Days.ToolTipValues.Description = "Downloads NEAs today + 6 days";
+		labelNeaListTodayPlus06Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus06Days.ToolTipValues.Heading = "NEAs today + 6 days";
+		labelNeaListTodayPlus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus06Days.Values.Text = "NEAs today + 6 days";
+		labelNeaListTodayPlus06Days.Enter += Control_Enter;
+		labelNeaListTodayPlus06Days.Leave += Control_Leave;
+		labelNeaListTodayPlus06Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus06Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus05Days
+		// 
+		labelNeaListTodayPlus05Days.AccessibleDescription = "Downloads NEAs today + 5 days";
+		labelNeaListTodayPlus05Days.AccessibleName = "NEAs today + 5 days";
+		labelNeaListTodayPlus05Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus05Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus05Days.Location = new Point(0, 260);
+		labelNeaListTodayPlus05Days.Margin = new Padding(0);
+		labelNeaListTodayPlus05Days.Name = "labelNeaListTodayPlus05Days";
+		labelNeaListTodayPlus05Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus05Days.TabIndex = 40;
+		labelNeaListTodayPlus05Days.ToolTipValues.Description = "Downloads NEAs today + 5 days";
+		labelNeaListTodayPlus05Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus05Days.ToolTipValues.Heading = "NEAs today + 5 days";
+		labelNeaListTodayPlus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus05Days.Values.Text = "NEAs today + 5 days";
+		labelNeaListTodayPlus05Days.Enter += Control_Enter;
+		labelNeaListTodayPlus05Days.Leave += Control_Leave;
+		labelNeaListTodayPlus05Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus05Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus04Days
+		// 
+		labelNeaListTodayPlus04Days.AccessibleDescription = "Downloads NEAs today + 4 days";
+		labelNeaListTodayPlus04Days.AccessibleName = "NEAs today + 4 days";
+		labelNeaListTodayPlus04Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus04Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus04Days.Location = new Point(0, 286);
+		labelNeaListTodayPlus04Days.Margin = new Padding(0);
+		labelNeaListTodayPlus04Days.Name = "labelNeaListTodayPlus04Days";
+		labelNeaListTodayPlus04Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus04Days.TabIndex = 44;
+		labelNeaListTodayPlus04Days.ToolTipValues.Description = "Downloads NEAs today + 4 days";
+		labelNeaListTodayPlus04Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus04Days.ToolTipValues.Heading = "NEAs today + 4 days";
+		labelNeaListTodayPlus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus04Days.Values.Text = "NEAs today + 4 days";
+		labelNeaListTodayPlus04Days.Enter += Control_Enter;
+		labelNeaListTodayPlus04Days.Leave += Control_Leave;
+		labelNeaListTodayPlus04Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus04Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus03Days
+		// 
+		labelNeaListTodayPlus03Days.AccessibleDescription = "Downloads NEAs today + 3 days";
+		labelNeaListTodayPlus03Days.AccessibleName = "NEAs today + 3 days";
+		labelNeaListTodayPlus03Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus03Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus03Days.Location = new Point(0, 312);
+		labelNeaListTodayPlus03Days.Margin = new Padding(0);
+		labelNeaListTodayPlus03Days.Name = "labelNeaListTodayPlus03Days";
+		labelNeaListTodayPlus03Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus03Days.TabIndex = 48;
+		labelNeaListTodayPlus03Days.ToolTipValues.Description = "Downloads NEAs today + 3 days";
+		labelNeaListTodayPlus03Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus03Days.ToolTipValues.Heading = "NEAs today + 3 days";
+		labelNeaListTodayPlus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus03Days.Values.Text = "NEAs today + 3 days";
+		labelNeaListTodayPlus03Days.Enter += Control_Enter;
+		labelNeaListTodayPlus03Days.Leave += Control_Leave;
+		labelNeaListTodayPlus03Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus03Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus02Days
+		// 
+		labelNeaListTodayPlus02Days.AccessibleDescription = "Downloads NEAs today + 2 days";
+		labelNeaListTodayPlus02Days.AccessibleName = "NEAs today + 2 days";
+		labelNeaListTodayPlus02Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus02Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus02Days.Location = new Point(0, 338);
+		labelNeaListTodayPlus02Days.Margin = new Padding(0);
+		labelNeaListTodayPlus02Days.Name = "labelNeaListTodayPlus02Days";
+		labelNeaListTodayPlus02Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus02Days.TabIndex = 52;
+		labelNeaListTodayPlus02Days.ToolTipValues.Description = "Downloads NEAs today + 2 days";
+		labelNeaListTodayPlus02Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus02Days.ToolTipValues.Heading = "NEAs today + 2 days";
+		labelNeaListTodayPlus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus02Days.Values.Text = "NEAs today + 2 days";
+		labelNeaListTodayPlus02Days.Enter += Control_Enter;
+		labelNeaListTodayPlus02Days.Leave += Control_Leave;
+		labelNeaListTodayPlus02Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus02Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayPlus01Days
+		// 
+		labelNeaListTodayPlus01Days.AccessibleDescription = "Downloads NEAs today + 1 day";
+		labelNeaListTodayPlus01Days.AccessibleName = "NEAs today + 1 day";
+		labelNeaListTodayPlus01Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayPlus01Days.Dock = DockStyle.Fill;
+		labelNeaListTodayPlus01Days.Location = new Point(0, 364);
+		labelNeaListTodayPlus01Days.Margin = new Padding(0);
+		labelNeaListTodayPlus01Days.Name = "labelNeaListTodayPlus01Days";
+		labelNeaListTodayPlus01Days.Size = new Size(130, 26);
+		labelNeaListTodayPlus01Days.TabIndex = 56;
+		labelNeaListTodayPlus01Days.ToolTipValues.Description = "Downloads NEAs today + 1 days";
+		labelNeaListTodayPlus01Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayPlus01Days.ToolTipValues.Heading = "NEAs today + 1 days";
+		labelNeaListTodayPlus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayPlus01Days.Values.Text = "NEAs today + 1 day";
+		labelNeaListTodayPlus01Days.Enter += Control_Enter;
+		labelNeaListTodayPlus01Days.Leave += Control_Leave;
+		labelNeaListTodayPlus01Days.MouseEnter += Control_Enter;
+		labelNeaListTodayPlus01Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListToday
+		// 
+		labelNeaListToday.AccessibleDescription = "Downloads NEAs today";
+		labelNeaListToday.AccessibleName = "NEAs today";
+		labelNeaListToday.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListToday.Dock = DockStyle.Fill;
+		labelNeaListToday.Location = new Point(0, 390);
+		labelNeaListToday.Margin = new Padding(0);
+		labelNeaListToday.Name = "labelNeaListToday";
+		labelNeaListToday.Size = new Size(130, 26);
+		labelNeaListToday.TabIndex = 60;
+		labelNeaListToday.ToolTipValues.Description = "Downloads NEAs today";
+		labelNeaListToday.ToolTipValues.EnableToolTips = true;
+		labelNeaListToday.ToolTipValues.Heading = "NEAs today";
+		labelNeaListToday.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListToday.Values.Text = "NEAs today";
+		labelNeaListToday.Enter += Control_Enter;
+		labelNeaListToday.Leave += Control_Leave;
+		labelNeaListToday.MouseEnter += Control_Enter;
+		labelNeaListToday.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus01Days
+		// 
+		labelNeaListTodayMinus01Days.AccessibleDescription = "Downloads NEAs today - 1 day";
+		labelNeaListTodayMinus01Days.AccessibleName = "NEAs today - 1 day";
+		labelNeaListTodayMinus01Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus01Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus01Days.Location = new Point(0, 416);
+		labelNeaListTodayMinus01Days.Margin = new Padding(0);
+		labelNeaListTodayMinus01Days.Name = "labelNeaListTodayMinus01Days";
+		labelNeaListTodayMinus01Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus01Days.TabIndex = 64;
+		labelNeaListTodayMinus01Days.ToolTipValues.Description = "Downloads NEAs today - 1 day";
+		labelNeaListTodayMinus01Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus01Days.ToolTipValues.Heading = "NEAs today - 1 day";
+		labelNeaListTodayMinus01Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus01Days.Values.Text = "NEAs today - 1 day";
+		labelNeaListTodayMinus01Days.Enter += Control_Enter;
+		labelNeaListTodayMinus01Days.Leave += Control_Leave;
+		labelNeaListTodayMinus01Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus01Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus02Days
+		// 
+		labelNeaListTodayMinus02Days.AccessibleDescription = "Downloads NEAs today - 2 days";
+		labelNeaListTodayMinus02Days.AccessibleName = "NEAs today - 2 days";
+		labelNeaListTodayMinus02Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus02Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus02Days.Location = new Point(0, 442);
+		labelNeaListTodayMinus02Days.Margin = new Padding(0);
+		labelNeaListTodayMinus02Days.Name = "labelNeaListTodayMinus02Days";
+		labelNeaListTodayMinus02Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus02Days.TabIndex = 68;
+		labelNeaListTodayMinus02Days.ToolTipValues.Description = "Downloads NEAs today - 2 days";
+		labelNeaListTodayMinus02Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus02Days.ToolTipValues.Heading = "NEAs today - 2 days";
+		labelNeaListTodayMinus02Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus02Days.Values.Text = "NEAs today - 2 days";
+		labelNeaListTodayMinus02Days.Enter += Control_Enter;
+		labelNeaListTodayMinus02Days.Leave += Control_Leave;
+		labelNeaListTodayMinus02Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus02Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus03Days
+		// 
+		labelNeaListTodayMinus03Days.AccessibleDescription = "Downloads NEAs today - 3 days";
+		labelNeaListTodayMinus03Days.AccessibleName = "NEAs today - 3 days";
+		labelNeaListTodayMinus03Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus03Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus03Days.Location = new Point(0, 468);
+		labelNeaListTodayMinus03Days.Margin = new Padding(0);
+		labelNeaListTodayMinus03Days.Name = "labelNeaListTodayMinus03Days";
+		labelNeaListTodayMinus03Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus03Days.TabIndex = 72;
+		labelNeaListTodayMinus03Days.ToolTipValues.Description = "Downloads NEAs today - 3 days";
+		labelNeaListTodayMinus03Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus03Days.ToolTipValues.Heading = "NEAs today - 3 days";
+		labelNeaListTodayMinus03Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus03Days.Values.Text = "NEAs today - 3 days";
+		labelNeaListTodayMinus03Days.Enter += Control_Enter;
+		labelNeaListTodayMinus03Days.Leave += Control_Leave;
+		labelNeaListTodayMinus03Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus03Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus04Days
+		// 
+		labelNeaListTodayMinus04Days.AccessibleDescription = "Downloads NEAs today - 4 days";
+		labelNeaListTodayMinus04Days.AccessibleName = "NEAs today - 4 days";
+		labelNeaListTodayMinus04Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus04Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus04Days.Location = new Point(0, 494);
+		labelNeaListTodayMinus04Days.Margin = new Padding(0);
+		labelNeaListTodayMinus04Days.Name = "labelNeaListTodayMinus04Days";
+		labelNeaListTodayMinus04Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus04Days.TabIndex = 76;
+		labelNeaListTodayMinus04Days.ToolTipValues.Description = "Downloads NEAs today - 4 days";
+		labelNeaListTodayMinus04Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus04Days.ToolTipValues.Heading = "NEAs today - 4 days";
+		labelNeaListTodayMinus04Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus04Days.Values.Text = "NEAs today - 4 days";
+		labelNeaListTodayMinus04Days.Enter += Control_Enter;
+		labelNeaListTodayMinus04Days.Leave += Control_Leave;
+		labelNeaListTodayMinus04Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus04Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus05Days
+		// 
+		labelNeaListTodayMinus05Days.AccessibleDescription = "Downloads NEAs today - 5 days";
+		labelNeaListTodayMinus05Days.AccessibleName = "NEAs today - 5 days";
+		labelNeaListTodayMinus05Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus05Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus05Days.Location = new Point(0, 520);
+		labelNeaListTodayMinus05Days.Margin = new Padding(0);
+		labelNeaListTodayMinus05Days.Name = "labelNeaListTodayMinus05Days";
+		labelNeaListTodayMinus05Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus05Days.TabIndex = 80;
+		labelNeaListTodayMinus05Days.ToolTipValues.Description = "Downloads NEAs today - 5 days";
+		labelNeaListTodayMinus05Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus05Days.ToolTipValues.Heading = "NEAs today - 5 days";
+		labelNeaListTodayMinus05Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus05Days.Values.Text = "NEAs today - 5 days";
+		labelNeaListTodayMinus05Days.Enter += Control_Enter;
+		labelNeaListTodayMinus05Days.Leave += Control_Leave;
+		labelNeaListTodayMinus05Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus05Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus06Days
+		// 
+		labelNeaListTodayMinus06Days.AccessibleDescription = "Downloads NEAs today - 6 days";
+		labelNeaListTodayMinus06Days.AccessibleName = "NEAs today - 6 days";
+		labelNeaListTodayMinus06Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus06Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus06Days.Location = new Point(0, 546);
+		labelNeaListTodayMinus06Days.Margin = new Padding(0);
+		labelNeaListTodayMinus06Days.Name = "labelNeaListTodayMinus06Days";
+		labelNeaListTodayMinus06Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus06Days.TabIndex = 84;
+		labelNeaListTodayMinus06Days.ToolTipValues.Description = "Downloads NEAs today - 6 days";
+		labelNeaListTodayMinus06Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus06Days.ToolTipValues.Heading = "NEAs today - 6 days";
+		labelNeaListTodayMinus06Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus06Days.Values.Text = "NEAs today - 6 days";
+		labelNeaListTodayMinus06Days.Enter += Control_Enter;
+		labelNeaListTodayMinus06Days.Leave += Control_Leave;
+		labelNeaListTodayMinus06Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus06Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus07Days
+		// 
+		labelNeaListTodayMinus07Days.AccessibleDescription = "Downloads NEAs today - 7 days";
+		labelNeaListTodayMinus07Days.AccessibleName = "NEAs today - 7 days";
+		labelNeaListTodayMinus07Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus07Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus07Days.Location = new Point(0, 572);
+		labelNeaListTodayMinus07Days.Margin = new Padding(0);
+		labelNeaListTodayMinus07Days.Name = "labelNeaListTodayMinus07Days";
+		labelNeaListTodayMinus07Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus07Days.TabIndex = 88;
+		labelNeaListTodayMinus07Days.ToolTipValues.Description = "Downloads NEAs today - 7 days";
+		labelNeaListTodayMinus07Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus07Days.ToolTipValues.Heading = "NEAs today - 7 days";
+		labelNeaListTodayMinus07Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus07Days.Values.Text = "NEAs today - 7 days";
+		labelNeaListTodayMinus07Days.Enter += Control_Enter;
+		labelNeaListTodayMinus07Days.Leave += Control_Leave;
+		labelNeaListTodayMinus07Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus07Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus08Days
+		// 
+		labelNeaListTodayMinus08Days.AccessibleDescription = "Downloads NEAs today - 8 days";
+		labelNeaListTodayMinus08Days.AccessibleName = "NEAs today - 8 days";
+		labelNeaListTodayMinus08Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus08Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus08Days.Location = new Point(0, 598);
+		labelNeaListTodayMinus08Days.Margin = new Padding(0);
+		labelNeaListTodayMinus08Days.Name = "labelNeaListTodayMinus08Days";
+		labelNeaListTodayMinus08Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus08Days.TabIndex = 92;
+		labelNeaListTodayMinus08Days.ToolTipValues.Description = "Downloads NEAs today - 8 days";
+		labelNeaListTodayMinus08Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus08Days.ToolTipValues.Heading = "NEAs today - 8 days";
+		labelNeaListTodayMinus08Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus08Days.Values.Text = "NEAs today - 8 days";
+		labelNeaListTodayMinus08Days.Enter += Control_Enter;
+		labelNeaListTodayMinus08Days.Leave += Control_Leave;
+		labelNeaListTodayMinus08Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus08Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus09Days
+		// 
+		labelNeaListTodayMinus09Days.AccessibleDescription = "Downloads NEAs today - 9 days";
+		labelNeaListTodayMinus09Days.AccessibleName = "NEAs today - 9 days";
+		labelNeaListTodayMinus09Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus09Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus09Days.Location = new Point(0, 624);
+		labelNeaListTodayMinus09Days.Margin = new Padding(0);
+		labelNeaListTodayMinus09Days.Name = "labelNeaListTodayMinus09Days";
+		labelNeaListTodayMinus09Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus09Days.TabIndex = 96;
+		labelNeaListTodayMinus09Days.ToolTipValues.Description = "Downloads NEAs today - 9 days";
+		labelNeaListTodayMinus09Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus09Days.ToolTipValues.Heading = "NEAs today - 9 days";
+		labelNeaListTodayMinus09Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus09Days.Values.Text = "NEAs today - 9 days";
+		labelNeaListTodayMinus09Days.Enter += Control_Enter;
+		labelNeaListTodayMinus09Days.Leave += Control_Leave;
+		labelNeaListTodayMinus09Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus09Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus10Days
+		// 
+		labelNeaListTodayMinus10Days.AccessibleDescription = "Downloads NEAs today - 10 days";
+		labelNeaListTodayMinus10Days.AccessibleName = "NEAs today - 10 days";
+		labelNeaListTodayMinus10Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus10Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus10Days.Location = new Point(0, 650);
+		labelNeaListTodayMinus10Days.Margin = new Padding(0);
+		labelNeaListTodayMinus10Days.Name = "labelNeaListTodayMinus10Days";
+		labelNeaListTodayMinus10Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus10Days.TabIndex = 100;
+		labelNeaListTodayMinus10Days.ToolTipValues.Description = "Downloads NEAs today - 10 days";
+		labelNeaListTodayMinus10Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus10Days.ToolTipValues.Heading = "NEAs today - 10 days";
+		labelNeaListTodayMinus10Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus10Days.Values.Text = "NEAs today - 10 days";
+		labelNeaListTodayMinus10Days.Enter += Control_Enter;
+		labelNeaListTodayMinus10Days.Leave += Control_Leave;
+		labelNeaListTodayMinus10Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus10Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus11Days
+		// 
+		labelNeaListTodayMinus11Days.AccessibleDescription = "Downloads NEAs today - 11 days";
+		labelNeaListTodayMinus11Days.AccessibleName = "NEAs today - 11 days";
+		labelNeaListTodayMinus11Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus11Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus11Days.Location = new Point(0, 676);
+		labelNeaListTodayMinus11Days.Margin = new Padding(0);
+		labelNeaListTodayMinus11Days.Name = "labelNeaListTodayMinus11Days";
+		labelNeaListTodayMinus11Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus11Days.TabIndex = 104;
+		labelNeaListTodayMinus11Days.ToolTipValues.Description = "Downloads NEAs today - 11 days";
+		labelNeaListTodayMinus11Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus11Days.ToolTipValues.Heading = "NEAs today - 11 days";
+		labelNeaListTodayMinus11Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus11Days.Values.Text = "NEAs today - 11 days";
+		labelNeaListTodayMinus11Days.Enter += Control_Enter;
+		labelNeaListTodayMinus11Days.Leave += Control_Leave;
+		labelNeaListTodayMinus11Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus11Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus12Days
+		// 
+		labelNeaListTodayMinus12Days.AccessibleDescription = "Downloads NEAs today - 12 days";
+		labelNeaListTodayMinus12Days.AccessibleName = "NEAs today - 12 days";
+		labelNeaListTodayMinus12Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus12Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus12Days.Location = new Point(0, 702);
+		labelNeaListTodayMinus12Days.Margin = new Padding(0);
+		labelNeaListTodayMinus12Days.Name = "labelNeaListTodayMinus12Days";
+		labelNeaListTodayMinus12Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus12Days.TabIndex = 109;
+		labelNeaListTodayMinus12Days.ToolTipValues.Description = "Downloads NEAs today - 12 days";
+		labelNeaListTodayMinus12Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus12Days.ToolTipValues.Heading = "NEAs today - 12 days";
+		labelNeaListTodayMinus12Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus12Days.Values.Text = "NEAs today - 12 days";
+		labelNeaListTodayMinus12Days.Enter += Control_Enter;
+		labelNeaListTodayMinus12Days.Leave += Control_Leave;
+		labelNeaListTodayMinus12Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus12Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus13Days
+		// 
+		labelNeaListTodayMinus13Days.AccessibleDescription = "Downloads NEAs today - 13 days";
+		labelNeaListTodayMinus13Days.AccessibleName = "NEAs today - 13 days";
+		labelNeaListTodayMinus13Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus13Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus13Days.Location = new Point(0, 728);
+		labelNeaListTodayMinus13Days.Margin = new Padding(0);
+		labelNeaListTodayMinus13Days.Name = "labelNeaListTodayMinus13Days";
+		labelNeaListTodayMinus13Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus13Days.TabIndex = 113;
+		labelNeaListTodayMinus13Days.ToolTipValues.Description = "Downloads NEAs today - 13 days";
+		labelNeaListTodayMinus13Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus13Days.ToolTipValues.Heading = "NEAs today - 13 days";
+		labelNeaListTodayMinus13Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus13Days.Values.Text = "NEAs today - 13 days";
+		labelNeaListTodayMinus13Days.Enter += Control_Enter;
+		labelNeaListTodayMinus13Days.Leave += Control_Leave;
+		labelNeaListTodayMinus13Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus13Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus14Days
+		// 
+		labelNeaListTodayMinus14Days.AccessibleDescription = "Downloads NEAs today - 14 days";
+		labelNeaListTodayMinus14Days.AccessibleName = "NEAs today - 14 days";
+		labelNeaListTodayMinus14Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus14Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus14Days.Location = new Point(0, 754);
+		labelNeaListTodayMinus14Days.Margin = new Padding(0);
+		labelNeaListTodayMinus14Days.Name = "labelNeaListTodayMinus14Days";
+		labelNeaListTodayMinus14Days.Size = new Size(130, 26);
+		labelNeaListTodayMinus14Days.TabIndex = 117;
+		labelNeaListTodayMinus14Days.ToolTipValues.Description = "Downloads NEAs today - 14 days";
+		labelNeaListTodayMinus14Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus14Days.ToolTipValues.Heading = "NEAs today - 14 days";
+		labelNeaListTodayMinus14Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus14Days.Values.Text = "NEAs today - 14 days";
+		labelNeaListTodayMinus14Days.Enter += Control_Enter;
+		labelNeaListTodayMinus14Days.Leave += Control_Leave;
+		labelNeaListTodayMinus14Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus14Days.MouseHover += Control_Leave;
+		// 
+		// labelNeaListTodayMinus15Days
+		// 
+		labelNeaListTodayMinus15Days.AccessibleDescription = "Downloads NEAs today - 15 days";
+		labelNeaListTodayMinus15Days.AccessibleName = "NEAs today - 15 days";
+		labelNeaListTodayMinus15Days.AccessibleRole = AccessibleRole.StaticText;
+		labelNeaListTodayMinus15Days.Dock = DockStyle.Fill;
+		labelNeaListTodayMinus15Days.Location = new Point(0, 780);
+		labelNeaListTodayMinus15Days.Margin = new Padding(0);
+		labelNeaListTodayMinus15Days.Name = "labelNeaListTodayMinus15Days";
+		labelNeaListTodayMinus15Days.Size = new Size(130, 30);
+		labelNeaListTodayMinus15Days.TabIndex = 121;
+		labelNeaListTodayMinus15Days.ToolTipValues.Description = "Downloads NEAs today - 15 days";
+		labelNeaListTodayMinus15Days.ToolTipValues.EnableToolTips = true;
+		labelNeaListTodayMinus15Days.ToolTipValues.Heading = "NEAs today - 15 days";
+		labelNeaListTodayMinus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		labelNeaListTodayMinus15Days.Values.Text = "NEAs today - 15 days";
+		labelNeaListTodayMinus15Days.Enter += Control_Enter;
+		labelNeaListTodayMinus15Days.Leave += Control_Leave;
+		labelNeaListTodayMinus15Days.MouseEnter += Control_Enter;
+		labelNeaListTodayMinus15Days.MouseHover += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus15DaysExtDat
+		// 
+		buttonDownloadNeaListTodayPlus15DaysExtDat.AccessibleDescription = "Downloads NEAs today + 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtDat.AccessibleName = "NEAs today + 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtDat.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Location = new Point(273, 0);
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Name = "buttonDownloadNeaListTodayPlus15DaysExtDat";
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Size = new Size(218, 26);
+		buttonDownloadNeaListTodayPlus15DaysExtDat.TabIndex = 2;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Description = "Downloads NEAs today + 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Heading = "NEAs today + 15 days as .EXTENDED.DAT.GZ file";
+		buttonDownloadNeaListTodayPlus15DaysExtDat.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Values.Text = "Download .EXTENDED.DAT.GZ";
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Click += DownloadNeaListTodayPlus15DaysExtDat_Click;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus15DaysExtDat.MouseLeave += Control_Leave;
+		// 
+		// buttonDownloadNeaListTodayPlus15Days
+		// 
+		buttonDownloadNeaListTodayPlus15Days.AccessibleDescription = "Downloads NEAs today + 15 days as .TXT file";
+		buttonDownloadNeaListTodayPlus15Days.AccessibleName = "NEAs today + 15 days as .TXT file";
+		buttonDownloadNeaListTodayPlus15Days.AccessibleRole = AccessibleRole.PushButton;
+		buttonDownloadNeaListTodayPlus15Days.Dock = DockStyle.Fill;
+		buttonDownloadNeaListTodayPlus15Days.Location = new Point(130, 0);
+		buttonDownloadNeaListTodayPlus15Days.Margin = new Padding(0);
+		buttonDownloadNeaListTodayPlus15Days.Name = "buttonDownloadNeaListTodayPlus15Days";
+		buttonDownloadNeaListTodayPlus15Days.Size = new Size(143, 26);
+		buttonDownloadNeaListTodayPlus15Days.TabIndex = 1;
+		buttonDownloadNeaListTodayPlus15Days.ToolTipValues.Description = "Downloads NEAs today + 15 days as .TXT file";
+		buttonDownloadNeaListTodayPlus15Days.ToolTipValues.EnableToolTips = true;
+		buttonDownloadNeaListTodayPlus15Days.ToolTipValues.Heading = "NEAs today + 15 days as .TXT file";
+		buttonDownloadNeaListTodayPlus15Days.ToolTipValues.Image = Resources.FatcowIcons16px.fatcow_information_16px;
+		buttonDownloadNeaListTodayPlus15Days.Values.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		buttonDownloadNeaListTodayPlus15Days.Values.Text = "Download .TXT";
+		buttonDownloadNeaListTodayPlus15Days.Click += DownloadNeaListTodayPlus15Days_Click;
+		buttonDownloadNeaListTodayPlus15Days.Enter += Control_Enter;
+		buttonDownloadNeaListTodayPlus15Days.Leave += Control_Leave;
+		buttonDownloadNeaListTodayPlus15Days.MouseEnter += Control_Enter;
+		buttonDownloadNeaListTodayPlus15Days.MouseLeave += Control_Leave;
 		// 
 		// toolStripIcons
 		// 
-		kryptonToolStrip.AccessibleDescription = "Toolbar of bulk downloads";
-		kryptonToolStrip.AccessibleName = "Toolbar of bulk downloads";
-		kryptonToolStrip.AccessibleRole = AccessibleRole.ToolTip;
-		kryptonToolStrip.AllowClickThrough = true;
-		kryptonToolStrip.AllowItemReorder = true;
-		kryptonToolStrip.Dock = DockStyle.None;
-		kryptonToolStrip.Font = new Font("Segoe UI", 9F);
-		kryptonToolStrip.Items.AddRange(new ToolStripItem[] { toolStripDropDownButtonBulkDownloadNeaLists });
-		kryptonToolStrip.Location = new Point(0, 0);
-		kryptonToolStrip.Name = "toolStripIcons";
-		kryptonToolStrip.Size = new Size(731, 25);
-		kryptonToolStrip.Stretch = true;
-		kryptonToolStrip.TabIndex = 0;
-		kryptonToolStrip.TabStop = true;
+		toolStrip.AccessibleDescription = "Toolbar of bulk downloads";
+		toolStrip.AccessibleName = "Toolbar of bulk downloads";
+		toolStrip.AccessibleRole = AccessibleRole.ToolTip;
+		toolStrip.AllowClickThrough = true;
+		toolStrip.AllowItemReorder = true;
+		toolStrip.Dock = DockStyle.None;
+		toolStrip.Font = new Font("Segoe UI", 9F);
+		toolStrip.Items.AddRange(new ToolStripItem[] { dropDownButtonBulkDownloadNeaLists });
+		toolStrip.Location = new Point(0, 0);
+		toolStrip.Name = "toolStripIcons";
+		toolStrip.Size = new Size(731, 25);
+		toolStrip.Stretch = true;
+		toolStrip.TabIndex = 0;
+		toolStrip.TabStop = true;
+		toolStrip.Enter += Control_Enter;
+		toolStrip.Leave += Control_Leave;
+		toolStrip.MouseEnter += Control_Enter;
+		toolStrip.MouseLeave += Control_Leave;
 		// 
-		// toolStripDropDownButtonBulkDownloadNeaLists
+		// dropDownButtonBulkDownloadNeaLists
 		// 
-		toolStripDropDownButtonBulkDownloadNeaLists.AccessibleDescription = "Shows the bulk downloads";
-		toolStripDropDownButtonBulkDownloadNeaLists.AccessibleName = "Bulk downloads";
-		toolStripDropDownButtonBulkDownloadNeaLists.AccessibleRole = AccessibleRole.PushButton;
-		toolStripDropDownButtonBulkDownloadNeaLists.DropDown = contextMenuStripBulkDownloads;
-		toolStripDropDownButtonBulkDownloadNeaLists.Image = Resources.FatcowIcons16px.fatcow_package_16px;
-		toolStripDropDownButtonBulkDownloadNeaLists.ImageTransparentColor = Color.Magenta;
-		toolStripDropDownButtonBulkDownloadNeaLists.Name = "toolStripDropDownButtonBulkDownloadNeaLists";
-		toolStripDropDownButtonBulkDownloadNeaLists.Size = new Size(120, 22);
-		toolStripDropDownButtonBulkDownloadNeaLists.Text = "&Bulk downloads";
-		toolStripDropDownButtonBulkDownloadNeaLists.MouseEnter += Control_Enter;
-		toolStripDropDownButtonBulkDownloadNeaLists.MouseLeave += Control_Leave;
+		dropDownButtonBulkDownloadNeaLists.AccessibleDescription = "Shows the bulk downloads";
+		dropDownButtonBulkDownloadNeaLists.AccessibleName = "Bulk downloads";
+		dropDownButtonBulkDownloadNeaLists.AccessibleRole = AccessibleRole.PushButton;
+		dropDownButtonBulkDownloadNeaLists.DropDown = contextMenuStripBulkDownloads;
+		dropDownButtonBulkDownloadNeaLists.Image = Resources.FatcowIcons16px.fatcow_package_16px;
+		dropDownButtonBulkDownloadNeaLists.ImageTransparentColor = Color.Magenta;
+		dropDownButtonBulkDownloadNeaLists.Name = "dropDownButtonBulkDownloadNeaLists";
+		dropDownButtonBulkDownloadNeaLists.Size = new Size(120, 22);
+		dropDownButtonBulkDownloadNeaLists.Text = "&Bulk downloads";
+		dropDownButtonBulkDownloadNeaLists.MouseEnter += Control_Enter;
+		dropDownButtonBulkDownloadNeaLists.MouseLeave += Control_Leave;
 		// 
 		// contextMenuStripBulkDownloads
 		// 
@@ -3319,56 +3325,58 @@ partial class NeaListDownloadForm
 		contextMenuStripBulkDownloads.AccessibleRole = AccessibleRole.MenuPopup;
 		contextMenuStripBulkDownloads.AllowClickThrough = true;
 		contextMenuStripBulkDownloads.Font = new Font("Segoe UI", 9F);
-		contextMenuStripBulkDownloads.Items.AddRange(new ToolStripItem[] { toolStripMenuItemBulkDownloadsTxt, toolStripMenuItemBulkDownloadsExtendedDatGz, toolStripMenuItemBulkDownloadsExtendedJsonGz });
+		contextMenuStripBulkDownloads.Items.AddRange(new ToolStripItem[] { menuItemBulkDownloadsTxt, menuItemBulkDownloadsExtendedDatGz, menuItemBulkDownloadsExtendedJsonGz });
 		contextMenuStripBulkDownloads.Name = "contextMenuStripBulkDownloads";
-		contextMenuStripBulkDownloads.OwnerItem = toolStripDropDownButtonBulkDownloadNeaLists;
+		contextMenuStripBulkDownloads.OwnerItem = dropDownButtonBulkDownloadNeaLists;
 		contextMenuStripBulkDownloads.Size = new Size(183, 70);
 		contextMenuStripBulkDownloads.TabStop = true;
 		contextMenuStripBulkDownloads.Text = "&Bulk downloads";
+		contextMenuStripBulkDownloads.Enter += Control_Enter;
+		contextMenuStripBulkDownloads.Leave += Control_Leave;
 		contextMenuStripBulkDownloads.MouseEnter += Control_Enter;
 		contextMenuStripBulkDownloads.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemBulkDownloadsTxt
+		// menuItemBulkDownloadsTxt
 		// 
-		toolStripMenuItemBulkDownloadsTxt.AccessibleDescription = "Downloads all NEA list as .TXT file";
-		toolStripMenuItemBulkDownloadsTxt.AccessibleName = "Download all NEA list as .TXT file";
-		toolStripMenuItemBulkDownloadsTxt.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemBulkDownloadsTxt.AutoToolTip = true;
-		toolStripMenuItemBulkDownloadsTxt.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		toolStripMenuItemBulkDownloadsTxt.Name = "toolStripMenuItemBulkDownloadsTxt";
-		toolStripMenuItemBulkDownloadsTxt.Size = new Size(182, 22);
-		toolStripMenuItemBulkDownloadsTxt.Text = ".&TXT";
-		toolStripMenuItemBulkDownloadsTxt.Click += ToolStripMenuItemBulkDownloadsTxt_Click;
-		toolStripMenuItemBulkDownloadsTxt.MouseEnter += Control_Enter;
-		toolStripMenuItemBulkDownloadsTxt.MouseLeave += Control_Leave;
+		menuItemBulkDownloadsTxt.AccessibleDescription = "Downloads all NEA list as .TXT file";
+		menuItemBulkDownloadsTxt.AccessibleName = "Download all NEA list as .TXT file";
+		menuItemBulkDownloadsTxt.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemBulkDownloadsTxt.AutoToolTip = true;
+		menuItemBulkDownloadsTxt.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		menuItemBulkDownloadsTxt.Name = "menuItemBulkDownloadsTxt";
+		menuItemBulkDownloadsTxt.Size = new Size(182, 22);
+		menuItemBulkDownloadsTxt.Text = ".&TXT";
+		menuItemBulkDownloadsTxt.Click += BulkDownloadsTxt_Click;
+		menuItemBulkDownloadsTxt.MouseEnter += Control_Enter;
+		menuItemBulkDownloadsTxt.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemBulkDownloadsExtendedDatGz
+		// menuItemBulkDownloadsExtendedDatGz
 		// 
-		toolStripMenuItemBulkDownloadsExtendedDatGz.AccessibleDescription = "Downloads all NEA list as .EXTENDED.DAT.GZ file";
-		toolStripMenuItemBulkDownloadsExtendedDatGz.AccessibleName = "Download all NEA list as .EXTENDED.DAT.GZ file";
-		toolStripMenuItemBulkDownloadsExtendedDatGz.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemBulkDownloadsExtendedDatGz.AutoToolTip = true;
-		toolStripMenuItemBulkDownloadsExtendedDatGz.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		toolStripMenuItemBulkDownloadsExtendedDatGz.Name = "toolStripMenuItemBulkDownloadsExtendedDatGz";
-		toolStripMenuItemBulkDownloadsExtendedDatGz.Size = new Size(182, 22);
-		toolStripMenuItemBulkDownloadsExtendedDatGz.Text = ".EXTENDED.&DAT.GZ";
-		toolStripMenuItemBulkDownloadsExtendedDatGz.Click += ToolStripMenuItemBulkDownloadsExtendedDatGz_Click;
-		toolStripMenuItemBulkDownloadsExtendedDatGz.MouseEnter += Control_Enter;
-		toolStripMenuItemBulkDownloadsExtendedDatGz.MouseLeave += Control_Leave;
+		menuItemBulkDownloadsExtendedDatGz.AccessibleDescription = "Downloads all NEA list as .EXTENDED.DAT.GZ file";
+		menuItemBulkDownloadsExtendedDatGz.AccessibleName = "Download all NEA list as .EXTENDED.DAT.GZ file";
+		menuItemBulkDownloadsExtendedDatGz.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemBulkDownloadsExtendedDatGz.AutoToolTip = true;
+		menuItemBulkDownloadsExtendedDatGz.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		menuItemBulkDownloadsExtendedDatGz.Name = "menuItemBulkDownloadsExtendedDatGz";
+		menuItemBulkDownloadsExtendedDatGz.Size = new Size(182, 22);
+		menuItemBulkDownloadsExtendedDatGz.Text = ".EXTENDED.&DAT.GZ";
+		menuItemBulkDownloadsExtendedDatGz.Click += BulkDownloadsExtendedDatGz_Click;
+		menuItemBulkDownloadsExtendedDatGz.MouseEnter += Control_Enter;
+		menuItemBulkDownloadsExtendedDatGz.MouseLeave += Control_Leave;
 		// 
-		// toolStripMenuItemBulkDownloadsExtendedJsonGz
+		// menuItemBulkDownloadsExtendedJsonGz
 		// 
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.AccessibleDescription = "Downloads all NEA list as .EXTENDED.JSON.GZ file";
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.AccessibleName = "Download all NEA list as .EXTENDED.JSON.GZ file";
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.AccessibleRole = AccessibleRole.MenuItem;
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.AutoToolTip = true;
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.Name = "toolStripMenuItemBulkDownloadsExtendedJsonGz";
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.Size = new Size(182, 22);
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.Text = ".EXTENDED.&JSON.GZ";
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.Click += ToolStripMenuItemBulkDownloadsExtendedJsonGz_Click;
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.MouseEnter += Control_Enter;
-		toolStripMenuItemBulkDownloadsExtendedJsonGz.MouseLeave += Control_Leave;
+		menuItemBulkDownloadsExtendedJsonGz.AccessibleDescription = "Downloads all NEA list as .EXTENDED.JSON.GZ file";
+		menuItemBulkDownloadsExtendedJsonGz.AccessibleName = "Download all NEA list as .EXTENDED.JSON.GZ file";
+		menuItemBulkDownloadsExtendedJsonGz.AccessibleRole = AccessibleRole.MenuItem;
+		menuItemBulkDownloadsExtendedJsonGz.AutoToolTip = true;
+		menuItemBulkDownloadsExtendedJsonGz.Image = Resources.FatcowIcons16px.fatcow_package_go_16px;
+		menuItemBulkDownloadsExtendedJsonGz.Name = "menuItemBulkDownloadsExtendedJsonGz";
+		menuItemBulkDownloadsExtendedJsonGz.Size = new Size(182, 22);
+		menuItemBulkDownloadsExtendedJsonGz.Text = ".EXTENDED.&JSON.GZ";
+		menuItemBulkDownloadsExtendedJsonGz.Click += BulkDownloadsExtendedJsonGz_Click;
+		menuItemBulkDownloadsExtendedJsonGz.MouseEnter += Control_Enter;
+		menuItemBulkDownloadsExtendedJsonGz.MouseLeave += Control_Leave;
 		// 
 		// kryptonManager
 		// 
@@ -3376,11 +3384,12 @@ partial class NeaListDownloadForm
 		// 
 		// NeaListDownloadForm
 		// 
-		AccessibleDescription = "Downloadss several NEA lists";
+		AccessibleDescription = "Downloads several NEA lists";
 		AccessibleName = "NEA list download";
 		AccessibleRole = AccessibleRole.Window;
 		AutoScaleDimensions = new SizeF(7F, 15F);
 		AutoScaleMode = AutoScaleMode.Font;
+		AutoScroll = true;
 		ClientSize = new Size(731, 857);
 		Controls.Add(toolStripContainer);
 		Icon = (Icon)resources.GetObject("$this.Icon");
@@ -3390,6 +3399,10 @@ partial class NeaListDownloadForm
 		Text = "NEA list download";
 		FormClosing += NeaListDownloadForm_FormClosing;
 		Load += NeaListDownloadForm_Load;
+		Enter += Control_Enter;
+		Leave += Control_Leave;
+		MouseEnter += Control_Enter;
+		MouseLeave += Control_Leave;
 		toolStripContainer.BottomToolStripPanel.ResumeLayout(false);
 		toolStripContainer.BottomToolStripPanel.PerformLayout();
 		toolStripContainer.ContentPanel.ResumeLayout(false);
@@ -3397,154 +3410,154 @@ partial class NeaListDownloadForm
 		toolStripContainer.TopToolStripPanel.PerformLayout();
 		toolStripContainer.ResumeLayout(false);
 		toolStripContainer.PerformLayout();
-		kryptonStatusStrip.ResumeLayout(false);
-		kryptonStatusStrip.PerformLayout();
+		statusStrip.ResumeLayout(false);
+		statusStrip.PerformLayout();
 		contextMenuShowControlsInStatusBar.ResumeLayout(false);
 		tableLayoutPanel.ResumeLayout(false);
 		tableLayoutPanel.PerformLayout();
-		kryptonToolStrip.ResumeLayout(false);
-		kryptonToolStrip.PerformLayout();
+		toolStrip.ResumeLayout(false);
+		toolStrip.PerformLayout();
 		contextMenuStripBulkDownloads.ResumeLayout(false);
 		ResumeLayout(false);
 	}
 
 	#endregion
 
-	private ToolStripContainer toolStripContainer;
-	private KryptonStatusStrip kryptonStatusStrip;
-	private ToolStripStatusLabel labelInformation;
-	private KryptonTableLayoutPanel tableLayoutPanel;
-	private KryptonLabel kryptonLabelNeaListTodayPlus15Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus14Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus13Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus12Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus11Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus10Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus09Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus08Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus07Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus06Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus05Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus04Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus03Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus02Days;
-	private KryptonLabel kryptonLabelNeaListTodayPlus01Days;
-	private KryptonLabel kryptonLabelNeaListToday;
-	private KryptonLabel kryptonLabelNeaListTodayMinus01Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus02Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus03Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus04Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus05Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus06Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus07Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus08Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus09Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus10Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus11Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus12Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus13Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus14Days;
-	private KryptonLabel kryptonLabelNeaListTodayMinus15Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus15DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus15DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus15Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus11DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus11DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus11Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus10DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus10DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus10Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus09DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus09DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus09Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus08DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus08DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus08Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus07DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus07DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus07Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus06DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus06DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus06Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus05DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus05DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus05Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus04DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus04DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus04Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus03DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus03DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus03Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus02DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus02DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus02Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus01DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus01DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus01Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListToday;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus01DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus01DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus01Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus02DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus02DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus02Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus03DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus03DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus03Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus04DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus04DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus04Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus05DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus05DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus05Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus06DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus06DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus06Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus07DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus07DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus07Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus08DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus08DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus08Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus09DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus09DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus09Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus10DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus10DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus10Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus11DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus11DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus11Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus12DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus12DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus12Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus13DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus13DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus13Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus14DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus14DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayPlus14Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus15DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus15DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus15Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus14DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus14DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus14Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus13DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus13DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus13Days;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus12DaysExtJson;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus12DaysExtDat;
-	private KryptonButton kryptonButtonDownloadNeaListTodayMinus12Days;
-	private KryptonManager kryptonManager;
-	private KryptonToolStrip kryptonToolStrip;
-	private ToolStripDropDownButton toolStripDropDownButtonBulkDownloadNeaLists;
 	private ContextMenuStrip contextMenuStripBulkDownloads;
-	private ToolStripMenuItem toolStripMenuItemBulkDownloadsTxt;
-	private ToolStripMenuItem toolStripMenuItemBulkDownloadsExtendedDatGz;
-	private ToolStripMenuItem toolStripMenuItemBulkDownloadsExtendedJsonGz;
 	private ContextMenuStrip contextMenuShowControlsInStatusBar;
-	private ToolStripMenuItem toolStripMenuItemShowInformationLabel;
+	private KryptonButton buttonDownloadNeaListTodayPlus15DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus15DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus15Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus11DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus11DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus11Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus10DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus10DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus10Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus09DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus09DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus09Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus08DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus08DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus08Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus07DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus07DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus07Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus06DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus06DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus06Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus05DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus05DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus05Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus04DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus04DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus04Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus03DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus03DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus03Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus02DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus02DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus02Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus01DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus01DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus01Days;
+	private KryptonButton buttonDownloadNeaListTodayExtJson;
+	private KryptonButton buttonDownloadNeaListTodayExtDat;
+	private KryptonButton buttonDownloadNeaListToday;
+	private KryptonButton buttonDownloadNeaListTodayPlus01DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus01DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus01Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus02DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus02DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus02Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus03DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus03DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus03Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus04DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus04DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus04Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus05DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus05DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus05Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus06DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus06DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus06Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus07DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus07DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus07Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus08DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus08DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus08Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus09DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus09DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus09Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus10DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus10DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus10Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus11DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus11DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus11Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus12DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus12DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus12Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus13DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus13DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus13Days;
+	private KryptonButton buttonDownloadNeaListTodayPlus14DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayPlus14DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayPlus14Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus15DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus15DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus15Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus14DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus14DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus14Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus13DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus13DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus13Days;
+	private KryptonButton buttonDownloadNeaListTodayMinus12DaysExtJson;
+	private KryptonButton buttonDownloadNeaListTodayMinus12DaysExtDat;
+	private KryptonButton buttonDownloadNeaListTodayMinus12Days;
+	private KryptonLabel labelNeaListTodayPlus15Days;
+	private KryptonLabel labelNeaListTodayPlus14Days;
+	private KryptonLabel labelNeaListTodayPlus13Days;
+	private KryptonLabel labelNeaListTodayPlus12Days;
+	private KryptonLabel labelNeaListTodayPlus11Days;
+	private KryptonLabel labelNeaListTodayPlus10Days;
+	private KryptonLabel labelNeaListTodayPlus09Days;
+	private KryptonLabel labelNeaListTodayPlus08Days;
+	private KryptonLabel labelNeaListTodayPlus07Days;
+	private KryptonLabel labelNeaListTodayPlus06Days;
+	private KryptonLabel labelNeaListTodayPlus05Days;
+	private KryptonLabel labelNeaListTodayPlus04Days;
+	private KryptonLabel labelNeaListTodayPlus03Days;
+	private KryptonLabel labelNeaListTodayPlus02Days;
+	private KryptonLabel labelNeaListTodayPlus01Days;
+	private KryptonLabel labelNeaListToday;
+	private KryptonLabel labelNeaListTodayMinus01Days;
+	private KryptonLabel labelNeaListTodayMinus02Days;
+	private KryptonLabel labelNeaListTodayMinus03Days;
+	private KryptonLabel labelNeaListTodayMinus04Days;
+	private KryptonLabel labelNeaListTodayMinus05Days;
+	private KryptonLabel labelNeaListTodayMinus06Days;
+	private KryptonLabel labelNeaListTodayMinus07Days;
+	private KryptonLabel labelNeaListTodayMinus08Days;
+	private KryptonLabel labelNeaListTodayMinus09Days;
+	private KryptonLabel labelNeaListTodayMinus10Days;
+	private KryptonLabel labelNeaListTodayMinus11Days;
+	private KryptonLabel labelNeaListTodayMinus12Days;
+	private KryptonLabel labelNeaListTodayMinus13Days;
+	private KryptonLabel labelNeaListTodayMinus14Days;
+	private KryptonLabel labelNeaListTodayMinus15Days;
+	private KryptonManager kryptonManager;
+	private KryptonStatusStrip statusStrip;
+	private KryptonTableLayoutPanel tableLayoutPanel;
+	private KryptonToolStrip toolStrip;
+	private ToolStripContainer toolStripContainer;
+	private ToolStripDropDownButton dropDownButtonBulkDownloadNeaLists;
+	private ToolStripMenuItem menuItemBulkDownloadsTxt;
+	private ToolStripMenuItem menuItemBulkDownloadsExtendedDatGz;
+	private ToolStripMenuItem menuItemBulkDownloadsExtendedJsonGz;
+	private ToolStripMenuItem menuItemShowInformationLabel;
+	private ToolStripStatusLabel labelInformation;
 }
