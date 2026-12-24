@@ -58,10 +58,10 @@
     <Compile Update="Forms\DatabaseDifferencesForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\DatabaseDifferencesForm.DifferenceResult.cs">
+    <Compile Update="Forms\AngleMeasureConversionForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\AngleMeasureConversionForm.cs">
+    <Compile Update="Forms\DatabaseDifferencesForm.DifferenceResult.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\DatabaseInformationForm.cs">
@@ -125,6 +125,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\MaxoidsOfAllMinorPlanetsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\MaxoidsOfAllMinorPlanetsForm.MaxoidRowResult.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\MaxoidsOfOneMinorPlanetForm.cs">
@@ -235,6 +238,9 @@
     <Compile Update="Forms\PlanetoidDbForm.EventHandlers.DropDown.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.FileSystemWatcher.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Form.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -242,9 +248,6 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Mouse.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Forms\PlanetoidDbForm.EventHandlers.FileSystemWatcher.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\PlanetoidDbForm.EventHandlers.Opening.cs">
