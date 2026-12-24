@@ -1,3 +1,148 @@
+## Planetoid-DB 0.9.35.98
+
+* Replaced screenshot with higher resolution image by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1485
+* Update `CHANGELOG.md` for version 0.9.34.97 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1486
+* Reordered the menu items in `PlanetoidDbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1487
+* Renamed identifiers and fixed typos in `PlanetoidDbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1488
+* Fixed typos by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1489
+* Added linking to read GPL 3 license online in `LicenseForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1490
+* Renamed identifiers in `PreloadForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1491
+* Added internal cities database by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1492
+* Added accessibility guidelines and reporting process by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1493
+* Renamed identifiers in `ObservatoryCodesForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1494
+* Added `CitiesForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1495
+* Added `CitiesForm.CityListEntry.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1496
+* Added `CitiesForm.StateGroupNode.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1497
+* Renamed identifiers in `EphemeridesForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1498
+* Deleted `Forms/EphemerisVirtualListViewForm.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1499
+* Fixed typos in `Forms/AcknowledgementsForm.Designer.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1500
+* Replaced some icons by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1501
+* Renamed ìdentifiers in `WorldMapForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1502
+* Added copying values to clipboard in `CitiesForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1503
+* Added `SingleAsteroidForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1504
+* Replaced theme control in `ThemeTestForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1505
+* Renamed identifiers in `PlanetaryInformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1506
+* Added more copying to clipboard in `PlanetaryInformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1507
+* Added history navigation buttons in the main menu in `PlanetoidDbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1508
+* Renamed identifiers in `PlanetoidDbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1509
+* Renamed identifiers in `AppInfoForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1510
+* Updated `Krypton.Toolkit` to version 110.26.11.334 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1511
+* Updated `Krypton.Navigator` to version 110.26.11.334 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1512
+* Updated `Krypton.Workspace` to version 110.26.11.334 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1513
+* Updated `Krypton.Navigator` to version 110.26.11.334 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1514
+* Updated `Krypton.Docking` to version 110.26.11.334 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1515
+* Changed form border styles to default sizable by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1516
+* Updated `Forms/*.resx` files by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1517
+* Updated package versions in `Directory.Packages.props` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1518
+* Updated package references by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1519
+* Updated namespace notations by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1520
+* Replaced `GroupBox` with `KryptonGroupBox` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1521
+* Renamed identifiers in `ArchiveMpcorbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1522
+* Updated `xunit.runner.visualstudio` to version 4.0.2 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1523
+* Updated `xunit.v3` to version 4.0.4 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1524
+* Updated namespace notation in `PreloadForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1525
+* Updated `using` directive in `Program.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1526
+* Added comments in `PlanetoidDbForm.EventHandlers.Click.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1527
+* Replaced `MenuStrip` with `KryptonMenuStrip` in `PlanetoidDbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1528
+* Removed `label` margins in `TisserandParameterOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1529
+* Updated namespaces in `PlanetaryInformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1530
+* Refactored comments in `PlanetaryInformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1531
+* Updated window settings in `PlanetaryInformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1532
+* Refactored comments in `BaseKryptonForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1533
+* Converted `ListView` to `KryptonListBox` in `PlanetaryInformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1534
+* Updated `System.Data.SQLite` to version 2.0.5 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1535
+* Updated window settings in `ThemeTestForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1536
+* Updated namespaces by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1537
+* Updated namespaces by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1538
+* Fixed `Label` margin in `CheckDatabaseForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1539
+* Added icons and shortcuts in copy-to-clipboard-menu in `CheckDatabaseForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1540
+* Renamed identifiers in `CheckDatabaseForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1541
+* Added database url menu to `CheckDatabaseForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1542
+* Added MIT License for Scottplot by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1543
+* Added MIT License file for Open Toolkit by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1544
+* Fixed missed text and image resources in `AppInfoForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1545
+* Updated `System.Management` to version 11.0.1 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1546
+* Updated `System.Speech` to version 11.0.1 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1547
+* Fixed typos in `TisserandParameterOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1548
+* Fixed typos in `EncounterVelocityOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1549
+* Fixed typos in `EncounterVelocityOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1550
+* Refactored `Label` descriptions in `EncounterVelocityOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1551
+* Updated `Microsoft.NET.Test.Sdk` to version 18.13.0 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1552
+* Renamed identifiers in `TisserandParameterOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1553
+* Renamed identifiers in `EncounterVelocityOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1554
+* Renamed identifiers in `SearchForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1555
+* Updated designer files by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1556
+* Add event handler `KryptonListView_MouseDoubleClick` to `BaseKryptonForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1557
+* Replaced control for representation the derived data in `DerivedDataForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1558
+* Renamed identifiers in `TerminologyForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1559
+* Replaced `SplitContainer` with `KryptonSplitContainer` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1561
+* Refactored window style settings in `AsteroidFamiliesForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1563
+* Refactored window style settings in `TerminologyForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1564
+* Renamed identifiers in `AsteroidFamiliesForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1565
+* Reorganized methods into `regions` statements in `PlanetoidDbForm.Helpers.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1566
+* Reorganized methods into `regions` statements in `PlanetoidDbForm.EventHandlers.Click.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1567
+* Renamed method identifiers in `PlanetoidDbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1568
+* Fixed typos in `DerivedDataForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1569
+* Fixed typos in `DerivedDataForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1570
+* Fixed typos in `DerivedDataForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1571
+* Added copy-to-clipboard menu in `LogViewerForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1572
+* Updated `Microsoft.Web.WebView2` to version 1.0.4402.50 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1574
+* Renamed identifiers in `LogViewerForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1575
+* Renamed identifiers in `SplashScreenForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1576
+* Renamed identifiers in `Orbit3DForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1577
+* Renamed identifiers in `Orbit2DTopViewForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1578
+* Renamed identifiers in `Orbit2DSideViewForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1579
+* Renamed identifiers in `OrreryForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1580
+* Renamed identifiers in `SoundTestForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1581
+* Added `Forms/MaxoidsOfAllMinorPlanetsForm.MaxoidRowResult.cs` for MAXOID display by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1582
+* Renamed identifiers in `MaxoidsOfAllMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1583
+* Replaced `ListView` with `KryptonListView` in `MaxoidsOfAllMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1584
+* Used value as text in progress bars by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1585
+* Renamed identifiers in `MaxoidsOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1586
+* Renamed identifiers in `MaxoidsRelativeToMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1587
+* Renamed identifiers in `MoidsAndMaxoidsOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1588
+* Renamed identifiers in `MoidsOfAllMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1589
+* Renamed identifiers in `MoidsRelativeToMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1590
+* Renamed identifiers in `MoidsOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1591
+* Renamed identifiers in `GeometricAlbedoAdjustedDiameterForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1592
+* Renamed identifiers in `OrbitalResonancesOfAllMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1593
+* Renamed identifiers in `ListReadableDesignationsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1594
+* Renamed identifiers in `AngleMeasureConversionForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1595
+* Updated window settings in `AngleMeasureConversionForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1596
+* Added missed event handlers in `AngleMeasureConversionForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1597
+* Renamed identifiers in `CheckDatabaseForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1598
+* Updated `ZipStorer` to version 5.0.0 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1599
+* Renamed identifiers in `CoordinateTransformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1600
+* Renamed identifiers in `AverageAsteroidForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1601
+* Renamed identifiers in `BulkObservationsDataDownloaderForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1602
+* Renamed identifiers in `BulkObservationsDownloadErrorsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1603
+* Updated `ZipStorer` to version 5.1.1 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1604
+* Updated `ZipStorer` to version 5.1.1 by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1605
+* Renamed identifiers in `DownloaderForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1606
+* Renamed identifiers in `DatabaseInformationForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1607
+* Renamed identifiers in `FilterForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1608
+* Renamed Identifiers in `ObservationsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1609
+* Renamed identifiers in `TisserandParameterOfAllMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1610
+* Renamed identifiers in `ScatterplotsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1611
+* Renamed identifiers in `OrbitalResonancesOfOneMinorPlanetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1612
+* Renamed identifiers in `OrbitalResonancesOfAllMinorPlanetsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1613
+* Renamed identifiers in `RegionCheckerForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1614
+* Renamed identifiers in `RecordsTop10Form` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1615
+* Renamed identifiers of `RecordsForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1616
+* Renamed identifiers in `PrintDataSheetForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1617
+* Renamed identifiers in `NeaListDownloadForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1618
+* Renamed identifiers in `DatabaseDifferencesForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1619
+* Added more functions for orbit research in `DerivedElements` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1620
+* Fixed typos in `DerivedDataForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1621
+* Added right sidebar in `PlanetoidDbForm` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1622
+* Updated `GlobalSuppressions.cs` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1623
+* Updated demoset `demoset-10000.txt` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1624
+* Updated `ObservatoryCodes.txt` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1625
+* Updated `Planetoid-DB.Tests` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1626
+
+**Full Changelog**: https://github.com/mjohne/Planetoid-DB/compare/0.9.34.97.1483.5690...0.9.35.98.1626.5989.161224
+
+
 ## Planetoid-DB 0.9.34.97
 
 * Updated `README.md` by @mjohne in https://github.com/mjohne/Planetoid-DB/pull/1331
