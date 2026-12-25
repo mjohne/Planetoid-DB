@@ -75,22 +75,22 @@ partial class AsteroidFamiliesForm
 		toolStripIcons = new ToolStrip();
 		buttonStartSearch = new ToolStripButton();
 		buttonCancel = new ToolStripButton();
-		stripSeparator1 = new ToolStripSeparator();
+		separator1 = new ToolStripSeparator();
 		buttonSaveListSelectedFamily = new ToolStripButton();
 		buttonSaveListAllFamilies = new ToolStripButton();
-		stripSeparator2 = new ToolStripSeparator();
+		separator2 = new ToolStripSeparator();
 		labelProgress = new ToolStripLabel();
-		kryptonProgressBarToolStripItem = new KryptonProgressBarToolStripItem();
+		progressBarToolStripItem = new KryptonProgressBarToolStripItem();
 		toolStripToleranceValues = new ToolStrip();
 		labelToleranceValueSemiMajorAxis = new ToolStripLabel();
 		numericUpDownToleranceValueSemiMajorAxis = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		stripSeparator3 = new ToolStripSeparator();
+		separator3 = new ToolStripSeparator();
 		labelToleranceValueNumericEccentricity = new ToolStripLabel();
 		numericUpDownToleranceValueNumericEccentricity = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		stripSeparator4 = new ToolStripSeparator();
+		separator4 = new ToolStripSeparator();
 		labelToleranceValueInclination = new ToolStripLabel();
 		numericUpDownToleranceValueInclination = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
-		stripSeparator5 = new ToolStripSeparator();
+		separator5 = new ToolStripSeparator();
 		labelMinimumMembers = new ToolStripLabel();
 		numericUpDownToleranceValueMinimumMembers = new Planetoid_DB.Helpers.ToolStripNumericUpDown();
 		kryptonManager = new KryptonManager(components);
@@ -348,6 +348,8 @@ partial class AsteroidFamiliesForm
 		contextMenuShowControlsInStatusBar.Size = new Size(198, 26);
 		contextMenuShowControlsInStatusBar.TabStop = true;
 		contextMenuShowControlsInStatusBar.Text = "Show controls in status bar";
+		contextMenuShowControlsInStatusBar.Enter += Control_Enter;
+		contextMenuShowControlsInStatusBar.Leave += Control_Leave;
 		contextMenuShowControlsInStatusBar.MouseEnter += Control_Enter;
 		contextMenuShowControlsInStatusBar.MouseLeave += Control_Leave;
 		// 
@@ -391,7 +393,7 @@ partial class AsteroidFamiliesForm
 		toolStripIcons.BackColor = Color.Transparent;
 		toolStripIcons.Dock = DockStyle.None;
 		toolStripIcons.Font = new Font("Segoe UI", 9F);
-		toolStripIcons.Items.AddRange(new ToolStripItem[] { buttonStartSearch, buttonCancel, stripSeparator1, buttonSaveListSelectedFamily, buttonSaveListAllFamilies, stripSeparator6, buttonGoToObject, stripSeparator2, labelProgress, kryptonProgressBarToolStripItem });
+		toolStripIcons.Items.AddRange(new ToolStripItem[] { buttonStartSearch, buttonCancel, separator1, buttonSaveListSelectedFamily, buttonSaveListAllFamilies, stripSeparator6, buttonGoToObject, separator2, labelProgress, progressBarToolStripItem });
 		toolStripIcons.Location = new Point(0, 0);
 		toolStripIcons.Name = "toolStripIcons";
 		toolStripIcons.Size = new Size(933, 26);
@@ -433,15 +435,15 @@ partial class AsteroidFamiliesForm
 		buttonCancel.MouseEnter += Control_Enter;
 		buttonCancel.MouseLeave += Control_Leave;
 		// 
-		// stripSeparator1
+		// separator1
 		// 
-		stripSeparator1.AccessibleDescription = "Just a separator";
-		stripSeparator1.AccessibleName = "Just a separator";
-		stripSeparator1.AccessibleRole = AccessibleRole.Separator;
-		stripSeparator1.Name = "stripSeparator1";
-		stripSeparator1.Size = new Size(6, 26);
-		stripSeparator1.MouseEnter += Control_Enter;
-		stripSeparator1.MouseLeave += Control_Leave;
+		separator1.AccessibleDescription = "Just a separator";
+		separator1.AccessibleName = "Just a separator";
+		separator1.AccessibleRole = AccessibleRole.Separator;
+		separator1.Name = "separator1";
+		separator1.Size = new Size(6, 26);
+		separator1.MouseEnter += Control_Enter;
+		separator1.MouseLeave += Control_Leave;
 		// 
 		// buttonSaveListSelectedFamily
 		// 
@@ -473,15 +475,15 @@ partial class AsteroidFamiliesForm
 		buttonSaveListAllFamilies.MouseEnter += Control_Enter;
 		buttonSaveListAllFamilies.MouseLeave += Control_Leave;
 		// 
-		// stripSeparator2
+		// separator2
 		// 
-		stripSeparator2.AccessibleDescription = "Just a separator";
-		stripSeparator2.AccessibleName = "Just a separator";
-		stripSeparator2.AccessibleRole = AccessibleRole.Separator;
-		stripSeparator2.Name = "stripSeparator2";
-		stripSeparator2.Size = new Size(6, 26);
-		stripSeparator2.MouseEnter += Control_Enter;
-		stripSeparator2.MouseLeave += Control_Leave;
+		separator2.AccessibleDescription = "Just a separator";
+		separator2.AccessibleName = "Just a separator";
+		separator2.AccessibleRole = AccessibleRole.Separator;
+		separator2.Name = "separator2";
+		separator2.Size = new Size(6, 26);
+		separator2.MouseEnter += Control_Enter;
+		separator2.MouseLeave += Control_Leave;
 		// 
 		// labelProgress
 		// 
@@ -497,15 +499,15 @@ partial class AsteroidFamiliesForm
 		// 
 		// progressBar
 		// 
-		kryptonProgressBarToolStripItem.AccessibleDescription = "Shows the progress bar of the detection";
-		kryptonProgressBarToolStripItem.AccessibleName = "Progress bar of the detection";
-		kryptonProgressBarToolStripItem.AccessibleRole = AccessibleRole.ProgressBar;
-		kryptonProgressBarToolStripItem.AutoToolTip = true;
-		kryptonProgressBarToolStripItem.Name = "progressBar";
-		kryptonProgressBarToolStripItem.Size = new Size(400, 23);
-		kryptonProgressBarToolStripItem.MouseEnter += Control_Enter;
-		kryptonProgressBarToolStripItem.MouseLeave += Control_Leave;
-		kryptonProgressBarToolStripItem.UseValueAsText = true;
+		progressBarToolStripItem.AccessibleDescription = "Shows the progress bar of the detection";
+		progressBarToolStripItem.AccessibleName = "Progress bar of the detection";
+		progressBarToolStripItem.AccessibleRole = AccessibleRole.ProgressBar;
+		progressBarToolStripItem.AutoToolTip = true;
+		progressBarToolStripItem.Name = "progressBar";
+		progressBarToolStripItem.Size = new Size(400, 23);
+		progressBarToolStripItem.MouseEnter += Control_Enter;
+		progressBarToolStripItem.MouseLeave += Control_Leave;
+		progressBarToolStripItem.UseValueAsText = true;
 		// 
 		// toolStripToleranceValues
 		// 
@@ -516,7 +518,7 @@ partial class AsteroidFamiliesForm
 		toolStripToleranceValues.AllowItemReorder = true;
 		toolStripToleranceValues.Dock = DockStyle.None;
 		toolStripToleranceValues.Font = new Font("Segoe UI", 9F);
-		toolStripToleranceValues.Items.AddRange(new ToolStripItem[] { labelToleranceValueSemiMajorAxis, numericUpDownToleranceValueSemiMajorAxis, stripSeparator3, labelToleranceValueNumericEccentricity, numericUpDownToleranceValueNumericEccentricity, stripSeparator4, labelToleranceValueInclination, numericUpDownToleranceValueInclination, stripSeparator5, labelMinimumMembers, numericUpDownToleranceValueMinimumMembers });
+		toolStripToleranceValues.Items.AddRange(new ToolStripItem[] { labelToleranceValueSemiMajorAxis, numericUpDownToleranceValueSemiMajorAxis, separator3, labelToleranceValueNumericEccentricity, numericUpDownToleranceValueNumericEccentricity, separator4, labelToleranceValueInclination, numericUpDownToleranceValueInclination, separator5, labelMinimumMembers, numericUpDownToleranceValueMinimumMembers });
 		toolStripToleranceValues.Location = new Point(0, 26);
 		toolStripToleranceValues.Name = "toolStripToleranceValues";
 		toolStripToleranceValues.Size = new Size(933, 26);
@@ -555,15 +557,15 @@ partial class AsteroidFamiliesForm
 		numericUpDownToleranceValueSemiMajorAxis.Enter += Control_Enter;
 		numericUpDownToleranceValueSemiMajorAxis.Leave += Control_Leave;
 		// 
-		// stripSeparator3
+		// separator3
 		// 
-		stripSeparator3.AccessibleDescription = "Just a separator";
-		stripSeparator3.AccessibleName = "Just a separator";
-		stripSeparator3.AccessibleRole = AccessibleRole.Separator;
-		stripSeparator3.Name = "stripSeparator3";
-		stripSeparator3.Size = new Size(6, 26);
-		stripSeparator3.MouseEnter += Control_Enter;
-		stripSeparator3.MouseLeave += Control_Leave;
+		separator3.AccessibleDescription = "Just a separator";
+		separator3.AccessibleName = "Just a separator";
+		separator3.AccessibleRole = AccessibleRole.Separator;
+		separator3.Name = "separator3";
+		separator3.Size = new Size(6, 26);
+		separator3.MouseEnter += Control_Enter;
+		separator3.MouseLeave += Control_Leave;
 		// 
 		// labelToleranceValueNumericEccentricity
 		// 
@@ -596,15 +598,15 @@ partial class AsteroidFamiliesForm
 		numericUpDownToleranceValueNumericEccentricity.Enter += Control_Enter;
 		numericUpDownToleranceValueNumericEccentricity.Leave += Control_Leave;
 		// 
-		// stripSeparator4
+		// separator4
 		// 
-		stripSeparator4.AccessibleDescription = "Just a separator";
-		stripSeparator4.AccessibleName = "Just a separator";
-		stripSeparator4.AccessibleRole = AccessibleRole.Separator;
-		stripSeparator4.Name = "stripSeparator4";
-		stripSeparator4.Size = new Size(6, 26);
-		stripSeparator4.MouseEnter += Control_Enter;
-		stripSeparator4.MouseLeave += Control_Leave;
+		separator4.AccessibleDescription = "Just a separator";
+		separator4.AccessibleName = "Just a separator";
+		separator4.AccessibleRole = AccessibleRole.Separator;
+		separator4.Name = "separator4";
+		separator4.Size = new Size(6, 26);
+		separator4.MouseEnter += Control_Enter;
+		separator4.MouseLeave += Control_Leave;
 		// 
 		// labelToleranceValueInclination
 		// 
@@ -638,15 +640,15 @@ partial class AsteroidFamiliesForm
 		numericUpDownToleranceValueInclination.Enter += Control_Enter;
 		numericUpDownToleranceValueInclination.Leave += Control_Leave;
 		// 
-		// stripSeparator5
+		// separator5
 		// 
-		stripSeparator5.AccessibleDescription = "Just a separator";
-		stripSeparator5.AccessibleName = "Just a separator";
-		stripSeparator5.AccessibleRole = AccessibleRole.Separator;
-		stripSeparator5.Name = "stripSeparator5";
-		stripSeparator5.Size = new Size(6, 26);
-		stripSeparator5.MouseEnter += Control_Enter;
-		stripSeparator5.MouseLeave += Control_Leave;
+		separator5.AccessibleDescription = "Just a separator";
+		separator5.AccessibleName = "Just a separator";
+		separator5.AccessibleRole = AccessibleRole.Separator;
+		separator5.Name = "separator5";
+		separator5.Size = new Size(6, 26);
+		separator5.MouseEnter += Control_Enter;
+		separator5.MouseLeave += Control_Leave;
 		// 
 		// labelMinimumMembers
 		// 
@@ -786,7 +788,7 @@ partial class AsteroidFamiliesForm
 
 	/// <summary>Displays the progress of asteroid family detection or file export operations inside <see cref="toolStripIcons"/>.</summary>
 	/// <remarks>Updated asynchronously during detection and export tasks to provide visual percentage feedback to the user.</remarks>
-	private KryptonProgressBarToolStripItem kryptonProgressBarToolStripItem;
+	private KryptonProgressBarToolStripItem progressBarToolStripItem;
 
 	/// <summary>Represents the status bar at the bottom of the form.</summary>
 	/// <remarks>Hosted in the bottom panel of <see cref="toolStripContainer"/> and displays contextual help or status messages via <see cref="labelInformation"/>.</remarks>
@@ -837,7 +839,7 @@ partial class AsteroidFamiliesForm
 	private ToolStripContainer toolStripContainer;
 
 	/// <summary>Displays the descriptive text label preceding the progress bar in <see cref="toolStripIcons"/>.</summary>
-	/// <remarks>Provides an accessible label and mnemonic shortcut for <see cref="kryptonProgressBarToolStripItem"/>.</remarks>
+	/// <remarks>Provides an accessible label and mnemonic shortcut for <see cref="progressBarToolStripItem"/>.</remarks>
 	private ToolStripLabel labelProgress;
 
 	/// <summary>Displays the descriptive label for the semi-major axis tolerance input control.</summary>
@@ -862,23 +864,23 @@ partial class AsteroidFamiliesForm
 
 	/// <summary>Separates the detection control buttons from the file export buttons in <see cref="toolStripIcons"/>.</summary>
 	/// <remarks>Provides visual grouping between search execution actions and save actions.</remarks>
-	private ToolStripSeparator stripSeparator1;
+	private ToolStripSeparator separator1;
 
 	/// <summary>Separates the navigation button from the progress indicator controls in <see cref="toolStripIcons"/>.</summary>
 	/// <remarks>Provides visual grouping between action buttons and <see cref="labelProgress"/>.</remarks>
-	private ToolStripSeparator stripSeparator2;
+	private ToolStripSeparator separator2;
 
 	/// <summary>Separates the semi-major axis tolerance controls from the eccentricity tolerance controls in <see cref="toolStripToleranceValues"/>.</summary>
 	/// <remarks>Provides visual grouping between orbital element tolerance pairs.</remarks>
-	private ToolStripSeparator stripSeparator3;
+	private ToolStripSeparator separator3;
 
 	/// <summary>Separates the eccentricity tolerance controls from the inclination tolerance controls in <see cref="toolStripToleranceValues"/>.</summary>
 	/// <remarks>Provides visual grouping between orbital element tolerance pairs.</remarks>
-	private ToolStripSeparator stripSeparator4;
+	private ToolStripSeparator separator4;
 
 	/// <summary>Separates the inclination tolerance controls from the minimum member count controls in <see cref="toolStripToleranceValues"/>.</summary>
 	/// <remarks>Provides visual grouping between orbital element tolerances and the member threshold.</remarks>
-	private ToolStripSeparator stripSeparator5;
+	private ToolStripSeparator separator5;
 
 	/// <summary>Separates the export buttons from the object navigation button in <see cref="toolStripIcons"/>.</summary>
 	/// <remarks>Provides visual grouping between file export actions and <see cref="buttonGoToObject"/>.</remarks>
