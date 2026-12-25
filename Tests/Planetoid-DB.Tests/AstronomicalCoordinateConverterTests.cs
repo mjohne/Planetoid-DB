@@ -52,7 +52,7 @@ public sealed class AstronomicalCoordinateConverterTests
 	/// <remarks>Precession is applied to the mean equator of date, which is the same as the mean equator of J2000.0 at the epoch.</remarks>
 	// Fact data is provided for a specific J2000 coordinate and date to test that the precession to the mean equator of date matches the expected result computed using the independent spherical-coordinate formula for precession.
 	[Fact]
-	public void J2000CoordinatesPrecessToKnownMeanEquatorOfDate()
+	public void J2000CoordinatesPrecessionToKnownMeanEquatorOfDate()
 	{
 		// The expected result is computed using the independent spherical-coordinate formula for precession, which is accurate to 0.01 arcseconds over the range 1900–2100.
 		(double rightAscension, double declination) = AstronomicalCoordinateConverter.Convert(
