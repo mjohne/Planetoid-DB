@@ -88,7 +88,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 
 	#endregion
 
-	#region Helpers
+	#region Helper methods
 
 	/// <summary>Returns a short debugger display string for this instance.</summary>
 	/// <returns>A string representation of the current instance for use in the debugger.</returns>
@@ -499,7 +499,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method is called when the Start button is clicked to initiate the asteroid family detection process.</remarks>
-	private async void ButtonStartSearch_Click(object? sender, EventArgs e)
+	private async void StartSearch_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User initiated asteroid family detection.");
 		// Ensure that the event data was supplied
@@ -550,7 +550,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>This method is called when the Cancel button is clicked to stop the ongoing detection process.</remarks>
-	private void ButtonCancel_Click(object? sender, EventArgs e)
+	private void Cancel_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User requested cancellation of the asteroid family detection.");
 		// Ensure that the event data was supplied
@@ -568,7 +568,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">An EventArgs that contains the event data.</param>
 	/// <remarks>This method saves the currently selected family to a text file.</remarks>
-	private async void ButtonSaveSelected_Click(object? sender, EventArgs e)
+	private async void SaveSelected_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User requested to save the currently selected family to a text file.");
 		// Ensure that the event data was supplied
@@ -586,7 +586,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">An EventArgs that contains the event data.</param>
 	/// <remarks>This method saves all detected families to a single text file.</remarks>
-	private async void ButtonSaveAll_Click(object? sender, EventArgs e)
+	private async void SaveAll_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User requested to save all detected families to a single text file.");
 		// Ensure that the event data was supplied
@@ -605,7 +605,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
 	/// <remarks>When clicked, the corresponding planetoid is displayed in the <see cref="PlanetoidDbForm"/> and this form is closed.</remarks>
-	private void ButtonGoToObject_Click(object? sender, EventArgs e)
+	private void GoToObject_Click(object? sender, EventArgs e)
 	{
 		logger.Info(message: "User clicked 'Go to object' button. Navigating to selected member and closing the form.");
 		// Ensure that the event data was supplied
@@ -616,7 +616,7 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");

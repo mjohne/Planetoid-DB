@@ -58,7 +58,7 @@ partial class AsteroidFamiliesForm
 		panelMain = new KryptonPanel();
 		splitContainer = new SplitContainer();
 		treeViewFamilies = new TreeView();
-		listViewMembers = new ListView();
+		listViewMembers = new KryptonListView();
 		columnHeaderIndex = new ColumnHeader();
 		columnHeaderReadableDesignation = new ColumnHeader();
 		columnHeaderSemiMajorAxis = new ColumnHeader();
@@ -121,7 +121,7 @@ partial class AsteroidFamiliesForm
 		buttonGoToObject.Name = "buttonGoToObject";
 		buttonGoToObject.Size = new Size(92, 23);
 		buttonGoToObject.Text = "&Go to object";
-		buttonGoToObject.Click += ButtonGoToObject_Click;
+		buttonGoToObject.Click += GoToObject_Click;
 		buttonGoToObject.MouseEnter += Control_Enter;
 		buttonGoToObject.MouseLeave += Control_Leave;
 		// 
@@ -209,7 +209,6 @@ partial class AsteroidFamiliesForm
 		listViewMembers.ShowItemToolTips = true;
 		listViewMembers.Size = new Size(697, 425);
 		listViewMembers.TabIndex = 0;
-		listViewMembers.UseCompatibleStateImageBehavior = false;
 		listViewMembers.View = View.Details;
 		listViewMembers.VirtualMode = true;
 		listViewMembers.ColumnClick += ListViewMembers_ColumnClick;
@@ -366,7 +365,7 @@ partial class AsteroidFamiliesForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(197, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
 		menuItemShowInformationLabel.MouseEnter += Control_Enter;
 		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
@@ -416,7 +415,7 @@ partial class AsteroidFamiliesForm
 		buttonStartSearch.Name = "buttonStartSearch";
 		buttonStartSearch.Size = new Size(104, 23);
 		buttonStartSearch.Text = "S&tart detection";
-		buttonStartSearch.Click += ButtonStartSearch_Click;
+		buttonStartSearch.Click += StartSearch_Click;
 		buttonStartSearch.MouseEnter += Control_Enter;
 		buttonStartSearch.MouseLeave += Control_Leave;
 		// 
@@ -431,7 +430,7 @@ partial class AsteroidFamiliesForm
 		buttonCancel.Name = "buttonCancel";
 		buttonCancel.Size = new Size(63, 23);
 		buttonCancel.Text = "&Cancel";
-		buttonCancel.Click += ButtonCancel_Click;
+		buttonCancel.Click += Cancel_Click;
 		buttonCancel.MouseEnter += Control_Enter;
 		buttonCancel.MouseLeave += Control_Leave;
 		// 
@@ -456,7 +455,7 @@ partial class AsteroidFamiliesForm
 		buttonSaveListSelectedFamily.Name = "buttonSaveListSelectedFamily";
 		buttonSaveListSelectedFamily.Size = new Size(97, 23);
 		buttonSaveListSelectedFamily.Text = "Save &selected";
-		buttonSaveListSelectedFamily.Click += ButtonSaveSelected_Click;
+		buttonSaveListSelectedFamily.Click += SaveSelected_Click;
 		buttonSaveListSelectedFamily.MouseEnter += Control_Enter;
 		buttonSaveListSelectedFamily.MouseLeave += Control_Leave;
 		// 
@@ -471,7 +470,7 @@ partial class AsteroidFamiliesForm
 		buttonSaveListAllFamilies.Name = "buttonSaveListAllFamilies";
 		buttonSaveListAllFamilies.Size = new Size(66, 23);
 		buttonSaveListAllFamilies.Text = "Save &all";
-		buttonSaveListAllFamilies.Click += ButtonSaveAll_Click;
+		buttonSaveListAllFamilies.Click += SaveAll_Click;
 		buttonSaveListAllFamilies.MouseEnter += Control_Enter;
 		buttonSaveListAllFamilies.MouseLeave += Control_Leave;
 		// 
@@ -796,7 +795,7 @@ partial class AsteroidFamiliesForm
 
 	/// <summary>Displays the member planetoids and orbital parameters of the currently selected asteroid family.</summary>
 	/// <remarks>Operates in virtual mode (<see cref="ListView.VirtualMode"/>) to efficiently render large member lists and supports alphanumeric column sorting.</remarks>
-	private ListView listViewMembers;
+	private KryptonListView listViewMembers;
 
 	/// <summary>Divides the main client area horizontally between the asteroid family tree and the member list.</summary>
 	/// <remarks>Hosts <see cref="treeViewFamilies"/> in <see cref="SplitContainer.Panel1"/> and <see cref="listViewMembers"/> in <see cref="SplitContainer.Panel2"/>.</remarks>
