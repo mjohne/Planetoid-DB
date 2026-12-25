@@ -518,16 +518,18 @@ public class BaseKryptonForm : KryptonForm
 	/// <param name="defaultExt">The default file extension.</param>
 	/// <param name="dialogTitle">The title displayed in the save dialog.</param>
 	/// <param name="listViewAction">The export action invoked when <see cref="ExportListView"/> is set.</param>
+	/// <param name="kryptonListViewAction">The export action invoked when <see cref="ExportKryptonListView"/> is set.</param>
 	/// <param name="tableLayoutPanelAction">The export action invoked when <see cref="ExportTableLayoutPanel"/> is set.</param>
 	/// <param name="textBoxAction">The optional export action invoked when <see cref="ExportTextBox"/> is set.</param>
-	/// <remarks>The export target is selected in priority order: <see cref="ExportListView"/>, then <see cref="ExportTableLayoutPanel"/>, then <see cref="ExportTextBox"/>. The wait cursor is shown during export. Any exception is logged and displayed as an error message.</remarks>
-	protected void PerformSaveExport(string filter, string defaultExt, string dialogTitle, Action<ListView, string, string, Func<int, ListViewItem>?> listViewAction, Action<TableLayoutPanel, string, string> tableLayoutPanelAction, Action<TextBox, string, string>? textBoxAction = null)
+	/// <remarks>The export target is selected in priority order: <see cref="ExportKryptonListView"/>, <see cref="ExportListView"/>, <see cref="ExportTableLayoutPanel"/>, then <see cref="ExportTextBox"/>. The wait cursor is shown during export. Any exception is logged and displayed as an error message.</remarks>
+	protected void PerformSaveExport(string filter, string defaultExt, string dialogTitle, Action<ListView, string, string, Func<int, ListViewItem>?> listViewAction, Action<KryptonListView, string, string, Func<int, ListViewItem>?> kryptonListViewAction, Action<TableLayoutPanel, string, string> tableLayoutPanelAction, Action<TextBox, string, string>? textBoxAction = null)
 	{
 		// Ensure that the required parameters are not null
 		ArgumentNullException.ThrowIfNull(argument: filter);
 		ArgumentNullException.ThrowIfNull(argument: defaultExt);
 		ArgumentNullException.ThrowIfNull(argument: dialogTitle);
 		ArgumentNullException.ThrowIfNull(argument: listViewAction);
+		ArgumentNullException.ThrowIfNull(argument: kryptonListViewAction);
 		ArgumentNullException.ThrowIfNull(argument: tableLayoutPanelAction);
 		// Create and configure the save file dialog with the specified filter, default extension, and title
 		using SaveFileDialog saveFileDialog = new()
@@ -547,7 +549,11 @@ public class BaseKryptonForm : KryptonForm
 		{
 			Cursor.Current = Cursors.WaitCursor;
 			// Dispatch to the appropriate exporter based on the configured export control
-			if (ExportListView is not null)
+			if (ExportKryptonListView is not null)
+			{
+				kryptonListViewAction(arg1: ExportKryptonListView, arg2: ExportTitle, arg3: saveFileDialog.FileName, arg4: ExportVirtualRowProvider);
+			}
+			else if (ExportListView is not null)
 			{
 				listViewAction(arg1: ExportListView, arg2: ExportTitle, arg3: saveFileDialog.FileName, arg4: ExportVirtualRowProvider);
 			}
@@ -593,7 +599,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method with parameters specific to exporting as a text file
-		PerformSaveExport(filter: "Text Files (*.txt)|*.txt|All Files (*.*)|*.*", defaultExt: "txt", dialogTitle: "Save as Text", listViewAction: ListViewExporter.SaveAsText, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsText, textBoxAction: TextBoxExporter.SaveAsText);
+		PerformSaveExport(filter: "Text Files (*.txt)|*.txt|All Files (*.*)|*.*", defaultExt: "txt", dialogTitle: "Save as Text", listViewAction: ListViewExporter.SaveAsText, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsText(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsText, textBoxAction: TextBoxExporter.SaveAsText);
 	}
 
 	/// <summary>Handles the Click event to export data as a LaTeX file.</summary>
@@ -607,7 +613,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method with parameters specific to exporting as a LaTeX file
-		PerformSaveExport(filter: "LaTeX Files (*.tex)|*.tex|All Files (*.*)|*.*", defaultExt: "tex", dialogTitle: "Save as LaTeX", listViewAction: ListViewExporter.SaveAsLatex, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsLatex, textBoxAction: TextBoxExporter.SaveAsLatex);
+		PerformSaveExport(filter: "LaTeX Files (*.tex)|*.tex|All Files (*.*)|*.*", defaultExt: "tex", dialogTitle: "Save as LaTeX", listViewAction: ListViewExporter.SaveAsLatex, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsLatex(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsLatex, textBoxAction: TextBoxExporter.SaveAsLatex);
 	}
 
 	/// <summary>Handles the Click event to export data as a Markdown file.</summary>
@@ -621,7 +627,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method with parameters specific to exporting as a Markdown file
-		PerformSaveExport(filter: "Markdown Files (*.md)|*.md|All Files (*.*)|*.*", defaultExt: "md", dialogTitle: "Save as Markdown", listViewAction: ListViewExporter.SaveAsMarkdown, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsMarkdown, textBoxAction: TextBoxExporter.SaveAsMarkdown);
+		PerformSaveExport(filter: "Markdown Files (*.md)|*.md|All Files (*.*)|*.*", defaultExt: "md", dialogTitle: "Save as Markdown", listViewAction: ListViewExporter.SaveAsMarkdown, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsMarkdown(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsMarkdown, textBoxAction: TextBoxExporter.SaveAsMarkdown);
 	}
 
 	/// <summary>Handles the Click event to export data as an AsciiDoc file.</summary>
@@ -635,7 +641,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method with parameters specific to exporting as an AsciiDoc file
-		PerformSaveExport(filter: "AsciiDoc Files (*.adoc)|*.adoc|All Files (*.*)|*.*", defaultExt: "adoc", dialogTitle: "Save as AsciiDoc", listViewAction: ListViewExporter.SaveAsAsciiDoc, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsAsciiDoc, textBoxAction: TextBoxExporter.SaveAsAsciiDoc);
+		PerformSaveExport(filter: "AsciiDoc Files (*.adoc)|*.adoc|All Files (*.*)|*.*", defaultExt: "adoc", dialogTitle: "Save as AsciiDoc", listViewAction: ListViewExporter.SaveAsAsciiDoc, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsAsciiDoc(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsAsciiDoc, textBoxAction: TextBoxExporter.SaveAsAsciiDoc);
 	}
 
 	/// <summary>Handles the Click event to export data as a reStructuredText file.</summary>
@@ -649,7 +655,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		//
-		PerformSaveExport(filter: "reStructuredText Files (*.rst)|*.rst|All Files (*.*)|*.*", defaultExt: "rst", dialogTitle: "Save as reStructuredText", listViewAction: ListViewExporter.SaveAsReStructuredText, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsReStructuredText, textBoxAction: TextBoxExporter.SaveAsReStructuredText);
+		PerformSaveExport(filter: "reStructuredText Files (*.rst)|*.rst|All Files (*.*)|*.*", defaultExt: "rst", dialogTitle: "Save as reStructuredText", listViewAction: ListViewExporter.SaveAsReStructuredText, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsReStructuredText(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsReStructuredText, textBoxAction: TextBoxExporter.SaveAsReStructuredText);
 	}
 
 	/// <summary>Handles the Click event to export data as a Textile file.</summary>
@@ -663,7 +669,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method with parameters specific to exporting as a Textile file
-		PerformSaveExport(filter: "Textile Files (*.textile)|*.textile|All Files (*.*)|*.*", defaultExt: "textile", dialogTitle: "Save as Textile", listViewAction: ListViewExporter.SaveAsTextile, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsTextile, textBoxAction: TextBoxExporter.SaveAsTextile);
+		PerformSaveExport(filter: "Textile Files (*.textile)|*.textile|All Files (*.*)|*.*", defaultExt: "textile", dialogTitle: "Save as Textile", listViewAction: ListViewExporter.SaveAsTextile, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsTextile(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsTextile, textBoxAction: TextBoxExporter.SaveAsTextile);
 	}
 
 	/// <summary>Handles the Click event to export data as a Typst file.</summary>
@@ -677,7 +683,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method with parameters specific to exporting as a Typst file
-		PerformSaveExport(filter: "Typst Files (*.typ)|*.typ|All Files (*.*)|*.*", defaultExt: "typ", dialogTitle: "Save as Typst", listViewAction: ListViewExporter.SaveAsTypst, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsTypst, textBoxAction: TextBoxExporter.SaveAsTypst);
+		PerformSaveExport(filter: "Typst Files (*.typ)|*.typ|All Files (*.*)|*.*", defaultExt: "typ", dialogTitle: "Save as Typst", listViewAction: ListViewExporter.SaveAsTypst, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsTypst(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsTypst, textBoxAction: TextBoxExporter.SaveAsTypst);
 	}
 
 	/// <summary>Handles the Click event to export data as a Word document.</summary>
@@ -691,7 +697,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method with parameters specific to exporting as a Word document
-		PerformSaveExport(filter: "Word Documents (*.docx)|*.docx|All Files (*.*)|*.*", defaultExt: "docx", dialogTitle: "Save as Word", listViewAction: ListViewExporter.SaveAsWord, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsWord, textBoxAction: TextBoxExporter.SaveAsWord);
+		PerformSaveExport(filter: "Word Documents (*.docx)|*.docx|All Files (*.*)|*.*", defaultExt: "docx", dialogTitle: "Save as Word", listViewAction: ListViewExporter.SaveAsWord, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsWord(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsWord, textBoxAction: TextBoxExporter.SaveAsWord);
 	}
 
 	/// <summary>Handles the Click event to export data as an OpenDocument Text file.</summary>
@@ -705,7 +711,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a OpenDocument Text file
-		PerformSaveExport(filter: "OpenDocument Text Files (*.odt)|*.odt|All Files (*.*)|*.*", defaultExt: "odt", dialogTitle: "Save as OpenDocument Text", listViewAction: ListViewExporter.SaveAsOdt, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsOdt, textBoxAction: TextBoxExporter.SaveAsOdt);
+		PerformSaveExport(filter: "OpenDocument Text Files (*.odt)|*.odt|All Files (*.*)|*.*", defaultExt: "odt", dialogTitle: "Save as OpenDocument Text", listViewAction: ListViewExporter.SaveAsOdt, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsOdt(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsOdt, textBoxAction: TextBoxExporter.SaveAsOdt);
 	}
 
 	/// <summary>Handles the Click event to export data as a Rich Text Format file.</summary>
@@ -719,7 +725,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a Rich Text Format file
-		PerformSaveExport(filter: "Rich Text Format Files (*.rtf)|*.rtf|All Files (*.*)|*.*", defaultExt: "rtf", dialogTitle: "Save as RTF", listViewAction: ListViewExporter.SaveAsRtf, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsRtf, textBoxAction: TextBoxExporter.SaveAsRtf);
+		PerformSaveExport(filter: "Rich Text Format Files (*.rtf)|*.rtf|All Files (*.*)|*.*", defaultExt: "rtf", dialogTitle: "Save as RTF", listViewAction: ListViewExporter.SaveAsRtf, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsRtf(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsRtf, textBoxAction: TextBoxExporter.SaveAsRtf);
 	}
 
 	/// <summary>Handles the Click event to export data as an Abiword file.</summary>
@@ -733,7 +739,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a Abiword document file
-		PerformSaveExport(filter: "Abiword Files (*.abw)|*.abw|All Files (*.*)|*.*", defaultExt: "abw", dialogTitle: "Save as Abiword", listViewAction: ListViewExporter.SaveAsAbiword, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsAbiword, textBoxAction: TextBoxExporter.SaveAsAbiword);
+		PerformSaveExport(filter: "Abiword Files (*.abw)|*.abw|All Files (*.*)|*.*", defaultExt: "abw", dialogTitle: "Save as Abiword", listViewAction: ListViewExporter.SaveAsAbiword, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsAbiword(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsAbiword, textBoxAction: TextBoxExporter.SaveAsAbiword);
 	}
 
 	/// <summary>Handles the Click event to export data as a WPS Writer file.</summary>
@@ -747,7 +753,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a WPS Writer file
-		PerformSaveExport(filter: "WPS Writer Files (*.wps)|*.wps|All Files (*.*)|*.*", defaultExt: "wps", dialogTitle: "Save as WPS Writer", listViewAction: ListViewExporter.SaveAsWps, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsWps, textBoxAction: TextBoxExporter.SaveAsWps);
+		PerformSaveExport(filter: "WPS Writer Files (*.wps)|*.wps|All Files (*.*)|*.*", defaultExt: "wps", dialogTitle: "Save as WPS Writer", listViewAction: ListViewExporter.SaveAsWps, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsWps(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsWps, textBoxAction: TextBoxExporter.SaveAsWps);
 	}
 
 	/// <summary>Handles the Click event to export data as an Excel spreadsheet.</summary>
@@ -761,7 +767,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a Excel spreadsheet
-		PerformSaveExport(filter: "Excel Spreadsheets (*.xlsx)|*.xlsx|All Files (*.*)|*.*", defaultExt: "xlsx", dialogTitle: "Save as Excel", listViewAction: ListViewExporter.SaveAsExcel, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsExcel, textBoxAction: TextBoxExporter.SaveAsExcel);
+		PerformSaveExport(filter: "Excel Spreadsheets (*.xlsx)|*.xlsx|All Files (*.*)|*.*", defaultExt: "xlsx", dialogTitle: "Save as Excel", listViewAction: ListViewExporter.SaveAsExcel, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsExcel(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsExcel, textBoxAction: TextBoxExporter.SaveAsExcel);
 	}
 
 	/// <summary>Handles the Click event to export data as an OpenDocument Spreadsheet file.</summary>
@@ -775,7 +781,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a OpenDocument Spreadsheet file
-		PerformSaveExport(filter: "OpenDocument Spreadsheet Files (*.ods)|*.ods|All Files (*.*)|*.*", defaultExt: "ods", dialogTitle: "Save as OpenDocument Spreadsheet", listViewAction: ListViewExporter.SaveAsOds, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsOds, textBoxAction: TextBoxExporter.SaveAsOds);
+		PerformSaveExport(filter: "OpenDocument Spreadsheet Files (*.ods)|*.ods|All Files (*.*)|*.*", defaultExt: "ods", dialogTitle: "Save as OpenDocument Spreadsheet", listViewAction: ListViewExporter.SaveAsOds, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsOds(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsOds, textBoxAction: TextBoxExporter.SaveAsOds);
 	}
 
 	/// <summary>Handles the Click event to export data as a CSV file.</summary>
@@ -789,7 +795,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a Comma-Separated Values file
-		PerformSaveExport(filter: "Comma-Separated Values (*.csv)|*.csv|All Files (*.*)|*.*", defaultExt: "csv", dialogTitle: "Save as CSV", listViewAction: ListViewExporter.SaveAsCsv, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsCsv, textBoxAction: TextBoxExporter.SaveAsCsv);
+		PerformSaveExport(filter: "Comma-Separated Values (*.csv)|*.csv|All Files (*.*)|*.*", defaultExt: "csv", dialogTitle: "Save as CSV", listViewAction: ListViewExporter.SaveAsCsv, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsCsv(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsCsv, textBoxAction: TextBoxExporter.SaveAsCsv);
 	}
 
 	/// <summary>Handles the Click event to export data as a TSV file.</summary>
@@ -803,7 +809,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a Tab-Separated Values file
-		PerformSaveExport(filter: "Tab-Separated Values (*.tsv)|*.tsv|All Files (*.*)|*.*", defaultExt: "tsv", dialogTitle: "Save as TSV", listViewAction: ListViewExporter.SaveAsTsv, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsTsv, textBoxAction: TextBoxExporter.SaveAsTsv);
+		PerformSaveExport(filter: "Tab-Separated Values (*.tsv)|*.tsv|All Files (*.*)|*.*", defaultExt: "tsv", dialogTitle: "Save as TSV", listViewAction: ListViewExporter.SaveAsTsv, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsTsv(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsTsv, textBoxAction: TextBoxExporter.SaveAsTsv);
 	}
 
 	/// <summary>Handles the Click event to export data as a PSV file.</summary>
@@ -817,7 +823,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a Pipe-Separated Values file
-		PerformSaveExport(filter: "Pipe-Separated Values (*.psv)|*.psv|All Files (*.*)|*.*", defaultExt: "psv", dialogTitle: "Save as PSV", listViewAction: ListViewExporter.SaveAsPsv, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsPsv, textBoxAction: TextBoxExporter.SaveAsPsv);
+		PerformSaveExport(filter: "Pipe-Separated Values (*.psv)|*.psv|All Files (*.*)|*.*", defaultExt: "psv", dialogTitle: "Save as PSV", listViewAction: ListViewExporter.SaveAsPsv, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsPsv(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsPsv, textBoxAction: TextBoxExporter.SaveAsPsv);
 	}
 
 	/// <summary>Handles the Click event to export data as a WPS Spreadsheets (ET) file.</summary>
@@ -831,7 +837,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a WPS Spreadsheet file
-		PerformSaveExport(filter: "WPS Spreadsheets (*.et)|*.et|All Files (*.*)|*.*", defaultExt: "et", dialogTitle: "Save as WPS Spreadsheets", listViewAction: ListViewExporter.SaveAsEt, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsEt, textBoxAction: TextBoxExporter.SaveAsEt);
+		PerformSaveExport(filter: "WPS Spreadsheets (*.et)|*.et|All Files (*.*)|*.*", defaultExt: "et", dialogTitle: "Save as WPS Spreadsheets", listViewAction: ListViewExporter.SaveAsEt, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsEt(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsEt, textBoxAction: TextBoxExporter.SaveAsEt);
 	}
 
 	/// <summary>Handles the Click event to export data as an HTML file.</summary>
@@ -845,7 +851,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a HTML file
-		PerformSaveExport(filter: "HTML Files (*.html)|*.html|All Files (*.*)|*.*", defaultExt: "html", dialogTitle: "Save as HTML", listViewAction: ListViewExporter.SaveAsHtml, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsHtml, textBoxAction: TextBoxExporter.SaveAsHtml);
+		PerformSaveExport(filter: "HTML Files (*.html)|*.html|All Files (*.*)|*.*", defaultExt: "html", dialogTitle: "Save as HTML", listViewAction: ListViewExporter.SaveAsHtml, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsHtml(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsHtml, textBoxAction: TextBoxExporter.SaveAsHtml);
 	}
 
 	/// <summary>Handles the Click event to export data as an XML file.</summary>
@@ -859,7 +865,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a XML file
-		PerformSaveExport(filter: "XML Files (*.xml)|*.xml|All Files (*.*)|*.*", defaultExt: "xml", dialogTitle: "Save as XML", listViewAction: ListViewExporter.SaveAsXml, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsXml, textBoxAction: TextBoxExporter.SaveAsXml);
+		PerformSaveExport(filter: "XML Files (*.xml)|*.xml|All Files (*.*)|*.*", defaultExt: "xml", dialogTitle: "Save as XML", listViewAction: ListViewExporter.SaveAsXml, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsXml(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsXml, textBoxAction: TextBoxExporter.SaveAsXml);
 	}
 
 	/// <summary>Handles the Click event to export data as a DocBook XML file.</summary>
@@ -873,7 +879,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a DocBook file
-		PerformSaveExport(filter: "DocBook Files (*.xml)|*.xml|All Files (*.*)|*.*", defaultExt: "xml", dialogTitle: "Save as DocBook", listViewAction: ListViewExporter.SaveAsDocBook, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsDocBook, textBoxAction: TextBoxExporter.SaveAsDocBook);
+		PerformSaveExport(filter: "DocBook Files (*.xml)|*.xml|All Files (*.*)|*.*", defaultExt: "xml", dialogTitle: "Save as DocBook", listViewAction: ListViewExporter.SaveAsDocBook, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsDocBook(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsDocBook, textBoxAction: TextBoxExporter.SaveAsDocBook);
 	}
 
 	/// <summary>Handles the Click event to export data as a JSON file.</summary>
@@ -887,7 +893,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a JSON file
-		PerformSaveExport(filter: "JSON Files (*.json)|*.json|All Files (*.*)|*.*", defaultExt: "json", dialogTitle: "Save as JSON", listViewAction: ListViewExporter.SaveAsJson, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsJson, textBoxAction: TextBoxExporter.SaveAsJson);
+		PerformSaveExport(filter: "JSON Files (*.json)|*.json|All Files (*.*)|*.*", defaultExt: "json", dialogTitle: "Save as JSON", listViewAction: ListViewExporter.SaveAsJson, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsJson(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsJson, textBoxAction: TextBoxExporter.SaveAsJson);
 	}
 
 	/// <summary>Handles the Click event to export data as a YAML file.</summary>
@@ -901,7 +907,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a YAML file
-		PerformSaveExport(filter: "YAML Files (*.yaml)|*.yaml|All Files (*.*)|*.*", defaultExt: "yaml", dialogTitle: "Save as YAML", listViewAction: ListViewExporter.SaveAsYaml, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsYaml, textBoxAction: TextBoxExporter.SaveAsYaml);
+		PerformSaveExport(filter: "YAML Files (*.yaml)|*.yaml|All Files (*.*)|*.*", defaultExt: "yaml", dialogTitle: "Save as YAML", listViewAction: ListViewExporter.SaveAsYaml, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsYaml(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsYaml, textBoxAction: TextBoxExporter.SaveAsYaml);
 	}
 
 	/// <summary>Handles the Click event to export data as a TOML file.</summary>
@@ -915,7 +921,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a TOML file
-		PerformSaveExport(filter: "TOML Files (*.toml)|*.toml|All Files (*.*)|*.*", defaultExt: "toml", dialogTitle: "Save as TOML", listViewAction: ListViewExporter.SaveAsToml, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsToml, textBoxAction: TextBoxExporter.SaveAsToml);
+		PerformSaveExport(filter: "TOML Files (*.toml)|*.toml|All Files (*.*)|*.*", defaultExt: "toml", dialogTitle: "Save as TOML", listViewAction: ListViewExporter.SaveAsToml, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsToml(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsToml, textBoxAction: TextBoxExporter.SaveAsToml);
 	}
 
 	/// <summary>Handles the Click event to export data as a SQL script file.</summary>
@@ -929,7 +935,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a SQL script
-		PerformSaveExport(filter: "SQL Scripts (*.sql)|*.sql|All Files (*.*)|*.*", defaultExt: "sql", dialogTitle: "Save as SQL", listViewAction: ListViewExporter.SaveAsSql, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsSql, textBoxAction: TextBoxExporter.SaveAsSql);
+		PerformSaveExport(filter: "SQL Scripts (*.sql)|*.sql|All Files (*.*)|*.*", defaultExt: "sql", dialogTitle: "Save as SQL", listViewAction: ListViewExporter.SaveAsSql, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsSql(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsSql, textBoxAction: TextBoxExporter.SaveAsSql);
 	}
 
 	/// <summary>Handles the Click event to export data as a SQLite database file.</summary>
@@ -943,7 +949,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a SQLite Database file
-		PerformSaveExport(filter: "SQLite Database Files (*.sqlite)|*.sqlite|All Files (*.*)|*.*", defaultExt: "sqlite", dialogTitle: "Save as SQLite", listViewAction: ListViewExporter.SaveAsSqlite, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsSqlite, textBoxAction: TextBoxExporter.SaveAsSqlite);
+		PerformSaveExport(filter: "SQLite Database Files (*.sqlite)|*.sqlite|All Files (*.*)|*.*", defaultExt: "sqlite", dialogTitle: "Save as SQLite", listViewAction: ListViewExporter.SaveAsSqlite, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsSqlite(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsSqlite, textBoxAction: TextBoxExporter.SaveAsSqlite);
 	}
 
 	/// <summary>Handles the Click event to export data as a PDF file.</summary>
@@ -957,7 +963,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a PDF file
-		PerformSaveExport(filter: "PDF Files (*.pdf)|*.pdf|All Files (*.*)|*.*", defaultExt: "pdf", dialogTitle: "Save as PDF", listViewAction: ListViewExporter.SaveAsPdf, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsPdf, textBoxAction: TextBoxExporter.SaveAsPdf);
+		PerformSaveExport(filter: "PDF Files (*.pdf)|*.pdf|All Files (*.*)|*.*", defaultExt: "pdf", dialogTitle: "Save as PDF", listViewAction: ListViewExporter.SaveAsPdf, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsPdf(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsPdf, textBoxAction: TextBoxExporter.SaveAsPdf);
 	}
 
 	/// <summary>Handles the Click event to export data as a PostScript file.</summary>
@@ -971,7 +977,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a PostScript file
-		PerformSaveExport(filter: "PostScript Files (*.ps)|*.ps|All Files (*.*)|*.*", defaultExt: "ps", dialogTitle: "Save as PostScript", listViewAction: ListViewExporter.SaveAsPostScript, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsPostScript, textBoxAction: TextBoxExporter.SaveAsPostScript);
+		PerformSaveExport(filter: "PostScript Files (*.ps)|*.ps|All Files (*.*)|*.*", defaultExt: "ps", dialogTitle: "Save as PostScript", listViewAction: ListViewExporter.SaveAsPostScript, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsPostScript(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsPostScript, textBoxAction: TextBoxExporter.SaveAsPostScript);
 	}
 
 	/// <summary>Handles the Click event to export data as an EPUB file.</summary>
@@ -985,7 +991,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a EPUB file
-		PerformSaveExport(filter: "EPUB Files (*.epub)|*.epub|All Files (*.*)|*.*", defaultExt: "epub", dialogTitle: "Save as EPUB", listViewAction: ListViewExporter.SaveAsEpub, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsEpub, textBoxAction: TextBoxExporter.SaveAsEpub);
+		PerformSaveExport(filter: "EPUB Files (*.epub)|*.epub|All Files (*.*)|*.*", defaultExt: "epub", dialogTitle: "Save as EPUB", listViewAction: ListViewExporter.SaveAsEpub, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsEpub(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsEpub, textBoxAction: TextBoxExporter.SaveAsEpub);
 	}
 
 	/// <summary>Handles the Click event to export data as a MOBI file.</summary>
@@ -999,7 +1005,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a MOBI file
-		PerformSaveExport(filter: "MOBI Files (*.mobi)|*.mobi|All Files (*.*)|*.*", defaultExt: "mobi", dialogTitle: "Save as MOBI", listViewAction: ListViewExporter.SaveAsMobi, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsMobi, textBoxAction: TextBoxExporter.SaveAsMobi);
+		PerformSaveExport(filter: "MOBI Files (*.mobi)|*.mobi|All Files (*.*)|*.*", defaultExt: "mobi", dialogTitle: "Save as MOBI", listViewAction: ListViewExporter.SaveAsMobi, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsMobi(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsMobi, textBoxAction: TextBoxExporter.SaveAsMobi);
 	}
 
 	/// <summary>Handles the Click event to export data as a FictionBook2 file.</summary>
@@ -1013,7 +1019,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a FictionBook2 file
-		PerformSaveExport(filter: "FictionBook2 Files (*.fb2)|*.fb2|All Files (*.*)|*.*", defaultExt: "fb2", dialogTitle: "Save as FictionBook2", listViewAction: ListViewExporter.SaveAsFictionBook2, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsFictionBook2, textBoxAction: TextBoxExporter.SaveAsFictionBook2);
+		PerformSaveExport(filter: "FictionBook2 Files (*.fb2)|*.fb2|All Files (*.*)|*.*", defaultExt: "fb2", dialogTitle: "Save as FictionBook2", listViewAction: ListViewExporter.SaveAsFictionBook2, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsFictionBook2(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsFictionBook2, textBoxAction: TextBoxExporter.SaveAsFictionBook2);
 	}
 
 	/// <summary>Handles the Click event to export data as a Compiled HTML Help (CHM) file.</summary>
@@ -1027,7 +1033,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a Compiled HTML Help file
-		PerformSaveExport(filter: "Compiled HTML Help Files (*.chm)|*.chm|All Files (*.*)|*.*", defaultExt: "chm", dialogTitle: "Save as CHM", listViewAction: ListViewExporter.SaveAsChm, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsChm, textBoxAction: TextBoxExporter.SaveAsChm);
+		PerformSaveExport(filter: "Compiled HTML Help Files (*.chm)|*.chm|All Files (*.*)|*.*", defaultExt: "chm", dialogTitle: "Save as CHM", listViewAction: ListViewExporter.SaveAsChm, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsChm(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsChm, textBoxAction: TextBoxExporter.SaveAsChm);
 	}
 
 	/// <summary>Handles the Click event to export data as an XPS document.</summary>
@@ -1041,7 +1047,7 @@ public class BaseKryptonForm : KryptonForm
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
 		// Invoke the PerformSaveExport method parameters specific to exporting as a XPS file
-		PerformSaveExport(filter: "XPS Files (*.xps)|*.xps|All Files (*.*)|*.*", defaultExt: "xps", dialogTitle: "Save as XPS", listViewAction: ListViewExporter.SaveAsXps, tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsXps, textBoxAction: TextBoxExporter.SaveAsXps);
+		PerformSaveExport(filter: "XPS Files (*.xps)|*.xps|All Files (*.*)|*.*", defaultExt: "xps", dialogTitle: "Save as XPS", listViewAction: ListViewExporter.SaveAsXps, kryptonListViewAction: static (kryptonListView, title, fileName, virtualRowProvider) => ListViewExporter.SaveAsXps(listView: kryptonListView.ListView, title: title, fileName: fileName, virtualRowProvider: virtualRowProvider), tableLayoutPanelAction: TableLayoutPanelExporter.SaveAsXps, textBoxAction: TextBoxExporter.SaveAsXps);
 	}
 
 	#endregion
