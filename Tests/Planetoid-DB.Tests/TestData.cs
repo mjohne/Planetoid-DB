@@ -41,7 +41,16 @@ internal static class TestData
 
 	/// <summary>Gets an MPCORB record of (1) Ceres (epoch 2025-05-05.0 TT).</summary>
 	/// <remarks>This property is internal to the test assembly and is not intended for public use.</remarks>
-	public static string CeresRecord { get; } = BuildLine((Start: 0, Width: 7, Text: "00001"), (Start: 8, Width: 5, Text: "3.34"), (Start: 14, Width: 5, Text: "0.15"), (Start: 20, Width: 5, Text: "K2555"), (Start: 26, Width: 9, Text: "188.70269"), (Start: 37, Width: 9, Text: "73.27343"), (Start: 48, Width: 9, Text: "80.25221"), (Start: 59, Width: 9, Text: "10.58780"), (Start: 70, Width: 9, Text: "0.0794013"), (Start: 80, Width: 11, Text: "0.21424651"), (Start: 92, Width: 11, Text: "2.7660512"), (Start: 107, Width: 9, Text: "E2024-V47"), (Start: 117, Width: 5, Text: "7330"), (Start: 123, Width: 3, Text: "125"), (Start: 127, Width: 9, Text: "1801-2024"), (Start: 137, Width: 4, Text: "0.80"), (Start: 150, Width: 10, Text: "MPCLINUX"), (Start: 161, Width: 4, Text: "0000"), (Start: 166, Width: 28, Text: "(1) Ceres"), (Start: 194, Width: 8, Text: "20241101"));
+	public static string CeresRecord { get; } = BuildLine(
+		(Start: 0, Width: 7, Text: "00001"), (Start: 8, Width: 5, Text: "3.34"), (Start: 14, Width: 5, Text: "0.15"),
+		(Start: 20, Width: 5, Text: "K2555"), (Start: 26, Width: 9, Text: "188.70269"),
+		(Start: 37, Width: 9, Text: "73.27343"), (Start: 48, Width: 9, Text: "80.25221"),
+		(Start: 59, Width: 9, Text: "10.58780"), (Start: 70, Width: 9, Text: "0.0794013"),
+		(Start: 80, Width: 11, Text: "0.21424651"), (Start: 92, Width: 11, Text: "2.7660512"),
+		(Start: 107, Width: 9, Text: "E2024-V47"), (Start: 117, Width: 5, Text: "7330"), (Start: 123, Width: 3, Text: "125"),
+		(Start: 127, Width: 9, Text: "1801-2024"), (Start: 137, Width: 4, Text: "0.80"),
+		(Start: 150, Width: 10, Text: "MPCLINUX"), (Start: 161, Width: 4, Text: "0000"),
+		(Start: 166, Width: 28, Text: "(1) Ceres"), (Start: 194, Width: 8, Text: "20241101"));
 
 	/// <summary>Gets the observer at the Royal Observatory Greenwich.</summary>
 	/// <remarks>This property is internal to the test assembly and is not intended for public use.</remarks>
