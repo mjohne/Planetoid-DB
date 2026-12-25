@@ -144,8 +144,8 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		// We create a Progress<int> instance to report progress updates to the UI. The handler updates the progress bar and label in the status strip, as well as the taskbar progress indicator.
 		Progress<int> progress = new(handler: percent =>
 		{
-			kryptonProgressBarToolStripItem.Value = percent;
-			kryptonProgressBarToolStripItem.Text = $"{percent}%";
+			progressBarToolStripItem.Value = percent;
+			progressBarToolStripItem.Text = $"{percent}%";
 			TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)percent, progressMax: 100);
 		});
 		// We calculate the total number of members across all families to be saved. This is used for progress reporting.
@@ -221,8 +221,8 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		// In the finally block, we reset the progress bar and label in the status strip, as well as the taskbar progress indicator, to indicate that the save operation has completed or failed. This ensures that the UI reflects the current state of the application regardless of whether the save operation was successful or encountered an error.
 		finally
 		{
-			kryptonProgressBarToolStripItem.Value = 0;
-			kryptonProgressBarToolStripItem.Text = "0%";
+			progressBarToolStripItem.Value = 0;
+			progressBarToolStripItem.Text = "0%";
 			TaskbarProgress.SetValue(windowHandle: Handle, progressValue: 0, progressMax: 100);
 		}
 	}
@@ -521,8 +521,8 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		listViewMembers.VirtualListSize = 0;
 		families.Clear();
 		selectedFamily = null;
-		kryptonProgressBarToolStripItem.Value = 0;
-		kryptonProgressBarToolStripItem.Text = "0%";
+		progressBarToolStripItem.Value = 0;
+		progressBarToolStripItem.Text = "0%";
 		// Read tolerance values and minimum members from the UI controls.
 		double tolA = (double)numericUpDownToleranceValueSemiMajorAxis.Value;
 		double tolE = (double)numericUpDownToleranceValueNumericEccentricity.Value;
@@ -538,8 +538,8 @@ internal partial class AsteroidFamiliesForm : BaseKryptonForm
 		// Create a progress reporter to update the progress bar and label on the UI thread.
 		Progress<int> progress = new(handler: percent =>
 		{
-			kryptonProgressBarToolStripItem.Value = percent;
-			kryptonProgressBarToolStripItem.Text = $"{percent}%";
+			progressBarToolStripItem.Value = percent;
+			progressBarToolStripItem.Text = $"{percent}%";
 			TaskbarProgress.SetValue(windowHandle: Handle, progressValue: (ulong)percent, progressMax: 100);
 		});
 		// Start the detection process on a background thread to keep the UI responsive.
