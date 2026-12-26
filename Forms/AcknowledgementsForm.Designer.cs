@@ -106,7 +106,7 @@ partial class AcknowledgementsForm
 		buttonOpenWebsiteMpc.ToolTipValues.EnableToolTips = true;
 		buttonOpenWebsiteMpc.ToolTipValues.Heading = "Minor Planet Center homepage";
 		buttonOpenWebsiteMpc.Values.Text = "Minor Planet Center (MPC)";
-		buttonOpenWebsiteMpc.Click += ButtonOpenWebsiteMpc_Click;
+		buttonOpenWebsiteMpc.Click += OpenWebsiteMpc_Click;
 		buttonOpenWebsiteMpc.Enter += Control_Enter;
 		buttonOpenWebsiteMpc.Leave += Control_Enter;
 		buttonOpenWebsiteMpc.MouseEnter += Control_Enter;
@@ -140,7 +140,7 @@ partial class AcknowledgementsForm
 		buttonOpenWebsiteSao.ToolTipValues.EnableToolTips = true;
 		buttonOpenWebsiteSao.ToolTipValues.Heading = "Smithsonian Astrophysical Observatory homepage";
 		buttonOpenWebsiteSao.Values.Text = "Smithsonian Astrophysical Observatory (SAO)";
-		buttonOpenWebsiteSao.Click += ButtonOpenWebsiteSao_Click;
+		buttonOpenWebsiteSao.Click += OpenWebsiteSao_Click;
 		buttonOpenWebsiteSao.Enter += Control_Enter;
 		buttonOpenWebsiteSao.Leave += Control_Enter;
 		buttonOpenWebsiteSao.MouseEnter += Control_Enter;
@@ -160,7 +160,7 @@ partial class AcknowledgementsForm
 		buttonOpenWebsiteIau.ToolTipValues.EnableToolTips = true;
 		buttonOpenWebsiteIau.ToolTipValues.Heading = "International Astronomical Union homepage";
 		buttonOpenWebsiteIau.Values.Text = "International Astronomical Union (IAU)";
-		buttonOpenWebsiteIau.Click += ButtonOpenWebsiteIau_Click;
+		buttonOpenWebsiteIau.Click += OpenWebsiteIau_Click;
 		buttonOpenWebsiteIau.Enter += Control_Enter;
 		buttonOpenWebsiteIau.Leave += Control_Enter;
 		buttonOpenWebsiteIau.MouseEnter += Control_Enter;
@@ -297,7 +297,7 @@ partial class AcknowledgementsForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(197, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
 		menuItemShowInformationLabel.MouseEnter += Control_Enter;
 		menuItemShowInformationLabel.MouseLeave += Control_Enter;
 		// 
