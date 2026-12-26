@@ -32,17 +32,15 @@ namespace Planetoid_DB.Forms;
 
 internal partial class ArchiveMpcorbForm : BaseKryptonForm
 {
+	#region Fields
+
 	/// <summary>NLog logger for logging messages and errors.</summary>
 	/// <remarks>This logger is used to log messages and errors that occur within the form.</remarks>
 	private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-	/// <summary>Gets the status label to be used for displaying information.</summary>
-	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
-	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
-
 	/// <summary>The last modified date of the online MPCORB file.</summary>
 	/// <remarks>This value is retrieved from the online MPCORB file and is used to determine if the local file is up-to-date.</remarks>
-	private DateTime? _onlineLastModified;
+	private DateTime? onlineLastModified;
 
 	/// <summary>Provides a reusable instance of HttpClient for making HTTP requests throughout the application's lifetime.</summary>
 	/// <remarks>Reusing a single HttpClient instance helps prevent socket exhaustion and ensures efficient resource management. It is recommended to use this instance for all HTTP operations within the application rather than creating new instances for each request.</remarks>
@@ -71,6 +69,17 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <summary>Gets the array of supported compression levels.</summary>
 	/// <remarks>This array includes the levels 'Optimal', 'Fastest', 'NoCompression', and 'SmallestSize', which can be used for data compression operations.</remarks>
 	private readonly string[] compressionLevels = ["Optimal", "Fastest", "NoCompression", "SmallestSize"];
+
+	#endregion
+
+	#region Protected override properties
+
+	/// <summary>Gets the status label to be used for displaying information.</summary>
+	/// <remarks>Derived classes should override this property to provide the specific label.</remarks>
+	protected override ToolStripStatusLabel? StatusLabel => labelInformation;
+
+
+	#endregion
 
 	#region Helper methods
 
@@ -114,7 +123,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	private void UpdateTargetFileName()
 	{
 		// Determine the timestamp for the default file name based on the online last modified date or the current time if the online date is not available
-		DateTime date = _onlineLastModified ?? DateTime.UtcNow;
+		DateTime date = onlineLastModified ?? DateTime.UtcNow;
 		string timestamp = date.ToString(format: "yyyyMMddHHmmss", provider: CultureInfo.CurrentCulture);
 		// Determine the file extension based on the selected compression format
 		extension = format switch
@@ -326,10 +335,10 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 			// Log that the application is attempting to retrieve the online last modified date for MPCORB.DAT.gz
 			logger.Info(message: "Retrieving online last modified date for MPCORB.DAT.gz.");
 			// Retrieve the last modified date of the online MPCORB file
-			_onlineLastModified = await GetOnlineLastModifiedAsync().ConfigureAwait(continueOnCapturedContext: false);
+			onlineLastModified = await GetOnlineLastModifiedAsync().ConfigureAwait(continueOnCapturedContext: false);
 			// Update the status label with the retrieved online date or indicate that it could not be retrieved
-			labelInformation.Text = _onlineLastModified.HasValue
-				? $"Online date: {_onlineLastModified.Value}"
+			labelInformation.Text = onlineLastModified.HasValue
+				? $"Online date: {onlineLastModified.Value}"
 				: "Could not retrieve online date. Using current time.";
 		}
 		// Catch any exceptions that occur during the retrieval of the online date and update the status label with the error message
@@ -368,7 +377,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the KryptonButtonBrowse instance.</param>
 	/// <param name="e">The event data associated with the button click event.</param>
 	/// <remarks>This method opens a file dialog for the user to select a source file. If the current text in the source textbox is a valid file path, it will be pre-selected in the dialog. Once the user selects a file and confirms, the selected file path is set in the source textbox.</remarks>
-	private void ButtonBrowseSource_Click(object sender, EventArgs e)
+	private void BrowseSource_Click(object sender, EventArgs e)
 	{
 		// Log that the Browse Source button was clicked
 		logger.Info(message: "Browse Source button clicked.");
@@ -402,7 +411,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the button that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
 	/// <remarks>This event handler uses a SaveFileDialog to allow the user to select a target file path for the archive. The selected path is then displayed in the corresponding text box.</remarks>
-	private void ButtonBrowseTarget_Click(object sender, EventArgs e)
+	private void BrowseTarget_Click(object sender, EventArgs e)
 	{
 		// Log that the Browse Target button was clicked
 		logger.Info(message: "Browse Target button clicked.");
@@ -579,7 +588,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the archive format to 'Zip' when the corresponding menu item is selected. This action will automatically deselect other available format options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void MenuItemFormatZip_Click(object sender, EventArgs e)
+	private void FormatZip_Click(object sender, EventArgs e)
 	{
 		// Log that the 'Zip' format menu item was clicked
 		logger.Info(message: "Zip format selected.");
@@ -600,7 +609,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the archive format to 'GZip' when the corresponding menu item is selected. This action will automatically deselect other available format options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void MenuItemFormatGzip_Click(object sender, EventArgs e)
+	private void FormatGzip_Click(object sender, EventArgs e)
 	{
 		// Log that the 'GZip' format menu item was clicked
 		logger.Info(message: "GZip format selected.");
@@ -621,7 +630,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the archive format to 'Brotli' when the corresponding menu item is selected. This action will automatically deselect other available format options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void MenuItemFormatBrotli_Click(object sender, EventArgs e)
+	private void FormatBrotli_Click(object sender, EventArgs e)
 	{
 		// Log that the 'Brotli' format menu item was clicked
 		logger.Info(message: "Brotli format selected.");
@@ -642,7 +651,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'Optimal' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void MenuItemCompressionOptimal_Click(object sender, EventArgs e)
+	private void CompressionOptimal_Click(object sender, EventArgs e)
 	{
 		// Log that the 'Optimal' compression level menu item was clicked
 		logger.Info(message: "Optimal compression level selected.");
@@ -662,7 +671,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'Fastest' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void MenuItemCompressionFastest_Click(object sender, EventArgs e)
+	private void CompressionFastest_Click(object sender, EventArgs e)
 	{
 		// Log that the 'Fastest' compression level menu item was clicked
 		logger.Info(message: "Fastest compression level selected.");
@@ -682,7 +691,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'No' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void MenuItemCompressionNo_Click(object sender, EventArgs e)
+	private void CompressionNo_Click(object sender, EventArgs e)
 	{
 		// Log that the 'No' compression level menu item was clicked
 		logger.Info(message: "No compression level selected.");
@@ -702,7 +711,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <remarks>Use this event handler to switch the compression level to 'SmallestSize' when the corresponding menu item is selected. This action will automatically deselect other available compression level options to maintain a single active selection.</remarks>
 	/// <param name="sender">The source of the event, typically the menu item that was clicked.</param>
 	/// <param name="e">An EventArgs instance containing data related to the click event.</param>
-	private void MenuItemCompressionSmallestSize_Click(object sender, EventArgs e)
+	private void CompressionSmallestSize_Click(object sender, EventArgs e)
 	{
 		// Log that the 'SmallestSize' compression level menu item was clicked
 		logger.Info(message: "SmallestSize compression level selected.");
@@ -721,7 +730,7 @@ internal partial class ArchiveMpcorbForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of MenuItemShowInformationLabel
 		logger.Info(message: $"MenuItemShowInformationLabel clicked.");

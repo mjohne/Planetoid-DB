@@ -137,7 +137,7 @@ partial class ArchiveMpcorbForm
 		buttonBrowseSource.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonBrowseSource.Values.Image = FatcowIcons16px.fatcow_folder_16px;
 		buttonBrowseSource.Values.Text = "Browse (&1)";
-		buttonBrowseSource.Click += ButtonBrowseSource_Click;
+		buttonBrowseSource.Click += BrowseSource_Click;
 		buttonBrowseSource.Enter += Control_Enter;
 		buttonBrowseSource.Leave += Control_Leave;
 		buttonBrowseSource.MouseEnter += Control_Enter;
@@ -196,7 +196,7 @@ partial class ArchiveMpcorbForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(197, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
 		menuItemShowInformationLabel.MouseEnter += Control_Enter;
 		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 
@@ -331,7 +331,7 @@ partial class ArchiveMpcorbForm
 		buttonBrowseTarget.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		buttonBrowseTarget.Values.Image = FatcowIcons16px.fatcow_folder_16px;
 		buttonBrowseTarget.Values.Text = "Browse (&2)";
-		buttonBrowseTarget.Click += ButtonBrowseTarget_Click;
+		buttonBrowseTarget.Click += BrowseTarget_Click;
 		buttonBrowseTarget.Enter += Control_Enter;
 		buttonBrowseTarget.Leave += Control_Leave;
 		buttonBrowseTarget.MouseEnter += Control_Enter;
@@ -475,7 +475,7 @@ partial class ArchiveMpcorbForm
 		menuItemFormatZip.ShortcutKeys = Keys.Control | Keys.Z;
 		menuItemFormatZip.Size = new Size(145, 22);
 		menuItemFormatZip.Text = "&Zip";
-		menuItemFormatZip.Click += MenuItemFormatZip_Click;
+		menuItemFormatZip.Click += FormatZip_Click;
 		menuItemFormatZip.MouseEnter += Control_Enter;
 		menuItemFormatZip.MouseLeave += Control_Leave;
 		// 
@@ -491,7 +491,7 @@ partial class ArchiveMpcorbForm
 		menuItemFormatGzip.ShortcutKeys = Keys.Control | Keys.G;
 		menuItemFormatGzip.Size = new Size(145, 22);
 		menuItemFormatGzip.Text = "&GZip";
-		menuItemFormatGzip.Click += MenuItemFormatGzip_Click;
+		menuItemFormatGzip.Click += FormatGzip_Click;
 		menuItemFormatGzip.MouseEnter += Control_Enter;
 		menuItemFormatGzip.MouseLeave += Control_Leave;
 		// 
@@ -507,7 +507,7 @@ partial class ArchiveMpcorbForm
 		menuItemFormatBrotli.ShortcutKeys = Keys.Control | Keys.B;
 		menuItemFormatBrotli.Size = new Size(145, 22);
 		menuItemFormatBrotli.Text = "&Brotli";
-		menuItemFormatBrotli.Click += MenuItemFormatBrotli_Click;
+		menuItemFormatBrotli.Click += FormatBrotli_Click;
 		menuItemFormatBrotli.MouseEnter += Control_Enter;
 		menuItemFormatBrotli.MouseLeave += Control_Leave;
 		// 
@@ -539,7 +539,7 @@ partial class ArchiveMpcorbForm
 		menuItemCompressionOptimal.ShortcutKeys = Keys.Control | Keys.O;
 		menuItemCompressionOptimal.Size = new Size(206, 22);
 		menuItemCompressionOptimal.Text = "&Optimal";
-		menuItemCompressionOptimal.Click += MenuItemCompressionOptimal_Click;
+		menuItemCompressionOptimal.Click += CompressionOptimal_Click;
 		menuItemCompressionOptimal.MouseEnter += Control_Enter;
 		menuItemCompressionOptimal.MouseLeave += Control_Leave;
 		// 
@@ -555,7 +555,7 @@ partial class ArchiveMpcorbForm
 		menuItemCompressionFastest.ShortcutKeys = Keys.Control | Keys.F;
 		menuItemCompressionFastest.Size = new Size(206, 22);
 		menuItemCompressionFastest.Text = "&Fastest";
-		menuItemCompressionFastest.Click += MenuItemCompressionFastest_Click;
+		menuItemCompressionFastest.Click += CompressionFastest_Click;
 		menuItemCompressionFastest.MouseEnter += Control_Enter;
 		menuItemCompressionFastest.MouseLeave += Control_Leave;
 		// 
@@ -571,7 +571,7 @@ partial class ArchiveMpcorbForm
 		menuItemCompressionNo.ShortcutKeys = Keys.Control | Keys.N;
 		menuItemCompressionNo.Size = new Size(206, 22);
 		menuItemCompressionNo.Text = "&No compression";
-		menuItemCompressionNo.Click += MenuItemCompressionNo_Click;
+		menuItemCompressionNo.Click += CompressionNo_Click;
 		menuItemCompressionNo.MouseEnter += Control_Enter;
 		menuItemCompressionNo.MouseLeave += Control_Leave;
 		// 
@@ -587,7 +587,7 @@ partial class ArchiveMpcorbForm
 		menuItemCompressionSmallestSize.ShortcutKeys = Keys.Control | Keys.S;
 		menuItemCompressionSmallestSize.Size = new Size(206, 22);
 		menuItemCompressionSmallestSize.Text = "&Smallest size";
-		menuItemCompressionSmallestSize.Click += MenuItemCompressionSmallestSize_Click;
+		menuItemCompressionSmallestSize.Click += CompressionSmallestSize_Click;
 		menuItemCompressionSmallestSize.MouseEnter += Control_Enter;
 		menuItemCompressionSmallestSize.MouseLeave += Control_Leave;
 		// 
