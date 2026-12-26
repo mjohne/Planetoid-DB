@@ -110,7 +110,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to open the Minor Planet Center website.</remarks>
-	private void ButtonOpenWebsiteMpc_Click(object sender, EventArgs e)
+	private void OpenWebsiteMpc_Click(object sender, EventArgs e)
 	{
 		string website = "https://minorplanetcenter.net/";
 		logger.Info(message: $"Opening Minor Planet Center website: {website}");
@@ -126,7 +126,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to open the International Astronomical Union website.</remarks>
-	private void ButtonOpenWebsiteIau_Click(object sender, EventArgs e)
+	private void OpenWebsiteIau_Click(object sender, EventArgs e)
 	{
 		string website = "https://www.iau.org/";
 		logger.Info(message: $"Opening International Astronomical Union website: {website}");
@@ -142,7 +142,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <param name="sender">The event source.</param>
 	/// <param name="e">The <see cref="EventArgs"/> instance that contains the event data.</param>
 	/// <remarks>This method is used to open the Smithsonian Astrophysical Observatory website.</remarks>
-	private void ButtonOpenWebsiteSao_Click(object sender, EventArgs e)
+	private void OpenWebsiteSao_Click(object sender, EventArgs e)
 	{
 		string website = "https://www.cfa.harvard.edu/sao/";
 		logger.Info(message: $"Opening Smithsonian Astrophysical Observatory website: {website}");
@@ -157,7 +157,7 @@ internal partial class AcknowledgementsForm : BaseKryptonForm
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
