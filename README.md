@@ -4,6 +4,7 @@
 
 ![visitors](https://visitor-badge.laobi.icu/badge?page_id=Planetoid-DB)
 ![GitHub License](https://img.shields.io/github/license/mjohne/Planetoid-DB)
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 ![GitHub Created At](https://img.shields.io/github/created-at/mjohne/Planetoid-DB)
 ![GitHub contributors](https://img.shields.io/github/contributors/mjohne/Planetoid-DB)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/t/mjohne/Planetoid-DB)
