@@ -529,7 +529,7 @@ partial class AppInfoForm
 		linkLabelWebsite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		linkLabelWebsite.Values.Image = FatcowIcons16px.fatcow_world_16px;
 		linkLabelWebsite.Values.Text = "Website";
-		linkLabelWebsite.LinkClicked += LinkLabelWebsite_LinkClick;
+		linkLabelWebsite.LinkClicked += Website_LinkClick;
 		linkLabelWebsite.Enter += Control_Enter;
 		linkLabelWebsite.Leave += Control_Leave;
 		linkLabelWebsite.MouseDown += Control_MouseDown;
@@ -553,7 +553,7 @@ partial class AppInfoForm
 		linkLabelEmail.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		linkLabelEmail.Values.Image = FatcowIcons16px.fatcow_email_16px;
 		linkLabelEmail.Values.Text = "E-Mail";
-		linkLabelEmail.LinkClicked += LinkLabelEmail_LinkClick;
+		linkLabelEmail.LinkClicked += Email_LinkClick;
 		linkLabelEmail.Enter += Control_Enter;
 		linkLabelEmail.Leave += Control_Leave;
 		linkLabelEmail.MouseDown += Control_MouseDown;
@@ -749,7 +749,7 @@ partial class AppInfoForm
 		linkLabelWebsiteFatcow.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		linkLabelWebsiteFatcow.Values.Image = FatcowIcons16px.fatcow_world_16px;
 		linkLabelWebsiteFatcow.Values.Text = "https://fatcow.com/free-icons";
-		linkLabelWebsiteFatcow.LinkClicked += LinkLabelFatCow_LinkClick;
+		linkLabelWebsiteFatcow.LinkClicked += FatCow_LinkClick;
 		linkLabelWebsiteFatcow.Enter += Control_Enter;
 		linkLabelWebsiteFatcow.Leave += Control_Leave;
 		linkLabelWebsiteFatcow.MouseDown += Control_MouseDown;
@@ -913,7 +913,7 @@ partial class AppInfoForm
 		linkLabelWebsiteKryptonSuite.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		linkLabelWebsiteKryptonSuite.Values.Image = FatcowIcons16px.fatcow_world_16px;
 		linkLabelWebsiteKryptonSuite.Values.Text = "https://github.com/Krypton-Suite";
-		linkLabelWebsiteKryptonSuite.LinkClicked += LinkLabelKryptonSuite_LinkClick;
+		linkLabelWebsiteKryptonSuite.LinkClicked += KryptonSuite_LinkClick;
 		linkLabelWebsiteKryptonSuite.Enter += Control_Enter;
 		linkLabelWebsiteKryptonSuite.Leave += Control_Leave;
 		linkLabelWebsiteKryptonSuite.MouseDown += Control_MouseDown;
@@ -1075,7 +1075,7 @@ partial class AppInfoForm
 		linkLabelWebsiteNlog.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		linkLabelWebsiteNlog.Values.Image = FatcowIcons16px.fatcow_world_16px;
 		linkLabelWebsiteNlog.Values.Text = "https://nlog-project.org";
-		linkLabelWebsiteNlog.LinkClicked += LinkLabelNLog_LinkClick;
+		linkLabelWebsiteNlog.LinkClicked += NLog_LinkClick;
 		linkLabelWebsiteNlog.Enter += Control_Enter;
 		linkLabelWebsiteNlog.Leave += Control_Leave;
 		linkLabelWebsiteNlog.MouseDown += Control_MouseDown;
@@ -1236,7 +1236,7 @@ partial class AppInfoForm
 		linkLabelWebsiteScottPlot.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		linkLabelWebsiteScottPlot.Values.Image = FatcowIcons16px.fatcow_world_16px;
 		linkLabelWebsiteScottPlot.Values.Text = "https://scottplot.net";
-		linkLabelWebsiteScottPlot.LinkClicked += LinkLabelWebsiteScottPlot_LinkClick;
+		linkLabelWebsiteScottPlot.LinkClicked += WebsiteScottPlot_LinkClick;
 		linkLabelWebsiteScottPlot.Enter += Control_Enter;
 		linkLabelWebsiteScottPlot.Leave += Control_Leave;
 		linkLabelWebsiteScottPlot.MouseEnter += Control_Enter;
@@ -1395,7 +1395,7 @@ partial class AppInfoForm
 		linkLabelWebsiteOpenToolkit.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
 		linkLabelWebsiteOpenToolkit.Values.Image = FatcowIcons16px.fatcow_world_16px;
 		linkLabelWebsiteOpenToolkit.Values.Text = "https://github.com/opentk/opentk";
-		linkLabelWebsiteOpenToolkit.LinkClicked += LinkLabelWebsiteOpenTK_LinkClick;
+		linkLabelWebsiteOpenToolkit.LinkClicked += WebsiteOpenTK_LinkClick;
 		linkLabelWebsiteOpenToolkit.Enter += Control_Enter;
 		linkLabelWebsiteOpenToolkit.Leave += Control_Leave;
 		linkLabelWebsiteOpenToolkit.MouseEnter += Control_Enter;
@@ -1445,7 +1445,7 @@ partial class AppInfoForm
 		pictureBoxBanner.ToolTipValues.EnableToolTips = true;
 		pictureBoxBanner.ToolTipValues.Heading = "Banner";
 		pictureBoxBanner.ToolTipValues.Image = FatcowIcons16px.fatcow_information_16px;
-		pictureBoxBanner.Click += PictureBoxBanner_Click;
+		pictureBoxBanner.Click += AnimateBanner_Click;
 		pictureBoxBanner.MouseEnter += Control_Enter;
 		pictureBoxBanner.MouseLeave += Control_Leave;
 		// 
@@ -1522,7 +1522,7 @@ partial class AppInfoForm
 		menuItemShowInformationLabel.ShortcutKeyDisplayString = "";
 		menuItemShowInformationLabel.Size = new Size(197, 22);
 		menuItemShowInformationLabel.Text = "Show &information label";
-		menuItemShowInformationLabel.Click += MenuItemShowInformationLabel_Click;
+		menuItemShowInformationLabel.Click += ShowInformationLabel_Click;
 		menuItemShowInformationLabel.MouseEnter += Control_Enter;
 		menuItemShowInformationLabel.MouseLeave += Control_Leave;
 		// 

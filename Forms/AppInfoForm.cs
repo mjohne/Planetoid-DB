@@ -39,7 +39,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 
 	/// <summary>Indicates whether the banner animation is currently running to prevent overlapping animations.</summary>
 	/// <remarks>This field is used to track the state of the banner animation, ensuring that a new animation does not start while a previous one is still in progress.</remarks>
-	private bool _isBannerAnimationRunning;
+	private bool isBannerAnimationRunning;
 
 	#endregion
 
@@ -51,7 +51,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 
 	#endregion
 
-	#region constructor
+	#region Constructor
 
 	/// <summary>Initializes a new instance of the <see cref="AppInfoForm"/> class.</summary>
 	/// <remarks>This constructor initializes the form components.</remarks>
@@ -284,7 +284,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
 	/// <remarks>This event handler is typically attached to a link label representing the application's website. When the link is clicked, the configured system homepage URL is opened using the default web browser.</remarks>
-	private void LinkLabelWebsite_LinkClick(object sender, EventArgs e)
+	private void Website_LinkClick(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Opening system homepage: {Settings.Default.systemHomepage}");
 		// Ensure that an event source was supplied
@@ -298,7 +298,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>Use this event handler to navigate to the website specified by the link label's text when the label's LinkClicked event is raised.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void LinkLabelKryptonSuite_LinkClick(object sender, EventArgs e)
+	private void KryptonSuite_LinkClick(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Opening Krypton Suite website: {linkLabelWebsiteKryptonSuite.Text}");
 		// Ensure that an event source was supplied
@@ -312,7 +312,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>This event handler is typically attached to a link label representing the NLog website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void LinkLabelNLog_LinkClick(object sender, EventArgs e)
+	private void NLog_LinkClick(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Opening NLog website: {linkLabelWebsiteNlog.Text}");
 		// Ensure that an event source was supplied
@@ -326,7 +326,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>This event handler is typically attached to a link label representing the OpenTK website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void LinkLabelWebsiteOpenTK_LinkClick(object sender, EventArgs e)
+	private void WebsiteOpenTK_LinkClick(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Opening OpenTK website: {linkLabelWebsiteOpenToolkit.Text}");
 		// Ensure that an event source was supplied
@@ -340,7 +340,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>This event handler is typically attached to a link label representing the ScottPlot website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void LinkLabelWebsiteScottPlot_LinkClick(object sender, EventArgs e)
+	private void WebsiteScottPlot_LinkClick(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Opening ScottPlot website: {linkLabelWebsiteScottPlot.Text}");
 		// Ensure that an event source was supplied
@@ -354,7 +354,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>This event handler is typically attached to a link label representing the FatCow Icons website. When the link is clicked, the corresponding website URL is opened using the default web browser.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private void LinkLabelFatCow_LinkClick(object sender, EventArgs e)
+	private void FatCow_LinkClick(object sender, EventArgs e)
 	{
 		logger.Info(message: $"Opening FatCow Icons website: {linkLabelWebsiteFatcow.Text}");
 		// Ensure that an event source was supplied
@@ -368,7 +368,7 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>This event handler is typically attached to a link label representing the application's support email. When the link is clicked, the default mail client is opened with a new message addressed to the specified email.</remarks>
 	/// <param name="sender">The source of the event, typically the link label control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private async void LinkLabelEmail_LinkClick(object sender, EventArgs e)
+	private async void Email_LinkClick(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
@@ -395,19 +395,17 @@ internal partial class AppInfoForm : BaseKryptonForm
 	/// <remarks>This event handler triggers an asynchronous image processing operation on the banner PictureBox when it is clicked, applying zoom and pixelation effects to the displayed image.</remarks>
 	/// <param name="sender">The source of the event, typically the PictureBox control that was clicked.</param>
 	/// <param name="e">An EventArgs object that contains the event data.</param>
-	private async void PictureBoxBanner_Click(object sender, EventArgs e)
+	private async void AnimateBanner_Click(object sender, EventArgs e)
 	{
 		// Ensure that an event source was supplied
 		ArgumentNullException.ThrowIfNull(argument: sender);
 		// Ensure that the event data was supplied
 		ArgumentNullException.ThrowIfNull(argument: e);
-		if (_isBannerAnimationRunning)
+		if (isBannerAnimationRunning)
 		{
 			return;
 		}
-
-		_isBannerAnimationRunning = true;
-
+		isBannerAnimationRunning = true;
 		try
 		{
 			await ApplyZoomAndPixelateAsync(pictureBox: pictureBoxBanner).ConfigureAwait(continueOnCapturedContext: true);
@@ -419,14 +417,14 @@ internal partial class AppInfoForm : BaseKryptonForm
 		}
 		finally
 		{
-			_isBannerAnimationRunning = false;
+			isBannerAnimationRunning = false;
 		}
 	}
 
 	/// <summary>Shows or hides the information label according to the menu item's checked state.</summary>
 	/// <param name="sender">The source of the event.</param>
 	/// <param name="e">The event data.</param>
-	private void MenuItemShowInformationLabel_Click(object sender, EventArgs e)
+	private void ShowInformationLabel_Click(object sender, EventArgs e)
 	{
 		// Log the action of clicking of ToolStripMenuItemShowInformationLabel
 		logger.Info(message: $"ToolStripMenuItemShowInformationLabel clicked.");
